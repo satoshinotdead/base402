@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: base402
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: BASE_BUILDER_CODE
+        value: bc_5ex1t71w

@@ -1,0 +1,32 @@
+{
+  "name": "base402-erc8021-api",
+  "version": "1.0.0",
+  "description": "Base402 — ERC-8021 Builder Code Inspector and x402 v2 pay-per-request agent API on Base Sepolia",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "base",
+    "x402",
+    "erc-8021",
+    "builder-codes",
+    "usdc"
+  ],
+  "author": "satoshinotdead",
+  "license": "MIT",
+  "dependencies": {
+    "@x402/core": "^2.34.0",
+    "@x402/evm": "^2.34.0",
+    "@x402/express": "^2.34.0",
+    "@x402/extensions": "^2.34.0",
+    "express": "^4.22.3",
+    "ox": "^0.14.0",
+    "viem": "^2.48.11"
+  }
+}

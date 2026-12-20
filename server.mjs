@@ -1,0 +1,319 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import express from "express";
+import { paymentMiddleware, x402ResourceServer } from "@x402/express";
+import { ExactEvmScheme } from "@x402/evm/exact/server";
+import { BUILDER_CODE_KEY } from "@x402/evm";
+import { HTTPFacilitatorClient } from "@x402/core/server";
+import {
+  BUILDER_CODE as BUILDER_CODE_EXTENSION,
+  builderCodeResourceServerExtension,
+  declareBuilderCodeExtension,
+} from "@x402/extensions/builder-code";
+import {
+  BASE_SEPOLIA_USDC,
+  BUILDER_CODE,
+  ERC8021_SUFFIX,
+  FACILITATOR_URL,
+  GITHUB_REPO,
+  NETWORK,
+  PAY_TO,
+  PORT,
+  PRICE,
+  SERVICE_NAME,
+  TX_HASH_PATTERN,
+  resolveInspectNetwork,
+} from "./lib/config.mjs";
+import { inspectTransaction, paidPulse, publicPulse } from "./lib/chain.mjs";
+import { encodeBuilderCodes, parseBuilderCodes, snippetsForCodes } from "./lib/erc8021.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = path.join(__dirname, "public");
+
+if (NETWORK !== "eip155:84532") {
+  throw new Error("This service is testnet-only and must settle on Base Sepolia (eip155:84532).");
+}
+
+const facilitatorClient = new HTTPFacilitatorClient({ url: FACILITATOR_URL });
+const resourceServer = new x402ResourceServer(facilitatorClient)
+  .register(NETWORK, new ExactEvmScheme())
+  .registerExtension(builderCodeResourceServerExtension);
+
+const paidAccepts = [
+  {
+    scheme: "exact",
+    price: PRICE,
+    network: NETWORK,
+    payTo: PAY_TO,
+  },
+];
+
+const builderCodeExtension = {
+  [BUILDER_CODE_EXTENSION]: declareBuilderCodeExtension(BUILDER_CODE),
+};
+
+const app = express();
+app.disable("x-powered-by");
+app.set("trust proxy", true);
+
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type, PAYMENT-SIGNATURE, Payment-Signature, Authorization",
+  );
+  res.setHeader(
+    "Access-Control-Expose-Headers",
+    "PAYMENT-REQUIRED, PAYMENT-RESPONSE, Payment-Required, Payment-Response",
+  );
+  if (req.method === "OPTIONS") {
+    res.sendStatus(204);
+    return;
+  }
+  next();
+});
+
+function sendError(res, status, error) {
+  res.status(status).json({ ok: false, error });
+}
+
+function originFrom(req) {
+  const proto = req.get("x-forwarded-proto") || req.protocol || "http";
+  const host = req.get("x-forwarded-host") || req.get("host") || `localhost:${PORT}`;
+  return `${proto}://${host}`;
+}
+
+function discoveryManifest(req) {
+  const origin = originFrom(req);
+  return {
+    x402Version: 2,
+    kind: "resource-server",
+    name: "Base402 ERC-8021 Agent API",
+    description:
+      "Pay-per-request Base telemetry and ERC-8021 Builder Code audits. Testnet-only settlement on Base Sepolia.",
+    service: SERVICE_NAME,
+    builderCode: BUILDER_CODE,
+    builderCodeKey: BUILDER_CODE_KEY,
+    erc8021Suffix: ERC8021_SUFFIX,
+    github: GITHUB_REPO,
+    network: NETWORK,
+    price: PRICE,
+    asset: {
+      symbol: "USDC",
+      address: BASE_SEPOLIA_USDC,
+      decimals: 6,
+      network: NETWORK,
+    },
+    payTo: PAY_TO,
+    facilitator: FACILITATOR_URL,
+    docs: `${origin}/`,
+    resources: [
+      {
+        method: "GET",
+        path: "/api/v1/base-pulse",
+        url: `${origin}/api/v1/base-pulse`,
+        description: "Live Base Mainnet, Base Sepolia, and Base Vibenet telemetry",
+        mimeType: "application/json",
+        price: PRICE,
+        accepts: paidAccepts,
+      },
+      {
+        method: "GET",
+        path: "/api/v1/erc8021/audit",
+        url: `${origin}/api/v1/erc8021/audit`,
+        description:
+          "On-chain ERC-8021 compliance and Builder Grant attribution report for a Base transaction",
+        mimeType: "application/json",
+        price: PRICE,
+        accepts: paidAccepts,
+        input: {
+          tx: "0x-prefixed 32-byte transaction hash",
+          network: "sepolia | mainnet",
+        },
+      },
+    ],
+    free: [
+      { method: "GET", path: "/api/v1/health" },
+      { method: "GET", path: "/api/public/encode" },
+      { method: "GET", path: "/api/public/inspect" },
+      { method: "GET", path: "/api/public/pulse" },
+      { method: "GET", path: "/.well-known/x402.json" },
+    ],
+    updated: "2026-12-20T00:00:00Z",
+  };
+}
+
+app.get("/api/v1/health", (_req, res) => {
+  res.json({
+    ok: true,
+    service: SERVICE_NAME,
+    network: NETWORK,
+    price: PRICE,
+    builderCode: BUILDER_CODE,
+    erc8021Suffix: ERC8021_SUFFIX,
+    facilitator: FACILITATOR_URL,
+  });
+});
+
+app.get(["/.well-known/x402.json", "/.well-known/x402"], (req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=60");
+  res.json(discoveryManifest(req));
+});
+
+app.get("/api/public/encode", (req, res) => {
+  const parsed = parseBuilderCodes(req.query.code ?? req.query.codes);
+  if (!parsed.ok) {
+    sendError(res, 400, parsed.error);
+    return;
+  }
+
+  const encoded = encodeBuilderCodes(parsed.codes);
+  res.json({
+    ok: true,
+    ...encoded,
+    snippets: snippetsForCodes(parsed.codes, encoded.suffix),
+  });
+});
+
+app.get("/api/public/inspect", async (req, res) => {
+  const hash = String(req.query.tx || "").trim();
+  const chain = resolveInspectNetwork(req.query.network);
+
+  if (!TX_HASH_PATTERN.test(hash)) {
+    sendError(res, 400, "Provide a 32-byte transaction hash via ?tx=0x…");
+    return;
+  }
+  if (!chain) {
+    sendError(res, 400, "network must be sepolia or mainnet");
+    return;
+  }
+
+  try {
+    const report = await inspectTransaction({
+      hash,
+      chain,
+      builderCode: BUILDER_CODE,
+    });
+    res.json({ ok: true, ...report });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const missing = /not found|could not be found|TransactionNotFound/i.test(message);
+    sendError(res, missing ? 404 : 502, missing ? "Transaction not found on the selected Base network." : message);
+  }
+});
+
+app.get("/api/public/pulse", async (_req, res) => {
+  try {
+    const pulse = await publicPulse();
+    res.setHeader("Cache-Control", "public, max-age=4");
+    res.json(pulse);
+  } catch (error) {
+    sendError(res, 502, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.use(
+  paymentMiddleware(
+    {
+      "GET /api/v1/base-pulse": {
+        accepts: paidAccepts,
+        description: "Live multi-network Base telemetry for agents",
+        mimeType: "application/json",
+        extensions: builderCodeExtension,
+      },
+      "GET /api/v1/erc8021/audit": {
+        accepts: paidAccepts,
+        description: "ERC-8021 compliance and Builder Grant attribution audit",
+        mimeType: "application/json",
+        extensions: builderCodeExtension,
+      },
+    },
+    resourceServer,
+  ),
+);
+
+app.get("/api/v1/base-pulse", async (_req, res) => {
+  try {
+    res.json(await paidPulse(BUILDER_CODE));
+  } catch (error) {
+    sendError(res, 502, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/api/v1/erc8021/audit", async (req, res) => {
+  const hash = String(req.query.tx || "").trim();
+  const chain = resolveInspectNetwork(req.query.network);
+
+  if (!TX_HASH_PATTERN.test(hash)) {
+    sendError(res, 400, "Provide a 32-byte transaction hash via ?tx=0x…");
+    return;
+  }
+  if (!chain) {
+    sendError(res, 400, "network must be sepolia or mainnet");
+    return;
+  }
+
+  try {
+    const report = await inspectTransaction({
+      hash,
+      chain,
+      builderCode: BUILDER_CODE,
+    });
+    res.json({
+      ok: true,
+      paidVia: "x402",
+      price: PRICE,
+      paymentNetwork: NETWORK,
+      builderCode: BUILDER_CODE,
+      reportType: "erc8021-compliance-audit",
+      ...report,
+      compliance: {
+        markerPresent: report.erc8021.markerPresent,
+        schemaId: report.erc8021.schemaId,
+        decodedCodes: report.erc8021.decodedCodes,
+        txStatus: report.status,
+        blockNumber: report.blockNumber,
+        gasUsed: report.gasUsed,
+      },
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const missing = /not found|could not be found|TransactionNotFound/i.test(message);
+    sendError(res, missing ? 404 : 502, missing ? "Transaction not found on the selected Base network." : message);
+  }
+});
+
+app.use(express.static(PUBLIC_DIR, { extensions: ["html"], index: "index.html" }));
+
+app.use((req, res) => {
+  if (req.path.startsWith("/api/") || req.path.startsWith("/.well-known/")) {
+    sendError(res, 404, "Not found");
+    return;
+  }
+  res.sendFile(path.join(PUBLIC_DIR, "index.html"));
+});
+
+const isServerless = Boolean(process.env.VERCEL);
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (!isServerless && isDirectRun) {
+  const server = app.listen(PORT, "0.0.0.0", () => {
+    console.log("[base402] listening on http://0.0.0.0:" + PORT);
+    console.log("[base402] network=" + NETWORK + " price=" + PRICE + " builderCode=" + BUILDER_CODE);
+    console.log("[base402] payTo=" + PAY_TO + " facilitator=" + FACILITATOR_URL);
+  });
+
+  const shutdown = (signal) => {
+    console.log("[base402] " + signal + " received, shutting down");
+    server.close(() => process.exit(0));
+  };
+
+  process.on("SIGINT", () => shutdown("SIGINT"));
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
+}
+
+export default app;
