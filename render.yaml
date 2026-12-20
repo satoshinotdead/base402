@@ -9,5 +9,5 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
-      - key: BASE_BUILDER_CODE
-        value: bc_5ex1t71w
+      - key: BUILDER_CODE
+        value: bc_your_code

@@ -1,4 +1,5 @@
 const $ = (id) => document.getElementById(id);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function setText(id, value) {
   const node = $(id);
@@ -17,31 +18,55 @@ function showError(id, message) {
   node.textContent = message;
 }
 
-async function copyFrom(id) {
-  const node = $(id);
-  if (!node) return;
-  await navigator.clipboard.writeText(node.textContent || "");
+function formatTime(iso) {
+  if (!iso) return "—";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleString(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
 }
 
-document.querySelectorAll("[data-copy]").forEach((button) => {
-  button.addEventListener("click", async () => {
-    const original = button.textContent;
-    try {
-      await copyFrom(button.getAttribute("data-copy"));
-      button.textContent = "Copied";
-    } catch {
-      button.textContent = "Copy failed";
-    }
-    setTimeout(() => {
-      button.textContent = original;
-    }, 1200);
+function networkName(key) {
+  return key === "mainnet" ? "Base Mainnet" : "Base Sepolia";
+}
+
+function resultLabel(status) {
+  if (status === "success") return "Success";
+  if (status === "reverted") return "Reverted";
+  if (status === "pending") return "Pending";
+  return status || "—";
+}
+
+let selectedNetwork = "sepolia";
+let encodedSuffix = "";
+let encodeTimer = 0;
+
+function setMode(mode) {
+  const verify = mode === "verify";
+  $("tab-verify").classList.toggle("is-active", verify);
+  $("tab-tag").classList.toggle("is-active", !verify);
+  $("tab-verify").setAttribute("aria-selected", String(verify));
+  $("tab-tag").setAttribute("aria-selected", String(!verify));
+  $("panel-verify").classList.toggle("is-active", verify);
+  $("panel-tag").classList.toggle("is-active", !verify);
+  $("panel-verify").hidden = !verify;
+  $("panel-tag").hidden = verify;
+  document.querySelector(".tabs").dataset.mode = verify ? "verify" : "tag";
+}
+
+$("tab-verify").addEventListener("click", () => setMode("verify"));
+$("tab-tag").addEventListener("click", () => setMode("tag"));
+
+document.querySelectorAll(".net").forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedNetwork = button.dataset.network;
+    document.querySelectorAll(".net").forEach((node) => {
+      node.classList.toggle("is-active", node === button);
+    });
   });
 });
-
-function formatGwei(value) {
-  if (typeof value !== "number" || Number.isNaN(value)) return "—";
-  return `${value.toFixed(value >= 1 ? 2 : 4)} gwei`;
-}
 
 async function loadPulse() {
   try {
@@ -49,216 +74,172 @@ async function loadPulse() {
     const data = await response.json();
     const sepolia = data.networks?.sepolia;
     const mainnet = data.networks?.mainnet;
+    const live = Boolean(sepolia?.ok || mainnet?.ok);
+    $("live-pill").classList.toggle("is-down", !live);
 
-    if (sepolia?.ok) {
-      setText("block-pill", `Base Sepolia · #${sepolia.latestBlock.toLocaleString()}`);
-      setText(
-        "stat-sepolia",
-        `#${sepolia.latestBlock.toLocaleString()} · ${formatGwei(sepolia.gasPriceGwei)}`,
-      );
+    if (live) {
+      const block = sepolia?.ok ? sepolia.latestBlock : mainnet.latestBlock;
+      const label = `Base · #${Number(block).toLocaleString()}`;
+      setText("live-label", label);
+      setText("foot-status", label);
     } else {
-      setText("block-pill", "Base Sepolia · unavailable");
-      setText("stat-sepolia", sepolia?.error || "Unavailable");
+      setText("live-label", "Base · offline");
+      setText("foot-status", "Base · offline");
     }
-
-    if (mainnet?.ok) {
-      setText(
-        "stat-mainnet",
-        `#${mainnet.latestBlock.toLocaleString()} · ${formatGwei(mainnet.gasPriceGwei)}`,
-      );
-    } else {
-      setText("stat-mainnet", mainnet?.error || "Unavailable");
-    }
-  } catch (error) {
-    setText("block-pill", "Base Sepolia · unavailable");
-    setText("stat-sepolia", error instanceof Error ? error.message : "Unavailable");
+  } catch {
+    $("live-pill").classList.add("is-down");
+    setText("live-label", "Base · offline");
+    setText("foot-status", "Base · offline");
   }
 }
 
-let encodeTimer = 0;
-function clearEncodeResult() {
-  setText("suffix-out", "—");
-  setText("byte-length", "—");
-  setText("schema-id", "—");
-  setText("codes-length", "—");
-  setText("viem-snippet", "");
-  setText("x402-snippet", "");
-}
+$("verify-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showError("verify-error", "");
+  $("verify-card").hidden = true;
 
-async function encodeCode() {
+  const tx = $("tx-input").value.trim();
+  const button = $("verify-btn");
+  button.disabled = true;
+  button.textContent = "Checking…";
+
+  try {
+    const response = await fetch(
+      `/api/public/inspect?tx=${encodeURIComponent(tx)}&network=${encodeURIComponent(selectedNetwork)}`,
+    );
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || "Could not verify that transaction.");
+    }
+
+    const attributed = Boolean(data.grantAttribution?.ready);
+    const card = $("verify-card");
+    card.classList.toggle("is-pass", attributed);
+    card.classList.toggle("is-fail", !attributed);
+    setText("card-kicker", attributed ? "Pass" : "Fail");
+    setText("card-title", attributed ? "Tagged" : "Not tagged");
+    setText("card-network", networkName(data.network));
+    setText("card-result", resultLabel(data.status));
+    setText("card-time", formatTime(data.timestamp));
+    $("card-link").href = data.basescanUrl || "#";
+    card.hidden = false;
+  } catch (error) {
+    showError("verify-error", error instanceof Error ? error.message : String(error));
+  } finally {
+    button.disabled = false;
+    button.textContent = "Verify";
+  }
+});
+
+async function encodeCurrentCode() {
   const code = $("code-input").value.trim();
-  showError("encode-error", "");
+  encodedSuffix = "";
+  $("copy-btn").disabled = true;
+  $("mask-pill").hidden = true;
+  showError("tag-error", "");
+
+  if (!code) return;
+
   try {
     const response = await fetch(`/api/public/encode?code=${encodeURIComponent(code)}`);
     const data = await response.json();
     if (!response.ok || !data.ok) {
-      throw new Error(data.error || "Unable to encode Builder Code");
+      throw new Error(data.error || "That Builder Code is not valid.");
     }
-    setText("suffix-out", data.suffix);
-    setText("byte-length", `${data.byteLength} bytes`);
-    setText("schema-id", String(data.schemaId));
-    setText("codes-length", `${data.codesLength} bytes`);
-    setText("marker-out", data.marker);
-    setText("viem-snippet", data.snippets.viem);
-    setText("x402-snippet", data.snippets.x402);
+    encodedSuffix = data.suffix;
+    $("copy-btn").disabled = false;
+    $("mask-pill").hidden = false;
   } catch (error) {
-    clearEncodeResult();
-    showError("encode-error", error instanceof Error ? error.message : String(error));
+    showError("tag-error", error instanceof Error ? error.message : String(error));
   }
 }
 
 $("code-input").addEventListener("input", () => {
   clearTimeout(encodeTimer);
-  encodeTimer = setTimeout(encodeCode, 180);
+  encodeTimer = setTimeout(encodeCurrentCode, 180);
 });
 
-function metaItem(label, value) {
-  const wrap = document.createElement("div");
-  const dt = document.createElement("dt");
-  const dd = document.createElement("dd");
-  dt.textContent = label;
-  dd.textContent = value == null || value === "" ? "—" : String(value);
-  wrap.append(dt, dd);
-  return wrap;
-}
-
-$("inspect-form").addEventListener("submit", async (event) => {
+$("tag-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  showError("inspect-error", "");
-  $("inspect-result").hidden = true;
+  if (!encodedSuffix) {
+    await encodeCurrentCode();
+  }
+  if (!encodedSuffix) return;
 
-  const tx = $("tx-input").value.trim();
-  const network = document.querySelector('input[name="network"]:checked')?.value || "sepolia";
-
+  const button = $("copy-btn");
   try {
-    const response = await fetch(
-      `/api/public/inspect?tx=${encodeURIComponent(tx)}&network=${encodeURIComponent(network)}`,
-    );
-    const data = await response.json();
-    if (!response.ok || !data.ok) {
-      throw new Error(data.error || "Inspection failed");
+    await navigator.clipboard.writeText(encodedSuffix);
+    button.classList.add("is-copied");
+    button.textContent = "Copied";
+  } catch {
+    button.textContent = "Copy failed";
+  }
+  setTimeout(() => {
+    button.classList.remove("is-copied");
+    button.textContent = "Copy ERC-8021 Suffix";
+  }, 1200);
+});
+
+function startGrid() {
+  const canvas = $("fx");
+  if (!canvas || reduceMotion) {
+    if (canvas) canvas.hidden = true;
+    return;
+  }
+
+  const ctx = canvas.getContext("2d");
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+
+  function resize() {
+    width = canvas.width = window.innerWidth * devicePixelRatio;
+    height = canvas.height = window.innerHeight * devicePixelRatio;
+    canvas.style.width = `${window.innerWidth}px`;
+    canvas.style.height = `${window.innerHeight}px`;
+  }
+
+  function draw() {
+    frame += 1;
+    ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const step = 42;
+    const drift = (frame * 0.15) % step;
+
+    ctx.strokeStyle = "rgba(43, 127, 255, 0.08)";
+    ctx.lineWidth = 1;
+    for (let x = -step + drift; x < w + step; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = -step + drift * 0.6; y < h + step; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
     }
 
-    const meta = $("inspect-meta");
-    meta.replaceChildren(
-      metaItem("Marker present", data.erc8021.markerPresent ? "yes" : "no"),
-      metaItem(
-        "Observed marker",
-        data.erc8021.markerPresent ? data.erc8021.marker : "not present",
-      ),
-      metaItem("Schema ID", data.erc8021.schemaId),
-      metaItem("Codes length", data.erc8021.codesLength),
-      metaItem("Builder Code(s)", (data.erc8021.decodedCodes || []).join(", ") || "none"),
-      metaItem("Calldata bytes", data.calldataBytes),
-      metaItem("Tx status", data.status),
-      metaItem("Block", data.blockNumber),
-      metaItem("Gas used", data.gasUsed),
-      metaItem("Suffix", data.erc8021.suffix || "none"),
-    );
-
-    const link = $("basescan-link");
-    link.href = data.basescanUrl;
-    $("inspect-result").hidden = false;
-  } catch (error) {
-    showError("inspect-error", error instanceof Error ? error.message : String(error));
+    const scanY = ((frame * 0.7) % (h + 80)) - 40;
+    const gradient = ctx.createLinearGradient(0, scanY - 30, 0, scanY + 30);
+    gradient.addColorStop(0, "rgba(61, 255, 243, 0)");
+    gradient.addColorStop(0.5, "rgba(61, 255, 243, 0.08)");
+    gradient.addColorStop(1, "rgba(61, 255, 243, 0)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, scanY - 30, w, 60);
+    ctx.restore();
+    requestAnimationFrame(draw);
   }
-});
 
-function decodePaymentRequired(headerValue) {
-  if (!headerValue) return null;
-  try {
-    const json = atob(headerValue);
-    return JSON.parse(json);
-  } catch {
-    try {
-      return JSON.parse(headerValue);
-    } catch {
-      return { raw: headerValue };
-    }
-  }
+  resize();
+  window.addEventListener("resize", resize);
+  requestAnimationFrame(draw);
 }
 
-function currentOrigin() {
-  return window.location.origin;
-}
-
-function updateClientSnippets(path) {
-  const origin = currentOrigin();
-  setText(
-    "curl-snippet",
-    `curl -i '${origin}${path}'`,
-  );
-  setText(
-    "fetch-snippet",
-    `import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
-import { ExactEvmScheme } from "@x402/evm/exact/client";
-import { privateKeyToAccount } from "viem/accounts";
-
-const signer = privateKeyToAccount(process.env.EVM_PRIVATE_KEY);
-const client = new x402Client();
-client.register("eip155:*", new ExactEvmScheme(signer));
-
-const fetchWithPayment = wrapFetchWithPayment(fetch, client);
-const response = await fetchWithPayment("${origin}${path}");
-console.log(response.status, await response.json());`,
-  );
-}
-
-async function callPaid(path) {
-  updateClientSnippets(path);
-  $("pay-summary").hidden = true;
-  setText("payment-json", "Requesting…");
-
-  const response = await fetch(path);
-  const header =
-    response.headers.get("PAYMENT-REQUIRED") ||
-    response.headers.get("payment-required");
-  const decoded = decodePaymentRequired(header);
-  const body = await response.text();
-
-  setText("pay-status", `${response.status} ${response.statusText}`.trim());
-  const accepts = decoded?.accepts?.[0] || {};
-  setText("pay-network", accepts.network || "—");
-  setText("pay-asset", accepts.asset || "—");
-  const atomic = accepts.amount || accepts.maxAmountRequired;
-  setText("pay-amount", atomic ? `${atomic} · $0.001 USDC` : "—");
-  setText("pay-to", accepts.payTo || "—");
-  $("pay-summary").hidden = false;
-
-  const payload = {
-    httpStatus: response.status,
-    paymentRequired: decoded,
-    body: tryParse(body),
-  };
-  setText("payment-json", JSON.stringify(payload, null, 2));
-}
-
-function tryParse(text) {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return text;
-  }
-}
-
-$("call-pulse").addEventListener("click", () => {
-  callPaid("/api/v1/base-pulse").catch((error) => {
-    setText("payment-json", error instanceof Error ? error.message : String(error));
-  });
-});
-
-$("call-audit").addEventListener("click", () => {
-  const tx = $("tx-input").value.trim();
-  const network = document.querySelector('input[name="network"]:checked')?.value || "sepolia";
-  const query = tx
-    ? `?tx=${encodeURIComponent(tx)}&network=${encodeURIComponent(network)}`
-    : "?network=sepolia";
-  callPaid(`/api/v1/erc8021/audit${query}`).catch((error) => {
-    setText("payment-json", error instanceof Error ? error.message : String(error));
-  });
-});
-
-updateClientSnippets("/api/v1/base-pulse");
-encodeCode();
+startGrid();
 loadPulse();
 setInterval(loadPulse, 12000);

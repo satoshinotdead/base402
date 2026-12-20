@@ -3,7 +3,6 @@ import { fileURLToPath } from "node:url";
 import express from "express";
 import { paymentMiddleware, x402ResourceServer } from "@x402/express";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
-import { BUILDER_CODE_KEY } from "@x402/evm";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import {
   BUILDER_CODE as BUILDER_CODE_EXTENSION,
@@ -13,7 +12,6 @@ import {
 import {
   BASE_SEPOLIA_USDC,
   BUILDER_CODE,
-  ERC8021_SUFFIX,
   FACILITATOR_URL,
   GITHUB_REPO,
   NETWORK,
@@ -48,9 +46,19 @@ const paidAccepts = [
   },
 ];
 
-const builderCodeExtension = {
-  [BUILDER_CODE_EXTENSION]: declareBuilderCodeExtension(BUILDER_CODE),
-};
+function paidRoute(description) {
+  const route = {
+    accepts: paidAccepts,
+    description,
+    mimeType: "application/json",
+  };
+  if (BUILDER_CODE) {
+    route.extensions = {
+      [BUILDER_CODE_EXTENSION]: declareBuilderCodeExtension(BUILDER_CODE),
+    };
+  }
+  return route;
+}
 
 const app = express();
 app.disable("x-powered-by");
@@ -96,9 +104,6 @@ function discoveryManifest(req) {
     description:
       "Pay-per-request Base telemetry and ERC-8021 Builder Code audits. Testnet-only settlement on Base Sepolia.",
     service: SERVICE_NAME,
-    builderCode: BUILDER_CODE,
-    builderCodeKey: BUILDER_CODE_KEY,
-    erc8021Suffix: ERC8021_SUFFIX,
     github: GITHUB_REPO,
     network: NETWORK,
     price: PRICE,
@@ -153,8 +158,6 @@ app.get("/api/v1/health", (_req, res) => {
     service: SERVICE_NAME,
     network: NETWORK,
     price: PRICE,
-    builderCode: BUILDER_CODE,
-    erc8021Suffix: ERC8021_SUFFIX,
     facilitator: FACILITATOR_URL,
   });
 });
@@ -219,18 +222,8 @@ app.get("/api/public/pulse", async (_req, res) => {
 app.use(
   paymentMiddleware(
     {
-      "GET /api/v1/base-pulse": {
-        accepts: paidAccepts,
-        description: "Live multi-network Base telemetry for agents",
-        mimeType: "application/json",
-        extensions: builderCodeExtension,
-      },
-      "GET /api/v1/erc8021/audit": {
-        accepts: paidAccepts,
-        description: "ERC-8021 compliance and Builder Grant attribution audit",
-        mimeType: "application/json",
-        extensions: builderCodeExtension,
-      },
+      "GET /api/v1/base-pulse": paidRoute("Live multi-network Base telemetry for agents"),
+      "GET /api/v1/erc8021/audit": paidRoute("ERC-8021 compliance and Builder Grant attribution audit"),
     },
     resourceServer,
   ),
@@ -238,7 +231,7 @@ app.use(
 
 app.get("/api/v1/base-pulse", async (_req, res) => {
   try {
-    res.json(await paidPulse(BUILDER_CODE));
+    res.json(await paidPulse());
   } catch (error) {
     sendError(res, 502, error instanceof Error ? error.message : String(error));
   }
@@ -268,7 +261,6 @@ app.get("/api/v1/erc8021/audit", async (req, res) => {
       paidVia: "x402",
       price: PRICE,
       paymentNetwork: NETWORK,
-      builderCode: BUILDER_CODE,
       reportType: "erc8021-compliance-audit",
       ...report,
       compliance: {
@@ -303,7 +295,14 @@ const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURL
 if (!isServerless && isDirectRun) {
   const server = app.listen(PORT, "0.0.0.0", () => {
     console.log("[base402] listening on http://0.0.0.0:" + PORT);
-    console.log("[base402] network=" + NETWORK + " price=" + PRICE + " builderCode=" + BUILDER_CODE);
+    console.log(
+      "[base402] network=" +
+        NETWORK +
+        " price=" +
+        PRICE +
+        " builderCodeConfigured=" +
+        Boolean(BUILDER_CODE),
+    );
     console.log("[base402] payTo=" + PAY_TO + " facilitator=" + FACILITATOR_URL);
   });
 
