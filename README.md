@@ -1,8 +1,8 @@
-# Base402 — ERC-8021 Builder Code Inspector & x402 v2 Agent API
+# Base402 — Base tag check & x402 v2 Agent API
 
-Public developer app for Base builders: encode and inspect **ERC-8021** attribution suffixes, and call a **testnet-only x402 v2** pay-per-request agent API.
+Ultra-minimal app for Base: verify whether a transaction is ERC-8021 tagged, build a tag suffix, and call a **testnet-only x402 v2** pay-per-request agent API.
 
-Built by [`satoshinotdead`](https://github.com/satoshinotdead) · Builder Code `bc_5ex1t71w`
+Built by [`satoshinotdead`](https://github.com/satoshinotdead)
 
 Source: [github.com/satoshinotdead/base402](https://github.com/satoshinotdead/base402) · Companion demos: [github.com/satoshinotdead/base-x402-erc8021-demos](https://github.com/satoshinotdead/base-x402-erc8021-demos)
 
@@ -27,22 +27,26 @@ Optional environment variables:
 | --- | --- |
 | `PORT` | `3000` |
 | `PAY_TO` | `0x0000000000000000000000000000000000008021` |
-| `BASE_BUILDER_CODE` | `bc_5ex1t71w` |
+| `BUILDER_CODE` | unset (no attribution fallback) |
+
+`BUILDER_CODE` is read from the environment, trimmed, and used only on the server. If it is unset or empty, paid routes still return HTTP 402, and no Builder Code is invented. Never commit a real code.
 
 ## Free endpoints
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/` | Minimal Base.eth web UI |
-| `GET` | `/api/v1/health` | Service health and ERC-8021 suffix |
+| `GET` | `/` | Ultra-minimal Base tag check UI |
+| `GET` | `/api/v1/health` | Service health |
 | `GET` | `/.well-known/x402.json` | Agent discovery manifest |
-| `GET` | `/api/public/encode?code=bc_5ex1t71w` | Encode Builder Code(s) with `ox/erc8021` |
+| `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
 | `GET` | `/api/public/inspect?tx=0x…&network=sepolia\|mainnet` | Decode a live Base transaction |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 
 ## Paid x402 v2 endpoints
 
 `$0.001` USDC on Base Sepolia. Unpaid requests return `HTTP 402` with a `PAYMENT-REQUIRED` header.
+
+When `BUILDER_CODE` is configured, these routes declare ERC-8021 builder-code attribution for settlement.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
@@ -55,13 +59,7 @@ curl -i http://localhost:3000/api/v1/base-pulse
 
 ## ERC-8021 Schema 0
 
-`bc_5ex1t71w` encodes to the 29-byte suffix:
-
-```text
-0x62635f35657831743731770b0080218021802180218021802180218021
-```
-
-The suffix is `codes ∥ codesLength ∥ schemaId ∥ marker`, where the marker is `0x80218021802180218021802180218021`.
+A Schema 0 suffix is `codes ∥ codesLength ∥ schemaId ∥ marker`, where the marker is `0x80218021802180218021802180218021`. Encode any valid code with `/api/public/encode?code=bc_your_code`.
 
 ## License
 
@@ -73,10 +71,18 @@ MIT
 
 One click: https://vercel.com/new/clone?repository-url=https://github.com/satoshinotdead/base402
 
-The Express app is exported from server.mjs and served as a single serverless function (api/index.mjs); vercel.json rewrites every path to it, so /, /.well-known/x402.json and all /api routes are handled by Express. Optional env vars: PAY_TO, BASE_BUILDER_CODE, BASE_SEPOLIA_RPC, BASE_MAINNET_RPC.
+The Express app is exported from `server.mjs` and served as a single serverless function (`api/index.mjs`); `vercel.json` rewrites every path to it, so `/`, `/.well-known/x402.json` and all `/api` routes are handled by Express.
+
+Set environment variables in Vercel under **Project Settings → Environment Variables**:
+
+- `BUILDER_CODE` — your Builder Code, for example `bc_your_code`
+- `PAY_TO` — optional receive address
+- `BASE_SEPOLIA_RPC`, `BASE_MAINNET_RPC` — optional RPC overrides
+
+Do not put a real Builder Code in the repository or the public UI.
 
 ## Deploy on Render (backup)
 
-render.yaml defines a free Node web service (npm ci, then npm start, health check /api/v1/health). Create a Blueprint from this repo in Render.
+`render.yaml` defines a free Node web service (`npm ci`, then `npm start`, health check `/api/v1/health`). Create a Blueprint from this repo in Render, then replace the `BUILDER_CODE` placeholder `bc_your_code` with your real code in the Render dashboard.
 
-Locally, npm start behaves exactly as before (node server.mjs listens on PORT, default 3000).
+Locally, `npm start` behaves exactly as before (`node server.mjs` listens on `PORT`, default `3000`).
