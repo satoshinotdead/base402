@@ -19,11 +19,13 @@ import {
   PORT,
   PRICE,
   SERVICE_NAME,
+  ADDRESS_PATTERN,
   TX_HASH_PATTERN,
   resolveInspectNetwork,
 } from "./lib/config.mjs";
 import { inspectTransaction, paidPulse, publicPulse } from "./lib/chain.mjs";
 import { encodeBuilderCodes, parseBuilderCodes, snippetsForCodes } from "./lib/erc8021.mjs";
+import { scanWallet } from "./lib/wallet.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -145,6 +147,7 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/v1/health" },
       { method: "GET", path: "/api/public/encode" },
       { method: "GET", path: "/api/public/inspect" },
+      { method: "GET", path: "/api/public/wallet" },
       { method: "GET", path: "/api/public/pulse" },
       { method: "GET", path: "/.well-known/x402.json" },
     ],
@@ -206,6 +209,30 @@ app.get("/api/public/inspect", async (req, res) => {
     const message = error instanceof Error ? error.message : String(error);
     const missing = /not found|could not be found|TransactionNotFound/i.test(message);
     sendError(res, missing ? 404 : 502, missing ? "Transaction not found on the selected Base network." : message);
+  }
+});
+
+app.get("/api/public/wallet", async (req, res) => {
+  const address = String(req.query.address || "").trim();
+  const chain = resolveInspectNetwork(req.query.network);
+
+  if (!ADDRESS_PATTERN.test(address)) {
+    sendError(res, 400, "Provide a 20-byte wallet address via ?address=0x…");
+    return;
+  }
+  if (!chain) {
+    sendError(res, 400, "network must be sepolia or mainnet");
+    return;
+  }
+
+  try {
+    const report = await scanWallet({ address, chain });
+    res.setHeader("Cache-Control", "public, max-age=8");
+    res.json({ ok: true, ...report });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const limited = /rate limited|HTTP 429/i.test(message);
+    sendError(res, limited ? 429 : 502, limited ? message : "Unable to scan that wallet on the selected Base network.");
   }
 });
 

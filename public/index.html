@@ -6,7 +6,7 @@
     <title>Base402 — Base Builder attribution</title>
     <meta
       name="description"
-      content="Verify Base Builder attribution for Base Build Season, or generate an ERC-8021 tag."
+      content="Paste a Base wallet address or transaction hash to check Base Build Season attribution."
     />
     <meta name="theme-color" content="#05070D" />
     <link
@@ -81,7 +81,7 @@
         <p class="season-badge" data-i18n="badge">BASE BUILD SEASON · ERC-8021</p>
         <h1 data-i18n="headline">Verify Base Builder attribution.</h1>
         <p class="sub" data-i18n="subtitle">
-          Check if a Base tx counts for Base Build Season — or generate your ERC-8021 tag.
+          Paste a Base wallet or tx hash to check Base Build Season.
         </p>
 
         <div class="stage">
@@ -101,12 +101,12 @@
               class="tab"
               type="button"
               role="tab"
-              id="tab-tag"
-              aria-controls="panel-tag"
+              id="tab-wallet"
+              aria-controls="panel-wallet"
               aria-selected="false"
-              data-i18n="tabTag"
+              data-i18n="tabWallet"
             >
-              Build Tag
+              Check Wallet
             </button>
             <span class="tab-ink" aria-hidden="true"></span>
           </div>
@@ -143,15 +143,15 @@
               </div>
               <dl class="card-meta">
                 <div>
-                  <dt data-i18n="network">Network</dt>
+                  <dt id="card-metric-1" data-i18n="network">Network</dt>
                   <dd id="card-network">—</dd>
                 </div>
                 <div>
-                  <dt data-i18n="result">Result</dt>
+                  <dt id="card-metric-2" data-i18n="result">Result</dt>
                   <dd id="card-result">—</dd>
                 </div>
                 <div>
-                  <dt data-i18n="time">Time</dt>
+                  <dt id="card-metric-3" data-i18n="time">Time</dt>
                   <dd id="card-time">—</dd>
                 </div>
               </dl>
@@ -163,31 +163,53 @@
 
           <section
             class="panel"
-            id="panel-tag"
+            id="panel-wallet"
             role="tabpanel"
-            aria-labelledby="tab-tag"
+            aria-labelledby="tab-wallet"
             hidden
           >
-            <form id="tag-form" class="stack">
-              <label class="sr-only" for="code-input" data-i18n="codeLabel">Your Builder Code</label>
+            <form id="wallet-form" class="stack">
+              <label class="sr-only" for="wallet-input" data-i18n="walletLabel">Wallet address</label>
               <input
-                id="code-input"
+                id="wallet-input"
                 type="text"
+                inputmode="text"
                 spellcheck="false"
                 autocomplete="off"
                 autocapitalize="off"
-                data-i18n-placeholder="codePlaceholder"
-                placeholder="Your Builder Code"
+                data-i18n-placeholder="walletPlaceholder"
+                placeholder="Paste a Base wallet address"
               />
-              <button class="btn" type="submit" id="copy-btn" disabled data-i18n="copySuffix">
-                Copy ERC-8021 Suffix
-              </button>
+              <div class="nets" role="group" data-i18n-aria="networkAria" aria-label="Network">
+                <button class="net is-active" type="button" data-network="sepolia" data-i18n="sepolia">Sepolia</button>
+                <button class="net" type="button" data-network="mainnet" data-i18n="mainnet">Mainnet</button>
+              </div>
+              <button class="btn" type="submit" id="wallet-btn" data-i18n="checkWallet">Check Wallet</button>
             </form>
-            <p class="error" id="tag-error" hidden></p>
-            <div class="mask-pill" id="mask-pill" hidden>
-              <span class="mask-label" data-i18n="suffixReady">Suffix ready</span>
-              <span class="mask-dots" aria-hidden="true">••••••••••••</span>
-            </div>
+            <p class="error" id="wallet-error" hidden></p>
+            <article class="card" id="wallet-card" hidden>
+              <div class="card-head">
+                <p class="card-kicker" id="wallet-kicker">Pass</p>
+                <h2 id="wallet-title">—</h2>
+              </div>
+              <dl class="card-meta">
+                <div>
+                  <dt data-i18n="network">Network</dt>
+                  <dd id="wallet-network">—</dd>
+                </div>
+                <div>
+                  <dt data-i18n="taggedTxs">Tagged txs</dt>
+                  <dd id="wallet-tagged">—</dd>
+                </div>
+                <div>
+                  <dt data-i18n="lastActivity">Last activity</dt>
+                  <dd id="wallet-activity">—</dd>
+                </div>
+              </dl>
+              <a class="card-link" id="wallet-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
+                >View on Basescan</a
+              >
+            </article>
           </section>
         </div>
       </main>

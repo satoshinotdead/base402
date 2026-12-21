@@ -316,7 +316,7 @@ h1 {
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.tabs[data-mode="tag"] .tab-ink {
+.tabs[data-mode="wallet"] .tab-ink {
   transform: translateX(100%);
 }
 

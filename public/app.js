@@ -2,6 +2,8 @@ const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LANG_KEY = "base402-lang";
 const LANGS = ["en", "es", "zh", "ja", "ru"];
+const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
+const ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
 const LOCALES = {
   en: "en-US",
   es: "es-ES",
@@ -27,239 +29,238 @@ const LANG_META = {
 const STRINGS = {
   en: {
     title: "Base402 — Base Builder attribution",
-    description: "Verify Base Builder attribution for Base Build Season, or generate an ERC-8021 tag.",
+    description: "Paste a Base wallet address or transaction hash to check Base Build Season attribution.",
     homeAria: "Base402 home",
     langAria: "Language",
     modesAria: "Modes",
     networkAria: "Network",
     badge: "BASE BUILD SEASON · ERC-8021",
     headline: "Verify Base Builder attribution.",
-    subtitle: "Check if a Base tx counts for Base Build Season — or generate your ERC-8021 tag.",
+    subtitle: "Paste a Base wallet or tx hash to check Base Build Season.",
     tabVerify: "Verify Tx",
-    tabTag: "Build Tag",
+    tabWallet: "Check Wallet",
     txLabel: "Transaction hash",
     txPlaceholder: "Paste a Base transaction hash",
+    walletLabel: "Wallet address",
+    walletPlaceholder: "Paste a Base wallet address",
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Verify",
+    checkWallet: "Check Wallet",
     checking: "Checking…",
     pass: "Pass",
     fail: "Fail",
     tagged: "Tagged",
     notTagged: "Not tagged",
+    noTxs: "No txs",
     network: "Network",
     result: "Result",
     time: "Time",
+    taggedTxs: "Tagged txs",
+    lastActivity: "Last activity",
     basescan: "View on Basescan",
-    codeLabel: "Your Builder Code",
-    codePlaceholder: "Your Builder Code",
-    copySuffix: "Copy ERC-8021 Suffix",
-    copied: "Copied",
-    copyFailed: "Copy failed",
-    suffixReady: "Suffix ready",
     networkSepolia: "Base Sepolia",
     networkMainnet: "Base Mainnet",
     statusSuccess: "Success",
     statusReverted: "Reverted",
     statusPending: "Pending",
     errHash: "Paste a 32-byte Base transaction hash.",
+    errAddress: "Paste a 20-byte Base wallet address.",
     errNetwork: "Choose Sepolia or Mainnet.",
     errNotFound: "Transaction not found on the selected Base network.",
     errVerify: "Could not verify that transaction.",
-    errCode: "That Builder Code is not valid.",
-    errCodeEmpty: "Enter a Builder Code to generate a tag.",
+    errWallet: "Could not scan that wallet.",
     errGeneric: "Something went wrong. Try again.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
-    description: "Verifica la atribución Base Builder para Base Build Season o genera una etiqueta ERC-8021.",
+    description: "Pega una wallet o un hash de Base para comprobar la atribución de Base Build Season.",
     homeAria: "inicio de Base402",
     langAria: "Idioma",
     modesAria: "Modos",
     networkAria: "Red",
     badge: "TEMPORADA BASE BUILD · ERC-8021",
     headline: "Verifica la atribución Base Builder.",
-    subtitle: "Mira si una tx Base cuenta para Base Build Season o genera tu tag ERC-8021.",
+    subtitle: "Pega una wallet o un hash de Base para revisar Base Build Season.",
     tabVerify: "Verificar tx",
-    tabTag: "Crear etiqueta",
+    tabWallet: "Revisar wallet",
     txLabel: "Hash de transacción",
     txPlaceholder: "Pega un hash de transacción de Base",
+    walletLabel: "Dirección de wallet",
+    walletPlaceholder: "Pega una dirección de wallet de Base",
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Verificar",
+    checkWallet: "Revisar wallet",
     checking: "Comprobando…",
     pass: "Aprobado",
     fail: "Fallido",
     tagged: "Etiquetada",
     notTagged: "Sin etiqueta",
+    noTxs: "Sin txs",
     network: "Red",
     result: "Resultado",
     time: "Hora",
+    taggedTxs: "Txs etiquetadas",
+    lastActivity: "Última actividad",
     basescan: "Ver en Basescan",
-    codeLabel: "Tu Builder Code",
-    codePlaceholder: "Tu Builder Code",
-    copySuffix: "Copiar sufijo ERC-8021",
-    copied: "Copiado",
-    copyFailed: "Error al copiar",
-    suffixReady: "Sufijo listo",
     networkSepolia: "Base Sepolia",
     networkMainnet: "Base Mainnet",
     statusSuccess: "Éxito",
     statusReverted: "Revertida",
     statusPending: "Pendiente",
     errHash: "Pega un hash de transacción Base de 32 bytes.",
+    errAddress: "Pega una dirección de wallet Base de 20 bytes.",
     errNetwork: "Elige Sepolia o Mainnet.",
     errNotFound: "No se encontró la transacción en la red Base seleccionada.",
     errVerify: "No se pudo verificar esa transacción.",
-    errCode: "Ese Builder Code no es válido.",
-    errCodeEmpty: "Introduce un Builder Code para generar una etiqueta.",
+    errWallet: "No se pudo revisar esa wallet.",
     errGeneric: "Algo salió mal. Inténtalo de nuevo.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
-    description: "验证交易是否计入 Base Build Season，或生成 ERC-8021 标签。",
+    description: "粘贴 Base 钱包地址或交易哈希，检查是否计入 Base Build Season。",
     homeAria: "Base402 首页",
     langAria: "语言",
     modesAria: "模式",
     networkAria: "网络",
     badge: "BASE 构建季 · ERC-8021",
     headline: "验证 Base Builder 归属。",
-    subtitle: "查看 Base 交易是否计入 Base Build Season，或生成 ERC-8021 标签。",
+    subtitle: "粘贴 Base 钱包或交易哈希，检查 Base Build Season 归属。",
     tabVerify: "验证交易",
-    tabTag: "生成标签",
+    tabWallet: "检查钱包",
     txLabel: "交易哈希",
     txPlaceholder: "粘贴 Base 交易哈希",
+    walletLabel: "钱包地址",
+    walletPlaceholder: "粘贴 Base 钱包地址",
     sepolia: "Sepolia",
     mainnet: "主网",
     verify: "验证",
+    checkWallet: "检查钱包",
     checking: "检查中…",
     pass: "通过",
     fail: "未通过",
     tagged: "已标记",
     notTagged: "未标记",
+    noTxs: "无交易",
     network: "网络",
     result: "结果",
     time: "时间",
+    taggedTxs: "已标记交易",
+    lastActivity: "最近活动",
     basescan: "在 Basescan 查看",
-    codeLabel: "你的 Builder Code",
-    codePlaceholder: "你的 Builder Code",
-    copySuffix: "复制 ERC-8021 后缀",
-    copied: "已复制",
-    copyFailed: "复制失败",
-    suffixReady: "后缀已就绪",
     networkSepolia: "Base Sepolia",
     networkMainnet: "Base 主网",
     statusSuccess: "成功",
     statusReverted: "已回滚",
     statusPending: "待确认",
     errHash: "请粘贴 32 字节的 Base 交易哈希。",
+    errAddress: "请粘贴 20 字节的 Base 钱包地址。",
     errNetwork: "请选择 Sepolia 或主网。",
     errNotFound: "在所选 Base 网络上未找到该交易。",
     errVerify: "无法验证该交易。",
-    errCode: "该 Builder Code 无效。",
-    errCodeEmpty: "请输入 Builder Code 以生成标签。",
+    errWallet: "无法检查该钱包。",
     errGeneric: "出错了，请重试。",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
-    description: "Base Build Season 向けに Base Builder 帰属を確認するか、ERC-8021 タグを生成します。",
+    description: "Base のウォレットまたは tx ハッシュを貼り付けて Base Build Season の帰属を確認します。",
     homeAria: "Base402 ホーム",
     langAria: "言語",
     modesAria: "モード",
     networkAria: "ネットワーク",
     badge: "BASE BUILD シーズン · ERC-8021",
     headline: "Base Builder の帰属を確認。",
-    subtitle: "Base tx が Base Build Season 対象か確認し、ERC-8021 タグを生成。",
+    subtitle: "Base のウォレットか tx ハッシュを貼り、Base Build Season を確認。",
     tabVerify: "Txを検証",
-    tabTag: "タグ作成",
+    tabWallet: "ウォレット確認",
     txLabel: "トランザクションハッシュ",
     txPlaceholder: "Base のトランザクションハッシュを貼り付け",
+    walletLabel: "ウォレットアドレス",
+    walletPlaceholder: "Base のウォレットアドレスを貼り付け",
     sepolia: "Sepolia",
     mainnet: "メインネット",
     verify: "検証",
+    checkWallet: "ウォレット確認",
     checking: "確認中…",
     pass: "合格",
     fail: "不合格",
     tagged: "タグあり",
     notTagged: "タグなし",
+    noTxs: "Txなし",
     network: "ネットワーク",
     result: "結果",
     time: "時刻",
+    taggedTxs: "タグ付きTx",
+    lastActivity: "最終アクティビティ",
     basescan: "Basescan で見る",
-    codeLabel: "あなたの Builder Code",
-    codePlaceholder: "あなたの Builder Code",
-    copySuffix: "ERC-8021 サフィックスをコピー",
-    copied: "コピー済み",
-    copyFailed: "コピー失敗",
-    suffixReady: "サフィックス準備完了",
     networkSepolia: "Base Sepolia",
     networkMainnet: "Base メインネット",
     statusSuccess: "成功",
     statusReverted: "リバート",
     statusPending: "保留中",
     errHash: "32バイトの Base トランザクションハッシュを貼り付けてください。",
+    errAddress: "20バイトの Base ウォレットアドレスを貼り付けてください。",
     errNetwork: "Sepolia かメインネットを選んでください。",
     errNotFound: "選択した Base ネットワークにトランザクションが見つかりません。",
     errVerify: "そのトランザクションを検証できませんでした。",
-    errCode: "その Builder Code は無効です。",
-    errCodeEmpty: "タグを生成するには Builder Code を入力してください。",
+    errWallet: "そのウォレットを確認できませんでした。",
     errGeneric: "問題が発生しました。もう一度お試しください。",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
-    description: "Проверьте атрибуцию Base Builder для Base Build Season или создайте тег ERC-8021.",
+    description: "Вставьте адрес кошелька или хеш Base, чтобы проверить атрибуцию Base Build Season.",
     homeAria: "главная Base402",
     langAria: "Язык",
     modesAria: "Режимы",
     networkAria: "Сеть",
     badge: "СЕЗОН BASE BUILD · ERC-8021",
     headline: "Проверьте атрибуцию Base Builder.",
-    subtitle: "Узнайте, идёт ли tx Base в Base Build Season, или создайте тег ERC-8021.",
+    subtitle: "Вставьте кошелёк или хеш Base, чтобы проверить Base Build Season.",
     tabVerify: "Проверить tx",
-    tabTag: "Создать тег",
+    tabWallet: "Проверить кошелёк",
     txLabel: "Хеш транзакции",
     txPlaceholder: "Вставьте хеш транзакции Base",
+    walletLabel: "Адрес кошелька",
+    walletPlaceholder: "Вставьте адрес кошелька Base",
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Проверить",
+    checkWallet: "Проверить кошелёк",
     checking: "Проверка…",
     pass: "Успех",
     fail: "Отказ",
     tagged: "Есть тег",
     notTagged: "Нет тега",
+    noTxs: "Нет tx",
     network: "Сеть",
     result: "Результат",
     time: "Время",
+    taggedTxs: "Tx с тегом",
+    lastActivity: "Активность",
     basescan: "Открыть в Basescan",
-    codeLabel: "Ваш Builder Code",
-    codePlaceholder: "Ваш Builder Code",
-    copySuffix: "Скопировать суффикс ERC-8021",
-    copied: "Скопировано",
-    copyFailed: "Не скопировано",
-    suffixReady: "Суффикс готов",
     networkSepolia: "Base Sepolia",
     networkMainnet: "Base Mainnet",
     statusSuccess: "Успешно",
     statusReverted: "Отклонена",
     statusPending: "В ожидании",
     errHash: "Вставьте 32-байтный хеш транзакции Base.",
+    errAddress: "Вставьте 20-байтный адрес кошелька Base.",
     errNetwork: "Выберите Sepolia или Mainnet.",
     errNotFound: "Транзакция не найдена в выбранной сети Base.",
     errVerify: "Не удалось проверить эту транзакцию.",
-    errCode: "Этот Builder Code недействителен.",
-    errCodeEmpty: "Введите Builder Code, чтобы создать тег.",
+    errWallet: "Не удалось проверить этот кошелёк.",
     errGeneric: "Что-то пошло не так. Попробуйте ещё раз.",
   },
 };
 
 const ERROR_KEYS = [
   ["32-byte transaction hash", "errHash"],
+  ["20-byte wallet address", "errAddress"],
   ["network must be sepolia or mainnet", "errNetwork"],
   ["Transaction not found", "errNotFound"],
-  ["Invalid Builder Code", "errCode"],
-  ["Provide a Builder Code", "errCodeEmpty"],
-  ["Provide at least one Builder Code", "errCodeEmpty"],
-  ["maximum of 8", "errCode"],
+  ["Unable to scan that wallet", "errWallet"],
+  ["rate limited", "errWallet"],
 ];
 
 function setText(id, value) {
@@ -298,14 +299,14 @@ function persistLang(lang) {
 }
 
 let currentLang = readStoredLang();
+let currentMode = "verify";
 let selectedNetwork = "sepolia";
-let encodedSuffix = "";
-let encodeTimer = 0;
 let verifyBusy = false;
-let copyState = "idle";
+let walletBusy = false;
 let lastVerify = null;
+let lastWallet = null;
 let lastVerifyError = "";
-let lastTagError = "";
+let lastWalletError = "";
 
 function t(key) {
   return STRINGS[currentLang]?.[key] || STRINGS.en[key] || key;
@@ -342,6 +343,13 @@ function translateError(message, fallbackKey) {
     if (raw.includes(needle)) return t(key);
   }
   return t(fallbackKey || "errGeneric");
+}
+
+function detectInput(value) {
+  const raw = String(value || "").trim();
+  if (TX_HASH_PATTERN.test(raw)) return "tx";
+  if (ADDRESS_PATTERN.test(raw)) return "wallet";
+  return null;
 }
 
 function applyStaticI18n() {
@@ -386,21 +394,30 @@ function renderVerifyCard() {
   card.hidden = false;
 }
 
-function renderCopyButton() {
-  const button = $("copy-btn");
-  button.classList.toggle("is-copied", copyState === "copied");
-  if (copyState === "copied") button.textContent = t("copied");
-  else if (copyState === "failed") button.textContent = t("copyFailed");
-  else button.textContent = t("copySuffix");
+function renderWalletCard() {
+  if (!lastWallet) return;
+  const empty = lastWallet.checkedCount === 0;
+  const attributed = Boolean(lastWallet.hasTagged);
+  const card = $("wallet-card");
+  card.classList.toggle("is-pass", attributed);
+  card.classList.toggle("is-fail", !attributed);
+  setText("wallet-kicker", attributed ? t("pass") : t("fail"));
+  setText("wallet-title", empty ? t("noTxs") : attributed ? t("tagged") : t("notTagged"));
+  setText("wallet-network", networkName(lastWallet.network));
+  setText("wallet-tagged", `${lastWallet.taggedCount} / ${lastWallet.checkedCount}`);
+  setText("wallet-activity", formatTime(lastWallet.latestTaggedAt || lastWallet.latestActivityAt));
+  $("wallet-link").href = lastWallet.explorerUrl || "#";
+  card.hidden = false;
 }
 
 function applyI18n() {
   applyStaticI18n();
   $("verify-btn").textContent = verifyBusy ? t("checking") : t("verify");
-  renderCopyButton();
+  $("wallet-btn").textContent = walletBusy ? t("checking") : t("checkWallet");
   if (lastVerifyError) showError("verify-error", translateError(lastVerifyError, "errVerify"));
-  if (lastTagError) showError("tag-error", translateError(lastTagError, "errCode"));
+  if (lastWalletError) showError("wallet-error", translateError(lastWalletError, "errWallet"));
   renderVerifyCard();
+  renderWalletCard();
 }
 
 function setLang(lang) {
@@ -440,44 +457,95 @@ document.addEventListener("keydown", (event) => {
 });
 
 function setMode(mode) {
-  const verify = mode === "verify";
+  currentMode = mode === "wallet" ? "wallet" : "verify";
+  const verify = currentMode === "verify";
   $("tab-verify").classList.toggle("is-active", verify);
-  $("tab-tag").classList.toggle("is-active", !verify);
+  $("tab-wallet").classList.toggle("is-active", !verify);
   $("tab-verify").setAttribute("aria-selected", String(verify));
-  $("tab-tag").setAttribute("aria-selected", String(!verify));
+  $("tab-wallet").setAttribute("aria-selected", String(!verify));
   $("panel-verify").classList.toggle("is-active", verify);
-  $("panel-tag").classList.toggle("is-active", !verify);
+  $("panel-wallet").classList.toggle("is-active", !verify);
   $("panel-verify").hidden = !verify;
-  $("panel-tag").hidden = verify;
-  document.querySelector(".tabs").dataset.mode = verify ? "verify" : "tag";
+  $("panel-wallet").hidden = verify;
+  document.querySelector(".tabs").dataset.mode = currentMode;
+}
+
+function syncNetworkButtons() {
+  document.querySelectorAll(".net").forEach((node) => {
+    node.classList.toggle("is-active", node.dataset.network === selectedNetwork);
+  });
+}
+
+function maybeSwitchMode(value, fromMode) {
+  const kind = detectInput(value);
+  if (kind === "wallet" && fromMode === "verify") {
+    $("wallet-input").value = value.trim();
+    setMode("wallet");
+    $("wallet-input").focus();
+    return true;
+  }
+  if (kind === "tx" && fromMode === "wallet") {
+    $("tx-input").value = value.trim();
+    setMode("verify");
+    $("tx-input").focus();
+    return true;
+  }
+  return false;
 }
 
 $("tab-verify").addEventListener("click", () => setMode("verify"));
-$("tab-tag").addEventListener("click", () => setMode("tag"));
+$("tab-wallet").addEventListener("click", () => setMode("wallet"));
 
 document.querySelectorAll(".net").forEach((button) => {
   button.addEventListener("click", () => {
     selectedNetwork = button.dataset.network;
-    document.querySelectorAll(".net").forEach((node) => {
-      node.classList.toggle("is-active", node === button);
-    });
+    syncNetworkButtons();
   });
+});
+
+$("tx-input").addEventListener("input", () => {
+  maybeSwitchMode($("tx-input").value, "verify");
+});
+$("wallet-input").addEventListener("input", () => {
+  maybeSwitchMode($("wallet-input").value, "wallet");
+});
+$("tx-input").addEventListener("paste", (event) => {
+  const text = event.clipboardData?.getData("text") || "";
+  if (detectInput(text) === "wallet") {
+    event.preventDefault();
+    maybeSwitchMode(text, "verify");
+  }
+});
+$("wallet-input").addEventListener("paste", (event) => {
+  const text = event.clipboardData?.getData("text") || "";
+  if (detectInput(text) === "tx") {
+    event.preventDefault();
+    maybeSwitchMode(text, "wallet");
+  }
 });
 
 $("verify-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const tx = $("tx-input").value.trim();
+  if (maybeSwitchMode(tx, "verify")) {
+    $("wallet-form").requestSubmit();
+    return;
+  }
+
   lastVerifyError = "";
   lastVerify = null;
   showError("verify-error", "");
   $("verify-card").hidden = true;
 
-  const tx = $("tx-input").value.trim();
   const button = $("verify-btn");
   verifyBusy = true;
   button.disabled = true;
   button.textContent = t("checking");
 
   try {
+    if (!TX_HASH_PATTERN.test(tx)) {
+      throw new Error("Provide a 32-byte transaction hash via ?tx=0x…");
+    }
     const response = await fetch(
       `/api/public/inspect?tx=${encodeURIComponent(tx)}&network=${encodeURIComponent(selectedNetwork)}`,
     );
@@ -504,56 +572,54 @@ $("verify-form").addEventListener("submit", async (event) => {
   }
 });
 
-async function encodeCurrentCode() {
-  const code = $("code-input").value.trim();
-  encodedSuffix = "";
-  $("copy-btn").disabled = true;
-  $("mask-pill").hidden = true;
-  lastTagError = "";
-  showError("tag-error", "");
-  copyState = "idle";
-  renderCopyButton();
+$("wallet-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const address = $("wallet-input").value.trim();
+  if (maybeSwitchMode(address, "wallet")) {
+    $("verify-form").requestSubmit();
+    return;
+  }
 
-  if (!code) return;
+  lastWalletError = "";
+  lastWallet = null;
+  showError("wallet-error", "");
+  $("wallet-card").hidden = true;
+
+  const button = $("wallet-btn");
+  walletBusy = true;
+  button.disabled = true;
+  button.textContent = t("checking");
 
   try {
-    const response = await fetch(`/api/public/encode?code=${encodeURIComponent(code)}`);
+    if (!ADDRESS_PATTERN.test(address)) {
+      throw new Error("Provide a 20-byte wallet address via ?address=0x…");
+    }
+    const response = await fetch(
+      `/api/public/wallet?address=${encodeURIComponent(address)}&network=${encodeURIComponent(selectedNetwork)}`,
+    );
     const data = await response.json();
     if (!response.ok || !data.ok) {
-      throw new Error(data.error || "That Builder Code is not valid.");
+      throw new Error(data.error || "Could not scan that wallet.");
     }
-    encodedSuffix = data.suffix;
-    $("copy-btn").disabled = false;
-    $("mask-pill").hidden = false;
+
+    lastWallet = {
+      network: data.network,
+      checkedCount: Number(data.checkedCount) || 0,
+      taggedCount: Number(data.taggedCount) || 0,
+      hasTagged: Boolean(data.hasTagged),
+      latestTaggedAt: data.latestTaggedAt,
+      latestActivityAt: data.latestActivityAt,
+      explorerUrl: data.explorerUrl,
+    };
+    renderWalletCard();
   } catch (error) {
-    lastTagError = error instanceof Error ? error.message : String(error);
-    showError("tag-error", translateError(lastTagError, "errCode"));
+    lastWalletError = error instanceof Error ? error.message : String(error);
+    showError("wallet-error", translateError(lastWalletError, "errWallet"));
+  } finally {
+    walletBusy = false;
+    button.disabled = false;
+    button.textContent = t("checkWallet");
   }
-}
-
-$("code-input").addEventListener("input", () => {
-  clearTimeout(encodeTimer);
-  encodeTimer = setTimeout(encodeCurrentCode, 180);
-});
-
-$("tag-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!encodedSuffix) {
-    await encodeCurrentCode();
-  }
-  if (!encodedSuffix) return;
-
-  try {
-    await navigator.clipboard.writeText(encodedSuffix);
-    copyState = "copied";
-  } catch {
-    copyState = "failed";
-  }
-  renderCopyButton();
-  setTimeout(() => {
-    copyState = "idle";
-    renderCopyButton();
-  }, 1200);
 });
 
 function startGrid() {
