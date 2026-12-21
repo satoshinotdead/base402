@@ -36,6 +36,11 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
   assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
+  assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
+  assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet control");
+  assert(text.includes('id="lang-switch"'), "landing page missing language switcher");
+  assert(text.includes('id="wallet-picker"'), "landing page missing wallet picker modal");
+  assert(text.includes('id="wallet-txs-toggle"'), "landing page missing wallet transactions toggle");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
   assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
@@ -109,6 +114,18 @@ await check(
     assert(typeof json.taggedCount === "number", "wallet.taggedCount");
     assert(typeof json.hasTagged === "boolean", "wallet.hasTagged");
     assert(typeof json.explorerUrl === "string" && json.explorerUrl.includes("basescan.org"), "wallet.explorerUrl");
+    assert(Array.isArray(json.transactions), "wallet.transactions");
+    assert(json.transactions.length <= 100, "wallet.transactions exceeds 100");
+    assert(json.transactions.length === json.checkedCount, "wallet.transactions length must match checkedCount");
+    for (const tx of json.transactions) {
+      assert(typeof tx.hash === "string" && /^0x[0-9a-fA-F]{64}$/.test(tx.hash), "wallet.transactions.hash");
+      assert(tx.timestamp == null || typeof tx.timestamp === "string", "wallet.transactions.timestamp");
+      assert(typeof tx.attributed === "boolean", "wallet.transactions.attributed");
+      assert(
+        typeof tx.basescanUrl === "string" && tx.basescanUrl.includes("basescan.org/tx/"),
+        "wallet.transactions.basescanUrl",
+      );
+    }
     assert(!/"raw_input"\s*:/.test(text), "wallet exposed raw_input");
     assert(!/"input"\s*:/.test(text), "wallet exposed input");
     if (EXPECTED_BUILDER_CODE) {
@@ -127,6 +144,8 @@ await check(
     assert(json.network === "mainnet" || json.network === "sepolia", "wallet auto.network");
     assert(typeof json.checkedCount === "number", "wallet auto.checkedCount");
     assert(json.checkedCount <= 100, "wallet auto.checkedCount exceeds 100");
+    assert(Array.isArray(json.transactions), "wallet auto.transactions");
+    assert(json.transactions.length === json.checkedCount, "wallet auto.transactions length must match checkedCount");
   },
 );
 

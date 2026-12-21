@@ -48,7 +48,7 @@ Optional environment variables:
 | `GET` | `/.well-known/x402.json` | Agent discovery manifest |
 | `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
 | `GET` | `/api/public/inspect?tx=0x…&network=auto\|sepolia\|mainnet` | Decode a live Base transaction, auto-detecting the network when omitted |
-| `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan up to 100 recent outgoing transactions for ERC-8021 tags |
+| `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan up to 100 recent outgoing transactions for ERC-8021 tags and return the scanned list |
 | `GET` | `/api/public/tagged-tx` | Tagged Transaction config. Returns `{ enabled: false }` unless `PAY_TO` and `BUILDER_CODE` are safely configured |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 
