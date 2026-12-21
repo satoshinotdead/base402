@@ -11,3 +11,5 @@ services:
         value: "20"
       - key: BUILDER_CODE
         value: bc_your_code
+      - key: WALLETCONNECT_PROJECT_ID
+        value: ""
