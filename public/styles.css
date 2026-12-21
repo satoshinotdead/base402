@@ -399,6 +399,12 @@ h1 {
   padding: 12px;
   min-height: 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage .panel.is-active {
+  min-height: 0;
 }
 
 .tagged-btn,
@@ -450,7 +456,7 @@ h1 {
 .tabs {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   margin-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
@@ -478,7 +484,7 @@ h1 {
   left: 0;
   bottom: -1px;
   height: 2px;
-  width: 50%;
+  width: 33.333%;
   background: linear-gradient(90deg, var(--blue), var(--cyan));
   box-shadow: 0 0 12px rgba(61, 255, 243, 0.55);
   transform: translateX(0);
@@ -489,6 +495,10 @@ h1 {
   transform: translateX(100%);
 }
 
+.tabs[data-mode="guild"] .tab-ink {
+  transform: translateX(200%);
+}
+
 .panel {
   display: none;
 }
@@ -496,6 +506,167 @@ h1 {
 .panel.is-active {
   display: block;
   animation: panel-in 0.32s ease;
+}
+
+.shell[data-mode="guild"] main {
+  padding-top: 12px;
+}
+
+.shell[data-mode="guild"] h1 {
+  font-size: clamp(20px, 3vw, 24px);
+}
+
+.shell[data-mode="guild"] .sub {
+  margin-bottom: 8px;
+}
+
+.shell[data-mode="guild"] .stage {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#panel-guild.is-active {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.guild-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.guild-wallet {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guild-connect,
+.guild-open,
+.guild-claim,
+.role-action {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.guild-open,
+.guild-claim {
+  color: var(--cyan);
+}
+
+.guild-connect[hidden] {
+  display: none;
+}
+
+.guild-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.role-card {
+  border: 1px solid var(--line);
+  background: rgba(5, 7, 13, 0.55);
+  padding: 8px 8px 8px;
+}
+
+.role-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.role-card h3 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: -0.03em;
+}
+
+.role-card p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.role-badge {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.role-badge.is-ready {
+  color: var(--cyan);
+  border-color: rgba(61, 255, 243, 0.45);
+}
+
+.role-meta {
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.role-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.role-action {
+  background: var(--blue);
+  border-color: transparent;
+  color: #fff;
+}
+
+.role-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.role-link {
+  color: var(--blue-2);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.guild-claim-wrap {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.guild-claim.is-hot {
+  display: inline-flex;
+  box-shadow: 0 0 16px rgba(61, 255, 243, 0.28);
 }
 
 .stack {
@@ -572,6 +743,11 @@ input:focus {
 .card-link:focus-visible,
 .logo:focus-visible,
 .tagged-btn:focus-visible,
+.guild-connect:focus-visible,
+.guild-open:focus-visible,
+.guild-claim:focus-visible,
+.role-action:focus-visible,
+.role-link:focus-visible,
 .modal-close:focus-visible,
 .modal-consent input:focus-visible,
 .wallet-btn:focus-visible,
@@ -1232,6 +1408,16 @@ input:focus {
   .tx-time {
     display: none;
   }
+
+  .tab {
+    padding: 8px 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .guild-head {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-height: 820px) {
@@ -1292,7 +1478,9 @@ input:focus {
   .tagged-btn,
   .wallet-menu,
   .wallet-btn,
-  .about-btn {
+  .about-btn,
+  .role-action,
+  .guild-connect {
     animation: none !important;
     transition: none !important;
   }

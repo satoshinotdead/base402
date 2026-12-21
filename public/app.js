@@ -47,6 +47,7 @@ const STRINGS = {
     subtitle: "Paste a Base wallet or tx hash to check Base Build Season.",
     tabVerify: "Verify Tx",
     tabWallet: "Check Wallet",
+    tabGuild: "Guild Roles",
     txLabel: "Transaction hash",
     txPlaceholder: "Paste a Base transaction hash",
     walletLabel: "Wallet address",
@@ -89,7 +90,7 @@ const STRINGS = {
       "Base402 never asks for your seed phrase, private key, or token approvals.",
     taggedPointIrreversible: "Blockchain transactions are irreversible once confirmed.",
     taggedFeeLabel: "Service fee",
-    taggedFeeValue: "{fee} ETH + Base gas",
+    taggedFeeValue: "{fee} + Base gas",
     taggedConsent: "I understand the fee, network, and that this transaction is irreversible.",
     taggedSubmit: "Send tagged transaction",
     taggedCancel: "Cancel",
@@ -147,6 +148,51 @@ const STRINGS = {
     aboutHowWallet: "Check Wallet — scan up to 100 recent transactions and inspect the full list.",
     aboutHowConnect:
       "Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.",
+    aboutHowGuild:
+      "Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.",
+    guildOpen: "Open guild.xyz/base ↗",
+    guildClaim: "Claim on guild.xyz/base ↗",
+    guildDisconnected: "Wallet disconnected",
+    guildConnected: "Connected {address}",
+    guildNeedWallet: "Connect a wallet to check live Base Mainnet status.",
+    guildActiveTitle: "Active on Base",
+    guildActiveDesc: "Make at least one transaction on Base in the past 30 days.",
+    guildOnchainTitle: "Onchain",
+    guildOnchainDesc: "Hold at least 0.001 ETH and send at least 1 Base transaction.",
+    guildBasedTitle: "Based: 10 / 50 / 100 / 1,000 tx & Explorer (12)",
+    guildBasedDesc: "Grow outgoing Base transactions toward Based and Explorer milestones.",
+    guildDeployTitle: "Contract Deployed: 1 / 5 / 10+",
+    guildDeployDesc: "Deploy a minimal inert contract. The ETH fee is forwarded and the contract cannot pull funds.",
+    guildHoldingTitle: "Holding: $1+ / $100+ / $1,000+",
+    guildHoldingDesc: "Hold at least $1, $100, or $1,000 in ETH or USDC on Base.",
+    guildBasenameTitle: "Based (Basename)",
+    guildBasenameDesc: "Claim a unique Basename on Base.",
+    guildActionTx: "Send {fee}",
+    guildActionPlusTx: "+1 tx · {fee}",
+    guildActionDeploy: "Deploy Contract · {fee}",
+    guildProgress: "{n} / {next}",
+    guildTxCount: "{n} txs",
+    guildEthBal: "{n} ETH",
+    guildUsdcBal: "{n} USDC",
+    guildHoldingUsd: "~${n}",
+    guildHasBasename: "Basename held",
+    guildNoBasename: "No Basename",
+    guildBasenameLink: "base.org/names ↗",
+    guildStatusReady: "Ready",
+    guildStatusOpen: "Open",
+    guildStatusUnknown: "Check",
+    guildModalTxTitle: "Send a Guild role transaction",
+    guildModalDeployTitle: "Deploy a minimal inert contract",
+    guildKindTx: "Simple ETH transfer",
+    guildKindDeploy: "Minimal inert contract deploy",
+    guildPointDeploy:
+      "The deploy forwards the ETH fee to the configured receive address and leaves a 1-byte STOP contract. It has no admin functions and cannot pull user funds.",
+    guildSubmitTx: "Send transaction",
+    guildSubmitDeploy: "Deploy contract",
+    guildDisabled: "Guild Role actions stay unavailable until this app is configured.",
+    guildSent: "Transaction confirmed.",
+    errGuild: "Could not complete that Guild Role action.",
+    errGuildStatus: "Could not load Guild Roles status.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -160,6 +206,7 @@ const STRINGS = {
     subtitle: "Pega una wallet o un hash de Base para revisar Base Build Season.",
     tabVerify: "Verificar tx",
     tabWallet: "Revisar wallet",
+    tabGuild: "Roles de Guild",
     txLabel: "Hash de transacción",
     txPlaceholder: "Pega un hash de transacción de Base",
     walletLabel: "Dirección de wallet",
@@ -202,7 +249,7 @@ const STRINGS = {
       "Base402 nunca pide tu frase semilla, clave privada ni aprobaciones de tokens.",
     taggedPointIrreversible: "Las transacciones en cadena son irreversibles una vez confirmadas.",
     taggedFeeLabel: "Tarifa",
-    taggedFeeValue: "{fee} ETH + gas de Base",
+    taggedFeeValue: "{fee} + gas de Base",
     taggedConsent: "Entiendo la tarifa, la red y que esta transacción es irreversible.",
     taggedSubmit: "Enviar transacción etiquetada",
     taggedCancel: "Cancelar",
@@ -260,6 +307,51 @@ const STRINGS = {
     aboutHowWallet: "Revisar wallet — escanea hasta 100 transacciones recientes y revisa la lista completa.",
     aboutHowConnect:
       "Conectar wallet — conéctate con wallets del navegador o un QR de WalletConnect para revisar tu wallet o enviar una transacción etiquetada.",
+    aboutHowGuild:
+      "Roles de Guild — revisa requisitos de Guild en Base Mainnet y envía una transacción con tarifa o un deploy inerte, siempre con consentimiento.",
+    guildOpen: "Abrir guild.xyz/base ↗",
+    guildClaim: "Reclamar en guild.xyz/base ↗",
+    guildDisconnected: "Wallet desconectada",
+    guildConnected: "Conectada {address}",
+    guildNeedWallet: "Conecta una wallet para ver el estado en vivo de Base Mainnet.",
+    guildActiveTitle: "Active on Base",
+    guildActiveDesc: "Haz al menos una transacción en Base en los últimos 30 días.",
+    guildOnchainTitle: "Onchain",
+    guildOnchainDesc: "Ten al menos 0.001 ETH y envía al menos 1 transacción en Base.",
+    guildBasedTitle: "Based: 10 / 50 / 100 / 1.000 tx y Explorer (12)",
+    guildBasedDesc: "Aumenta las transacciones salientes en Base hacia los hitos Based y Explorer.",
+    guildDeployTitle: "Contract Deployed: 1 / 5 / 10+",
+    guildDeployDesc: "Despliega un contrato inerte mínimo. La tarifa ETH se reenvía y el contrato no puede retirar fondos.",
+    guildHoldingTitle: "Holding: $1+ / $100+ / $1,000+",
+    guildHoldingDesc: "Ten al menos $1, $100 o $1,000 en ETH o USDC en Base.",
+    guildBasenameTitle: "Based (Basename)",
+    guildBasenameDesc: "Reclama un Basename único en Base.",
+    guildActionTx: "Enviar {fee}",
+    guildActionPlusTx: "+1 tx · {fee}",
+    guildActionDeploy: "Desplegar contrato · {fee}",
+    guildProgress: "{n} / {next}",
+    guildTxCount: "{n} txs",
+    guildEthBal: "{n} ETH",
+    guildUsdcBal: "{n} USDC",
+    guildHoldingUsd: "~${n}",
+    guildHasBasename: "Basename en cartera",
+    guildNoBasename: "Sin Basename",
+    guildBasenameLink: "base.org/names ↗",
+    guildStatusReady: "Listo",
+    guildStatusOpen: "Abierto",
+    guildStatusUnknown: "Revisar",
+    guildModalTxTitle: "Enviar una transacción de rol Guild",
+    guildModalDeployTitle: "Desplegar un contrato inerte mínimo",
+    guildKindTx: "Transferencia ETH simple",
+    guildKindDeploy: "Deploy de contrato inerte mínimo",
+    guildPointDeploy:
+      "El deploy reenvía la tarifa ETH a la dirección de recepción configurada y deja un contrato STOP de 1 byte. No tiene funciones de admin ni puede retirar fondos.",
+    guildSubmitTx: "Enviar transacción",
+    guildSubmitDeploy: "Desplegar contrato",
+    guildDisabled: "Las acciones de Roles de Guild no están disponibles hasta configurar la app.",
+    guildSent: "Transacción confirmada.",
+    errGuild: "No se pudo completar esa acción de Roles de Guild.",
+    errGuildStatus: "No se pudo cargar el estado de Roles de Guild.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -273,6 +365,7 @@ const STRINGS = {
     subtitle: "粘贴 Base 钱包或交易哈希，检查 Base Build Season 归属。",
     tabVerify: "验证交易",
     tabWallet: "检查钱包",
+    tabGuild: "Guild 角色",
     txLabel: "交易哈希",
     txPlaceholder: "粘贴 Base 交易哈希",
     walletLabel: "钱包地址",
@@ -313,7 +406,7 @@ const STRINGS = {
     taggedPointSecrets: "Base402 不会索取助记词、私钥或代币授权。",
     taggedPointIrreversible: "链上交易一经确认即不可撤销。",
     taggedFeeLabel: "服务费",
-    taggedFeeValue: "{fee} ETH + Base 燃料费",
+    taggedFeeValue: "{fee} + Base 燃料费",
     taggedConsent: "我已了解费用、网络，并确认该交易不可撤销。",
     taggedSubmit: "发送标记交易",
     taggedCancel: "取消",
@@ -370,6 +463,50 @@ const STRINGS = {
     aboutHowVerify: "验证交易 — 粘贴任意 Base 主网或 Sepolia 交易哈希。",
     aboutHowWallet: "检查钱包 — 扫描最多 100 笔最近交易，并查看完整列表。",
     aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，检查自己的钱包或发送标记交易。",
+    aboutHowGuild: "Guild 角色 — 检查 Base 主网 Guild 条件，并在确认后发送手续费交易或部署惰性合约。",
+    guildOpen: "打开 guild.xyz/base ↗",
+    guildClaim: "在 guild.xyz/base 领取 ↗",
+    guildDisconnected: "钱包未连接",
+    guildConnected: "已连接 {address}",
+    guildNeedWallet: "连接钱包以查看 Base 主网实时状态。",
+    guildActiveTitle: "Active on Base",
+    guildActiveDesc: "过去 30 天内至少在 Base 上完成 1 笔交易。",
+    guildOnchainTitle: "Onchain",
+    guildOnchainDesc: "至少持有 0.001 ETH，并发送至少 1 笔 Base 交易。",
+    guildBasedTitle: "Based: 10 / 50 / 100 / 1,000 笔交易与 Explorer (12)",
+    guildBasedDesc: "增加 Base 发出交易数量，迈向 Based 与 Explorer 里程碑。",
+    guildDeployTitle: "Contract Deployed: 1 / 5 / 10+",
+    guildDeployDesc: "部署一个最小惰性合约。ETH 手续费会被转发，合约无法提取用户资金。",
+    guildHoldingTitle: "Holding: $1+ / $100+ / $1,000+",
+    guildHoldingDesc: "在 Base 上持有至少 $1、$100 或 $1,000 的 ETH 或 USDC。",
+    guildBasenameTitle: "Based (Basename)",
+    guildBasenameDesc: "在 Base 上领取唯一的 Basename。",
+    guildActionTx: "发送 {fee}",
+    guildActionPlusTx: "+1 笔交易 · {fee}",
+    guildActionDeploy: "部署合约 · {fee}",
+    guildProgress: "{n} / {next}",
+    guildTxCount: "{n} 笔交易",
+    guildEthBal: "{n} ETH",
+    guildUsdcBal: "{n} USDC",
+    guildHoldingUsd: "~${n}",
+    guildHasBasename: "已持有 Basename",
+    guildNoBasename: "未持有 Basename",
+    guildBasenameLink: "base.org/names ↗",
+    guildStatusReady: "已满足",
+    guildStatusOpen: "未满足",
+    guildStatusUnknown: "待查",
+    guildModalTxTitle: "发送 Guild 角色交易",
+    guildModalDeployTitle: "部署最小惰性合约",
+    guildKindTx: "简单 ETH 转账",
+    guildKindDeploy: "最小惰性合约部署",
+    guildPointDeploy:
+      "部署会把 ETH 手续费转发到已配置的收款地址，并留下 1 字节 STOP 合约。它没有管理功能，也无法提取用户资金。",
+    guildSubmitTx: "发送交易",
+    guildSubmitDeploy: "部署合约",
+    guildDisabled: "应用完成配置前，Guild 角色操作不可用。",
+    guildSent: "交易已确认。",
+    errGuild: "无法完成该 Guild 角色操作。",
+    errGuildStatus: "无法加载 Guild 角色状态。",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
@@ -383,6 +520,7 @@ const STRINGS = {
     subtitle: "Base のウォレットか tx ハッシュを貼り、Base Build Season を確認。",
     tabVerify: "Txを検証",
     tabWallet: "ウォレット確認",
+    tabGuild: "Guildロール",
     txLabel: "トランザクションハッシュ",
     txPlaceholder: "Base のトランザクションハッシュを貼り付け",
     walletLabel: "ウォレットアドレス",
@@ -425,7 +563,7 @@ const STRINGS = {
       "Base402 はシードフレーズ、秘密鍵、トークン承認を求めません。",
     taggedPointIrreversible: "確認済みのブロックチェーン取引は取り消せません。",
     taggedFeeLabel: "手数料",
-    taggedFeeValue: "{fee} ETH + Base ガス",
+    taggedFeeValue: "{fee} + Base ガス",
     taggedConsent: "手数料、ネットワーク、取り消し不可であることを理解しました。",
     taggedSubmit: "タグ付き取引を送信",
     taggedCancel: "キャンセル",
@@ -483,6 +621,51 @@ const STRINGS = {
     aboutHowWallet: "ウォレット確認 — 直近最大100件の取引をスキャンし、一覧を確認します。",
     aboutHowConnect:
       "ウォレット接続 — ブラウザウォレットまたは WalletConnect の QR で接続し、自分のウォレット確認やタグ付き取引の送信ができます。",
+    aboutHowGuild:
+      "Guildロール — Base メインネットの Guild 条件を確認し、同意のうえで手数料取引または不活性コントラクトのデプロイを送れます。",
+    guildOpen: "guild.xyz/base を開く ↗",
+    guildClaim: "guild.xyz/base で受け取る ↗",
+    guildDisconnected: "ウォレット未接続",
+    guildConnected: "接続中 {address}",
+    guildNeedWallet: "Base メインネットの状態を確認するにはウォレットを接続してください。",
+    guildActiveTitle: "Active on Base",
+    guildActiveDesc: "過去30日以内に Base で少なくとも1件の取引を行います。",
+    guildOnchainTitle: "Onchain",
+    guildOnchainDesc: "少なくとも 0.001 ETH を保有し、Base で1件以上の取引を送ります。",
+    guildBasedTitle: "Based: 10 / 50 / 100 / 1,000 tx と Explorer (12)",
+    guildBasedDesc: "Based と Explorer のマイルストーンに向けて Base の送信取引数を増やします。",
+    guildDeployTitle: "Contract Deployed: 1 / 5 / 10+",
+    guildDeployDesc: "最小の不活性コントラクトをデプロイします。ETH 手数料は転送され、資金を引き出すことはできません。",
+    guildHoldingTitle: "Holding: $1+ / $100+ / $1,000+",
+    guildHoldingDesc: "Base 上で ETH または USDC を少なくとも $1、$100、$1,000 保有します。",
+    guildBasenameTitle: "Based (Basename)",
+    guildBasenameDesc: "Base で固有の Basename を取得します。",
+    guildActionTx: "{fee} を送信",
+    guildActionPlusTx: "+1 tx · {fee}",
+    guildActionDeploy: "コントラクトをデプロイ · {fee}",
+    guildProgress: "{n} / {next}",
+    guildTxCount: "{n} txs",
+    guildEthBal: "{n} ETH",
+    guildUsdcBal: "{n} USDC",
+    guildHoldingUsd: "~${n}",
+    guildHasBasename: "Basename 保有",
+    guildNoBasename: "Basename なし",
+    guildBasenameLink: "base.org/names ↗",
+    guildStatusReady: "達成",
+    guildStatusOpen: "未達成",
+    guildStatusUnknown: "確認",
+    guildModalTxTitle: "Guildロール取引を送信",
+    guildModalDeployTitle: "最小の不活性コントラクトをデプロイ",
+    guildKindTx: "シンプルな ETH 送金",
+    guildKindDeploy: "最小の不活性コントラクトデプロイ",
+    guildPointDeploy:
+      "デプロイは ETH 手数料を設定済みの受取アドレスへ転送し、1バイトの STOP コントラクトを残します。管理者機能はなく、ユーザー資金を引き出すこともできません。",
+    guildSubmitTx: "取引を送信",
+    guildSubmitDeploy: "コントラクトをデプロイ",
+    guildDisabled: "アプリの設定が完了するまで Guildロール操作は使えません。",
+    guildSent: "取引が確認されました。",
+    errGuild: "その Guildロール操作を完了できませんでした。",
+    errGuildStatus: "Guildロールの状態を読み込めませんでした。",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
@@ -496,6 +679,7 @@ const STRINGS = {
     subtitle: "Вставьте кошелёк или хеш Base, чтобы проверить Base Build Season.",
     tabVerify: "Проверить tx",
     tabWallet: "Проверить кошелёк",
+    tabGuild: "Роли Guild",
     txLabel: "Хеш транзакции",
     txPlaceholder: "Вставьте хеш транзакции Base",
     walletLabel: "Адрес кошелька",
@@ -538,7 +722,7 @@ const STRINGS = {
       "Base402 никогда не запрашивает сид-фразу, приватный ключ или разрешение на токены.",
     taggedPointIrreversible: "Подтверждённые транзакции в блокчейне нельзя отменить.",
     taggedFeeLabel: "Комиссия",
-    taggedFeeValue: "{fee} ETH + газ Base",
+    taggedFeeValue: "{fee} + газ Base",
     taggedConsent: "Я понимаю комиссию, сеть и то, что транзакцию нельзя отменить.",
     taggedSubmit: "Отправить транзакцию с тегом",
     taggedCancel: "Отмена",
@@ -596,6 +780,51 @@ const STRINGS = {
     aboutHowWallet: "Проверить кошелёк — просканируйте до 100 недавних транзакций и откройте полный список.",
     aboutHowConnect:
       "Подключить кошелёк — подключитесь через кошелёк браузера или QR WalletConnect, чтобы проверить свой кошелёк или отправить транзакцию с тегом.",
+    aboutHowGuild:
+      "Роли Guild — проверьте требования Guild в Base Mainnet и после согласия отправьте транзакцию с комиссией или разверните инертный контракт.",
+    guildOpen: "Открыть guild.xyz/base ↗",
+    guildClaim: "Получить на guild.xyz/base ↗",
+    guildDisconnected: "Кошелёк не подключён",
+    guildConnected: "Подключён {address}",
+    guildNeedWallet: "Подключите кошелёк, чтобы увидеть живой статус Base Mainnet.",
+    guildActiveTitle: "Active on Base",
+    guildActiveDesc: "Сделайте хотя бы одну транзакцию в Base за последние 30 дней.",
+    guildOnchainTitle: "Onchain",
+    guildOnchainDesc: "Держите не меньше 0.001 ETH и отправьте хотя бы 1 транзакцию в Base.",
+    guildBasedTitle: "Based: 10 / 50 / 100 / 1 000 tx и Explorer (12)",
+    guildBasedDesc: "Увеличивайте число исходящих транзакций Base к рубежам Based и Explorer.",
+    guildDeployTitle: "Contract Deployed: 1 / 5 / 10+",
+    guildDeployDesc: "Разверните минимальный инертный контракт. Комиссия ETH пересылается, контракт не может забрать средства.",
+    guildHoldingTitle: "Holding: $1+ / $100+ / $1,000+",
+    guildHoldingDesc: "Держите не меньше $1, $100 или $1,000 в ETH или USDC в Base.",
+    guildBasenameTitle: "Based (Basename)",
+    guildBasenameDesc: "Получите уникальный Basename в Base.",
+    guildActionTx: "Отправить {fee}",
+    guildActionPlusTx: "+1 tx · {fee}",
+    guildActionDeploy: "Развернуть контракт · {fee}",
+    guildProgress: "{n} / {next}",
+    guildTxCount: "{n} txs",
+    guildEthBal: "{n} ETH",
+    guildUsdcBal: "{n} USDC",
+    guildHoldingUsd: "~${n}",
+    guildHasBasename: "Basename есть",
+    guildNoBasename: "Нет Basename",
+    guildBasenameLink: "base.org/names ↗",
+    guildStatusReady: "Готово",
+    guildStatusOpen: "Открыто",
+    guildStatusUnknown: "Проверка",
+    guildModalTxTitle: "Отправить транзакцию роли Guild",
+    guildModalDeployTitle: "Развернуть минимальный инертный контракт",
+    guildKindTx: "Простой перевод ETH",
+    guildKindDeploy: "Деплой минимального инертного контракта",
+    guildPointDeploy:
+      "Деплой пересылает комиссию ETH на настроенный адрес получения и оставляет 1-байтовый STOP-контракт. У него нет админ-функций, и он не может забрать средства пользователя.",
+    guildSubmitTx: "Отправить транзакцию",
+    guildSubmitDeploy: "Развернуть контракт",
+    guildDisabled: "Действия ролей Guild недоступны, пока приложение не настроено.",
+    guildSent: "Транзакция подтверждена.",
+    errGuild: "Не удалось выполнить это действие роли Guild.",
+    errGuildStatus: "Не удалось загрузить статус ролей Guild.",
   },
 };
 
@@ -648,14 +877,21 @@ let currentMode = "verify";
 let verifyBusy = false;
 let walletBusy = false;
 let taggedBusy = false;
+let guildBusy = false;
 let lastVerify = null;
 let lastWallet = null;
 let lastVerifyError = "";
 let lastWalletError = "";
 let lastTaggedErrorKey = "";
+let lastGuildErrorKey = "";
 let lastConnectErrorKey = "";
 let taggedConfig = { enabled: false };
+let guildConfig = { enabled: false };
 let taggedStatus = null;
+let guildStatus = null;
+let guildActionKind = "tx";
+let guildClaimHot = false;
+const ERC8021_MARKER = "80218021802180218021802180218021";
 let walletConnectProjectId = null;
 let discoveredProviders = [];
 let injectedFallback = null;
@@ -834,29 +1070,51 @@ function renderWalletCard() {
   renderWalletTransactions();
 }
 
-function feeLabel() {
-  const fee = taggedConfig?.feeEth || "0.0001";
-  return t("taggedFeeValue").replace("{fee}", fee);
+function formatFeeWithUsd(feeEth, feeUsd) {
+  const eth = String(feeEth || "").trim() || "0";
+  return feeUsd ? `${eth} ETH (${feeUsd})` : `${eth} ETH`;
 }
 
-function renderTaggedStatus() {
-  const node = $("tagged-status");
-  if (!taggedStatus) {
+function feeLabel() {
+  const fee = taggedConfig?.feeEth || "0.0001";
+  return t("taggedFeeValue").replace("{fee}", formatFeeWithUsd(fee, taggedConfig?.feeUsd));
+}
+
+function guildTxFeeLabel() {
+  return formatFeeWithUsd(guildConfig?.txFeeEth || "0.0005", guildConfig?.txFeeUsd);
+}
+
+function guildDeployFeeLabel() {
+  return formatFeeWithUsd(guildConfig?.deployFeeEth || "0.001", guildConfig?.deployFeeUsd);
+}
+
+function renderStatusLine(id, status) {
+  const node = $(id);
+  if (!node) return;
+  if (!status) {
     node.hidden = true;
     node.textContent = "";
     return;
   }
   node.hidden = false;
   node.replaceChildren();
-  node.append(document.createTextNode(`${t(taggedStatus.key)} `));
-  if (taggedStatus.href) {
+  node.append(document.createTextNode(`${t(status.key)} `));
+  if (status.href) {
     const link = document.createElement("a");
-    link.href = taggedStatus.href;
+    link.href = status.href;
     link.target = "_blank";
     link.rel = "noreferrer";
     link.textContent = t("basescan");
     node.append(link);
   }
+}
+
+function renderTaggedStatus() {
+  renderStatusLine("tagged-status", taggedStatus);
+}
+
+function renderGuildStatus() {
+  renderStatusLine("guild-status", guildStatus);
 }
 
 function renderTaggedModal() {
@@ -883,6 +1141,8 @@ function applyI18n() {
   renderVerifyCard();
   renderWalletCard();
   renderTaggedModal();
+  renderGuildPanel();
+  renderGuildModal();
   renderWalletButton();
   renderConnectModal();
 }
@@ -928,21 +1188,30 @@ document.addEventListener("keydown", (event) => {
     closeAboutModal();
     closeConnectModal();
     closeTaggedModal();
+    closeGuildModal();
   }
 });
 
 function setMode(mode) {
-  currentMode = mode === "wallet" ? "wallet" : "verify";
+  currentMode = mode === "wallet" || mode === "guild" ? mode : "verify";
   const verify = currentMode === "verify";
+  const wallet = currentMode === "wallet";
+  const guild = currentMode === "guild";
   $("tab-verify").classList.toggle("is-active", verify);
-  $("tab-wallet").classList.toggle("is-active", !verify);
+  $("tab-wallet").classList.toggle("is-active", wallet);
+  $("tab-guild").classList.toggle("is-active", guild);
   $("tab-verify").setAttribute("aria-selected", String(verify));
-  $("tab-wallet").setAttribute("aria-selected", String(!verify));
+  $("tab-wallet").setAttribute("aria-selected", String(wallet));
+  $("tab-guild").setAttribute("aria-selected", String(guild));
   $("panel-verify").classList.toggle("is-active", verify);
-  $("panel-wallet").classList.toggle("is-active", !verify);
+  $("panel-wallet").classList.toggle("is-active", wallet);
+  $("panel-guild").classList.toggle("is-active", guild);
   $("panel-verify").hidden = !verify;
-  $("panel-wallet").hidden = verify;
+  $("panel-wallet").hidden = !wallet;
+  $("panel-guild").hidden = !guild;
   document.querySelector(".tabs").dataset.mode = currentMode;
+  document.querySelector(".shell").dataset.mode = currentMode;
+  if (guild) loadGuildRoles();
 }
 
 function maybeSwitchMode(value, fromMode) {
@@ -964,6 +1233,7 @@ function maybeSwitchMode(value, fromMode) {
 
 $("tab-verify").addEventListener("click", () => setMode("verify"));
 $("tab-wallet").addEventListener("click", () => setMode("wallet"));
+$("tab-guild").addEventListener("click", () => setMode("guild"));
 
 $("tx-input").addEventListener("input", () => {
   maybeSwitchMode($("tx-input").value, "verify");
@@ -1190,7 +1460,10 @@ function walletErrorCode(error) {
 
 function syncModalOpen() {
   const open =
-    !$("tagged-modal").hidden || !$("connect-modal").hidden || !$("about-modal").hidden;
+    !$("tagged-modal").hidden ||
+    !$("guild-modal").hidden ||
+    !$("connect-modal").hidden ||
+    !$("about-modal").hidden;
   document.body.classList.toggle("modal-open", open);
 }
 
@@ -1236,11 +1509,381 @@ async function loadTaggedConfig() {
   try {
     const response = await fetch("/api/public/tagged-tx");
     const data = await response.json();
-    taggedConfig = data && data.enabled ? data : { enabled: false };
+    taggedConfig = data && data.enabled ? data : { enabled: false, feeUsd: data?.feeUsd || null };
+    if (!taggedConfig.enabled) {
+      taggedConfig.ethUsdPrice = data?.ethUsdPrice ?? null;
+    }
   } catch {
     taggedConfig = { enabled: false };
   }
   renderTaggedModal();
+}
+
+function nextBasedMilestone(txCount) {
+  const marks = [10, 12, 50, 100, 1000];
+  if (txCount == null) return 10;
+  return marks.find((mark) => txCount < mark) || 1000;
+}
+
+function holdingUsd(wallet) {
+  if (!wallet) return null;
+  const usdc = Number(wallet.usdcBalance);
+  const eth = Number(wallet.ethBalance);
+  const price = guildConfig?.ethUsdPrice;
+  const usdcUsd = Number.isFinite(usdc) ? usdc : null;
+  const ethUsd =
+    typeof price === "number" && Number.isFinite(price) && Number.isFinite(eth) ? eth * price : null;
+  if (usdcUsd == null && ethUsd == null) return null;
+  return (usdcUsd || 0) + (ethUsd || 0);
+}
+
+function holdingReady(wallet) {
+  if (!wallet) return null;
+  const usdc = Number(wallet.usdcBalance);
+  if (Number.isFinite(usdc) && usdc >= 1) return true;
+  const eth = Number(wallet.ethBalance);
+  const price = guildConfig?.ethUsdPrice;
+  if (typeof price === "number" && Number.isFinite(price) && Number.isFinite(eth)) {
+    return eth * price >= 1;
+  }
+  if (Number.isFinite(usdc) && usdc < 1 && (price == null || !Number.isFinite(eth))) {
+    return Number.isFinite(usdc) ? false : null;
+  }
+  return Number.isFinite(usdc) || Number.isFinite(eth) ? false : null;
+}
+
+function roleBadge(state) {
+  if (state === true) return { key: "guildStatusReady", ready: true };
+  if (state === false) return { key: "guildStatusOpen", ready: false };
+  return { key: "guildStatusUnknown", ready: false };
+}
+
+function renderGuildPanel() {
+  const status = $("guild-wallet-status");
+  const connect = $("guild-connect-btn");
+  const list = $("guild-list");
+  const claimWrap = $("guild-claim-wrap");
+  const claim = $("guild-claim-link");
+  if (!status || !connect || !list) return;
+
+  if (activeAddress) {
+    status.textContent = t("guildConnected").replace("{address}", shortenHex(activeAddress));
+    connect.hidden = true;
+  } else {
+    status.textContent = t("guildNeedWallet");
+    connect.hidden = false;
+    connect.textContent = t("connectWallet");
+  }
+
+  const wallet = guildConfig?.wallet || null;
+  const txCount = wallet?.txCount;
+  const eth = wallet?.ethBalance;
+  const next = nextBasedMilestone(txCount);
+  const usd = holdingUsd(wallet);
+  const txFee = guildTxFeeLabel();
+  const deployFee = guildDeployFeeLabel();
+  const canAct = Boolean(guildConfig?.enabled);
+
+  const cards = [
+    {
+      title: t("guildActiveTitle"),
+      desc: t("guildActiveDesc"),
+      badge: roleBadge(txCount == null ? null : txCount >= 1),
+      meta: txCount == null ? "" : t("guildTxCount").replace("{n}", String(txCount)),
+      action: { kind: "tx", label: t("guildActionTx").replace("{fee}", txFee) },
+    },
+    {
+      title: t("guildOnchainTitle"),
+      desc: t("guildOnchainDesc"),
+      badge: roleBadge(
+        eth == null || txCount == null ? null : Number(eth) >= 0.001 && txCount >= 1,
+      ),
+      meta: [
+        eth == null ? "" : t("guildEthBal").replace("{n}", eth),
+        txCount == null ? "" : t("guildTxCount").replace("{n}", String(txCount)),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      action: { kind: "tx", label: t("guildActionTx").replace("{fee}", txFee) },
+    },
+    {
+      title: t("guildBasedTitle"),
+      desc: t("guildBasedDesc"),
+      badge: roleBadge(txCount == null ? null : txCount >= 1000),
+      meta:
+        txCount == null
+          ? ""
+          : t("guildProgress").replace("{n}", String(txCount)).replace("{next}", String(next)),
+      action: { kind: "tx", label: t("guildActionPlusTx").replace("{fee}", txFee) },
+    },
+    {
+      title: t("guildDeployTitle"),
+      desc: t("guildDeployDesc"),
+      badge: roleBadge(null),
+      meta: "",
+      action: { kind: "deploy", label: t("guildActionDeploy").replace("{fee}", deployFee) },
+    },
+    {
+      title: t("guildHoldingTitle"),
+      desc: t("guildHoldingDesc"),
+      badge: roleBadge(holdingReady(wallet)),
+      meta: [
+        eth == null ? "" : t("guildEthBal").replace("{n}", eth),
+        wallet?.usdcBalance == null ? "" : t("guildUsdcBal").replace("{n}", wallet.usdcBalance),
+        usd == null ? "" : t("guildHoldingUsd").replace("{n}", usd.toFixed(2)),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    },
+    {
+      title: t("guildBasenameTitle"),
+      desc: t("guildBasenameDesc"),
+      badge: roleBadge(wallet?.hasBasename == null ? null : Boolean(wallet.hasBasename)),
+      meta:
+        wallet?.hasBasename == null
+          ? ""
+          : wallet.hasBasename
+            ? t("guildHasBasename")
+            : t("guildNoBasename"),
+      link: { href: "https://www.base.org/names", label: t("guildBasenameLink") },
+    },
+  ];
+
+  list.replaceChildren();
+  for (const card of cards) {
+    const article = document.createElement("article");
+    article.className = "role-card";
+
+    const head = document.createElement("div");
+    head.className = "role-card-head";
+    const title = document.createElement("h3");
+    title.textContent = card.title;
+    const badge = document.createElement("span");
+    badge.className = `role-badge${card.badge.ready ? " is-ready" : ""}`;
+    badge.textContent = t(card.badge.key);
+    head.append(title, badge);
+
+    const desc = document.createElement("p");
+    desc.textContent = card.desc;
+    article.append(head, desc);
+
+    if (card.meta) {
+      const meta = document.createElement("div");
+      meta.className = "role-meta";
+      meta.textContent = card.meta;
+      article.append(meta);
+    }
+
+    if (card.action || card.link) {
+      const actions = document.createElement("div");
+      actions.className = "role-actions";
+      if (card.action) {
+        const button = document.createElement("button");
+        button.className = "role-action";
+        button.type = "button";
+        button.dataset.guildAction = card.action.kind;
+        button.textContent = card.action.label;
+        button.disabled = !canAct;
+        button.addEventListener("click", () => openGuildAction(card.action.kind));
+        actions.append(button);
+      }
+      if (card.link) {
+        const link = document.createElement("a");
+        link.className = "role-link";
+        link.href = card.link.href;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.textContent = card.link.label;
+        actions.append(link);
+      }
+      article.append(actions);
+    }
+
+    list.append(article);
+  }
+
+  if (claimWrap && claim) {
+    claimWrap.hidden = !guildClaimHot;
+    claim.classList.toggle("is-hot", guildClaimHot);
+    claim.textContent = t("guildClaim");
+  }
+
+  if (lastGuildErrorKey) showError("guild-error", t(lastGuildErrorKey));
+  else showError("guild-error", "");
+  renderGuildStatus();
+}
+
+function renderGuildModal() {
+  const deploy = guildActionKind === "deploy";
+  setText("guild-title", deploy ? t("guildModalDeployTitle") : t("guildModalTxTitle"));
+  setText("guild-point-kind", deploy ? t("guildKindDeploy") : t("guildKindTx"));
+  $("guild-point-deploy").hidden = !deploy;
+  setText("guild-network", `${t("networkMainnet")} · 8453`);
+  setText(
+    "guild-fee",
+    t("taggedFeeValue").replace("{fee}", deploy ? guildDeployFeeLabel() : guildTxFeeLabel()),
+  );
+  const submit = $("guild-submit");
+  if (guildBusy) {
+    submit.textContent = t(submit.dataset.busyKey || "taggedSending");
+  } else {
+    submit.textContent = deploy ? t("guildSubmitDeploy") : t("guildSubmitTx");
+  }
+  submit.disabled = guildBusy || !$("guild-consent").checked || !guildConfig.enabled;
+  if (lastGuildErrorKey && !$("guild-modal").hidden) {
+    showError("guild-modal-error", t(lastGuildErrorKey));
+  } else {
+    showError("guild-modal-error", "");
+  }
+}
+
+async function loadGuildRoles() {
+  const address = ADDRESS_PATTERN.test(activeAddress) ? activeAddress : "";
+  const query = address ? `?address=${encodeURIComponent(address)}` : "";
+  try {
+    const response = await fetch(`/api/public/guild-roles${query}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "guild-status");
+    guildConfig = data || { enabled: false };
+    lastGuildErrorKey = "";
+  } catch {
+    guildConfig = { enabled: false };
+    lastGuildErrorKey = "errGuildStatus";
+  }
+  renderGuildPanel();
+  renderGuildModal();
+}
+
+function setGuildModalOpen(open) {
+  const modal = $("guild-modal");
+  modal.hidden = !open;
+  syncModalOpen();
+  if (open) {
+    $("guild-consent").checked = false;
+    lastGuildErrorKey = guildConfig.enabled ? "" : "guildDisabled";
+    renderGuildModal();
+    $("guild-consent").focus();
+  }
+}
+
+function closeGuildModal() {
+  if ($("guild-modal").hidden) return;
+  if (guildBusy) return;
+  setGuildModalOpen(false);
+}
+
+function openGuildAction(kind) {
+  guildActionKind = kind === "deploy" ? "deploy" : "tx";
+  setGuildModalOpen(true);
+}
+
+function guildErrorKey(error) {
+  const code = walletErrorCode(error);
+  if (code === 4001) return "errRejected";
+  if (code === "wrong-network" || error?.message === "wrong-network") return "errWrongNetwork";
+  if (error?.message === "connect-cancelled") return "errRejected";
+  if (!activeProvider) return "errNoWallet";
+  return "errGuild";
+}
+
+function validGuildTxAction(action) {
+  return Boolean(
+    action &&
+      action.chainId === 8453 &&
+      ADDRESS_PATTERN.test(action.to || "") &&
+      typeof action.value === "string" &&
+      action.value.startsWith("0x") &&
+      typeof action.data === "string" &&
+      action.data.toLowerCase().endsWith(ERC8021_MARKER),
+  );
+}
+
+function validGuildDeployAction(action) {
+  return Boolean(
+    action &&
+      action.chainId === 8453 &&
+      action.to == null &&
+      typeof action.value === "string" &&
+      action.value.startsWith("0x") &&
+      typeof action.data === "string" &&
+      action.data.toLowerCase().endsWith(ERC8021_MARKER),
+  );
+}
+
+async function sendGuildAction() {
+  if (!guildConfig.enabled) {
+    lastGuildErrorKey = "guildDisabled";
+    renderGuildModal();
+    return;
+  }
+  if (!$("guild-consent").checked) return;
+
+  const deploy = guildActionKind === "deploy";
+  const action = deploy ? guildConfig.deployAction : guildConfig.txAction;
+  if (deploy ? !validGuildDeployAction(action) : !validGuildTxAction(action)) {
+    lastGuildErrorKey = "guildDisabled";
+    renderGuildModal();
+    return;
+  }
+
+  guildBusy = true;
+  lastGuildErrorKey = "";
+  $("guild-submit").dataset.busyKey = "taggedConnecting";
+  renderGuildModal();
+
+  try {
+    const connected = await ensureConnectedProvider();
+    const ethereum = connected.provider;
+    const from = connected.from;
+    if (!ethereum?.request || !ADDRESS_PATTERN.test(from || "")) {
+      throw new Error("missing-account");
+    }
+
+    await ensureBaseMainnet(ethereum);
+    $("guild-submit").dataset.busyKey = "taggedSending";
+    renderGuildModal();
+
+    const tx = {
+      from,
+      value: action.value,
+      data: action.data,
+      chainId: BASE_MAINNET_CHAIN_ID,
+    };
+    if (!deploy) tx.to = action.to;
+
+    const hash = await ethereum.request({
+      method: "eth_sendTransaction",
+      params: [tx],
+    });
+
+    if (!TX_HASH_PATTERN.test(String(hash || ""))) {
+      throw new Error("missing-hash");
+    }
+
+    guildBusy = false;
+    setGuildModalOpen(false);
+    guildStatus = {
+      key: "taggedPending",
+      href: `https://basescan.org/tx/${hash}`,
+    };
+    renderGuildStatus();
+    const report = await runVerify(hash, { poll: true });
+    guildStatus = {
+      key: report ? "guildSent" : "taggedPending",
+      href: `https://basescan.org/tx/${hash}`,
+    };
+    guildClaimHot = true;
+    await loadGuildRoles();
+    renderGuildStatus();
+  } catch (error) {
+    lastGuildErrorKey = guildErrorKey(error);
+    guildBusy = false;
+    renderGuildModal();
+  } finally {
+    guildBusy = false;
+    delete $("guild-submit").dataset.busyKey;
+    renderGuildModal();
+  }
 }
 
 async function ensureBaseMainnet(ethereum) {
@@ -1510,6 +2153,7 @@ function handleAccountsChanged(accounts) {
   }
   activeAddress = next;
   renderWalletButton();
+  if (currentMode === "guild") loadGuildRoles();
 }
 
 function handleProviderDisconnect() {
@@ -1523,6 +2167,8 @@ function clearActiveWallet() {
   activeKind = "";
   setWalletMenuOpen(false);
   renderWalletButton();
+  guildConfig = { ...guildConfig, wallet: null };
+  if (currentMode === "guild") renderGuildPanel();
 }
 
 function setActiveWallet(provider, address, kind) {
@@ -1533,6 +2179,7 @@ function setActiveWallet(provider, address, kind) {
   bindProvider(provider);
   renderWalletButton();
   resolveConnectWaiters();
+  if (currentMode === "guild") loadGuildRoles();
 }
 
 async function connectBrowserWallet(choice) {
@@ -1761,7 +2408,18 @@ $("tagged-submit").addEventListener("click", () => {
   sendTaggedTransaction();
 });
 
+$("guild-connect-btn").addEventListener("click", () => setConnectModalOpen(true));
+$("guild-close").addEventListener("click", closeGuildModal);
+$("guild-cancel").addEventListener("click", closeGuildModal);
+$("guild-backdrop").addEventListener("click", closeGuildModal);
+$("guild-consent").addEventListener("change", () => renderGuildModal());
+$("guild-submit").addEventListener("click", () => {
+  sendGuildAction();
+});
+
 applyI18n();
 startGrid();
 loadTaggedConfig();
 loadWalletConfig();
+loadGuildRoles();
+document.querySelector(".shell").dataset.mode = currentMode;

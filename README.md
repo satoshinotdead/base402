@@ -1,6 +1,6 @@
 # Base402 — Base tag check & x402 v2 Agent API
 
-Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The single-screen UI ships in English, Spanish, Chinese, Japanese, and Russian. The header **About** button opens a short explainer for ERC-8021 attribution, Tagged Transaction, and how to use Verify Tx, Check Wallet, and Connect Wallet.
+Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The single-screen UI ships in English, Spanish, Chinese, Japanese, and Russian. The header **About** button opens a short explainer for ERC-8021 attribution, Tagged Transaction, and how to use Verify Tx, Check Wallet, Guild Roles, and Connect Wallet.
 
 Built by [`satoshinotdead`](https://github.com/satoshinotdead)
 
@@ -10,7 +10,7 @@ Source: [github.com/satoshinotdead/base402](https://github.com/satoshinotdead/ba
 
 Paid routes settle **only** on **Base Sepolia** (`eip155:84532`) in **USDC** (`0x036CbD53842c5426634e7929541eC2318f3dCF7e`) at `$0.001` through the public facilitator [`https://x402.org/facilitator`](https://x402.org/facilitator).
 
-This repository never asks for a seed phrase or private key. `PAY_TO` defaults to the demo sink `0x0000000000000000000000000000000000008021` and can be overridden with an environment variable. The **Tagged Transaction** button stays disabled until `PAY_TO` is a real receive address and `BUILDER_CODE` is set.
+This repository never asks for a seed phrase or private key. `PAY_TO` defaults to the demo sink `0x0000000000000000000000000000000000008021` and can be overridden with an environment variable. The **Tagged Transaction** button and Guild Roles actions stay disabled until `PAY_TO` is a real receive address and `BUILDER_CODE` is set.
 
 ## Quick start
 
@@ -30,6 +30,8 @@ Optional environment variables:
 | `PAY_TO` | `0x0000000000000000000000000000000000008021` |
 | `BUILDER_CODE` | unset (no attribution fallback) |
 | `TAGGED_TX_FEE_ETH` | `0.0001` |
+| `GUILD_TX_FEE_ETH` | `0.0005` |
+| `GUILD_DEPLOY_FEE_ETH` | `0.001` |
 | `BASESCAN_API_KEY` | unset (wallet scan uses public fallbacks) |
 | `WALLETCONNECT_PROJECT_ID` | unset (WalletConnect stays disabled) |
 
@@ -38,6 +40,12 @@ Optional environment variables:
 `PAY_TO` is the x402 receive address. Set it to your own Base address to enable **Tagged Transaction**. The placeholder sink and the zero address keep that flow disabled so funds cannot be sent to a dummy recipient.
 
 `TAGGED_TX_FEE_ETH` is the native ETH amount for the single Tagged Transaction on Base Mainnet. The default is `0.0001`.
+
+`GUILD_TX_FEE_ETH` is the native ETH amount for Guild Roles transaction tasks (Active on Base, Onchain, and Based 10/50/100/1,000 tx & Explorer). The default is `0.0005`.
+
+`GUILD_DEPLOY_FEE_ETH` is the native ETH amount for Guild Roles 1-click contract deploys (Contract Deployed 1 / 5 / 10+). The default is `0.001`.
+
+The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbase.com/v2/prices/ETH-USD/spot`), caches it in memory for 5 minutes, and returns `ethUsdPrice` plus formatted USD equivalents next to each fee. If that price fetch fails, the API returns `null` and the UI shows only the ETH amount.
 
 `BASESCAN_API_KEY` is an optional free Etherscan API v2 key. When it or `ETHERSCAN_API_KEY` is set, `/api/public/wallet` scans up to 100 recent outgoing transactions. Without a key, Sepolia uses Blockscout (including a second page when that stays fast) and Mainnet uses the public Base RPC scanner.
 
@@ -53,7 +61,8 @@ Optional environment variables:
 | `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
 | `GET` | `/api/public/inspect?tx=0x…&network=auto\|sepolia\|mainnet` | Decode a live Base transaction, auto-detecting the network when omitted |
 | `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan up to 100 recent outgoing transactions for ERC-8021 tags, including a `transactions` list |
-| `GET` | `/api/public/tagged-tx` | Tagged Transaction config. Returns `{ enabled: false }` unless `PAY_TO` and `BUILDER_CODE` are safely configured |
+| `GET` | `/api/public/tagged-tx` | Tagged Transaction config. Returns `{ enabled: false }` unless `PAY_TO` and `BUILDER_CODE` are safely configured. Includes live `ethUsdPrice` and `feeUsd` when available |
+| `GET` | `/api/public/guild-roles` | Guild Roles config and optional Base Mainnet wallet status via `?address=0x…`. Transaction and deploy actions stay disabled unless `PAY_TO` and `BUILDER_CODE` are safely configured |
 | `GET` | `/api/public/wallet-config` | Public wallet UI config. Returns `{ walletConnectProjectId: string \| null }` |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 
@@ -93,6 +102,8 @@ Set environment variables in Vercel under **Project Settings → Environment Var
 - `BUILDER_CODE` — your Builder Code, for example `bc_your_code`
 - `PAY_TO` — receive address for x402 settlement and Tagged Transaction
 - `TAGGED_TX_FEE_ETH` — optional Tagged Transaction fee, default `0.0001`
+- `GUILD_TX_FEE_ETH` — optional Guild Roles transaction fee, default `0.0005`
+- `GUILD_DEPLOY_FEE_ETH` — optional Guild Roles contract deploy fee, default `0.001`
 - `BASESCAN_API_KEY` — optional Etherscan v2 key for 100-tx wallet history
 - `WALLETCONNECT_PROJECT_ID` — optional Reown / WalletConnect project ID for mobile QR connect
 - `BASE_SEPOLIA_RPC`, `BASE_MAINNET_RPC` — optional RPC overrides
