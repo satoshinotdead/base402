@@ -19,11 +19,15 @@ import {
   PORT,
   PRICE,
   SERVICE_NAME,
+  ADDRESS_PATTERN,
+  CHAINS,
   TX_HASH_PATTERN,
   resolveInspectNetwork,
+  wantsAutoNetwork,
 } from "./lib/config.mjs";
 import { inspectTransaction, paidPulse, publicPulse } from "./lib/chain.mjs";
 import { encodeBuilderCodes, parseBuilderCodes, snippetsForCodes } from "./lib/erc8021.mjs";
+import { pickAutoWalletReport, scanWallet } from "./lib/wallet.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -145,6 +149,7 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/v1/health" },
       { method: "GET", path: "/api/public/encode" },
       { method: "GET", path: "/api/public/inspect" },
+      { method: "GET", path: "/api/public/wallet" },
       { method: "GET", path: "/api/public/pulse" },
       { method: "GET", path: "/.well-known/x402.json" },
     ],
@@ -182,30 +187,107 @@ app.get("/api/public/encode", (req, res) => {
   });
 });
 
+function isMissingTransaction(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  return /not found|could not be found|TransactionNotFound/i.test(message);
+}
+
+async function inspectOnNetwork(hash, chain) {
+  return inspectTransaction({
+    hash,
+    chain,
+    builderCode: BUILDER_CODE,
+  });
+}
+
+async function inspectAuto(hash) {
+  const settled = await Promise.allSettled([
+    inspectOnNetwork(hash, CHAINS.mainnet),
+    inspectOnNetwork(hash, CHAINS.sepolia),
+  ]);
+  const mainnet = settled[0].status === "fulfilled" ? settled[0].value : null;
+  const sepolia = settled[1].status === "fulfilled" ? settled[1].value : null;
+  if (mainnet) return mainnet;
+  if (sepolia) return sepolia;
+
+  const errors = settled
+    .filter((result) => result.status === "rejected")
+    .map((result) => result.reason);
+  if (errors.length > 0 && errors.every(isMissingTransaction)) {
+    const missing = new Error("Transaction not found on Base Mainnet or Base Sepolia.");
+    missing.status = 404;
+    throw missing;
+  }
+  throw errors[0] || new Error("Transaction not found on Base Mainnet or Base Sepolia.");
+}
+
+async function scanWalletAuto(address) {
+  const settled = await Promise.allSettled([
+    scanWallet({ address, chain: CHAINS.mainnet }),
+    scanWallet({ address, chain: CHAINS.sepolia }),
+  ]);
+  const mainnet = settled[0].status === "fulfilled" ? settled[0].value : null;
+  const sepolia = settled[1].status === "fulfilled" ? settled[1].value : null;
+  if (!mainnet && !sepolia) {
+    throw settled[0].reason || settled[1].reason || new Error("Unable to scan that wallet.");
+  }
+  return pickAutoWalletReport(mainnet, sepolia, address, CHAINS.mainnet);
+}
+
 app.get("/api/public/inspect", async (req, res) => {
   const hash = String(req.query.tx || "").trim();
-  const chain = resolveInspectNetwork(req.query.network);
+  const auto = wantsAutoNetwork(req.query.network);
+  const chain = auto ? null : resolveInspectNetwork(req.query.network);
 
   if (!TX_HASH_PATTERN.test(hash)) {
     sendError(res, 400, "Provide a 32-byte transaction hash via ?tx=0x…");
     return;
   }
-  if (!chain) {
-    sendError(res, 400, "network must be sepolia or mainnet");
+  if (!auto && !chain) {
+    sendError(res, 400, "network must be sepolia, mainnet, or auto");
     return;
   }
 
   try {
-    const report = await inspectTransaction({
-      hash,
-      chain,
-      builderCode: BUILDER_CODE,
-    });
+    const report = auto ? await inspectAuto(hash) : await inspectOnNetwork(hash, chain);
     res.json({ ok: true, ...report });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    const missing = /not found|could not be found|TransactionNotFound/i.test(message);
-    sendError(res, missing ? 404 : 502, missing ? "Transaction not found on the selected Base network." : message);
+    const missing = error?.status === 404 || isMissingTransaction(error);
+    sendError(
+      res,
+      missing ? 404 : 502,
+      missing
+        ? auto
+          ? "Transaction not found on Base Mainnet or Base Sepolia."
+          : "Transaction not found on the selected Base network."
+        : message,
+    );
+  }
+});
+
+app.get("/api/public/wallet", async (req, res) => {
+  const address = String(req.query.address || "").trim();
+  const auto = wantsAutoNetwork(req.query.network);
+  const chain = auto ? null : resolveInspectNetwork(req.query.network);
+
+  if (!ADDRESS_PATTERN.test(address)) {
+    sendError(res, 400, "Provide a 20-byte wallet address via ?address=0x…");
+    return;
+  }
+  if (!auto && !chain) {
+    sendError(res, 400, "network must be sepolia, mainnet, or auto");
+    return;
+  }
+
+  try {
+    const report = auto ? await scanWalletAuto(address) : await scanWallet({ address, chain });
+    res.setHeader("Cache-Control", "public, max-age=8");
+    res.json({ ok: true, ...report });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const limited = /rate limited|HTTP 429/i.test(message);
+    sendError(res, limited ? 429 : 502, limited ? message : "Unable to scan that wallet on the selected Base network.");
   }
 });
 

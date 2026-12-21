@@ -1,6 +1,6 @@
 # Base402 — Base tag check & x402 v2 Agent API
 
-Ultra-minimal app for Base: verify whether a transaction is ERC-8021 tagged, build a tag suffix, and call a **testnet-only x402 v2** pay-per-request agent API.
+Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The single-screen UI ships in English, Spanish, Chinese, Japanese, and Russian.
 
 Built by [`satoshinotdead`](https://github.com/satoshinotdead)
 
@@ -35,11 +35,12 @@ Optional environment variables:
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/` | Ultra-minimal Base tag check UI |
+| `GET` | `/` | Ultra-minimal Base Builder attribution UI |
 | `GET` | `/api/v1/health` | Service health |
 | `GET` | `/.well-known/x402.json` | Agent discovery manifest |
 | `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
-| `GET` | `/api/public/inspect?tx=0x…&network=sepolia\|mainnet` | Decode a live Base transaction |
+| `GET` | `/api/public/inspect?tx=0x…&network=auto\|sepolia\|mainnet` | Decode a live Base transaction, auto-detecting the network when omitted |
+| `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan a wallet's recent outgoing transactions for ERC-8021 tags |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 
 ## Paid x402 v2 endpoints

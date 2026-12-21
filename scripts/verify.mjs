@@ -31,9 +31,18 @@ function assertNoOwnerSecrets(label, text) {
 
 await check("GET /", "/", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
-  assert(text.includes("base402"), "landing page missing base402 lockup");
+  assert(text.includes("Base402"), "landing page missing Base402 lockup");
+  assert(text.includes("<title>Base402"), "landing page title missing Base402 brand");
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
-  assert(text.includes("Build Tag"), "landing page missing Build Tag tab");
+  assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
+  assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
+  assert(!text.includes('data-network="sepolia"'), "landing page still shows the network toggle");
+  assert(text.includes("BASE BUILD SEASON"), "landing page missing Base Build Season badge");
+  assert(text.includes('data-lang="en"'), "landing page missing language switcher");
+  assert(text.includes("English"), "landing page missing native language names");
+  assert(text.includes("Español") && text.includes("中文") && text.includes("日本語") && text.includes("Русский"), "landing page missing native language options");
+  assert(!text.includes(">agents<"), "landing page still shows the agents footer link");
+  assert(!text.includes("live-pill"), "landing page still shows the live block counter");
   assert(!/value="bc_/i.test(text), "landing page has a pre-filled Builder Code");
   assertNoOwnerSecrets("landing page", text);
 });
@@ -78,6 +87,41 @@ await check(
     assert(json.codes?.[0] === "bc_test1234", "encoded code");
     assert(json.snippets?.viem?.includes("dataSuffix"), "viem snippet");
     assert(json.snippets?.x402?.includes("BUILDER_CODE_KEY"), "x402 snippet");
+  },
+);
+
+await check("GET /api/public/wallet missing address", "/api/public/wallet", async ({ response, json }) => {
+  assert(response.status === 400, `expected 400, got ${response.status}`);
+  assert(json.ok === false, "wallet validation should fail");
+});
+
+await check(
+  "GET /api/public/wallet",
+  "/api/public/wallet?address=0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001&network=sepolia",
+  async ({ response, json, text }) => {
+    assert(response.ok, `expected 200, got ${response.status}`);
+    assert(json.ok === true, "wallet.ok");
+    assert(typeof json.checkedCount === "number", "wallet.checkedCount");
+    assert(typeof json.taggedCount === "number", "wallet.taggedCount");
+    assert(typeof json.hasTagged === "boolean", "wallet.hasTagged");
+    assert(typeof json.explorerUrl === "string" && json.explorerUrl.includes("basescan.org"), "wallet.explorerUrl");
+    assert(!/"raw_input"\s*:/.test(text), "wallet exposed raw_input");
+    assert(!/"input"\s*:/.test(text), "wallet exposed input");
+    if (EXPECTED_BUILDER_CODE) {
+      assert(!text.includes(EXPECTED_BUILDER_CODE), "wallet leaked BUILDER_CODE");
+    }
+    assertNoOwnerSecrets("wallet", text);
+  },
+);
+
+await check(
+  "GET /api/public/wallet auto",
+  "/api/public/wallet?address=0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001&network=auto",
+  async ({ response, json }) => {
+    assert(response.ok, `expected 200, got ${response.status}`);
+    assert(json.ok === true, "wallet auto.ok");
+    assert(json.network === "mainnet" || json.network === "sepolia", "wallet auto.network");
+    assert(typeof json.checkedCount === "number", "wallet auto.checkedCount");
   },
 );
 
