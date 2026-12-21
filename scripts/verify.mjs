@@ -38,6 +38,12 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
   assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
   assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet header button");
+  assert(text.includes('id="about-btn"'), "landing page missing About header button");
+  assert(text.includes('id="about-modal"'), "landing page missing About modal");
+  assert(text.includes('id="about-dialog"'), "landing page missing About dialog");
+  assert(text.includes("What is Base402?"), "landing page missing About copy");
+  assert(text.includes("What is Tagged Transaction for?"), "landing page missing Tagged Transaction explainer");
+  assert(text.includes("Got it"), "landing page missing About close action");
   assert(text.includes('id="connect-modal"'), "landing page missing Connect Wallet modal");
   assert(text.includes('id="walletconnect-btn"'), "landing page missing WalletConnect option");
   assert(text.includes('id="wallet-tx-toggle"'), "landing page missing wallet transactions toggle");
@@ -54,6 +60,18 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(!text.includes("live-pill"), "landing page still shows the live block counter");
   assert(!/value="bc_/i.test(text), "landing page has a pre-filled Builder Code");
   assertNoOwnerSecrets("landing page", text);
+});
+
+await check("GET /app.js", "/app.js", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  for (const label of ["About", "Qué es", "简介", "概要", "Что это?", "Got it", "Entendido", "知道了", "了解", "Понятно"]) {
+    assert(text.includes(label), `app.js missing localized About string: ${label}`);
+  }
+  assert(text.includes("aboutWhatBody"), "app.js missing About translations");
+  if (EXPECTED_BUILDER_CODE) {
+    assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
+  }
+  assertNoOwnerSecrets("app.js", text);
 });
 
 await check("GET /api/v1/health", "/api/v1/health", async ({ response, json, text }) => {

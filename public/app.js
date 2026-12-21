@@ -123,6 +123,30 @@ const STRINGS = {
     txAll: "All ({n})",
     txTaggedFilter: "Tagged ({k})",
     txUntagged: "Untagged",
+    aboutBtn: "About",
+    aboutAria: "What is Base402?",
+    aboutKicker: "Base402",
+    aboutTitle: "What is this?",
+    aboutClose: "Close",
+    aboutGotIt: "Got it",
+    aboutWhatTitle: "What is Base402?",
+    aboutWhatBody:
+      "An instant verifier for Base onchain builder attribution (ERC-8021), built for Base Build Season. It checks whether a Base transaction or wallet carries a Builder Code suffix appended to transaction calldata.",
+    aboutWhyTitle: "Why does it matter?",
+    aboutWhyBody:
+      "Base uses ERC-8021 Builder Codes to attribute real onchain activity back to the apps and builders behind it — making onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants.",
+    aboutTaggedTitle: "What is Tagged Transaction for?",
+    aboutTaggedBody:
+      "A Tagged Transaction is an optional, simple 0.0001 ETH transfer on Base Mainnet with an ERC-8021 Builder Code suffix attached to calldata. It lets anyone:",
+    aboutTaggedPointLive:
+      "Create a live, verifiable ERC-8021 tagged transaction on Base Mainnet right away — useful if a wallet currently has 0 tagged transactions in Check Wallet and wants to test or receive verified attribution immediately on BaseScan and Verify Tx.",
+    aboutTaggedPointSafe:
+      "Record real onchain builder activity in Base Build Season transparently and safely — just one standard ETH transfer with no seed phrases, no token approvals, and no hidden permissions.",
+    aboutHowTitle: "How to use Base402",
+    aboutHowVerify: "Verify Tx — paste any Base Mainnet or Sepolia tx hash.",
+    aboutHowWallet: "Check Wallet — scan up to 100 recent transactions and inspect the full list.",
+    aboutHowConnect:
+      "Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -212,6 +236,30 @@ const STRINGS = {
     txAll: "Todas ({n})",
     txTaggedFilter: "Etiquetadas ({k})",
     txUntagged: "Sin etiqueta",
+    aboutBtn: "Qué es",
+    aboutAria: "¿Qué es Base402?",
+    aboutKicker: "Base402",
+    aboutTitle: "¿Qué es esto?",
+    aboutClose: "Cerrar",
+    aboutGotIt: "Entendido",
+    aboutWhatTitle: "¿Qué es Base402?",
+    aboutWhatBody:
+      "Un verificador instantáneo de la atribución onchain de builders en Base (ERC-8021), creado para Base Build Season. Comprueba si una transacción o wallet de Base lleva un sufijo de Builder Code añadido a los datos de la transacción.",
+    aboutWhyTitle: "¿Por qué importa?",
+    aboutWhyBody:
+      "Base usa los Builder Codes de ERC-8021 para atribuir la actividad onchain real a las apps y builders que hay detrás. Así el impacto onchain se puede verificar para Base Build Season, la analítica del ecosistema, los rankings y los grants.",
+    aboutTaggedTitle: "¿Para qué sirve Transacción etiquetada?",
+    aboutTaggedBody:
+      "Una Transacción etiquetada es una transferencia opcional y sencilla de 0.0001 ETH en Base Mainnet con un sufijo de Builder Code ERC-8021 en los datos de la transacción. Permite a cualquiera:",
+    aboutTaggedPointLive:
+      "Crear al momento una transacción etiquetada ERC-8021 verificable en Base Mainnet. Es útil si una wallet tiene ahora 0 transacciones etiquetadas en Revisar wallet y quiere probar o recibir atribución verificada de inmediato en BaseScan y Verificar tx.",
+    aboutTaggedPointSafe:
+      "Registrar actividad onchain real de builders en Base Build Season de forma transparente y segura: una sola transferencia ETH estándar, sin frases semilla, sin aprobaciones de tokens y sin permisos ocultos.",
+    aboutHowTitle: "Cómo usar Base402",
+    aboutHowVerify: "Verificar tx — pega cualquier hash de Base Mainnet o Sepolia.",
+    aboutHowWallet: "Revisar wallet — escanea hasta 100 transacciones recientes y revisa la lista completa.",
+    aboutHowConnect:
+      "Conectar wallet — conéctate con wallets del navegador o un QR de WalletConnect para revisar tu wallet o enviar una transacción etiquetada.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -299,6 +347,29 @@ const STRINGS = {
     txAll: "全部 ({n})",
     txTaggedFilter: "已标记 ({k})",
     txUntagged: "未标记",
+    aboutBtn: "简介",
+    aboutAria: "Base402 是什么？",
+    aboutKicker: "Base402",
+    aboutTitle: "这是什么？",
+    aboutClose: "关闭",
+    aboutGotIt: "知道了",
+    aboutWhatTitle: "Base402 是什么？",
+    aboutWhatBody:
+      "面向 Base Build Season 的即时验证工具，用于检查 Base 链上 Builder 归属（ERC-8021）。它会查看 Base 交易或钱包的 calldata 是否带有 Builder Code 后缀。",
+    aboutWhyTitle: "为什么重要？",
+    aboutWhyBody:
+      "Base 使用 ERC-8021 Builder Code，把真实的链上活动归属到背后的应用和 Builder。这样就能为 Base Build Season、生态分析、排行榜和资助核验链上影响。",
+    aboutTaggedTitle: "标记交易有什么用？",
+    aboutTaggedBody:
+      "标记交易是一笔可选、简单的 Base 主网 0.0001 ETH 转账，并在 calldata 中附带 ERC-8021 Builder Code 后缀。任何人都可以：",
+    aboutTaggedPointLive:
+      "立刻在 Base 主网创建一笔可验证的 ERC-8021 标记交易。如果钱包在「检查钱包」中目前有 0 笔已标记交易，可用它来测试，或马上在 BaseScan 和「验证交易」中获得已验证归属。",
+    aboutTaggedPointSafe:
+      "透明且安全地记录 Base Build Season 中的真实链上 Builder 活动——只需一笔标准 ETH 转账，无需助记词、代币授权或隐藏权限。",
+    aboutHowTitle: "如何使用 Base402",
+    aboutHowVerify: "验证交易 — 粘贴任意 Base 主网或 Sepolia 交易哈希。",
+    aboutHowWallet: "检查钱包 — 扫描最多 100 笔最近交易，并查看完整列表。",
+    aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，检查自己的钱包或发送标记交易。",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
@@ -388,6 +459,30 @@ const STRINGS = {
     txAll: "すべて ({n})",
     txTaggedFilter: "タグあり ({k})",
     txUntagged: "タグなし",
+    aboutBtn: "概要",
+    aboutAria: "Base402とは？",
+    aboutKicker: "Base402",
+    aboutTitle: "これは何？",
+    aboutClose: "閉じる",
+    aboutGotIt: "了解",
+    aboutWhatTitle: "Base402とは？",
+    aboutWhatBody:
+      "Base Build Season 向けに作られた、Base のオンチェーン Builder 帰属（ERC-8021）の即時検証ツールです。Base のトランザクションやウォレットの calldata に Builder Code のサフィックスが付いているかを確認します。",
+    aboutWhyTitle: "なぜ重要？",
+    aboutWhyBody:
+      "Base は ERC-8021 Builder Code を使い、実際のオンチェーン活動を背後のアプリと Builder に帰属させます。これにより Base Build Season、エコシステム分析、リーダーボード、グラント向けにオンチェーンの影響を検証できます。",
+    aboutTaggedTitle: "タグ付き取引は何のため？",
+    aboutTaggedBody:
+      "タグ付き取引は、calldata に ERC-8021 Builder Code サフィックスを付けた、任意のシンプルな Base メインネット 0.0001 ETH 送金です。誰でも次のことができます。",
+    aboutTaggedPointLive:
+      "Base メインネット上で、検証可能な ERC-8021 タグ付き取引をすぐに作成できます。ウォレット確認でタグ付き取引が 0 件のときに試し、BaseScan と Tx検証ですぐに帰属を確認したい場合に便利です。",
+    aboutTaggedPointSafe:
+      "Base Build Season の実際のオンチェーン Builder 活動を、透明かつ安全に記録できます。標準の ETH 送金が1件だけで、シードフレーズ、トークン承認、隠れた権限はありません。",
+    aboutHowTitle: "Base402 の使い方",
+    aboutHowVerify: "Txを検証 — Base メインネットまたは Sepolia の tx ハッシュを貼り付けます。",
+    aboutHowWallet: "ウォレット確認 — 直近最大100件の取引をスキャンし、一覧を確認します。",
+    aboutHowConnect:
+      "ウォレット接続 — ブラウザウォレットまたは WalletConnect の QR で接続し、自分のウォレット確認やタグ付き取引の送信ができます。",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
@@ -477,6 +572,30 @@ const STRINGS = {
     txAll: "Все ({n})",
     txTaggedFilter: "С тегом ({k})",
     txUntagged: "Без тега",
+    aboutBtn: "Что это?",
+    aboutAria: "Что такое Base402?",
+    aboutKicker: "Base402",
+    aboutTitle: "Что это?",
+    aboutClose: "Закрыть",
+    aboutGotIt: "Понятно",
+    aboutWhatTitle: "Что такое Base402?",
+    aboutWhatBody:
+      "Мгновенная проверка ончейн-атрибуции билдеров Base (ERC-8021), созданная для Base Build Season. Она смотрит, есть ли у транзакции или кошелька Base суффикс Builder Code в calldata.",
+    aboutWhyTitle: "Почему это важно?",
+    aboutWhyBody:
+      "Base использует Builder Code стандарта ERC-8021, чтобы привязать реальную ончейн-активность к приложениям и билдерам. Так ончейн-влияние можно проверить для Base Build Season, аналитики экосистемы, таблиц лидеров и грантов.",
+    aboutTaggedTitle: "Зачем нужна транзакция с тегом?",
+    aboutTaggedBody:
+      "Транзакция с тегом — это необязательный простой перевод 0.0001 ETH в Base Mainnet с суффиксом Builder Code ERC-8021 в calldata. Она позволяет любому:",
+    aboutTaggedPointLive:
+      "Сразу создать живую проверяемую транзакцию ERC-8021 в Base Mainnet. Это полезно, если у кошелька сейчас 0 транзакций с тегом в «Проверить кошелёк» и нужно протестировать или сразу получить подтверждённую атрибуцию в BaseScan и «Проверить tx».",
+    aboutTaggedPointSafe:
+      "Прозрачно и безопасно зафиксировать реальную ончейн-активность билдера в Base Build Season — один обычный перевод ETH, без сид-фразы, без разрешений на токены и без скрытых прав.",
+    aboutHowTitle: "Как пользоваться Base402",
+    aboutHowVerify: "Проверить tx — вставьте любой хеш Base Mainnet или Sepolia.",
+    aboutHowWallet: "Проверить кошелёк — просканируйте до 100 недавних транзакций и откройте полный список.",
+    aboutHowConnect:
+      "Подключить кошелёк — подключитесь через кошелёк браузера или QR WalletConnect, чтобы проверить свой кошелёк или отправить транзакцию с тегом.",
   },
 };
 
@@ -806,6 +925,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     setLangMenuOpen(false);
     setWalletMenuOpen(false);
+    closeAboutModal();
     closeConnectModal();
     closeTaggedModal();
   }
@@ -1068,10 +1188,36 @@ function walletErrorCode(error) {
   return error?.code ?? error?.data?.code ?? error?.error?.code ?? null;
 }
 
+function syncModalOpen() {
+  const open =
+    !$("tagged-modal").hidden || !$("connect-modal").hidden || !$("about-modal").hidden;
+  document.body.classList.toggle("modal-open", open);
+}
+
+function setAboutModalOpen(open) {
+  const modal = $("about-modal");
+  const button = $("about-btn");
+  modal.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+  syncModalOpen();
+  if (open) {
+    setWalletMenuOpen(false);
+    setLangMenuOpen(false);
+    $("about-close").focus();
+  } else {
+    button.focus();
+  }
+}
+
+function closeAboutModal() {
+  if ($("about-modal").hidden) return;
+  setAboutModalOpen(false);
+}
+
 function setTaggedModalOpen(open) {
   const modal = $("tagged-modal");
   modal.hidden = !open;
-  document.body.classList.toggle("modal-open", open);
+  syncModalOpen();
   if (open) {
     $("tagged-consent").checked = false;
     lastTaggedErrorKey = taggedConfig.enabled ? "" : "taggedDisabled";
@@ -1309,7 +1455,7 @@ function setConnectModalOpen(open) {
   const modal = $("connect-modal");
   modal.hidden = !open;
   $("wallet-connect-btn").setAttribute("aria-expanded", String(open && !activeAddress));
-  document.body.classList.toggle("modal-open", open || !$("tagged-modal").hidden);
+  syncModalOpen();
   if (open) {
     lastConnectErrorKey = "";
     setWalletMenuOpen(false);
@@ -1597,6 +1743,14 @@ $("wallet-tx-tagged").addEventListener("click", () => {
   walletTxFilter = "tagged";
   renderWalletTransactions();
 });
+
+$("about-btn").addEventListener("click", (event) => {
+  event.stopPropagation();
+  setAboutModalOpen($("about-modal").hidden);
+});
+$("about-close").addEventListener("click", closeAboutModal);
+$("about-got-it").addEventListener("click", closeAboutModal);
+$("about-backdrop").addEventListener("click", closeAboutModal);
 
 $("tagged-btn").addEventListener("click", () => setTaggedModalOpen(true));
 $("tagged-close").addEventListener("click", closeTaggedModal);
