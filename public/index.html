@@ -41,6 +41,19 @@
             <span class="about-mark" aria-hidden="true">?</span>
             <span class="about-label" data-i18n="aboutBtn">About</span>
           </button>
+          <button
+            class="guild-btn"
+            type="button"
+            id="guild-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="guild-modal"
+            data-i18n-aria="guildAria"
+            aria-label="Guild Roles"
+          >
+            <span class="guild-mark" aria-hidden="true">G</span>
+            <span class="guild-label" data-i18n="guildBtn">Guild Roles</span>
+          </button>
           <div class="wallet-connect" id="wallet-connect">
             <button
               class="wallet-btn"
@@ -144,17 +157,6 @@
               data-i18n="tabWallet"
             >
               Check Wallet
-            </button>
-            <button
-              class="tab"
-              type="button"
-              role="tab"
-              id="tab-guild"
-              aria-controls="panel-guild"
-              aria-selected="false"
-              data-i18n="tabGuild"
-            >
-              Guild Roles
             </button>
             <span class="tab-ink" aria-hidden="true"></span>
           </div>
@@ -264,46 +266,6 @@
                 <div class="tx-list" id="wallet-tx-list"></div>
               </div>
             </article>
-          </section>
-
-          <section
-            class="panel"
-            id="panel-guild"
-            role="tabpanel"
-            aria-labelledby="tab-guild"
-            hidden
-          >
-            <div class="guild-head">
-              <p class="guild-wallet" id="guild-wallet-status">Connect Wallet</p>
-              <button class="guild-connect" type="button" id="guild-connect-btn" data-i18n="connectWallet">
-                Connect Wallet
-              </button>
-              <a
-                class="guild-open"
-                id="guild-open-link"
-                href="https://guild.xyz/base"
-                target="_blank"
-                rel="noreferrer"
-                data-i18n="guildOpen"
-              >
-                Open guild.xyz/base ↗
-              </a>
-            </div>
-            <p class="error" id="guild-error" hidden></p>
-            <div class="guild-list" id="guild-list"></div>
-            <p class="guild-claim-wrap" id="guild-claim-wrap" hidden>
-              <a
-                class="guild-claim"
-                id="guild-claim-link"
-                href="https://guild.xyz/base"
-                target="_blank"
-                rel="noreferrer"
-                data-i18n="guildClaim"
-              >
-                Claim on guild.xyz/base ↗
-              </a>
-            </p>
-            <p class="tagged-status" id="guild-status" hidden></p>
           </section>
         </div>
 
@@ -442,7 +404,7 @@
     <div class="modal-root" id="guild-modal" hidden>
       <div class="modal-backdrop" id="guild-backdrop"></div>
       <div
-        class="modal"
+        class="modal modal-guild"
         role="dialog"
         aria-modal="true"
         aria-labelledby="guild-title"
@@ -452,22 +414,97 @@
           class="modal-close"
           type="button"
           id="guild-close"
+          data-i18n-aria="guildClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <div class="guild-modal-head">
+          <p class="modal-kicker" data-i18n="guildKicker">Guild</p>
+          <h2 id="guild-title" data-i18n="guildTitle">Guild Roles</h2>
+          <p class="guild-sub" data-i18n="guildSubtitle">
+            Check Base Mainnet Guild requirements and complete 1-click role actions.
+          </p>
+        </div>
+        <div class="guild-modal-body">
+          <div class="guild-head">
+            <p class="guild-wallet" id="guild-wallet-status">Connect Wallet</p>
+            <button class="guild-connect" type="button" id="guild-connect-btn" data-i18n="connectWallet">
+              Connect Wallet
+            </button>
+            <a
+              class="guild-open"
+              id="guild-open-link"
+              href="https://guild.xyz/base"
+              target="_blank"
+              rel="noreferrer"
+              data-i18n="guildOpen"
+            >
+              Open guild.xyz/base ↗
+            </a>
+          </div>
+          <form id="guild-address-form" class="guild-address-form">
+            <label class="sr-only" for="guild-address-input" data-i18n="guildAddressLabel">Wallet address</label>
+            <input
+              id="guild-address-input"
+              type="text"
+              inputmode="text"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              data-i18n-placeholder="guildAddressPlaceholder"
+              placeholder="Paste a Base wallet address"
+            />
+            <button class="btn" type="submit" id="guild-check-btn" data-i18n="guildCheck">Check</button>
+          </form>
+          <p class="error" id="guild-error" hidden></p>
+          <div class="guild-list" id="guild-list"></div>
+          <p class="guild-claim-wrap" id="guild-claim-wrap">
+            <a
+              class="guild-claim"
+              id="guild-claim-link"
+              href="https://guild.xyz/base"
+              target="_blank"
+              rel="noreferrer"
+              data-i18n="guildClaim"
+            >
+              Claim on guild.xyz/base ↗
+            </a>
+          </p>
+          <p class="tagged-status" id="guild-status" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="tx-modal" hidden>
+      <div class="modal-backdrop" id="tx-backdrop"></div>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tx-title"
+        id="tx-dialog"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          id="tx-close"
           data-i18n-aria="taggedClose"
           aria-label="Close"
         >
           ×
         </button>
         <p class="modal-kicker" data-i18n="taggedKicker">Wallet safety</p>
-        <h2 id="guild-title" data-i18n="guildModalTxTitle">Send a Guild role transaction</h2>
+        <h2 id="tx-title" data-i18n="guildModalTxTitle">Send a Guild role transaction</h2>
         <ul class="modal-points">
-          <li id="guild-point-kind" data-i18n="guildKindTx">Simple ETH transfer</li>
+          <li id="tx-point-kind" data-i18n="guildKindTx">Simple ETH transfer</li>
           <li data-i18n="taggedPointConnect">
             Connecting only shares your public address and sends one Base Mainnet transaction that you review in your wallet.
           </li>
           <li data-i18n="taggedPointSecrets">
             Base402 never asks for your seed phrase, private key, or token approvals.
           </li>
-          <li id="guild-point-deploy" hidden data-i18n="guildPointDeploy">
+          <li id="tx-point-deploy" hidden data-i18n="guildPointDeploy">
             The deploy forwards the ETH fee to the configured receive address and leaves a 1-byte STOP contract. It has no admin functions and cannot pull user funds.
           </li>
           <li data-i18n="taggedPointIrreversible">
@@ -477,23 +514,23 @@
         <dl class="modal-meta">
           <div>
             <dt data-i18n="network">Network</dt>
-            <dd id="guild-network">Base Mainnet · 8453</dd>
+            <dd id="tx-network">Base Mainnet · 8453</dd>
           </div>
           <div>
             <dt data-i18n="taggedFeeLabel">Service fee</dt>
-            <dd id="guild-fee">0.0005 ETH + Base gas</dd>
+            <dd id="tx-fee">0.0001 ETH + Base gas</dd>
           </div>
         </dl>
         <label class="modal-consent">
-          <input type="checkbox" id="guild-consent" />
+          <input type="checkbox" id="tx-consent" />
           <span data-i18n="taggedConsent">I understand the fee, network, and that this transaction is irreversible.</span>
         </label>
-        <p class="error" id="guild-modal-error" hidden></p>
+        <p class="error" id="tx-modal-error" hidden></p>
         <div class="modal-actions">
-          <button class="btn" type="button" id="guild-submit" disabled data-i18n="guildSubmitTx">
+          <button class="btn" type="button" id="tx-submit" disabled data-i18n="guildSubmitTx">
             Send transaction
           </button>
-          <button class="btn btn-ghost" type="button" id="guild-cancel" data-i18n="taggedCancel">
+          <button class="btn btn-ghost" type="button" id="tx-cancel" data-i18n="taggedCancel">
             Cancel
           </button>
         </div>
