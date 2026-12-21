@@ -48,6 +48,15 @@ const STRINGS = {
     tabVerify: "Verify Tx",
     tabWallet: "Check Wallet",
     tabGuild: "Guild Roles",
+    guildBtn: "Guild Roles",
+    guildAria: "Open Guild Roles",
+    guildKicker: "Guild",
+    guildTitle: "Guild Roles",
+    guildSubtitle: "Check Base Mainnet Guild requirements and complete 1-click role actions.",
+    guildClose: "Close",
+    guildAddressLabel: "Wallet address",
+    guildAddressPlaceholder: "Paste a Base wallet address",
+    guildCheck: "Check",
     txLabel: "Transaction hash",
     txPlaceholder: "Paste a Base transaction hash",
     walletLabel: "Wallet address",
@@ -155,6 +164,7 @@ const STRINGS = {
     guildDisconnected: "Wallet disconnected",
     guildConnected: "Connected {address}",
     guildNeedWallet: "Connect a wallet to check live Base Mainnet status.",
+    guildChecked: "Checked {address}",
     guildActiveTitle: "Active on Base",
     guildActiveDesc: "Make at least one transaction on Base in the past 30 days.",
     guildOnchainTitle: "Onchain",
@@ -207,6 +217,15 @@ const STRINGS = {
     tabVerify: "Verificar tx",
     tabWallet: "Revisar wallet",
     tabGuild: "Roles de Guild",
+    guildBtn: "Roles de Guild",
+    guildAria: "Abrir Roles de Guild",
+    guildKicker: "Guild",
+    guildTitle: "Roles de Guild",
+    guildSubtitle: "Revisa los requisitos de Guild en Base Mainnet y completa acciones de rol en 1 clic.",
+    guildClose: "Cerrar",
+    guildAddressLabel: "Dirección de wallet",
+    guildAddressPlaceholder: "Pega una dirección de wallet de Base",
+    guildCheck: "Revisar",
     txLabel: "Hash de transacción",
     txPlaceholder: "Pega un hash de transacción de Base",
     walletLabel: "Dirección de wallet",
@@ -314,6 +333,7 @@ const STRINGS = {
     guildDisconnected: "Wallet desconectada",
     guildConnected: "Conectada {address}",
     guildNeedWallet: "Conecta una wallet para ver el estado en vivo de Base Mainnet.",
+    guildChecked: "Revisada {address}",
     guildActiveTitle: "Active on Base",
     guildActiveDesc: "Haz al menos una transacción en Base en los últimos 30 días.",
     guildOnchainTitle: "Onchain",
@@ -366,6 +386,15 @@ const STRINGS = {
     tabVerify: "验证交易",
     tabWallet: "检查钱包",
     tabGuild: "Guild 角色",
+    guildBtn: "Guild 角色",
+    guildAria: "打开 Guild 角色",
+    guildKicker: "Guild",
+    guildTitle: "Guild 角色",
+    guildSubtitle: "检查 Base 主网 Guild 条件，并完成一键角色操作。",
+    guildClose: "关闭",
+    guildAddressLabel: "钱包地址",
+    guildAddressPlaceholder: "粘贴 Base 钱包地址",
+    guildCheck: "检查",
     txLabel: "交易哈希",
     txPlaceholder: "粘贴 Base 交易哈希",
     walletLabel: "钱包地址",
@@ -469,6 +498,7 @@ const STRINGS = {
     guildDisconnected: "钱包未连接",
     guildConnected: "已连接 {address}",
     guildNeedWallet: "连接钱包以查看 Base 主网实时状态。",
+    guildChecked: "已检查 {address}",
     guildActiveTitle: "Active on Base",
     guildActiveDesc: "过去 30 天内至少在 Base 上完成 1 笔交易。",
     guildOnchainTitle: "Onchain",
@@ -521,6 +551,15 @@ const STRINGS = {
     tabVerify: "Txを検証",
     tabWallet: "ウォレット確認",
     tabGuild: "Guildロール",
+    guildBtn: "Guildロール",
+    guildAria: "Guildロールを開く",
+    guildKicker: "Guild",
+    guildTitle: "Guildロール",
+    guildSubtitle: "Base メインネットの Guild 条件を確認し、ワンクリックでロール操作を完了します。",
+    guildClose: "閉じる",
+    guildAddressLabel: "ウォレットアドレス",
+    guildAddressPlaceholder: "Base のウォレットアドレスを貼り付け",
+    guildCheck: "確認",
     txLabel: "トランザクションハッシュ",
     txPlaceholder: "Base のトランザクションハッシュを貼り付け",
     walletLabel: "ウォレットアドレス",
@@ -628,6 +667,7 @@ const STRINGS = {
     guildDisconnected: "ウォレット未接続",
     guildConnected: "接続中 {address}",
     guildNeedWallet: "Base メインネットの状態を確認するにはウォレットを接続してください。",
+    guildChecked: "確認済み {address}",
     guildActiveTitle: "Active on Base",
     guildActiveDesc: "過去30日以内に Base で少なくとも1件の取引を行います。",
     guildOnchainTitle: "Onchain",
@@ -680,6 +720,15 @@ const STRINGS = {
     tabVerify: "Проверить tx",
     tabWallet: "Проверить кошелёк",
     tabGuild: "Роли Guild",
+    guildBtn: "Роли Guild",
+    guildAria: "Открыть роли Guild",
+    guildKicker: "Guild",
+    guildTitle: "Роли Guild",
+    guildSubtitle: "Проверьте требования Guild в Base Mainnet и выполните действия роли в один клик.",
+    guildClose: "Закрыть",
+    guildAddressLabel: "Адрес кошелька",
+    guildAddressPlaceholder: "Вставьте адрес кошелька Base",
+    guildCheck: "Проверить",
     txLabel: "Хеш транзакции",
     txPlaceholder: "Вставьте хеш транзакции Base",
     walletLabel: "Адрес кошелька",
@@ -787,6 +836,7 @@ const STRINGS = {
     guildDisconnected: "Кошелёк не подключён",
     guildConnected: "Подключён {address}",
     guildNeedWallet: "Подключите кошелёк, чтобы увидеть живой статус Base Mainnet.",
+    guildChecked: "Проверен {address}",
     guildActiveTitle: "Active on Base",
     guildActiveDesc: "Сделайте хотя бы одну транзакцию в Base за последние 30 дней.",
     guildOnchainTitle: "Onchain",
@@ -1081,7 +1131,7 @@ function feeLabel() {
 }
 
 function guildTxFeeLabel() {
-  return formatFeeWithUsd(guildConfig?.txFeeEth || "0.0005", guildConfig?.txFeeUsd);
+  return formatFeeWithUsd(guildConfig?.txFeeEth || "0.0001", guildConfig?.txFeeUsd);
 }
 
 function guildDeployFeeLabel() {
@@ -1136,13 +1186,16 @@ function applyI18n() {
   applyStaticI18n();
   $("verify-btn").textContent = verifyBusy ? t("checking") : t("verify");
   $("wallet-btn").textContent = walletBusy ? t("checking") : t("checkWallet");
+  if ($("guild-check-btn") && !$("guild-check-btn").disabled) {
+    $("guild-check-btn").textContent = t("guildCheck");
+  }
   if (lastVerifyError) showError("verify-error", translateError(lastVerifyError, "errVerify"));
   if (lastWalletError) showError("wallet-error", translateError(lastWalletError, "errWallet"));
   renderVerifyCard();
   renderWalletCard();
   renderTaggedModal();
   renderGuildPanel();
-  renderGuildModal();
+  renderTxModal();
   renderWalletButton();
   renderConnectModal();
 }
@@ -1182,36 +1235,42 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    setLangMenuOpen(false);
-    setWalletMenuOpen(false);
-    closeAboutModal();
+  if (event.key !== "Escape") return;
+  setLangMenuOpen(false);
+  setWalletMenuOpen(false);
+  if (!$("connect-modal").hidden) {
     closeConnectModal();
-    closeTaggedModal();
-    closeGuildModal();
+    return;
   }
+  if (!$("tx-modal").hidden) {
+    closeTxModal();
+    return;
+  }
+  if (!$("tagged-modal").hidden) {
+    closeTaggedModal();
+    return;
+  }
+  if (!$("guild-modal").hidden) {
+    closeGuildRolesModal();
+    return;
+  }
+  if (!$("about-modal").hidden) closeAboutModal();
 });
 
 function setMode(mode) {
-  currentMode = mode === "wallet" || mode === "guild" ? mode : "verify";
+  currentMode = mode === "wallet" ? "wallet" : "verify";
   const verify = currentMode === "verify";
   const wallet = currentMode === "wallet";
-  const guild = currentMode === "guild";
   $("tab-verify").classList.toggle("is-active", verify);
   $("tab-wallet").classList.toggle("is-active", wallet);
-  $("tab-guild").classList.toggle("is-active", guild);
   $("tab-verify").setAttribute("aria-selected", String(verify));
   $("tab-wallet").setAttribute("aria-selected", String(wallet));
-  $("tab-guild").setAttribute("aria-selected", String(guild));
   $("panel-verify").classList.toggle("is-active", verify);
   $("panel-wallet").classList.toggle("is-active", wallet);
-  $("panel-guild").classList.toggle("is-active", guild);
   $("panel-verify").hidden = !verify;
   $("panel-wallet").hidden = !wallet;
-  $("panel-guild").hidden = !guild;
   document.querySelector(".tabs").dataset.mode = currentMode;
   document.querySelector(".shell").dataset.mode = currentMode;
-  if (guild) loadGuildRoles();
 }
 
 function maybeSwitchMode(value, fromMode) {
@@ -1233,7 +1292,6 @@ function maybeSwitchMode(value, fromMode) {
 
 $("tab-verify").addEventListener("click", () => setMode("verify"));
 $("tab-wallet").addEventListener("click", () => setMode("wallet"));
-$("tab-guild").addEventListener("click", () => setMode("guild"));
 
 $("tx-input").addEventListener("input", () => {
   maybeSwitchMode($("tx-input").value, "verify");
@@ -1462,9 +1520,24 @@ function syncModalOpen() {
   const open =
     !$("tagged-modal").hidden ||
     !$("guild-modal").hidden ||
+    !$("tx-modal").hidden ||
     !$("connect-modal").hidden ||
     !$("about-modal").hidden;
   document.body.classList.toggle("modal-open", open);
+}
+
+function guildRolesOpen() {
+  return !$("guild-modal").hidden;
+}
+
+function guildLookupAddress() {
+  const typed = String($("guild-address-input")?.value || "").trim();
+  if (ADDRESS_PATTERN.test(typed)) return typed;
+  return ADDRESS_PATTERN.test(activeAddress) ? activeAddress : "";
+}
+
+function refreshGuildIfOpen() {
+  if (guildRolesOpen()) loadGuildRoles();
 }
 
 function setAboutModalOpen(open) {
@@ -1566,9 +1639,14 @@ function renderGuildPanel() {
   const claim = $("guild-claim-link");
   if (!status || !connect || !list) return;
 
+  const lookup = guildLookupAddress();
   if (activeAddress) {
     status.textContent = t("guildConnected").replace("{address}", shortenHex(activeAddress));
     connect.hidden = true;
+  } else if (lookup) {
+    status.textContent = t("guildChecked").replace("{address}", shortenHex(lookup));
+    connect.hidden = false;
+    connect.textContent = t("connectWallet");
   } else {
     status.textContent = t("guildNeedWallet");
     connect.hidden = false;
@@ -1703,7 +1781,7 @@ function renderGuildPanel() {
   }
 
   if (claimWrap && claim) {
-    claimWrap.hidden = !guildClaimHot;
+    claimWrap.hidden = false;
     claim.classList.toggle("is-hot", guildClaimHot);
     claim.textContent = t("guildClaim");
   }
@@ -1713,32 +1791,32 @@ function renderGuildPanel() {
   renderGuildStatus();
 }
 
-function renderGuildModal() {
+function renderTxModal() {
   const deploy = guildActionKind === "deploy";
-  setText("guild-title", deploy ? t("guildModalDeployTitle") : t("guildModalTxTitle"));
-  setText("guild-point-kind", deploy ? t("guildKindDeploy") : t("guildKindTx"));
-  $("guild-point-deploy").hidden = !deploy;
-  setText("guild-network", `${t("networkMainnet")} · 8453`);
+  setText("tx-title", deploy ? t("guildModalDeployTitle") : t("guildModalTxTitle"));
+  setText("tx-point-kind", deploy ? t("guildKindDeploy") : t("guildKindTx"));
+  $("tx-point-deploy").hidden = !deploy;
+  setText("tx-network", `${t("networkMainnet")} · 8453`);
   setText(
-    "guild-fee",
+    "tx-fee",
     t("taggedFeeValue").replace("{fee}", deploy ? guildDeployFeeLabel() : guildTxFeeLabel()),
   );
-  const submit = $("guild-submit");
+  const submit = $("tx-submit");
   if (guildBusy) {
     submit.textContent = t(submit.dataset.busyKey || "taggedSending");
   } else {
     submit.textContent = deploy ? t("guildSubmitDeploy") : t("guildSubmitTx");
   }
-  submit.disabled = guildBusy || !$("guild-consent").checked || !guildConfig.enabled;
-  if (lastGuildErrorKey && !$("guild-modal").hidden) {
-    showError("guild-modal-error", t(lastGuildErrorKey));
+  submit.disabled = guildBusy || !$("tx-consent").checked || !guildConfig.enabled;
+  if (lastGuildErrorKey && !$("tx-modal").hidden) {
+    showError("tx-modal-error", t(lastGuildErrorKey));
   } else {
-    showError("guild-modal-error", "");
+    showError("tx-modal-error", "");
   }
 }
 
 async function loadGuildRoles() {
-  const address = ADDRESS_PATTERN.test(activeAddress) ? activeAddress : "";
+  const address = guildLookupAddress();
   const query = address ? `?address=${encodeURIComponent(address)}` : "";
   try {
     const response = await fetch(`/api/public/guild-roles${query}`);
@@ -1751,30 +1829,57 @@ async function loadGuildRoles() {
     lastGuildErrorKey = "errGuildStatus";
   }
   renderGuildPanel();
-  renderGuildModal();
+  renderTxModal();
 }
 
-function setGuildModalOpen(open) {
+function setGuildRolesModalOpen(open) {
   const modal = $("guild-modal");
+  const button = $("guild-btn");
   modal.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
-    $("guild-consent").checked = false;
-    lastGuildErrorKey = guildConfig.enabled ? "" : "guildDisabled";
-    renderGuildModal();
-    $("guild-consent").focus();
+    closeAboutModal();
+    setWalletMenuOpen(false);
+    setLangMenuOpen(false);
+    if (ADDRESS_PATTERN.test(activeAddress) && !$("guild-address-input").value.trim()) {
+      $("guild-address-input").value = activeAddress;
+    }
+    loadGuildRoles();
+    $("guild-close").focus();
+  } else {
+    button.focus();
   }
 }
 
-function closeGuildModal() {
+function closeGuildRolesModal() {
   if ($("guild-modal").hidden) return;
+  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  setGuildRolesModalOpen(false);
+}
+
+function setTxModalOpen(open) {
+  const modal = $("tx-modal");
+  modal.hidden = !open;
+  syncModalOpen();
+  if (open) {
+    $("tx-consent").checked = false;
+    lastGuildErrorKey = guildConfig.enabled ? "" : "guildDisabled";
+    renderTxModal();
+    $("tx-consent").focus();
+  }
+}
+
+function closeTxModal() {
+  if ($("tx-modal").hidden) return;
   if (guildBusy) return;
-  setGuildModalOpen(false);
+  setTxModalOpen(false);
+  if (guildRolesOpen()) $("guild-close").focus();
 }
 
 function openGuildAction(kind) {
   guildActionKind = kind === "deploy" ? "deploy" : "tx";
-  setGuildModalOpen(true);
+  setTxModalOpen(true);
 }
 
 function guildErrorKey(error) {
@@ -1813,23 +1918,23 @@ function validGuildDeployAction(action) {
 async function sendGuildAction() {
   if (!guildConfig.enabled) {
     lastGuildErrorKey = "guildDisabled";
-    renderGuildModal();
+    renderTxModal();
     return;
   }
-  if (!$("guild-consent").checked) return;
+  if (!$("tx-consent").checked) return;
 
   const deploy = guildActionKind === "deploy";
   const action = deploy ? guildConfig.deployAction : guildConfig.txAction;
   if (deploy ? !validGuildDeployAction(action) : !validGuildTxAction(action)) {
     lastGuildErrorKey = "guildDisabled";
-    renderGuildModal();
+    renderTxModal();
     return;
   }
 
   guildBusy = true;
   lastGuildErrorKey = "";
-  $("guild-submit").dataset.busyKey = "taggedConnecting";
-  renderGuildModal();
+  $("tx-submit").dataset.busyKey = "taggedConnecting";
+  renderTxModal();
 
   try {
     const connected = await ensureConnectedProvider();
@@ -1840,8 +1945,8 @@ async function sendGuildAction() {
     }
 
     await ensureBaseMainnet(ethereum);
-    $("guild-submit").dataset.busyKey = "taggedSending";
-    renderGuildModal();
+    $("tx-submit").dataset.busyKey = "taggedSending";
+    renderTxModal();
 
     const tx = {
       from,
@@ -1861,7 +1966,7 @@ async function sendGuildAction() {
     }
 
     guildBusy = false;
-    setGuildModalOpen(false);
+    setTxModalOpen(false);
     guildStatus = {
       key: "taggedPending",
       href: `https://basescan.org/tx/${hash}`,
@@ -1873,16 +1978,19 @@ async function sendGuildAction() {
       href: `https://basescan.org/tx/${hash}`,
     };
     guildClaimHot = true;
+    if (ADDRESS_PATTERN.test(from) && $("guild-address-input")) {
+      $("guild-address-input").value = from;
+    }
     await loadGuildRoles();
     renderGuildStatus();
   } catch (error) {
     lastGuildErrorKey = guildErrorKey(error);
     guildBusy = false;
-    renderGuildModal();
+    renderTxModal();
   } finally {
     guildBusy = false;
-    delete $("guild-submit").dataset.busyKey;
-    renderGuildModal();
+    delete $("tx-submit").dataset.busyKey;
+    renderTxModal();
   }
 }
 
@@ -2153,7 +2261,10 @@ function handleAccountsChanged(accounts) {
   }
   activeAddress = next;
   renderWalletButton();
-  if (currentMode === "guild") loadGuildRoles();
+  if ($("guild-address-input") && ADDRESS_PATTERN.test(next)) {
+    $("guild-address-input").value = next;
+  }
+  refreshGuildIfOpen();
 }
 
 function handleProviderDisconnect() {
@@ -2168,7 +2279,7 @@ function clearActiveWallet() {
   setWalletMenuOpen(false);
   renderWalletButton();
   guildConfig = { ...guildConfig, wallet: null };
-  if (currentMode === "guild") renderGuildPanel();
+  if (guildRolesOpen()) renderGuildPanel();
 }
 
 function setActiveWallet(provider, address, kind) {
@@ -2179,7 +2290,10 @@ function setActiveWallet(provider, address, kind) {
   bindProvider(provider);
   renderWalletButton();
   resolveConnectWaiters();
-  if (currentMode === "guild") loadGuildRoles();
+  if ($("guild-address-input") && ADDRESS_PATTERN.test(address)) {
+    $("guild-address-input").value = address;
+  }
+  refreshGuildIfOpen();
 }
 
 async function connectBrowserWallet(choice) {
@@ -2393,11 +2507,37 @@ $("wallet-tx-tagged").addEventListener("click", () => {
 
 $("about-btn").addEventListener("click", (event) => {
   event.stopPropagation();
+  if ($("about-modal").hidden) closeGuildRolesModal();
   setAboutModalOpen($("about-modal").hidden);
 });
 $("about-close").addEventListener("click", closeAboutModal);
 $("about-got-it").addEventListener("click", closeAboutModal);
 $("about-backdrop").addEventListener("click", closeAboutModal);
+
+$("guild-btn").addEventListener("click", (event) => {
+  event.stopPropagation();
+  setGuildRolesModalOpen($("guild-modal").hidden);
+});
+$("guild-close").addEventListener("click", closeGuildRolesModal);
+$("guild-backdrop").addEventListener("click", closeGuildRolesModal);
+$("guild-address-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const address = $("guild-address-input").value.trim();
+  if (address && !ADDRESS_PATTERN.test(address)) {
+    lastGuildErrorKey = "";
+    showError("guild-error", t("errAddress"));
+    return;
+  }
+  const button = $("guild-check-btn");
+  button.disabled = true;
+  button.textContent = t("checking");
+  try {
+    await loadGuildRoles();
+  } finally {
+    button.disabled = false;
+    button.textContent = t("guildCheck");
+  }
+});
 
 $("tagged-btn").addEventListener("click", () => setTaggedModalOpen(true));
 $("tagged-close").addEventListener("click", closeTaggedModal);
@@ -2409,11 +2549,11 @@ $("tagged-submit").addEventListener("click", () => {
 });
 
 $("guild-connect-btn").addEventListener("click", () => setConnectModalOpen(true));
-$("guild-close").addEventListener("click", closeGuildModal);
-$("guild-cancel").addEventListener("click", closeGuildModal);
-$("guild-backdrop").addEventListener("click", closeGuildModal);
-$("guild-consent").addEventListener("change", () => renderGuildModal());
-$("guild-submit").addEventListener("click", () => {
+$("tx-close").addEventListener("click", closeTxModal);
+$("tx-cancel").addEventListener("click", closeTxModal);
+$("tx-backdrop").addEventListener("click", closeTxModal);
+$("tx-consent").addEventListener("change", () => renderTxModal());
+$("tx-submit").addEventListener("click", () => {
   sendGuildAction();
 });
 

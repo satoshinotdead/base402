@@ -1,6 +1,6 @@
 # Base402 — Base tag check & x402 v2 Agent API
 
-Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The single-screen UI ships in English, Spanish, Chinese, Japanese, and Russian. The header **About** button opens a short explainer for ERC-8021 attribution, Tagged Transaction, and how to use Verify Tx, Check Wallet, Guild Roles, and Connect Wallet.
+Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The single-screen UI ships in English, Spanish, Chinese, Japanese, and Russian. The header **About** button opens a short explainer for ERC-8021 attribution, Tagged Transaction, and how to use Verify Tx, Check Wallet, Guild Roles, and Connect Wallet. The header **Guild Roles** button opens a dedicated modal for Base Mainnet Guild checks and 1-click role actions.
 
 Built by [`satoshinotdead`](https://github.com/satoshinotdead)
 
@@ -30,7 +30,7 @@ Optional environment variables:
 | `PAY_TO` | `0x0000000000000000000000000000000000008021` |
 | `BUILDER_CODE` | unset (no attribution fallback) |
 | `TAGGED_TX_FEE_ETH` | `0.0001` |
-| `GUILD_TX_FEE_ETH` | `0.0005` |
+| `GUILD_TX_FEE_ETH` | `0.0001` |
 | `GUILD_DEPLOY_FEE_ETH` | `0.001` |
 | `BASESCAN_API_KEY` | unset (wallet scan uses public fallbacks) |
 | `WALLETCONNECT_PROJECT_ID` | unset (WalletConnect stays disabled) |
@@ -41,7 +41,7 @@ Optional environment variables:
 
 `TAGGED_TX_FEE_ETH` is the native ETH amount for the single Tagged Transaction on Base Mainnet. The default is `0.0001`.
 
-`GUILD_TX_FEE_ETH` is the native ETH amount for Guild Roles transaction tasks (Active on Base, Onchain, and Based 10/50/100/1,000 tx & Explorer). The default is `0.0005`.
+`GUILD_TX_FEE_ETH` is the native ETH amount for Guild Roles transaction tasks (Active on Base, Onchain, and Based 10/50/100/1,000 tx & Explorer). The default is `0.0001`.
 
 `GUILD_DEPLOY_FEE_ETH` is the native ETH amount for Guild Roles 1-click contract deploys (Contract Deployed 1 / 5 / 10+). The default is `0.001`.
 
@@ -102,7 +102,7 @@ Set environment variables in Vercel under **Project Settings → Environment Var
 - `BUILDER_CODE` — your Builder Code, for example `bc_your_code`
 - `PAY_TO` — receive address for x402 settlement and Tagged Transaction
 - `TAGGED_TX_FEE_ETH` — optional Tagged Transaction fee, default `0.0001`
-- `GUILD_TX_FEE_ETH` — optional Guild Roles transaction fee, default `0.0005`
+- `GUILD_TX_FEE_ETH` — optional Guild Roles transaction fee, default `0.0001`
 - `GUILD_DEPLOY_FEE_ETH` — optional Guild Roles contract deploy fee, default `0.001`
 - `BASESCAN_API_KEY` — optional Etherscan v2 key for 100-tx wallet history
 - `WALLETCONNECT_PROJECT_ID` — optional Reown / WalletConnect project ID for mobile QR connect

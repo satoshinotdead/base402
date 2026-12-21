@@ -47,12 +47,15 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("<title>Base402"), "landing page title missing Base402 brand");
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
-  assert(text.includes("Guild Roles"), "landing page missing Guild Roles tab");
-  assert(text.includes('id="tab-guild"'), "landing page missing Guild Roles tab button");
-  assert(text.includes('id="panel-guild"'), "landing page missing Guild Roles panel");
+  assert(text.includes("Guild Roles"), "landing page missing Guild Roles button");
+  assert(!text.includes('id="tab-guild"'), "landing page still shows the Guild Roles tab");
+  assert(!text.includes('id="panel-guild"'), "landing page still shows the Guild Roles panel");
+  assert(text.includes('id="guild-btn"'), "landing page missing Guild Roles header button");
   assert(text.includes('id="guild-list"'), "landing page missing Guild Roles list");
-  assert(text.includes('id="guild-modal"'), "landing page missing Guild Roles consent modal");
-  assert(text.includes('id="guild-consent"'), "landing page missing Guild Roles consent checkbox");
+  assert(text.includes('id="guild-modal"'), "landing page missing Guild Roles modal");
+  assert(text.includes('id="guild-address-input"'), "landing page missing Guild Roles address check");
+  assert(text.includes('id="tx-modal"'), "landing page missing Guild Roles consent modal");
+  assert(text.includes('id="tx-consent"'), "landing page missing Guild Roles consent checkbox");
   assert(text.includes("https://guild.xyz/base"), "landing page missing guild.xyz/base link");
   assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
   assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
@@ -81,6 +84,16 @@ await check("GET /", "/", async ({ response, text }) => {
   assertNoOwnerSecrets("landing page", text);
 });
 
+await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(text.includes("grid-template-columns: 1fr 1fr;"), "styles missing 2-tab layout");
+  assert(!text.includes("grid-template-columns: 1fr 1fr 1fr;"), "styles still use 3-tab layout");
+  assert(text.includes(".modal-guild"), "styles missing Guild Roles modal");
+  assert(text.includes("#tx-modal"), "styles missing tx-modal stacking");
+  assert(text.includes("max-width: 760px") || text.includes("min(760px, 100%)"), "styles missing Guild Roles modal width");
+  assert(text.includes("--header-max: 720px"), "styles missing wider header for Guild Roles button");
+});
+
 await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
   for (const label of ["About", "Qué es", "简介", "概要", "Что это?", "Got it", "Entendido", "知道了", "了解", "Понятно"]) {
@@ -88,9 +101,15 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   }
   assert(text.includes("aboutWhatBody"), "app.js missing About translations");
   for (const label of ["Guild Roles", "Roles de Guild", "Guild 角色", "Guildロール", "Роли Guild"]) {
-    assert(text.includes(label), `app.js missing localized Guild Roles tab: ${label}`);
+    assert(text.includes(label), `app.js missing localized Guild Roles label: ${label}`);
+  }
+  for (const label of ["Open Guild Roles", "Abrir Roles de Guild", "打开 Guild 角色", "Guildロールを開く", "Открыть роли Guild"]) {
+    assert(text.includes(label), `app.js missing localized Guild Roles aria: ${label}`);
   }
   assert(text.includes("guildDeployDesc"), "app.js missing Guild Roles translations");
+  assert(text.includes("guildSubtitle"), "app.js missing Guild Roles modal subtitle translations");
+  assert(text.includes('$("tx-modal")'), "app.js missing tx-modal stacking");
+  assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
   }
@@ -227,6 +246,9 @@ await check("GET /api/public/tagged-tx", "/api/public/tagged-tx", async ({ respo
     assert(json.enabled === true, "tagged-tx should be enabled");
     assert(json.chainId === 8453, "tagged-tx.chainId");
     assert(typeof json.feeEth === "string" && json.feeEth.length > 0, "tagged-tx.feeEth");
+    if (!String(process.env.TAGGED_TX_FEE_ETH || "").trim()) {
+      assert(json.feeEth === "0.0001", "tagged-tx default feeEth");
+    }
     assert(typeof json.feeWeiHex === "string" && json.feeWeiHex.startsWith("0x"), "tagged-tx.feeWeiHex");
     assert(json.feeUsd === null || typeof json.feeUsd === "string", "tagged-tx.feeUsd");
     assert(String(json.to).toLowerCase() === payTo, "tagged-tx.to");
@@ -258,6 +280,12 @@ await check("GET /api/public/guild-roles", "/api/public/guild-roles", async ({ r
   }
   assert(typeof json.txFeeEth === "string" && json.txFeeEth.length > 0, "guild-roles.txFeeEth");
   assert(typeof json.deployFeeEth === "string" && json.deployFeeEth.length > 0, "guild-roles.deployFeeEth");
+  if (!String(process.env.GUILD_TX_FEE_ETH || "").trim()) {
+    assert(json.txFeeEth === "0.0001", "guild-roles default txFeeEth");
+  }
+  if (!String(process.env.GUILD_DEPLOY_FEE_ETH || "").trim()) {
+    assert(json.deployFeeEth === "0.001", "guild-roles default deployFeeEth");
+  }
   assert(json.txFeeUsd === null || typeof json.txFeeUsd === "string", "guild-roles.txFeeUsd");
   assert(json.deployFeeUsd === null || typeof json.deployFeeUsd === "string", "guild-roles.deployFeeUsd");
   const payTo = String(process.env.PAY_TO || "").trim().toLowerCase();
@@ -378,8 +406,8 @@ await assertUnpaid("/api/v1/erc8021/audit?network=sepolia");
   const failed = simulatePayableForwardInit(initCode, { value: 1n, callSucceeds: false });
   assert(failed.reverted, "failed ETH forward must REVERT");
 
-  const fee = parseFeeEth("0.0005", "0.0005");
-  assert(fee?.feeWeiHex === "0x1c6bf52634000", "guild tx fee wei");
+  const fee = parseFeeEth("0.0001", "0.0001");
+  assert(fee?.feeWeiHex === "0x5af3107a4000", "guild tx fee wei");
 
   try {
     const estimate = await fetch(BASE_MAINNET_RPC, {
