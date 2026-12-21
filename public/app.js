@@ -4,6 +4,14 @@ const LANG_KEY = "base402-lang";
 const LANGS = ["en", "es", "zh", "ja", "ru"];
 const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
 const ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
+const BASE_MAINNET_CHAIN_ID = "0x2105";
+const BASE_MAINNET_PARAMS = {
+  chainId: BASE_MAINNET_CHAIN_ID,
+  chainName: "Base",
+  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: ["https://mainnet.base.org"],
+  blockExplorerUrls: ["https://basescan.org"],
+};
 const LOCALES = {
   en: "en-US",
   es: "es-ES",
@@ -71,6 +79,29 @@ const STRINGS = {
     errVerify: "Could not verify that transaction.",
     errWallet: "Could not scan that wallet.",
     errGeneric: "Something went wrong. Try again.",
+    taggedTx: "Tagged Transaction",
+    taggedKicker: "Wallet safety",
+    taggedTitle: "Send a tagged transaction",
+    taggedClose: "Close",
+    taggedPointConnect:
+      "Connecting only shares your public address and sends one Base Mainnet transaction that you review in your wallet.",
+    taggedPointSecrets:
+      "Base402 never asks for your seed phrase, private key, or token approvals.",
+    taggedPointIrreversible: "Blockchain transactions are irreversible once confirmed.",
+    taggedFeeLabel: "Service fee",
+    taggedFeeValue: "{fee} ETH + Base gas",
+    taggedConsent: "I understand the fee, network, and that this transaction is irreversible.",
+    taggedSubmit: "Send tagged transaction",
+    taggedCancel: "Cancel",
+    taggedConnecting: "Connecting wallet…",
+    taggedSending: "Confirm in wallet…",
+    taggedPending: "Transaction sent. Waiting for confirmation…",
+    taggedSent: "Transaction sent.",
+    taggedDisabled: "Tagged Transaction is unavailable until this app is configured.",
+    errNoWallet: "No wallet found. Install a Base-compatible wallet and try again.",
+    errRejected: "The wallet request was rejected.",
+    errWrongNetwork: "Switch to Base Mainnet to send this transaction.",
+    errTagged: "Could not send the tagged transaction.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -116,6 +147,29 @@ const STRINGS = {
     errVerify: "No se pudo verificar esa transacción.",
     errWallet: "No se pudo revisar esa wallet.",
     errGeneric: "Algo salió mal. Inténtalo de nuevo.",
+    taggedTx: "Transacción etiquetada",
+    taggedKicker: "Seguridad de la wallet",
+    taggedTitle: "Enviar una transacción etiquetada",
+    taggedClose: "Cerrar",
+    taggedPointConnect:
+      "Conectar solo comparte tu dirección pública y envía una transacción en Base Mainnet que revisas en tu wallet.",
+    taggedPointSecrets:
+      "Base402 nunca pide tu frase semilla, clave privada ni aprobaciones de tokens.",
+    taggedPointIrreversible: "Las transacciones en cadena son irreversibles una vez confirmadas.",
+    taggedFeeLabel: "Tarifa",
+    taggedFeeValue: "{fee} ETH + gas de Base",
+    taggedConsent: "Entiendo la tarifa, la red y que esta transacción es irreversible.",
+    taggedSubmit: "Enviar transacción etiquetada",
+    taggedCancel: "Cancelar",
+    taggedConnecting: "Conectando wallet…",
+    taggedSending: "Confirma en la wallet…",
+    taggedPending: "Transacción enviada. Esperando confirmación…",
+    taggedSent: "Transacción enviada.",
+    taggedDisabled: "La transacción etiquetada no está disponible hasta configurar la app.",
+    errNoWallet: "No se encontró una wallet. Instala una wallet compatible con Base.",
+    errRejected: "La solicitud de la wallet fue rechazada.",
+    errWrongNetwork: "Cambia a Base Mainnet para enviar esta transacción.",
+    errTagged: "No se pudo enviar la transacción etiquetada.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -161,6 +215,27 @@ const STRINGS = {
     errVerify: "无法验证该交易。",
     errWallet: "无法检查该钱包。",
     errGeneric: "出错了，请重试。",
+    taggedTx: "标记交易",
+    taggedKicker: "钱包安全",
+    taggedTitle: "发送标记交易",
+    taggedClose: "关闭",
+    taggedPointConnect: "连接只会分享你的公开地址，并发送一笔需在钱包中确认的 Base 主网交易。",
+    taggedPointSecrets: "Base402 不会索取助记词、私钥或代币授权。",
+    taggedPointIrreversible: "链上交易一经确认即不可撤销。",
+    taggedFeeLabel: "服务费",
+    taggedFeeValue: "{fee} ETH + Base 燃料费",
+    taggedConsent: "我已了解费用、网络，并确认该交易不可撤销。",
+    taggedSubmit: "发送标记交易",
+    taggedCancel: "取消",
+    taggedConnecting: "正在连接钱包…",
+    taggedSending: "请在钱包中确认…",
+    taggedPending: "交易已发送，等待确认…",
+    taggedSent: "交易已发送。",
+    taggedDisabled: "应用完成配置前，标记交易不可用。",
+    errNoWallet: "未找到钱包。请安装兼容 Base 的钱包后重试。",
+    errRejected: "钱包请求已被拒绝。",
+    errWrongNetwork: "请切换到 Base 主网后再发送该交易。",
+    errTagged: "无法发送标记交易。",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
@@ -206,6 +281,29 @@ const STRINGS = {
     errVerify: "そのトランザクションを検証できませんでした。",
     errWallet: "そのウォレットを確認できませんでした。",
     errGeneric: "問題が発生しました。もう一度お試しください。",
+    taggedTx: "タグ付き取引",
+    taggedKicker: "ウォレットの安全性",
+    taggedTitle: "タグ付き取引を送信",
+    taggedClose: "閉じる",
+    taggedPointConnect:
+      "接続では公開アドレスだけを共有し、ウォレットで確認する Base メインネット取引を1件送ります。",
+    taggedPointSecrets:
+      "Base402 はシードフレーズ、秘密鍵、トークン承認を求めません。",
+    taggedPointIrreversible: "確認済みのブロックチェーン取引は取り消せません。",
+    taggedFeeLabel: "手数料",
+    taggedFeeValue: "{fee} ETH + Base ガス",
+    taggedConsent: "手数料、ネットワーク、取り消し不可であることを理解しました。",
+    taggedSubmit: "タグ付き取引を送信",
+    taggedCancel: "キャンセル",
+    taggedConnecting: "ウォレット接続中…",
+    taggedSending: "ウォレットで確認…",
+    taggedPending: "取引を送信しました。確認を待っています…",
+    taggedSent: "取引を送信しました。",
+    taggedDisabled: "アプリの設定が完了するまでタグ付き取引は使えません。",
+    errNoWallet: "ウォレットが見つかりません。Base 対応ウォレットを入れて再試行してください。",
+    errRejected: "ウォレットのリクエストが拒否されました。",
+    errWrongNetwork: "この取引を送るには Base メインネットへ切り替えてください。",
+    errTagged: "タグ付き取引を送信できませんでした。",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
@@ -251,6 +349,29 @@ const STRINGS = {
     errVerify: "Не удалось проверить эту транзакцию.",
     errWallet: "Не удалось проверить этот кошелёк.",
     errGeneric: "Что-то пошло не так. Попробуйте ещё раз.",
+    taggedTx: "Транзакция с тегом",
+    taggedKicker: "Безопасность кошелька",
+    taggedTitle: "Отправить транзакцию с тегом",
+    taggedClose: "Закрыть",
+    taggedPointConnect:
+      "Подключение передаёт только публичный адрес и отправляет одну транзакцию Base Mainnet, которую вы проверяете в кошельке.",
+    taggedPointSecrets:
+      "Base402 никогда не запрашивает сид-фразу, приватный ключ или разрешение на токены.",
+    taggedPointIrreversible: "Подтверждённые транзакции в блокчейне нельзя отменить.",
+    taggedFeeLabel: "Комиссия",
+    taggedFeeValue: "{fee} ETH + газ Base",
+    taggedConsent: "Я понимаю комиссию, сеть и то, что транзакцию нельзя отменить.",
+    taggedSubmit: "Отправить транзакцию с тегом",
+    taggedCancel: "Отмена",
+    taggedConnecting: "Подключение кошелька…",
+    taggedSending: "Подтвердите в кошельке…",
+    taggedPending: "Транзакция отправлена. Ждём подтверждения…",
+    taggedSent: "Транзакция отправлена.",
+    taggedDisabled: "Транзакция с тегом недоступна, пока приложение не настроено.",
+    errNoWallet: "Кошелёк не найден. Установите кошелёк с поддержкой Base.",
+    errRejected: "Запрос кошелька был отклонён.",
+    errWrongNetwork: "Переключитесь на Base Mainnet, чтобы отправить эту транзакцию.",
+    errTagged: "Не удалось отправить транзакцию с тегом.",
   },
 };
 
@@ -302,10 +423,14 @@ let currentLang = readStoredLang();
 let currentMode = "verify";
 let verifyBusy = false;
 let walletBusy = false;
+let taggedBusy = false;
 let lastVerify = null;
 let lastWallet = null;
 let lastVerifyError = "";
 let lastWalletError = "";
+let lastTaggedErrorKey = "";
+let taggedConfig = { enabled: false };
+let taggedStatus = null;
 
 function t(key) {
   return STRINGS[currentLang]?.[key] || STRINGS.en[key] || key;
@@ -409,6 +534,46 @@ function renderWalletCard() {
   card.hidden = false;
 }
 
+function feeLabel() {
+  const fee = taggedConfig?.feeEth || "0.0001";
+  return t("taggedFeeValue").replace("{fee}", fee);
+}
+
+function renderTaggedStatus() {
+  const node = $("tagged-status");
+  if (!taggedStatus) {
+    node.hidden = true;
+    node.textContent = "";
+    return;
+  }
+  node.hidden = false;
+  node.replaceChildren();
+  node.append(document.createTextNode(`${t(taggedStatus.key)} `));
+  if (taggedStatus.href) {
+    const link = document.createElement("a");
+    link.href = taggedStatus.href;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = t("basescan");
+    node.append(link);
+  }
+}
+
+function renderTaggedModal() {
+  setText("tagged-network", t("networkMainnet"));
+  setText("tagged-fee", feeLabel());
+  const submit = $("tagged-submit");
+  if (taggedBusy) {
+    submit.textContent = t(submit.dataset.busyKey || "taggedSending");
+  } else {
+    submit.textContent = t("taggedSubmit");
+  }
+  submit.disabled = taggedBusy || !$("tagged-consent").checked || !taggedConfig.enabled;
+  if (lastTaggedErrorKey) showError("tagged-error", t(lastTaggedErrorKey));
+  else showError("tagged-error", "");
+  renderTaggedStatus();
+}
+
 function applyI18n() {
   applyStaticI18n();
   $("verify-btn").textContent = verifyBusy ? t("checking") : t("verify");
@@ -417,6 +582,7 @@ function applyI18n() {
   if (lastWalletError) showError("wallet-error", translateError(lastWalletError, "errWallet"));
   renderVerifyCard();
   renderWalletCard();
+  renderTaggedModal();
 }
 
 function setLang(lang) {
@@ -452,7 +618,10 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setLangMenuOpen(false);
+  if (event.key === "Escape") {
+    setLangMenuOpen(false);
+    closeTaggedModal();
+  }
 });
 
 function setMode(mode) {
@@ -510,14 +679,35 @@ $("wallet-input").addEventListener("paste", (event) => {
   }
 });
 
-$("verify-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const tx = $("tx-input").value.trim();
-  if (maybeSwitchMode(tx, "verify")) {
-    $("wallet-form").requestSubmit();
-    return;
-  }
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
+async function inspectHash(tx) {
+  const response = await fetch(
+    `/api/public/inspect?tx=${encodeURIComponent(tx)}&network=auto`,
+  );
+  const data = await response.json();
+  if (!response.ok || !data.ok) {
+    const error = new Error(data.error || "Could not verify that transaction.");
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+
+function applyVerifyReport(data) {
+  lastVerify = {
+    attributed: Boolean(data.grantAttribution?.ready),
+    network: data.network,
+    status: data.status,
+    timestamp: data.timestamp,
+    basescanUrl: data.basescanUrl,
+  };
+  renderVerifyCard();
+}
+
+async function runVerify(tx, { poll = false } = {}) {
   lastVerifyError = "";
   lastVerify = null;
   showError("verify-error", "");
@@ -532,30 +722,44 @@ $("verify-form").addEventListener("submit", async (event) => {
     if (!TX_HASH_PATTERN.test(tx)) {
       throw new Error("Provide a 32-byte transaction hash via ?tx=0x…");
     }
-    const response = await fetch(
-      `/api/public/inspect?tx=${encodeURIComponent(tx)}&network=auto`,
-    );
-    const data = await response.json();
-    if (!response.ok || !data.ok) {
-      throw new Error(data.error || "Could not verify that transaction.");
-    }
 
-    lastVerify = {
-      attributed: Boolean(data.grantAttribution?.ready),
-      network: data.network,
-      status: data.status,
-      timestamp: data.timestamp,
-      basescanUrl: data.basescanUrl,
-    };
-    renderVerifyCard();
+    const attempts = poll ? 16 : 1;
+    let lastError = null;
+    for (let attempt = 0; attempt < attempts; attempt += 1) {
+      try {
+        const data = await inspectHash(tx);
+        applyVerifyReport(data);
+        lastError = null;
+        if (!poll || data.status === "success" || data.status === "reverted") {
+          return data;
+        }
+      } catch (error) {
+        lastError = error;
+        if (!poll || error.status !== 404) throw error;
+      }
+      if (attempt < attempts - 1) await sleep(1500);
+    }
+    if (lastError) throw lastError;
+    return lastVerify;
   } catch (error) {
     lastVerifyError = error instanceof Error ? error.message : String(error);
     showError("verify-error", translateError(lastVerifyError, "errVerify"));
+    return null;
   } finally {
     verifyBusy = false;
     button.disabled = false;
     button.textContent = t("verify");
   }
+}
+
+$("verify-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const tx = $("tx-input").value.trim();
+  if (maybeSwitchMode(tx, "verify")) {
+    $("wallet-form").requestSubmit();
+    return;
+  }
+  await runVerify(tx);
 });
 
 $("wallet-form").addEventListener("submit", async (event) => {
@@ -668,5 +872,162 @@ function startGrid() {
   requestAnimationFrame(draw);
 }
 
+function walletErrorCode(error) {
+  return error?.code ?? error?.data?.code ?? error?.error?.code ?? null;
+}
+
+function setTaggedModalOpen(open) {
+  const modal = $("tagged-modal");
+  modal.hidden = !open;
+  document.body.classList.toggle("modal-open", open);
+  if (open) {
+    $("tagged-consent").checked = false;
+    lastTaggedErrorKey = taggedConfig.enabled ? "" : "taggedDisabled";
+    renderTaggedModal();
+    $("tagged-consent").focus();
+  }
+}
+
+function closeTaggedModal() {
+  if ($("tagged-modal").hidden) return;
+  if (taggedBusy) return;
+  setTaggedModalOpen(false);
+}
+
+async function loadTaggedConfig() {
+  try {
+    const response = await fetch("/api/public/tagged-tx");
+    const data = await response.json();
+    taggedConfig = data && data.enabled ? data : { enabled: false };
+  } catch {
+    taggedConfig = { enabled: false };
+  }
+  renderTaggedModal();
+}
+
+async function ensureBaseMainnet(ethereum) {
+  const current = String(await ethereum.request({ method: "eth_chainId" }) || "").toLowerCase();
+  if (current === BASE_MAINNET_CHAIN_ID) return;
+
+  try {
+    await ethereum.request({
+      method: "wallet_switchEthereumChain",
+      params: [{ chainId: BASE_MAINNET_CHAIN_ID }],
+    });
+  } catch (error) {
+    if (walletErrorCode(error) === 4001) throw error;
+    try {
+      await ethereum.request({
+        method: "wallet_addEthereumChain",
+        params: [BASE_MAINNET_PARAMS],
+      });
+    } catch (addError) {
+      if (walletErrorCode(addError) === 4001) throw addError;
+      const next = new Error("wrong-network");
+      next.code = "wrong-network";
+      throw next;
+    }
+  }
+
+  const switched = String(await ethereum.request({ method: "eth_chainId" }) || "").toLowerCase();
+  if (switched !== BASE_MAINNET_CHAIN_ID) {
+    const next = new Error("wrong-network");
+    next.code = "wrong-network";
+    throw next;
+  }
+}
+
+function taggedErrorKey(error) {
+  const code = walletErrorCode(error);
+  if (code === 4001) return "errRejected";
+  if (code === "wrong-network" || error?.message === "wrong-network") return "errWrongNetwork";
+  if (!window.ethereum) return "errNoWallet";
+  return "errTagged";
+}
+
+async function sendTaggedTransaction() {
+  if (!taggedConfig.enabled) {
+    lastTaggedErrorKey = "taggedDisabled";
+    renderTaggedModal();
+    return;
+  }
+  if (!$("tagged-consent").checked) return;
+
+  const ethereum = window.ethereum;
+  if (!ethereum?.request) {
+    lastTaggedErrorKey = "errNoWallet";
+    renderTaggedModal();
+    return;
+  }
+
+  taggedBusy = true;
+  lastTaggedErrorKey = "";
+  $("tagged-submit").dataset.busyKey = "taggedConnecting";
+  renderTaggedModal();
+
+  try {
+    const accounts = await ethereum.request({ method: "eth_requestAccounts" });
+    const from = Array.isArray(accounts) ? accounts[0] : "";
+    if (!ADDRESS_PATTERN.test(from || "")) {
+      throw new Error("missing-account");
+    }
+
+    await ensureBaseMainnet(ethereum);
+    $("tagged-submit").dataset.busyKey = "taggedSending";
+    renderTaggedModal();
+
+    const hash = await ethereum.request({
+      method: "eth_sendTransaction",
+      params: [
+        {
+          from,
+          to: taggedConfig.to,
+          value: taggedConfig.feeWeiHex,
+          data: taggedConfig.data,
+          chainId: BASE_MAINNET_CHAIN_ID,
+        },
+      ],
+    });
+
+    if (!TX_HASH_PATTERN.test(String(hash || ""))) {
+      throw new Error("missing-hash");
+    }
+
+    taggedBusy = false;
+    setTaggedModalOpen(false);
+    taggedStatus = {
+      key: "taggedPending",
+      href: `https://basescan.org/tx/${hash}`,
+    };
+    renderTaggedStatus();
+    setMode("verify");
+    $("tx-input").value = hash;
+    const report = await runVerify(hash, { poll: true });
+    taggedStatus = {
+      key: report ? "taggedSent" : "taggedPending",
+      href: `https://basescan.org/tx/${hash}`,
+    };
+    renderTaggedStatus();
+  } catch (error) {
+    lastTaggedErrorKey = taggedErrorKey(error);
+    taggedBusy = false;
+    renderTaggedModal();
+  } finally {
+    taggedBusy = false;
+    delete $("tagged-submit").dataset.busyKey;
+    renderTaggedModal();
+  }
+}
+
+$("tagged-btn").addEventListener("click", () => setTaggedModalOpen(true));
+$("tagged-close").addEventListener("click", closeTaggedModal);
+$("tagged-cancel").addEventListener("click", closeTaggedModal);
+$("tagged-backdrop").addEventListener("click", closeTaggedModal);
+$("tagged-consent").addEventListener("change", () => renderTaggedModal());
+$("tagged-submit").addEventListener("click", () => {
+  sendTaggedTransaction();
+});
+
 applyI18n();
 startGrid();
+loadTaggedConfig();

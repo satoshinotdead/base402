@@ -35,6 +35,9 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("<title>Base402"), "landing page title missing Base402 brand");
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
+  assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
+  assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
+  assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
   assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
   assert(!text.includes('data-network="sepolia"'), "landing page still shows the network toggle");
   assert(text.includes("BASE BUILD SEASON"), "landing page missing Base Build Season badge");
@@ -102,6 +105,7 @@ await check(
     assert(response.ok, `expected 200, got ${response.status}`);
     assert(json.ok === true, "wallet.ok");
     assert(typeof json.checkedCount === "number", "wallet.checkedCount");
+    assert(json.checkedCount <= 100, "wallet.checkedCount exceeds 100");
     assert(typeof json.taggedCount === "number", "wallet.taggedCount");
     assert(typeof json.hasTagged === "boolean", "wallet.hasTagged");
     assert(typeof json.explorerUrl === "string" && json.explorerUrl.includes("basescan.org"), "wallet.explorerUrl");
@@ -122,8 +126,37 @@ await check(
     assert(json.ok === true, "wallet auto.ok");
     assert(json.network === "mainnet" || json.network === "sepolia", "wallet auto.network");
     assert(typeof json.checkedCount === "number", "wallet auto.checkedCount");
+    assert(json.checkedCount <= 100, "wallet auto.checkedCount exceeds 100");
   },
 );
+
+await check("GET /api/public/tagged-tx", "/api/public/tagged-tx", async ({ response, json, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(typeof json.enabled === "boolean", "tagged-tx.enabled");
+  const payTo = String(process.env.PAY_TO || "").trim().toLowerCase();
+  const builder = String(process.env.BUILDER_CODE || "").trim();
+  const placeholder =
+    !payTo ||
+    payTo === "0x0000000000000000000000000000000000000000" ||
+    payTo === "0x0000000000000000000000000000000000008021";
+  if (placeholder || !builder) {
+    assert(json.enabled === false, "tagged-tx must stay disabled for placeholder PAY_TO or missing BUILDER_CODE");
+    assert(json.to == null, "disabled tagged-tx must not expose a receive address");
+    assert(json.data == null, "disabled tagged-tx must not expose calldata");
+  } else {
+    assert(json.enabled === true, "tagged-tx should be enabled");
+    assert(json.chainId === 8453, "tagged-tx.chainId");
+    assert(typeof json.feeEth === "string" && json.feeEth.length > 0, "tagged-tx.feeEth");
+    assert(typeof json.feeWeiHex === "string" && json.feeWeiHex.startsWith("0x"), "tagged-tx.feeWeiHex");
+    assert(String(json.to).toLowerCase() === payTo, "tagged-tx.to");
+    assert(typeof json.data === "string" && json.data.startsWith("0x"), "tagged-tx.data");
+    assert(json.data.toLowerCase().endsWith("80218021802180218021802180218021"), "tagged-tx.data marker");
+  }
+  if (builder) {
+    assert(!text.includes(builder), "tagged-tx leaked BUILDER_CODE");
+  }
+  assertNoOwnerSecrets("tagged-tx", text);
+});
 
 await check("GET /api/public/pulse", "/api/public/pulse", async ({ response, json }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
