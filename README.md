@@ -16,6 +16,7 @@ This repository never asks for a seed phrase or private key. `PAY_TO` defaults t
 
 ```bash
 npm install
+npm run build
 npm start
 ```
 
@@ -30,6 +31,7 @@ Optional environment variables:
 | `BUILDER_CODE` | unset (no attribution fallback) |
 | `TAGGED_TX_FEE_ETH` | `0.0001` |
 | `BASESCAN_API_KEY` | unset (wallet scan uses public fallbacks) |
+| `WALLETCONNECT_PROJECT_ID` | unset (WalletConnect stays disabled) |
 
 `BUILDER_CODE` is read from the environment, trimmed, and used only on the server. If it is unset or empty, paid routes still return HTTP 402, and no Builder Code is invented. Never commit a real code.
 
@@ -38,6 +40,8 @@ Optional environment variables:
 `TAGGED_TX_FEE_ETH` is the native ETH amount for the single Tagged Transaction on Base Mainnet. The default is `0.0001`.
 
 `BASESCAN_API_KEY` is an optional free Etherscan API v2 key. When it or `ETHERSCAN_API_KEY` is set, `/api/public/wallet` scans up to 100 recent outgoing transactions. Without a key, Sepolia uses Blockscout (including a second page when that stays fast) and Mainnet uses the public Base RPC scanner.
+
+`WALLETCONNECT_PROJECT_ID` enables the WalletConnect QR option in **Connect Wallet**. The browser reads it from `/api/public/wallet-config`. If it is unset, WalletConnect stays disabled and installed browser wallets still work. Never commit a real project ID.
 
 ## Free endpoints
 
@@ -48,8 +52,9 @@ Optional environment variables:
 | `GET` | `/.well-known/x402.json` | Agent discovery manifest |
 | `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
 | `GET` | `/api/public/inspect?tx=0x…&network=auto\|sepolia\|mainnet` | Decode a live Base transaction, auto-detecting the network when omitted |
-| `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan up to 100 recent outgoing transactions for ERC-8021 tags |
+| `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan up to 100 recent outgoing transactions for ERC-8021 tags, including a `transactions` list |
 | `GET` | `/api/public/tagged-tx` | Tagged Transaction config. Returns `{ enabled: false }` unless `PAY_TO` and `BUILDER_CODE` are safely configured |
+| `GET` | `/api/public/wallet-config` | Public wallet UI config. Returns `{ walletConnectProjectId: string \| null }` |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 
 ## Paid x402 v2 endpoints
@@ -81,7 +86,7 @@ MIT
 
 One click: https://vercel.com/new/clone?repository-url=https://github.com/satoshinotdead/base402
 
-The Express app is exported from `server.mjs` and served as a single serverless function (`api/index.mjs`); `vercel.json` rewrites every path to it, so `/`, `/.well-known/x402.json` and all `/api` routes are handled by Express.
+The Express app is exported from `server.mjs` and served as a single serverless function (`api/index.mjs`); `vercel.json` rewrites every path to it, so `/`, `/.well-known/x402.json` and all `/api` routes are handled by Express. `npm run build` bundles the WalletConnect browser client into `public/vendor/walletconnect.js` so the page never loads bare npm specifiers.
 
 Set environment variables in Vercel under **Project Settings → Environment Variables**:
 
@@ -89,6 +94,7 @@ Set environment variables in Vercel under **Project Settings → Environment Var
 - `PAY_TO` — receive address for x402 settlement and Tagged Transaction
 - `TAGGED_TX_FEE_ETH` — optional Tagged Transaction fee, default `0.0001`
 - `BASESCAN_API_KEY` — optional Etherscan v2 key for 100-tx wallet history
+- `WALLETCONNECT_PROJECT_ID` — optional Reown / WalletConnect project ID for mobile QR connect
 - `BASE_SEPOLIA_RPC`, `BASE_MAINNET_RPC` — optional RPC overrides
 
 Do not put a real Builder Code in the repository or the public UI.

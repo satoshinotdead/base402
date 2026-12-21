@@ -102,6 +102,27 @@ const STRINGS = {
     errRejected: "The wallet request was rejected.",
     errWrongNetwork: "Switch to Base Mainnet to send this transaction.",
     errTagged: "Could not send the tagged transaction.",
+    connectWallet: "Connect Wallet",
+    checkMyWallet: "Check my wallet",
+    copyAddress: "Copy address",
+    copiedAddress: "Copied",
+    disconnectWallet: "Disconnect",
+    connectKicker: "Wallets",
+    connectTitle: "Connect Wallet",
+    connectClose: "Close",
+    browserWallets: "Browser wallets",
+    walletConnect: "WalletConnect",
+    walletConnectHint: "Scan a QR code with a mobile wallet",
+    walletConnectDisabled: "WalletConnect is unavailable until a project ID is configured.",
+    noBrowserWallets: "No browser wallet detected. Install MetaMask, Rabby, Coinbase Wallet, or another Base wallet.",
+    browserWalletFallback: "Browser Wallet",
+    connectingWallet: "Connecting…",
+    errConnect: "Could not connect that wallet.",
+    txShow: "Transactions ({n})",
+    txHide: "Hide transactions",
+    txAll: "All ({n})",
+    txTaggedFilter: "Tagged ({k})",
+    txUntagged: "Untagged",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -170,6 +191,27 @@ const STRINGS = {
     errRejected: "La solicitud de la wallet fue rechazada.",
     errWrongNetwork: "Cambia a Base Mainnet para enviar esta transacción.",
     errTagged: "No se pudo enviar la transacción etiquetada.",
+    connectWallet: "Conectar wallet",
+    checkMyWallet: "Revisar mi wallet",
+    copyAddress: "Copiar dirección",
+    copiedAddress: "Copiada",
+    disconnectWallet: "Desconectar",
+    connectKicker: "Wallets",
+    connectTitle: "Conectar wallet",
+    connectClose: "Cerrar",
+    browserWallets: "Wallets del navegador",
+    walletConnect: "WalletConnect",
+    walletConnectHint: "Escanea un código QR con una wallet móvil",
+    walletConnectDisabled: "WalletConnect no está disponible hasta configurar un project ID.",
+    noBrowserWallets: "No se detectó una wallet del navegador. Instala MetaMask, Rabby, Coinbase Wallet u otra wallet de Base.",
+    browserWalletFallback: "Wallet del navegador",
+    connectingWallet: "Conectando…",
+    errConnect: "No se pudo conectar esa wallet.",
+    txShow: "Transacciones ({n})",
+    txHide: "Ocultar transacciones",
+    txAll: "Todas ({n})",
+    txTaggedFilter: "Etiquetadas ({k})",
+    txUntagged: "Sin etiqueta",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -236,6 +278,27 @@ const STRINGS = {
     errRejected: "钱包请求已被拒绝。",
     errWrongNetwork: "请切换到 Base 主网后再发送该交易。",
     errTagged: "无法发送标记交易。",
+    connectWallet: "连接钱包",
+    checkMyWallet: "检查我的钱包",
+    copyAddress: "复制地址",
+    copiedAddress: "已复制",
+    disconnectWallet: "断开连接",
+    connectKicker: "钱包",
+    connectTitle: "连接钱包",
+    connectClose: "关闭",
+    browserWallets: "浏览器钱包",
+    walletConnect: "WalletConnect",
+    walletConnectHint: "使用手机钱包扫描二维码",
+    walletConnectDisabled: "配置 Project ID 之前，WalletConnect 不可用。",
+    noBrowserWallets: "未检测到浏览器钱包。请安装 MetaMask、Rabby、Coinbase Wallet 或其他 Base 钱包。",
+    browserWalletFallback: "浏览器钱包",
+    connectingWallet: "连接中…",
+    errConnect: "无法连接该钱包。",
+    txShow: "交易 ({n})",
+    txHide: "隐藏交易",
+    txAll: "全部 ({n})",
+    txTaggedFilter: "已标记 ({k})",
+    txUntagged: "未标记",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
@@ -304,6 +367,27 @@ const STRINGS = {
     errRejected: "ウォレットのリクエストが拒否されました。",
     errWrongNetwork: "この取引を送るには Base メインネットへ切り替えてください。",
     errTagged: "タグ付き取引を送信できませんでした。",
+    connectWallet: "ウォレット接続",
+    checkMyWallet: "自分のウォレットを確認",
+    copyAddress: "アドレスをコピー",
+    copiedAddress: "コピー済み",
+    disconnectWallet: "切断",
+    connectKicker: "ウォレット",
+    connectTitle: "ウォレット接続",
+    connectClose: "閉じる",
+    browserWallets: "ブラウザウォレット",
+    walletConnect: "WalletConnect",
+    walletConnectHint: "モバイルウォレットでQRコードをスキャン",
+    walletConnectDisabled: "Project ID が設定されるまで WalletConnect は使えません。",
+    noBrowserWallets: "ブラウザウォレットが見つかりません。MetaMask、Rabby、Coinbase Wallet など Base 対応ウォレットを入れてください。",
+    browserWalletFallback: "ブラウザウォレット",
+    connectingWallet: "接続中…",
+    errConnect: "そのウォレットに接続できませんでした。",
+    txShow: "取引 ({n})",
+    txHide: "取引を隠す",
+    txAll: "すべて ({n})",
+    txTaggedFilter: "タグあり ({k})",
+    txUntagged: "タグなし",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
@@ -372,6 +456,27 @@ const STRINGS = {
     errRejected: "Запрос кошелька был отклонён.",
     errWrongNetwork: "Переключитесь на Base Mainnet, чтобы отправить эту транзакцию.",
     errTagged: "Не удалось отправить транзакцию с тегом.",
+    connectWallet: "Подключить кошелёк",
+    checkMyWallet: "Проверить мой кошелёк",
+    copyAddress: "Скопировать адрес",
+    copiedAddress: "Скопировано",
+    disconnectWallet: "Отключить",
+    connectKicker: "Кошельки",
+    connectTitle: "Подключить кошелёк",
+    connectClose: "Закрыть",
+    browserWallets: "Кошельки браузера",
+    walletConnect: "WalletConnect",
+    walletConnectHint: "Отсканируйте QR-код мобильным кошельком",
+    walletConnectDisabled: "WalletConnect недоступен, пока не задан project ID.",
+    noBrowserWallets: "Кошелёк браузера не найден. Установите MetaMask, Rabby, Coinbase Wallet или другой кошелёк Base.",
+    browserWalletFallback: "Кошелёк браузера",
+    connectingWallet: "Подключение…",
+    errConnect: "Не удалось подключить этот кошелёк.",
+    txShow: "Транзакции ({n})",
+    txHide: "Скрыть транзакции",
+    txAll: "Все ({n})",
+    txTaggedFilter: "С тегом ({k})",
+    txUntagged: "Без тега",
   },
 };
 
@@ -429,8 +534,22 @@ let lastWallet = null;
 let lastVerifyError = "";
 let lastWalletError = "";
 let lastTaggedErrorKey = "";
+let lastConnectErrorKey = "";
 let taggedConfig = { enabled: false };
 let taggedStatus = null;
+let walletConnectProjectId = null;
+let discoveredProviders = [];
+let injectedFallback = null;
+let activeProvider = null;
+let activeAddress = "";
+let activeKind = "";
+let walletConnectProvider = null;
+let walletMenuOpen = false;
+let walletTxOpen = false;
+let walletTxFilter = "all";
+let copyResetTimer = 0;
+let connectWaiters = [];
+let providerDiscoveryReady = false;
 
 function t(key) {
   return STRINGS[currentLang]?.[key] || STRINGS.en[key] || key;
@@ -518,6 +637,67 @@ function renderVerifyCard() {
   card.hidden = false;
 }
 
+function shortenHex(value) {
+  const raw = String(value || "");
+  if (raw.length < 12) return raw || "—";
+  return `${raw.slice(0, 6)}…${raw.slice(-4)}`;
+}
+
+function walletTransactions() {
+  return Array.isArray(lastWallet?.transactions) ? lastWallet.transactions : [];
+}
+
+function renderWalletTransactions() {
+  const txs = walletTransactions();
+  const toggle = $("wallet-tx-toggle");
+  const panel = $("wallet-tx-panel");
+  const list = $("wallet-tx-list");
+  if (!toggle || !panel || !list) return;
+
+  if (!lastWallet || txs.length === 0) {
+    toggle.hidden = true;
+    panel.hidden = true;
+    walletTxOpen = false;
+    list.replaceChildren();
+    return;
+  }
+
+  const taggedCount = txs.filter((tx) => tx.attributed).length;
+  toggle.hidden = false;
+  toggle.classList.toggle("is-open", walletTxOpen);
+  toggle.textContent = walletTxOpen ? t("txHide") : t("txShow").replace("{n}", String(txs.length));
+  $("wallet-tx-all").textContent = t("txAll").replace("{n}", String(txs.length));
+  $("wallet-tx-tagged").textContent = t("txTaggedFilter").replace("{k}", String(taggedCount));
+  $("wallet-tx-all").classList.toggle("is-active", walletTxFilter !== "tagged");
+  $("wallet-tx-tagged").classList.toggle("is-active", walletTxFilter === "tagged");
+  panel.hidden = !walletTxOpen;
+
+  const visible = walletTxFilter === "tagged" ? txs.filter((tx) => tx.attributed) : txs;
+  list.replaceChildren();
+  for (const tx of visible) {
+    const row = document.createElement("div");
+    row.className = "tx-row";
+
+    const badge = document.createElement("span");
+    badge.className = `tx-badge ${tx.attributed ? "is-tagged" : "is-untagged"}`;
+    badge.textContent = tx.attributed ? t("tagged") : t("txUntagged");
+
+    const link = document.createElement("a");
+    link.className = "tx-hash";
+    link.href = tx.basescanUrl || "#";
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = shortenHex(tx.hash);
+
+    const time = document.createElement("span");
+    time.className = "tx-time";
+    time.textContent = formatTime(tx.timestamp);
+
+    row.append(badge, link, time);
+    list.append(row);
+  }
+}
+
 function renderWalletCard() {
   if (!lastWallet) return;
   const empty = lastWallet.checkedCount === 0;
@@ -532,6 +712,7 @@ function renderWalletCard() {
   setText("wallet-activity", formatTime(lastWallet.latestTaggedAt || lastWallet.latestActivityAt));
   $("wallet-link").href = lastWallet.explorerUrl || "#";
   card.hidden = false;
+  renderWalletTransactions();
 }
 
 function feeLabel() {
@@ -583,6 +764,8 @@ function applyI18n() {
   renderVerifyCard();
   renderWalletCard();
   renderTaggedModal();
+  renderWalletButton();
+  renderConnectModal();
 }
 
 function setLang(lang) {
@@ -602,6 +785,7 @@ function setLangMenuOpen(open) {
 
 $("lang-trigger").addEventListener("click", (event) => {
   event.stopPropagation();
+  setWalletMenuOpen(false);
   setLangMenuOpen($("lang-menu").hidden);
 });
 
@@ -615,11 +799,14 @@ document.querySelectorAll(".lang-option").forEach((button) => {
 
 document.addEventListener("click", (event) => {
   if (!$("lang-switch").contains(event.target)) setLangMenuOpen(false);
+  if (!$("wallet-connect").contains(event.target)) setWalletMenuOpen(false);
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     setLangMenuOpen(false);
+    setWalletMenuOpen(false);
+    closeConnectModal();
     closeTaggedModal();
   }
 });
@@ -772,8 +959,10 @@ $("wallet-form").addEventListener("submit", async (event) => {
 
   lastWalletError = "";
   lastWallet = null;
+  walletTxOpen = false;
   showError("wallet-error", "");
   $("wallet-card").hidden = true;
+  renderWalletTransactions();
 
   const button = $("wallet-btn");
   walletBusy = true;
@@ -800,7 +989,10 @@ $("wallet-form").addEventListener("submit", async (event) => {
       latestTaggedAt: data.latestTaggedAt,
       latestActivityAt: data.latestActivityAt,
       explorerUrl: data.explorerUrl,
+      transactions: Array.isArray(data.transactions) ? data.transactions : [],
     };
+    walletTxOpen = false;
+    walletTxFilter = "all";
     renderWalletCard();
   } catch (error) {
     lastWalletError = error instanceof Error ? error.message : String(error);
@@ -941,7 +1133,8 @@ function taggedErrorKey(error) {
   const code = walletErrorCode(error);
   if (code === 4001) return "errRejected";
   if (code === "wrong-network" || error?.message === "wrong-network") return "errWrongNetwork";
-  if (!window.ethereum) return "errNoWallet";
+  if (error?.message === "connect-cancelled") return "errRejected";
+  if (!activeProvider) return "errNoWallet";
   return "errTagged";
 }
 
@@ -953,22 +1146,16 @@ async function sendTaggedTransaction() {
   }
   if (!$("tagged-consent").checked) return;
 
-  const ethereum = window.ethereum;
-  if (!ethereum?.request) {
-    lastTaggedErrorKey = "errNoWallet";
-    renderTaggedModal();
-    return;
-  }
-
   taggedBusy = true;
   lastTaggedErrorKey = "";
   $("tagged-submit").dataset.busyKey = "taggedConnecting";
   renderTaggedModal();
 
   try {
-    const accounts = await ethereum.request({ method: "eth_requestAccounts" });
-    const from = Array.isArray(accounts) ? accounts[0] : "";
-    if (!ADDRESS_PATTERN.test(from || "")) {
+    const connected = await ensureConnectedProvider();
+    const ethereum = connected.provider;
+    const from = connected.from;
+    if (!ethereum?.request || !ADDRESS_PATTERN.test(from || "")) {
       throw new Error("missing-account");
     }
 
@@ -1019,6 +1206,398 @@ async function sendTaggedTransaction() {
   }
 }
 
+function browserWalletChoices() {
+  if (discoveredProviders.length > 0) {
+    return discoveredProviders.map((item) => ({
+      id: item.uuid,
+      name: item.name,
+      icon: item.icon,
+      provider: item.provider,
+      kind: "injected",
+    }));
+  }
+  if (injectedFallback?.request) {
+    return [
+      {
+        id: "injected-fallback",
+        name: t("browserWalletFallback"),
+        icon: "",
+        provider: injectedFallback,
+        kind: "injected",
+      },
+    ];
+  }
+  return [];
+}
+
+function renderWalletButton() {
+  const button = $("wallet-connect-btn");
+  if (!button) return;
+  button.replaceChildren();
+  if (activeAddress) {
+    const dot = document.createElement("span");
+    dot.className = "wallet-dot";
+    dot.setAttribute("aria-hidden", "true");
+    button.append(dot, document.createTextNode(shortenHex(activeAddress)));
+    button.classList.add("is-connected");
+    button.setAttribute("aria-haspopup", "menu");
+  } else {
+    button.textContent = t("connectWallet");
+    button.classList.remove("is-connected");
+    button.setAttribute("aria-haspopup", "dialog");
+  }
+}
+
+function setWalletMenuOpen(open) {
+  walletMenuOpen = Boolean(open && activeAddress);
+  const menu = $("wallet-menu");
+  const wrap = $("wallet-connect");
+  const button = $("wallet-connect-btn");
+  if (!menu || !wrap || !button) return;
+  menu.hidden = !walletMenuOpen;
+  wrap.classList.toggle("is-open", walletMenuOpen);
+  button.setAttribute("aria-expanded", String(walletMenuOpen));
+}
+
+function renderConnectModal() {
+  const list = $("browser-wallet-list");
+  const empty = $("browser-wallet-empty");
+  const wcButton = $("walletconnect-btn");
+  const wcHint = $("walletconnect-hint");
+  if (!list || !empty || !wcButton || !wcHint) return;
+
+  const choices = browserWalletChoices();
+  list.replaceChildren();
+  for (const choice of choices) {
+    const button = document.createElement("button");
+    button.className = "wallet-option";
+    button.type = "button";
+    button.dataset.walletId = choice.id;
+
+    if (choice.icon) {
+      const img = document.createElement("img");
+      img.className = "wallet-option-icon";
+      img.src = choice.icon;
+      img.alt = "";
+      button.append(img);
+    } else {
+      const fallback = document.createElement("span");
+      fallback.className = "wallet-option-icon wallet-option-wc";
+      fallback.textContent = "Ξ";
+      button.append(fallback);
+    }
+
+    const name = document.createElement("span");
+    name.className = "wallet-option-name";
+    name.textContent = choice.name;
+    button.append(name);
+    button.addEventListener("click", () => {
+      connectBrowserWallet(choice);
+    });
+    list.append(button);
+  }
+
+  empty.hidden = choices.length > 0 || !providerDiscoveryReady;
+  const wcEnabled = Boolean(walletConnectProjectId);
+  wcButton.disabled = !wcEnabled;
+  wcHint.textContent = wcEnabled ? t("walletConnectHint") : t("walletConnectDisabled");
+  if (lastConnectErrorKey) showError("connect-error", t(lastConnectErrorKey));
+  else showError("connect-error", "");
+}
+
+function setConnectModalOpen(open) {
+  const modal = $("connect-modal");
+  modal.hidden = !open;
+  $("wallet-connect-btn").setAttribute("aria-expanded", String(open && !activeAddress));
+  document.body.classList.toggle("modal-open", open || !$("tagged-modal").hidden);
+  if (open) {
+    lastConnectErrorKey = "";
+    setWalletMenuOpen(false);
+    setLangMenuOpen(false);
+    window.dispatchEvent(new Event("eip6963:requestProvider"));
+    renderConnectModal();
+    $("connect-close").focus();
+  }
+}
+
+function closeConnectModal(cancelled = true) {
+  if ($("connect-modal").hidden) return;
+  setConnectModalOpen(false);
+  if (cancelled) rejectConnectWaiters(new Error("connect-cancelled"));
+}
+
+function resolveConnectWaiters() {
+  const waiters = connectWaiters;
+  connectWaiters = [];
+  waiters.forEach((waiter) => waiter.resolve());
+}
+
+function rejectConnectWaiters(error) {
+  const waiters = connectWaiters;
+  connectWaiters = [];
+  waiters.forEach((waiter) => waiter.reject(error));
+}
+
+function unbindProvider(provider) {
+  if (!provider) return;
+  try {
+    provider.removeListener?.("accountsChanged", handleAccountsChanged);
+    provider.removeListener?.("disconnect", handleProviderDisconnect);
+    provider.off?.("accountsChanged", handleAccountsChanged);
+    provider.off?.("disconnect", handleProviderDisconnect);
+  } catch {
+    /* ignore provider listener cleanup errors */
+  }
+}
+
+function bindProvider(provider) {
+  if (!provider) return;
+  provider.on?.("accountsChanged", handleAccountsChanged);
+  provider.on?.("disconnect", handleProviderDisconnect);
+}
+
+function handleAccountsChanged(accounts) {
+  const next = Array.isArray(accounts) ? String(accounts[0] || "") : "";
+  if (!ADDRESS_PATTERN.test(next)) {
+    clearActiveWallet();
+    return;
+  }
+  activeAddress = next;
+  renderWalletButton();
+}
+
+function handleProviderDisconnect() {
+  clearActiveWallet();
+}
+
+function clearActiveWallet() {
+  unbindProvider(activeProvider);
+  activeProvider = null;
+  activeAddress = "";
+  activeKind = "";
+  setWalletMenuOpen(false);
+  renderWalletButton();
+}
+
+function setActiveWallet(provider, address, kind) {
+  unbindProvider(activeProvider);
+  activeProvider = provider;
+  activeAddress = address;
+  activeKind = kind;
+  bindProvider(provider);
+  renderWalletButton();
+  resolveConnectWaiters();
+}
+
+async function connectBrowserWallet(choice) {
+  lastConnectErrorKey = "";
+  renderConnectModal();
+  try {
+    const accounts = await choice.provider.request({ method: "eth_requestAccounts" });
+    const address = Array.isArray(accounts) ? String(accounts[0] || "") : "";
+    if (!ADDRESS_PATTERN.test(address)) throw new Error("missing-account");
+    setActiveWallet(choice.provider, address, "injected");
+    setConnectModalOpen(false);
+  } catch (error) {
+    lastConnectErrorKey = walletErrorCode(error) === 4001 ? "errRejected" : "errConnect";
+    renderConnectModal();
+  }
+}
+
+async function loadWalletConnectModule() {
+  return import("/vendor/walletconnect.js");
+}
+
+async function connectWalletConnect() {
+  if (!walletConnectProjectId) return;
+  lastConnectErrorKey = "";
+  const hint = $("walletconnect-hint");
+  hint.textContent = t("connectingWallet");
+  try {
+    const mod = await loadWalletConnectModule();
+    const EthereumProvider = mod.EthereumProvider || mod.default;
+    if (!EthereumProvider?.init) throw new Error("missing-walletconnect");
+
+    if (walletConnectProvider?.disconnect) {
+      try {
+        await walletConnectProvider.disconnect();
+      } catch {
+        /* ignore stale WalletConnect sessions */
+      }
+    }
+
+    walletConnectProvider = await EthereumProvider.init({
+      projectId: walletConnectProjectId,
+      chains: [8453],
+      optionalChains: [84532],
+      showQrModal: true,
+      metadata: {
+        name: "Base402",
+        description: "Base402 wallet connection",
+        url: window.location.origin,
+        icons: [`${window.location.origin}/favicon.ico`],
+      },
+      rpcMap: {
+        8453: "https://mainnet.base.org",
+        84532: "https://sepolia.base.org",
+      },
+    });
+
+    setConnectModalOpen(false);
+    await walletConnectProvider.connect();
+    const accounts =
+      walletConnectProvider.accounts ||
+      (await walletConnectProvider.request({ method: "eth_accounts" }));
+    const address = Array.isArray(accounts) ? String(accounts[0] || "") : "";
+    if (!ADDRESS_PATTERN.test(address)) throw new Error("missing-account");
+    setActiveWallet(walletConnectProvider, address, "walletconnect");
+  } catch (error) {
+    lastConnectErrorKey = walletErrorCode(error) === 4001 ? "errRejected" : "errConnect";
+    setConnectModalOpen(true);
+    renderConnectModal();
+  }
+}
+
+async function disconnectWallet() {
+  const provider = activeProvider;
+  const kind = activeKind;
+  clearActiveWallet();
+  if (kind === "walletconnect" && provider?.disconnect) {
+    try {
+      await provider.disconnect();
+    } catch {
+      /* ignore WalletConnect disconnect errors */
+    }
+  }
+  try {
+    await provider?.request?.({
+      method: "wallet_revokePermissions",
+      params: [{ eth_accounts: {} }],
+    });
+  } catch {
+    /* ignore wallet_revokePermissions errors */
+  }
+}
+
+async function ensureConnectedProvider() {
+  if (activeProvider?.request && ADDRESS_PATTERN.test(activeAddress)) {
+    return { provider: activeProvider, from: activeAddress };
+  }
+
+  const choices = browserWalletChoices();
+  if (choices.length === 1 && !walletConnectProjectId) {
+    await connectBrowserWallet(choices[0]);
+    if (activeProvider?.request && ADDRESS_PATTERN.test(activeAddress)) {
+      return { provider: activeProvider, from: activeAddress };
+    }
+  }
+
+  setConnectModalOpen(true);
+  await new Promise((resolve, reject) => {
+    connectWaiters.push({ resolve, reject });
+  });
+  if (!activeProvider?.request || !ADDRESS_PATTERN.test(activeAddress)) {
+    throw new Error("connect-cancelled");
+  }
+  return { provider: activeProvider, from: activeAddress };
+}
+
+async function loadWalletConfig() {
+  try {
+    const response = await fetch("/api/public/wallet-config");
+    const data = await response.json();
+    const projectId = typeof data?.walletConnectProjectId === "string" ? data.walletConnectProjectId.trim() : "";
+    walletConnectProjectId = projectId || null;
+  } catch {
+    walletConnectProjectId = null;
+  }
+  renderConnectModal();
+}
+
+function rememberProvider(detail) {
+  const info = detail?.info;
+  const provider = detail?.provider;
+  if (!info?.uuid || !provider?.request) return;
+  if (discoveredProviders.some((item) => item.uuid === info.uuid)) return;
+  discoveredProviders.push({
+    uuid: info.uuid,
+    name: info.name || t("browserWalletFallback"),
+    icon: info.icon || "",
+    rdns: info.rdns || "",
+    provider,
+  });
+  renderConnectModal();
+}
+
+window.addEventListener("eip6963:announceProvider", (event) => {
+  rememberProvider(event.detail);
+});
+window.dispatchEvent(new Event("eip6963:requestProvider"));
+setTimeout(() => {
+  providerDiscoveryReady = true;
+  if (discoveredProviders.length === 0 && window.ethereum?.request) {
+    injectedFallback = window.ethereum;
+  }
+  renderConnectModal();
+}, 250);
+
+$("wallet-connect-btn").addEventListener("click", (event) => {
+  event.stopPropagation();
+  if (activeAddress) {
+    setLangMenuOpen(false);
+    setWalletMenuOpen(!walletMenuOpen);
+    return;
+  }
+  setConnectModalOpen(true);
+});
+
+$("wallet-check-btn").addEventListener("click", async () => {
+  if (!ADDRESS_PATTERN.test(activeAddress)) return;
+  setWalletMenuOpen(false);
+  setMode("wallet");
+  $("wallet-input").value = activeAddress;
+  $("wallet-form").requestSubmit();
+});
+
+$("wallet-copy-btn").addEventListener("click", async () => {
+  if (!activeAddress) return;
+  const button = $("wallet-copy-btn");
+  try {
+    await navigator.clipboard.writeText(activeAddress);
+    button.textContent = t("copiedAddress");
+  } catch {
+    button.textContent = t("errGeneric");
+  }
+  clearTimeout(copyResetTimer);
+  copyResetTimer = setTimeout(() => {
+    button.textContent = t("copyAddress");
+  }, 1200);
+});
+
+$("wallet-disconnect-btn").addEventListener("click", () => {
+  setWalletMenuOpen(false);
+  disconnectWallet();
+});
+
+$("connect-close").addEventListener("click", () => closeConnectModal(true));
+$("connect-backdrop").addEventListener("click", () => closeConnectModal(true));
+$("walletconnect-btn").addEventListener("click", () => {
+  connectWalletConnect();
+});
+
+$("wallet-tx-toggle").addEventListener("click", () => {
+  walletTxOpen = !walletTxOpen;
+  renderWalletTransactions();
+});
+$("wallet-tx-all").addEventListener("click", () => {
+  walletTxFilter = "all";
+  renderWalletTransactions();
+});
+$("wallet-tx-tagged").addEventListener("click", () => {
+  walletTxFilter = "tagged";
+  renderWalletTransactions();
+});
+
 $("tagged-btn").addEventListener("click", () => setTaggedModalOpen(true));
 $("tagged-close").addEventListener("click", closeTaggedModal);
 $("tagged-cancel").addEventListener("click", closeTaggedModal);
@@ -1031,3 +1610,4 @@ $("tagged-submit").addEventListener("click", () => {
 applyI18n();
 startGrid();
 loadTaggedConfig();
+loadWalletConfig();
