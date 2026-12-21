@@ -204,7 +204,69 @@
             </article>
           </section>
         </div>
+
+        <button class="tagged-btn" type="button" id="tagged-btn" data-i18n="taggedTx">
+          Tagged Transaction
+        </button>
+        <p class="tagged-status" id="tagged-status" hidden></p>
       </main>
+    </div>
+
+    <div class="modal-root" id="tagged-modal" hidden>
+      <div class="modal-backdrop" id="tagged-backdrop"></div>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tagged-title"
+        id="tagged-dialog"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          id="tagged-close"
+          data-i18n-aria="taggedClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <p class="modal-kicker" data-i18n="taggedKicker">Wallet safety</p>
+        <h2 id="tagged-title" data-i18n="taggedTitle">Send a tagged transaction</h2>
+        <ul class="modal-points">
+          <li data-i18n="taggedPointConnect">
+            Connecting only shares your public address and sends one Base Mainnet transaction that you review in your wallet.
+          </li>
+          <li data-i18n="taggedPointSecrets">
+            Base402 never asks for your seed phrase, private key, or token approvals.
+          </li>
+          <li data-i18n="taggedPointIrreversible">
+            Blockchain transactions are irreversible once confirmed.
+          </li>
+        </ul>
+        <dl class="modal-meta">
+          <div>
+            <dt data-i18n="network">Network</dt>
+            <dd id="tagged-network">Base Mainnet</dd>
+          </div>
+          <div>
+            <dt data-i18n="taggedFeeLabel">Service fee</dt>
+            <dd id="tagged-fee">0.0001 ETH + Base gas</dd>
+          </div>
+        </dl>
+        <label class="modal-consent">
+          <input type="checkbox" id="tagged-consent" />
+          <span data-i18n="taggedConsent">I understand the fee, network, and that this transaction is irreversible.</span>
+        </label>
+        <p class="error" id="tagged-error" hidden></p>
+        <div class="modal-actions">
+          <button class="btn" type="button" id="tagged-submit" disabled data-i18n="taggedSubmit">
+            Send tagged transaction
+          </button>
+          <button class="btn btn-ghost" type="button" id="tagged-cancel" data-i18n="taggedCancel">
+            Cancel
+          </button>
+        </div>
+      </div>
     </div>
 
     <script src="/app.js" type="module"></script>

@@ -10,7 +10,7 @@ Source: [github.com/satoshinotdead/base402](https://github.com/satoshinotdead/ba
 
 Paid routes settle **only** on **Base Sepolia** (`eip155:84532`) in **USDC** (`0x036CbD53842c5426634e7929541eC2318f3dCF7e`) at `$0.001` through the public facilitator [`https://x402.org/facilitator`](https://x402.org/facilitator).
 
-This repository never asks for a seed phrase or private key. `PAY_TO` defaults to the demo sink `0x0000000000000000000000000000000000008021` and can be overridden with an environment variable.
+This repository never asks for a seed phrase or private key. `PAY_TO` defaults to the demo sink `0x0000000000000000000000000000000000008021` and can be overridden with an environment variable. The **Tagged Transaction** button stays disabled until `PAY_TO` is a real receive address and `BUILDER_CODE` is set.
 
 ## Quick start
 
@@ -28,8 +28,16 @@ Optional environment variables:
 | `PORT` | `3000` |
 | `PAY_TO` | `0x0000000000000000000000000000000000008021` |
 | `BUILDER_CODE` | unset (no attribution fallback) |
+| `TAGGED_TX_FEE_ETH` | `0.0001` |
+| `BASESCAN_API_KEY` | unset (wallet scan uses public fallbacks) |
 
 `BUILDER_CODE` is read from the environment, trimmed, and used only on the server. If it is unset or empty, paid routes still return HTTP 402, and no Builder Code is invented. Never commit a real code.
+
+`PAY_TO` is the x402 receive address. Set it to your own Base address to enable **Tagged Transaction**. The placeholder sink and the zero address keep that flow disabled so funds cannot be sent to a dummy recipient.
+
+`TAGGED_TX_FEE_ETH` is the native ETH amount for the single Tagged Transaction on Base Mainnet. The default is `0.0001`.
+
+`BASESCAN_API_KEY` is an optional free Etherscan API v2 key. When it or `ETHERSCAN_API_KEY` is set, `/api/public/wallet` scans up to 100 recent outgoing transactions. Without a key, Sepolia uses Blockscout (including a second page when that stays fast) and Mainnet uses the public Base RPC scanner.
 
 ## Free endpoints
 
@@ -40,7 +48,8 @@ Optional environment variables:
 | `GET` | `/.well-known/x402.json` | Agent discovery manifest |
 | `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
 | `GET` | `/api/public/inspect?tx=0x…&network=auto\|sepolia\|mainnet` | Decode a live Base transaction, auto-detecting the network when omitted |
-| `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan a wallet's recent outgoing transactions for ERC-8021 tags |
+| `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan up to 100 recent outgoing transactions for ERC-8021 tags |
+| `GET` | `/api/public/tagged-tx` | Tagged Transaction config. Returns `{ enabled: false }` unless `PAY_TO` and `BUILDER_CODE` are safely configured |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 
 ## Paid x402 v2 endpoints
@@ -77,7 +86,9 @@ The Express app is exported from `server.mjs` and served as a single serverless 
 Set environment variables in Vercel under **Project Settings → Environment Variables**:
 
 - `BUILDER_CODE` — your Builder Code, for example `bc_your_code`
-- `PAY_TO` — optional receive address
+- `PAY_TO` — receive address for x402 settlement and Tagged Transaction
+- `TAGGED_TX_FEE_ETH` — optional Tagged Transaction fee, default `0.0001`
+- `BASESCAN_API_KEY` — optional Etherscan v2 key for 100-tx wallet history
 - `BASE_SEPOLIA_RPC`, `BASE_MAINNET_RPC` — optional RPC overrides
 
 Do not put a real Builder Code in the repository or the public UI.

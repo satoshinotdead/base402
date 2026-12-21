@@ -28,6 +28,7 @@ import {
 import { inspectTransaction, paidPulse, publicPulse } from "./lib/chain.mjs";
 import { encodeBuilderCodes, parseBuilderCodes, snippetsForCodes } from "./lib/erc8021.mjs";
 import { pickAutoWalletReport, scanWallet } from "./lib/wallet.mjs";
+import { taggedTxPayload } from "./lib/tagged.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -150,6 +151,7 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/public/encode" },
       { method: "GET", path: "/api/public/inspect" },
       { method: "GET", path: "/api/public/wallet" },
+      { method: "GET", path: "/api/public/tagged-tx" },
       { method: "GET", path: "/api/public/pulse" },
       { method: "GET", path: "/.well-known/x402.json" },
     ],
@@ -289,6 +291,11 @@ app.get("/api/public/wallet", async (req, res) => {
     const limited = /rate limited|HTTP 429/i.test(message);
     sendError(res, limited ? 429 : 502, limited ? message : "Unable to scan that wallet on the selected Base network.");
   }
+});
+
+app.get("/api/public/tagged-tx", (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.json(taggedTxPayload());
 });
 
 app.get("/api/public/pulse", async (_req, res) => {
