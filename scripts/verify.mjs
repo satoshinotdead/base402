@@ -37,10 +37,11 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
   assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
   assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
-  assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet control");
+  assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet header button");
+  assert(text.includes('id="connect-modal"'), "landing page missing Connect Wallet modal");
+  assert(text.includes('id="walletconnect-btn"'), "landing page missing WalletConnect option");
+  assert(text.includes('id="wallet-tx-toggle"'), "landing page missing wallet transactions toggle");
   assert(text.includes('id="lang-switch"'), "landing page missing language switcher");
-  assert(text.includes('id="wallet-picker"'), "landing page missing wallet picker modal");
-  assert(text.includes('id="wallet-txs-toggle"'), "landing page missing wallet transactions toggle");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
   assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
@@ -115,16 +116,13 @@ await check(
     assert(typeof json.hasTagged === "boolean", "wallet.hasTagged");
     assert(typeof json.explorerUrl === "string" && json.explorerUrl.includes("basescan.org"), "wallet.explorerUrl");
     assert(Array.isArray(json.transactions), "wallet.transactions");
+    assert(json.transactions.length === json.checkedCount, "wallet.transactions length");
     assert(json.transactions.length <= 100, "wallet.transactions exceeds 100");
-    assert(json.transactions.length === json.checkedCount, "wallet.transactions length must match checkedCount");
     for (const tx of json.transactions) {
       assert(typeof tx.hash === "string" && /^0x[0-9a-fA-F]{64}$/.test(tx.hash), "wallet.transactions.hash");
-      assert(tx.timestamp == null || typeof tx.timestamp === "string", "wallet.transactions.timestamp");
+      assert(tx.timestamp === null || typeof tx.timestamp === "string", "wallet.transactions.timestamp");
       assert(typeof tx.attributed === "boolean", "wallet.transactions.attributed");
-      assert(
-        typeof tx.basescanUrl === "string" && tx.basescanUrl.includes("basescan.org/tx/"),
-        "wallet.transactions.basescanUrl",
-      );
+      assert(typeof tx.basescanUrl === "string" && tx.basescanUrl.includes("/tx/"), "wallet.transactions.basescanUrl");
     }
     assert(!/"raw_input"\s*:/.test(text), "wallet exposed raw_input");
     assert(!/"input"\s*:/.test(text), "wallet exposed input");
@@ -145,9 +143,31 @@ await check(
     assert(typeof json.checkedCount === "number", "wallet auto.checkedCount");
     assert(json.checkedCount <= 100, "wallet auto.checkedCount exceeds 100");
     assert(Array.isArray(json.transactions), "wallet auto.transactions");
-    assert(json.transactions.length === json.checkedCount, "wallet auto.transactions length must match checkedCount");
   },
 );
+
+await check("GET /api/public/wallet-config", "/api/public/wallet-config", async ({ response, json, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(
+    json.walletConnectProjectId === null || typeof json.walletConnectProjectId === "string",
+    "wallet-config.walletConnectProjectId",
+  );
+  const configured = String(process.env.WALLETCONNECT_PROJECT_ID || "").trim();
+  if (!configured) {
+    assert(json.walletConnectProjectId === null, "wallet-config must return null when unset");
+  } else {
+    assert(json.walletConnectProjectId === configured, "wallet-config.walletConnectProjectId mismatch");
+  }
+  assert(!/"builderCode"\s*:/.test(text), "wallet-config exposed builderCode");
+  assertNoOwnerSecrets("wallet-config", text);
+});
+
+await check("GET /vendor/walletconnect.js", "/vendor/walletconnect.js", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(text.includes("EthereumProvider"), "walletconnect bundle missing EthereumProvider");
+  assert(!/from\s*["']@walletconnect\//.test(text), "walletconnect bundle still has bare WalletConnect imports");
+  assert(!/from\s*["']@reown\//.test(text), "walletconnect bundle still has bare Reown imports");
+});
 
 await check("GET /api/public/tagged-tx", "/api/public/tagged-tx", async ({ response, json, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);

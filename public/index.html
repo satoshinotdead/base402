@@ -33,76 +33,73 @@
               class="wallet-btn"
               type="button"
               id="wallet-connect-btn"
-              aria-haspopup="menu"
+              aria-haspopup="dialog"
               aria-expanded="false"
-              aria-controls="wallet-menu"
-              data-i18n="connectWallet"
             >
               Connect Wallet
             </button>
-            <div class="wallet-menu" id="wallet-menu" role="menu" hidden>
-              <button class="wallet-menu-item" type="button" role="menuitem" id="wallet-check-mine" data-i18n="checkMyWallet">
+            <div class="wallet-menu" id="wallet-menu" hidden>
+              <button class="wallet-menu-item" type="button" id="wallet-check-btn" data-i18n="checkMyWallet">
                 Check my wallet
               </button>
-              <button class="wallet-menu-item" type="button" role="menuitem" id="wallet-copy" data-i18n="copyAddress">
+              <button class="wallet-menu-item" type="button" id="wallet-copy-btn" data-i18n="copyAddress">
                 Copy address
               </button>
-              <button class="wallet-menu-item" type="button" role="menuitem" id="wallet-disconnect" data-i18n="disconnectWallet">
+              <button class="wallet-menu-item" type="button" id="wallet-disconnect-btn" data-i18n="disconnectWallet">
                 Disconnect
               </button>
             </div>
           </div>
           <div class="lang" id="lang-switch">
-            <button
-              class="lang-trigger"
-              type="button"
-              id="lang-trigger"
-              aria-haspopup="listbox"
-              aria-expanded="false"
-              aria-controls="lang-menu"
-              data-i18n-aria="langAria"
-              aria-label="Language"
-            >
-              <span class="lang-flag" id="lang-flag" aria-hidden="true">🇺🇸</span>
-              <span class="lang-name" id="lang-name">English</span>
-              <span class="lang-caret" aria-hidden="true">▾</span>
-            </button>
-            <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
-              <li role="none">
-                <button class="lang-option is-active" type="button" role="option" data-lang="en" aria-selected="true">
-                  <span class="lang-flag" aria-hidden="true">🇺🇸</span>
-                  <span>English</span>
-                </button>
-              </li>
-              <li role="none">
-                <button class="lang-option" type="button" role="option" data-lang="es" aria-selected="false">
-                  <span class="lang-flag" aria-hidden="true">🇪🇸</span>
-                  <span>Español</span>
-                </button>
-              </li>
-              <li role="none">
-                <button class="lang-option" type="button" role="option" data-lang="zh" aria-selected="false">
-                  <span class="lang-flag" aria-hidden="true">🇨🇳</span>
-                  <span>中文</span>
-                </button>
-              </li>
-              <li role="none">
-                <button class="lang-option" type="button" role="option" data-lang="ja" aria-selected="false">
-                  <span class="lang-flag" aria-hidden="true">🇯🇵</span>
-                  <span>日本語</span>
-                </button>
-              </li>
-              <li role="none">
-                <button class="lang-option" type="button" role="option" data-lang="ru" aria-selected="false">
-                  <span class="lang-flag" aria-hidden="true">🇷🇺</span>
-                  <span>Русский</span>
-                </button>
-              </li>
-            </ul>
-          </div>
+          <button
+            class="lang-trigger"
+            type="button"
+            id="lang-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="lang-menu"
+            data-i18n-aria="langAria"
+            aria-label="Language"
+          >
+            <span class="lang-flag" id="lang-flag" aria-hidden="true">🇺🇸</span>
+            <span class="lang-name" id="lang-name">English</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+            <li role="none">
+              <button class="lang-option is-active" type="button" role="option" data-lang="en" aria-selected="true">
+                <span class="lang-flag" aria-hidden="true">🇺🇸</span>
+                <span>English</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="option" data-lang="es" aria-selected="false">
+                <span class="lang-flag" aria-hidden="true">🇪🇸</span>
+                <span>Español</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="option" data-lang="zh" aria-selected="false">
+                <span class="lang-flag" aria-hidden="true">🇨🇳</span>
+                <span>中文</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="option" data-lang="ja" aria-selected="false">
+                <span class="lang-flag" aria-hidden="true">🇯🇵</span>
+                <span>日本語</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="option" data-lang="ru" aria-selected="false">
+                <span class="lang-flag" aria-hidden="true">🇷🇺</span>
+                <span>Русский</span>
+              </button>
+            </li>
+          </ul>
+        </div>
         </div>
       </header>
-      <p class="wallet-toast" id="wallet-toast" hidden></p>
 
       <main>
         <p class="season-badge" data-i18n="badge">BASE BUILD SEASON · ERC-8021</p>
@@ -228,15 +225,19 @@
               <a class="card-link" id="wallet-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
                 >View on Basescan</a
               >
-              <button class="wallet-txs-toggle" type="button" id="wallet-txs-toggle" hidden>
+              <button class="tx-toggle" type="button" id="wallet-tx-toggle" hidden>
                 Transactions (0)
               </button>
-              <div class="wallet-txs" id="wallet-txs" hidden>
-                <div class="wallet-tx-filters" role="group" aria-label="Transaction filters">
-                  <button class="wallet-tx-filter is-active" type="button" id="wallet-filter-all">All (0)</button>
-                  <button class="wallet-tx-filter" type="button" id="wallet-filter-tagged">Tagged (0)</button>
+              <div class="tx-panel" id="wallet-tx-panel" hidden>
+                <div class="tx-filters" role="group" id="wallet-tx-filters">
+                  <button class="tx-filter is-active" type="button" id="wallet-tx-all" data-filter="all">
+                    All (0)
+                  </button>
+                  <button class="tx-filter" type="button" id="wallet-tx-tagged" data-filter="tagged">
+                    Tagged (0)
+                  </button>
                 </div>
-                <div class="wallet-tx-list" id="wallet-tx-list"></div>
+                <div class="tx-list" id="wallet-tx-list"></div>
               </div>
             </article>
           </section>
@@ -247,33 +248,6 @@
         </button>
         <p class="tagged-status" id="tagged-status" hidden></p>
       </main>
-    </div>
-
-    <div class="modal-root" id="wallet-picker" hidden>
-      <div class="modal-backdrop" id="wallet-picker-backdrop"></div>
-      <div
-        class="modal modal-compact"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="wallet-picker-title"
-        id="wallet-picker-dialog"
-      >
-        <button
-          class="modal-close"
-          type="button"
-          id="wallet-picker-close"
-          data-i18n-aria="taggedClose"
-          aria-label="Close"
-        >
-          ×
-        </button>
-        <p class="modal-kicker" data-i18n="pickerKicker">Wallets</p>
-        <h2 id="wallet-picker-title" data-i18n="pickerTitle">Choose a wallet</h2>
-        <div class="wallet-picker-list" id="wallet-picker-list"></div>
-        <p class="wallet-picker-empty" id="wallet-picker-empty" data-i18n="pickerEmpty" hidden>
-          No wallets detected
-        </p>
-      </div>
     </div>
 
     <div class="modal-root" id="tagged-modal" hidden>
@@ -330,6 +304,45 @@
             Cancel
           </button>
         </div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="connect-modal" hidden>
+      <div class="modal-backdrop" id="connect-backdrop"></div>
+      <div
+        class="modal modal-connect"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="connect-title"
+        id="connect-dialog"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          id="connect-close"
+          data-i18n-aria="connectClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <p class="modal-kicker" data-i18n="connectKicker">Wallets</p>
+        <h2 id="connect-title" data-i18n="connectTitle">Connect Wallet</h2>
+        <p class="connect-section" data-i18n="browserWallets">Browser wallets</p>
+        <div class="wallet-options" id="browser-wallet-list"></div>
+        <p class="connect-note" id="browser-wallet-empty" hidden data-i18n="noBrowserWallets">
+          No browser wallet detected. Install MetaMask, Rabby, Coinbase Wallet, or another Base wallet.
+        </p>
+        <p class="connect-section" data-i18n="walletConnect">WalletConnect</p>
+        <button class="wallet-option" type="button" id="walletconnect-btn">
+          <span class="wallet-option-icon wallet-option-wc" aria-hidden="true">WC</span>
+          <span class="wallet-option-copy">
+            <span class="wallet-option-name" data-i18n="walletConnect">WalletConnect</span>
+            <span class="wallet-option-hint" id="walletconnect-hint" data-i18n="walletConnectHint">
+              Scan a QR code with a mobile wallet
+            </span>
+          </span>
+        </button>
+        <p class="error" id="connect-error" hidden></p>
       </div>
     </div>
 

@@ -22,6 +22,7 @@ import {
   ADDRESS_PATTERN,
   CHAINS,
   TX_HASH_PATTERN,
+  WALLETCONNECT_PROJECT_ID,
   resolveInspectNetwork,
   wantsAutoNetwork,
 } from "./lib/config.mjs";
@@ -152,6 +153,7 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/public/inspect" },
       { method: "GET", path: "/api/public/wallet" },
       { method: "GET", path: "/api/public/tagged-tx" },
+      { method: "GET", path: "/api/public/wallet-config" },
       { method: "GET", path: "/api/public/pulse" },
       { method: "GET", path: "/.well-known/x402.json" },
     ],
@@ -296,6 +298,13 @@ app.get("/api/public/wallet", async (req, res) => {
 app.get("/api/public/tagged-tx", (_req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.json(taggedTxPayload());
+});
+
+app.get("/api/public/wallet-config", (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.json({
+    walletConnectProjectId: WALLETCONNECT_PROJECT_ID || null,
+  });
 });
 
 app.get("/api/public/pulse", async (_req, res) => {
