@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>base402 — Base tag check</title>
+    <title>Base402 — Base Builder attribution</title>
     <meta
       name="description"
-      content="Check whether a Base transaction is tagged, or make a tag for your app."
+      content="Verify Base Builder attribution for Base Build Season, or generate an ERC-8021 tag."
     />
     <meta name="theme-color" content="#05070D" />
     <link
@@ -23,22 +23,69 @@
 
     <div class="shell">
       <header class="top">
-        <a class="logo" href="/" aria-label="base402 home">
+        <a class="logo" href="/" data-i18n-aria="homeAria" aria-label="Base402 home">
           <span class="logo-mark" aria-hidden="true"></span>
-          <span class="logo-word">base402</span>
+          <span class="logo-word">Base402</span>
         </a>
-        <p class="live" id="live-pill">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="live-label">Base · connecting</span>
-        </p>
+        <div class="lang" id="lang-switch">
+          <button
+            class="lang-trigger"
+            type="button"
+            id="lang-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="lang-menu"
+            data-i18n-aria="langAria"
+            aria-label="Language"
+          >
+            <span class="lang-flag" id="lang-flag" aria-hidden="true">🇺🇸</span>
+            <span class="lang-name" id="lang-name">English</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+            <li role="none">
+              <button class="lang-option is-active" type="button" role="option" data-lang="en" aria-selected="true">
+                <span class="lang-flag" aria-hidden="true">🇺🇸</span>
+                <span>English</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="option" data-lang="es" aria-selected="false">
+                <span class="lang-flag" aria-hidden="true">🇪🇸</span>
+                <span>Español</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="option" data-lang="zh" aria-selected="false">
+                <span class="lang-flag" aria-hidden="true">🇨🇳</span>
+                <span>中文</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="option" data-lang="ja" aria-selected="false">
+                <span class="lang-flag" aria-hidden="true">🇯🇵</span>
+                <span>日本語</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="option" data-lang="ru" aria-selected="false">
+                <span class="lang-flag" aria-hidden="true">🇷🇺</span>
+                <span>Русский</span>
+              </button>
+            </li>
+          </ul>
+        </div>
       </header>
 
       <main>
-        <h1>See if a Base tx is tagged.</h1>
-        <p class="sub">Paste a hash to check. Or make a tag for your app.</p>
+        <p class="season-badge" data-i18n="badge">BASE BUILD SEASON · ERC-8021</p>
+        <h1 data-i18n="headline">Verify Base Builder attribution.</h1>
+        <p class="sub" data-i18n="subtitle">
+          Check if a Base tx counts for Base Build Season — or generate your ERC-8021 tag.
+        </p>
 
         <div class="stage">
-          <div class="tabs" role="tablist" aria-label="Modes">
+          <div class="tabs" role="tablist" data-i18n-aria="modesAria" aria-label="Modes" data-mode="verify">
             <button
               class="tab is-active"
               type="button"
@@ -46,6 +93,7 @@
               id="tab-verify"
               aria-controls="panel-verify"
               aria-selected="true"
+              data-i18n="tabVerify"
             >
               Verify Tx
             </button>
@@ -56,6 +104,7 @@
               id="tab-tag"
               aria-controls="panel-tag"
               aria-selected="false"
+              data-i18n="tabTag"
             >
               Build Tag
             </button>
@@ -69,7 +118,7 @@
             aria-labelledby="tab-verify"
           >
             <form id="verify-form" class="stack">
-              <label class="sr-only" for="tx-input">Transaction hash</label>
+              <label class="sr-only" for="tx-input" data-i18n="txLabel">Transaction hash</label>
               <input
                 id="tx-input"
                 type="text"
@@ -77,35 +126,38 @@
                 spellcheck="false"
                 autocomplete="off"
                 autocapitalize="off"
+                data-i18n-placeholder="txPlaceholder"
                 placeholder="Paste a Base transaction hash"
               />
-              <div class="nets" role="group" aria-label="Network">
-                <button class="net is-active" type="button" data-network="sepolia">Sepolia</button>
-                <button class="net" type="button" data-network="mainnet">Mainnet</button>
+              <div class="nets" role="group" data-i18n-aria="networkAria" aria-label="Network">
+                <button class="net is-active" type="button" data-network="sepolia" data-i18n="sepolia">Sepolia</button>
+                <button class="net" type="button" data-network="mainnet" data-i18n="mainnet">Mainnet</button>
               </div>
-              <button class="btn" type="submit" id="verify-btn">Verify</button>
+              <button class="btn" type="submit" id="verify-btn" data-i18n="verify">Verify</button>
             </form>
             <p class="error" id="verify-error" hidden></p>
             <article class="card" id="verify-card" hidden>
               <div class="card-head">
-                <p class="card-kicker" id="card-kicker">Result</p>
+                <p class="card-kicker" id="card-kicker">Pass</p>
                 <h2 id="card-title">—</h2>
               </div>
               <dl class="card-meta">
                 <div>
-                  <dt>Network</dt>
+                  <dt data-i18n="network">Network</dt>
                   <dd id="card-network">—</dd>
                 </div>
                 <div>
-                  <dt>Result</dt>
+                  <dt data-i18n="result">Result</dt>
                   <dd id="card-result">—</dd>
                 </div>
                 <div>
-                  <dt>Time</dt>
+                  <dt data-i18n="time">Time</dt>
                   <dd id="card-time">—</dd>
                 </div>
               </dl>
-              <a class="card-link" id="card-link" href="#" target="_blank" rel="noreferrer">View on Basescan</a>
+              <a class="card-link" id="card-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
+                >View on Basescan</a
+              >
             </article>
           </section>
 
@@ -117,32 +169,28 @@
             hidden
           >
             <form id="tag-form" class="stack">
-              <label class="sr-only" for="code-input">Your Builder Code</label>
+              <label class="sr-only" for="code-input" data-i18n="codeLabel">Your Builder Code</label>
               <input
                 id="code-input"
                 type="text"
                 spellcheck="false"
                 autocomplete="off"
                 autocapitalize="off"
+                data-i18n-placeholder="codePlaceholder"
                 placeholder="Your Builder Code"
               />
-              <button class="btn" type="submit" id="copy-btn" disabled>
+              <button class="btn" type="submit" id="copy-btn" disabled data-i18n="copySuffix">
                 Copy ERC-8021 Suffix
               </button>
             </form>
             <p class="error" id="tag-error" hidden></p>
             <div class="mask-pill" id="mask-pill" hidden>
-              <span class="mask-label">Suffix ready</span>
+              <span class="mask-label" data-i18n="suffixReady">Suffix ready</span>
               <span class="mask-dots" aria-hidden="true">••••••••••••</span>
             </div>
           </section>
         </div>
       </main>
-
-      <footer class="foot">
-        <span id="foot-status">Base · connecting</span>
-        <a href="/.well-known/x402.json">agents</a>
-      </footer>
     </div>
 
     <script src="/app.js" type="module"></script>

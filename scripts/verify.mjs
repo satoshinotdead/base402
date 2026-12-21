@@ -31,9 +31,16 @@ function assertNoOwnerSecrets(label, text) {
 
 await check("GET /", "/", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
-  assert(text.includes("base402"), "landing page missing base402 lockup");
+  assert(text.includes("Base402"), "landing page missing Base402 lockup");
+  assert(text.includes("<title>Base402"), "landing page title missing Base402 brand");
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Build Tag"), "landing page missing Build Tag tab");
+  assert(text.includes("BASE BUILD SEASON"), "landing page missing Base Build Season badge");
+  assert(text.includes('data-lang="en"'), "landing page missing language switcher");
+  assert(text.includes("English"), "landing page missing native language names");
+  assert(text.includes("Español") && text.includes("中文") && text.includes("日本語") && text.includes("Русский"), "landing page missing native language options");
+  assert(!text.includes(">agents<"), "landing page still shows the agents footer link");
+  assert(!text.includes("live-pill"), "landing page still shows the live block counter");
   assert(!/value="bc_/i.test(text), "landing page has a pre-filled Builder Code");
   assertNoOwnerSecrets("landing page", text);
 });
