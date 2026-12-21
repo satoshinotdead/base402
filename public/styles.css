@@ -97,7 +97,6 @@ body {
 }
 
 .top,
-.nets,
 .mask-pill,
 .card-meta,
 .card-head {
@@ -143,7 +142,6 @@ body {
 .card-kicker,
 .card-meta dt,
 .mask-label,
-.net,
 .tab {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -336,7 +334,6 @@ h1 {
 
 input,
 .btn,
-.net,
 .tab,
 .lang-trigger,
 .lang-option {
@@ -364,28 +361,6 @@ input::placeholder {
 input:focus {
   border-color: var(--blue-2);
   box-shadow: 0 0 0 1px var(--blue-2), 0 0 24px rgba(0, 82, 255, 0.25);
-}
-
-.nets {
-  gap: 8px;
-}
-
-.net {
-  flex: 1;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
-  padding: 8px 10px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.net.is-active {
-  color: var(--ink);
-  border-color: var(--blue-2);
-  background: rgba(0, 82, 255, 0.16);
 }
 
 .btn {
@@ -421,7 +396,6 @@ input:focus {
 
 .btn:focus-visible,
 .tab:focus-visible,
-.net:focus-visible,
 .lang-trigger:focus-visible,
 .lang-option:focus-visible,
 .card-link:focus-visible,

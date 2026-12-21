@@ -36,6 +36,7 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
   assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
+  assert(!text.includes('data-network="sepolia"'), "landing page still shows the network toggle");
   assert(text.includes("BASE BUILD SEASON"), "landing page missing Base Build Season badge");
   assert(text.includes('data-lang="en"'), "landing page missing language switcher");
   assert(text.includes("English"), "landing page missing native language names");
@@ -110,6 +111,17 @@ await check(
       assert(!text.includes(EXPECTED_BUILDER_CODE), "wallet leaked BUILDER_CODE");
     }
     assertNoOwnerSecrets("wallet", text);
+  },
+);
+
+await check(
+  "GET /api/public/wallet auto",
+  "/api/public/wallet?address=0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001&network=auto",
+  async ({ response, json }) => {
+    assert(response.ok, `expected 200, got ${response.status}`);
+    assert(json.ok === true, "wallet auto.ok");
+    assert(json.network === "mainnet" || json.network === "sepolia", "wallet auto.network");
+    assert(typeof json.checkedCount === "number", "wallet auto.checkedCount");
   },
 );
 

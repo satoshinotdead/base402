@@ -67,7 +67,7 @@ const STRINGS = {
     errHash: "Paste a 32-byte Base transaction hash.",
     errAddress: "Paste a 20-byte Base wallet address.",
     errNetwork: "Choose Sepolia or Mainnet.",
-    errNotFound: "Transaction not found on the selected Base network.",
+    errNotFound: "Transaction not found on Base Mainnet or Base Sepolia.",
     errVerify: "Could not verify that transaction.",
     errWallet: "Could not scan that wallet.",
     errGeneric: "Something went wrong. Try again.",
@@ -112,7 +112,7 @@ const STRINGS = {
     errHash: "Pega un hash de transacción Base de 32 bytes.",
     errAddress: "Pega una dirección de wallet Base de 20 bytes.",
     errNetwork: "Elige Sepolia o Mainnet.",
-    errNotFound: "No se encontró la transacción en la red Base seleccionada.",
+    errNotFound: "No se encontró la transacción en Base Mainnet ni en Base Sepolia.",
     errVerify: "No se pudo verificar esa transacción.",
     errWallet: "No se pudo revisar esa wallet.",
     errGeneric: "Algo salió mal. Inténtalo de nuevo.",
@@ -157,7 +157,7 @@ const STRINGS = {
     errHash: "请粘贴 32 字节的 Base 交易哈希。",
     errAddress: "请粘贴 20 字节的 Base 钱包地址。",
     errNetwork: "请选择 Sepolia 或主网。",
-    errNotFound: "在所选 Base 网络上未找到该交易。",
+    errNotFound: "在 Base 主网和 Base Sepolia 上都未找到该交易。",
     errVerify: "无法验证该交易。",
     errWallet: "无法检查该钱包。",
     errGeneric: "出错了，请重试。",
@@ -202,7 +202,7 @@ const STRINGS = {
     errHash: "32バイトの Base トランザクションハッシュを貼り付けてください。",
     errAddress: "20バイトの Base ウォレットアドレスを貼り付けてください。",
     errNetwork: "Sepolia かメインネットを選んでください。",
-    errNotFound: "選択した Base ネットワークにトランザクションが見つかりません。",
+    errNotFound: "Base メインネットでも Base Sepolia でもトランザクションが見つかりません。",
     errVerify: "そのトランザクションを検証できませんでした。",
     errWallet: "そのウォレットを確認できませんでした。",
     errGeneric: "問題が発生しました。もう一度お試しください。",
@@ -247,7 +247,7 @@ const STRINGS = {
     errHash: "Вставьте 32-байтный хеш транзакции Base.",
     errAddress: "Вставьте 20-байтный адрес кошелька Base.",
     errNetwork: "Выберите Sepolia или Mainnet.",
-    errNotFound: "Транзакция не найдена в выбранной сети Base.",
+    errNotFound: "Транзакция не найдена ни в Base Mainnet, ни в Base Sepolia.",
     errVerify: "Не удалось проверить эту транзакцию.",
     errWallet: "Не удалось проверить этот кошелёк.",
     errGeneric: "Что-то пошло не так. Попробуйте ещё раз.",
@@ -300,7 +300,6 @@ function persistLang(lang) {
 
 let currentLang = readStoredLang();
 let currentMode = "verify";
-let selectedNetwork = "sepolia";
 let verifyBusy = false;
 let walletBusy = false;
 let lastVerify = null;
@@ -470,12 +469,6 @@ function setMode(mode) {
   document.querySelector(".tabs").dataset.mode = currentMode;
 }
 
-function syncNetworkButtons() {
-  document.querySelectorAll(".net").forEach((node) => {
-    node.classList.toggle("is-active", node.dataset.network === selectedNetwork);
-  });
-}
-
 function maybeSwitchMode(value, fromMode) {
   const kind = detectInput(value);
   if (kind === "wallet" && fromMode === "verify") {
@@ -495,13 +488,6 @@ function maybeSwitchMode(value, fromMode) {
 
 $("tab-verify").addEventListener("click", () => setMode("verify"));
 $("tab-wallet").addEventListener("click", () => setMode("wallet"));
-
-document.querySelectorAll(".net").forEach((button) => {
-  button.addEventListener("click", () => {
-    selectedNetwork = button.dataset.network;
-    syncNetworkButtons();
-  });
-});
 
 $("tx-input").addEventListener("input", () => {
   maybeSwitchMode($("tx-input").value, "verify");
@@ -547,7 +533,7 @@ $("verify-form").addEventListener("submit", async (event) => {
       throw new Error("Provide a 32-byte transaction hash via ?tx=0x…");
     }
     const response = await fetch(
-      `/api/public/inspect?tx=${encodeURIComponent(tx)}&network=${encodeURIComponent(selectedNetwork)}`,
+      `/api/public/inspect?tx=${encodeURIComponent(tx)}&network=auto`,
     );
     const data = await response.json();
     if (!response.ok || !data.ok) {
@@ -595,7 +581,7 @@ $("wallet-form").addEventListener("submit", async (event) => {
       throw new Error("Provide a 20-byte wallet address via ?address=0x…");
     }
     const response = await fetch(
-      `/api/public/wallet?address=${encodeURIComponent(address)}&network=${encodeURIComponent(selectedNetwork)}`,
+      `/api/public/wallet?address=${encodeURIComponent(address)}&network=auto`,
     );
     const data = await response.json();
     if (!response.ok || !data.ok) {

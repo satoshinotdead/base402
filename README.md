@@ -39,8 +39,8 @@ Optional environment variables:
 | `GET` | `/api/v1/health` | Service health |
 | `GET` | `/.well-known/x402.json` | Agent discovery manifest |
 | `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
-| `GET` | `/api/public/inspect?tx=0x…&network=sepolia\|mainnet` | Decode a live Base transaction |
-| `GET` | `/api/public/wallet?address=0x…&network=sepolia\|mainnet` | Scan a wallet's recent outgoing transactions for ERC-8021 tags |
+| `GET` | `/api/public/inspect?tx=0x…&network=auto\|sepolia\|mainnet` | Decode a live Base transaction, auto-detecting the network when omitted |
+| `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan a wallet's recent outgoing transactions for ERC-8021 tags |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 
 ## Paid x402 v2 endpoints
