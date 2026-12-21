@@ -1,5 +1,17 @@
+import { decodeCalldata } from "../lib/erc8021.mjs";
+import {
+  PAYABLE_FORWARD_INITCODE_BYTES,
+  buildPayableForwardDeployData,
+  buildPayableForwardInitCode,
+  disassembleInitCode,
+  simulatePayableForwardInit,
+} from "../lib/deploy.mjs";
+import { parseFeeEth } from "../lib/fees.mjs";
+
 const BASE = process.env.BASE_URL || `http://127.0.0.1:${process.env.PORT || 3000}`;
 const EXPECTED_BUILDER_CODE = String(process.env.BUILDER_CODE || "").trim();
+const BASE_MAINNET_RPC = process.env.BASE_MAINNET_RPC || "https://mainnet.base.org";
+const TEST_PAY_TO = "0x0000000000000000000000000000000000000001";
 
 async function check(name, path, assertFn) {
   const response = await fetch(`${BASE}${path}`);
@@ -35,6 +47,13 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("<title>Base402"), "landing page title missing Base402 brand");
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
+  assert(text.includes("Guild Roles"), "landing page missing Guild Roles tab");
+  assert(text.includes('id="tab-guild"'), "landing page missing Guild Roles tab button");
+  assert(text.includes('id="panel-guild"'), "landing page missing Guild Roles panel");
+  assert(text.includes('id="guild-list"'), "landing page missing Guild Roles list");
+  assert(text.includes('id="guild-modal"'), "landing page missing Guild Roles consent modal");
+  assert(text.includes('id="guild-consent"'), "landing page missing Guild Roles consent checkbox");
+  assert(text.includes("https://guild.xyz/base"), "landing page missing guild.xyz/base link");
   assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
   assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
   assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet header button");
@@ -68,6 +87,10 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
     assert(text.includes(label), `app.js missing localized About string: ${label}`);
   }
   assert(text.includes("aboutWhatBody"), "app.js missing About translations");
+  for (const label of ["Guild Roles", "Roles de Guild", "Guild 角色", "Guildロール", "Роли Guild"]) {
+    assert(text.includes(label), `app.js missing localized Guild Roles tab: ${label}`);
+  }
+  assert(text.includes("guildDeployDesc"), "app.js missing Guild Roles translations");
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
   }
@@ -205,6 +228,7 @@ await check("GET /api/public/tagged-tx", "/api/public/tagged-tx", async ({ respo
     assert(json.chainId === 8453, "tagged-tx.chainId");
     assert(typeof json.feeEth === "string" && json.feeEth.length > 0, "tagged-tx.feeEth");
     assert(typeof json.feeWeiHex === "string" && json.feeWeiHex.startsWith("0x"), "tagged-tx.feeWeiHex");
+    assert(json.feeUsd === null || typeof json.feeUsd === "string", "tagged-tx.feeUsd");
     assert(String(json.to).toLowerCase() === payTo, "tagged-tx.to");
     assert(typeof json.data === "string" && json.data.startsWith("0x"), "tagged-tx.data");
     assert(json.data.toLowerCase().endsWith("80218021802180218021802180218021"), "tagged-tx.data marker");
@@ -212,8 +236,74 @@ await check("GET /api/public/tagged-tx", "/api/public/tagged-tx", async ({ respo
   if (builder) {
     assert(!text.includes(builder), "tagged-tx leaked BUILDER_CODE");
   }
+  assert(json.ethUsdPrice === null || typeof json.ethUsdPrice === "number", "tagged-tx.ethUsdPrice");
+  if (json.ethUsdPrice != null) {
+    assert(json.ethUsdPrice > 0, "tagged-tx.ethUsdPrice must be a live positive number");
+  }
   assertNoOwnerSecrets("tagged-tx", text);
 });
+
+await check("GET /api/public/guild-roles missing address", "/api/public/guild-roles?address=nope", async ({ response, json }) => {
+  assert(response.status === 400, `expected 400, got ${response.status}`);
+  assert(json.ok === false, "guild-roles validation should fail");
+});
+
+await check("GET /api/public/guild-roles", "/api/public/guild-roles", async ({ response, json, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(typeof json.enabled === "boolean", "guild-roles.enabled");
+  assert(json.chainId === 8453, "guild-roles.chainId");
+  assert(json.ethUsdPrice === null || typeof json.ethUsdPrice === "number", "guild-roles.ethUsdPrice");
+  if (json.ethUsdPrice != null) {
+    assert(json.ethUsdPrice > 0, "guild-roles.ethUsdPrice must be a live positive number");
+  }
+  assert(typeof json.txFeeEth === "string" && json.txFeeEth.length > 0, "guild-roles.txFeeEth");
+  assert(typeof json.deployFeeEth === "string" && json.deployFeeEth.length > 0, "guild-roles.deployFeeEth");
+  assert(json.txFeeUsd === null || typeof json.txFeeUsd === "string", "guild-roles.txFeeUsd");
+  assert(json.deployFeeUsd === null || typeof json.deployFeeUsd === "string", "guild-roles.deployFeeUsd");
+  const payTo = String(process.env.PAY_TO || "").trim().toLowerCase();
+  const builder = String(process.env.BUILDER_CODE || "").trim();
+  const placeholder =
+    !payTo ||
+    payTo === "0x0000000000000000000000000000000000000000" ||
+    payTo === "0x0000000000000000000000000000000000008021";
+  if (placeholder || !builder) {
+    assert(json.enabled === false, "guild-roles must stay disabled for placeholder PAY_TO or missing BUILDER_CODE");
+    assert(json.txAction == null, "disabled guild-roles must not expose txAction");
+    assert(json.deployAction == null, "disabled guild-roles must not expose deployAction");
+  } else {
+    assert(json.enabled === true, "guild-roles should be enabled");
+    assert(json.txAction?.chainId === 8453, "guild-roles.txAction.chainId");
+    assert(String(json.txAction?.to).toLowerCase() === payTo, "guild-roles.txAction.to");
+    assert(typeof json.txAction?.value === "string" && json.txAction.value.startsWith("0x"), "guild-roles.txAction.value");
+    assert(typeof json.txAction?.data === "string" && json.txAction.data.toLowerCase().endsWith("80218021802180218021802180218021"), "guild-roles.txAction.data");
+    assert(json.deployAction?.chainId === 8453, "guild-roles.deployAction.chainId");
+    assert(json.deployAction?.to == null, "guild-roles.deployAction must omit to");
+    assert(typeof json.deployAction?.data === "string" && json.deployAction.data.startsWith("0x"), "guild-roles.deployAction.data");
+    assert(json.deployAction.data.toLowerCase().endsWith("80218021802180218021802180218021"), "guild-roles.deployAction marker");
+    assert(json.deployAction.data.toLowerCase().includes(payTo.slice(2)), "guild-roles.deployAction must embed PAY_TO");
+  }
+  if (builder) {
+    assert(!text.includes(builder), "guild-roles leaked BUILDER_CODE");
+  }
+  assertNoOwnerSecrets("guild-roles", text);
+});
+
+await check(
+  "GET /api/public/guild-roles wallet",
+  "/api/public/guild-roles?address=0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+  async ({ response, json, text }) => {
+    assert(response.ok, `expected 200, got ${response.status}`);
+    assert(json.wallet?.address === "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001", "guild-roles.wallet.address");
+    assert(json.wallet.ethBalance === null || typeof json.wallet.ethBalance === "string", "guild-roles.wallet.ethBalance");
+    assert(json.wallet.usdcBalance === null || typeof json.wallet.usdcBalance === "string", "guild-roles.wallet.usdcBalance");
+    assert(
+      json.wallet.basenameBalance === null || typeof json.wallet.basenameBalance === "number",
+      "guild-roles.wallet.basenameBalance",
+    );
+    assert(json.wallet.txCount === null || typeof json.wallet.txCount === "number", "guild-roles.wallet.txCount");
+    assertNoOwnerSecrets("guild-roles wallet", text);
+  },
+);
 
 await check("GET /api/public/pulse", "/api/public/pulse", async ({ response, json }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
@@ -252,5 +342,85 @@ async function assertUnpaid(path) {
 
 await assertUnpaid("/api/v1/base-pulse");
 await assertUnpaid("/api/v1/erc8021/audit?network=sepolia");
+
+{
+  const initCode = buildPayableForwardInitCode(TEST_PAY_TO);
+  const initBytes = (initCode.length - 2) / 2;
+  assert(initBytes === PAYABLE_FORWARD_INITCODE_BYTES, `initcode length ${initBytes}`);
+  assert(initCode.toLowerCase().includes(TEST_PAY_TO.slice(2)), "initcode missing PAY_TO");
+
+  const ops = disassembleInitCode(initCode);
+  const names = ops.map((op) => op.name);
+  assert(names.includes("CALLVALUE"), "initcode missing CALLVALUE");
+  assert(names.includes("CALL"), "initcode missing CALL");
+  assert(names.includes("ISZERO"), "initcode missing ISZERO");
+  assert(names.includes("JUMPI"), "initcode missing JUMPI");
+  assert(names.includes("MSTORE8"), "initcode missing MSTORE8");
+  assert(names.includes("RETURN"), "initcode missing RETURN");
+  assert(names.includes("REVERT"), "initcode missing REVERT");
+  assert(!names.some((name) => name.startsWith("UNKNOWN_")), "initcode has unknown opcodes");
+  assert(ops.find((op) => op.name === "PUSH20")?.push === TEST_PAY_TO, "PUSH20 PAY_TO mismatch");
+  assert(ops.find((op) => op.name === "RETURN")?.offset === 0x2d, "RETURN offset");
+  assert(ops.at(-1)?.name === "REVERT", "initcode must end with REVERT");
+
+  const suffix = "0x62635f74657374313233340b0080218021802180218021802180218021";
+  const deployData = buildPayableForwardDeployData(TEST_PAY_TO, suffix);
+  assert(deployData.toLowerCase().startsWith(initCode.toLowerCase()), "deploy data must start with initcode");
+  const decoded = decodeCalldata(deployData);
+  assert(decoded.markerPresent, "deploy suffix marker missing");
+  assert(decoded.schemaId === 0, "deploy suffix schema");
+  assert(decoded.decodedCodes.includes("bc_test1234"), "deploy suffix code");
+
+  const success = simulatePayableForwardInit(initCode, { value: 1n, callSucceeds: true });
+  assert(success.ok && success.runtime === "0x00", "successful initcode must return 0x00");
+  const withSuffix = simulatePayableForwardInit(deployData, { value: 1n, callSucceeds: true });
+  assert(withSuffix.ok && withSuffix.runtime === "0x00", "suffixed initcode must still return 0x00");
+  const failed = simulatePayableForwardInit(initCode, { value: 1n, callSucceeds: false });
+  assert(failed.reverted, "failed ETH forward must REVERT");
+
+  const fee = parseFeeEth("0.0005", "0.0005");
+  assert(fee?.feeWeiHex === "0x1c6bf52634000", "guild tx fee wei");
+
+  try {
+    const estimate = await fetch(BASE_MAINNET_RPC, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_estimateGas",
+        params: [{ from: TEST_PAY_TO, data: deployData, value: "0x0" }],
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const estimateJson = await estimate.json();
+    if (estimateJson.result) {
+      assert(BigInt(estimateJson.result) > 21000n, "deploy eth_estimateGas too low");
+    }
+
+    const call = await fetch(BASE_MAINNET_RPC, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 2,
+        method: "eth_call",
+        params: [{ from: TEST_PAY_TO, data: initCode, value: "0x0" }, "latest"],
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const callJson = await call.json();
+    if (typeof callJson.result === "string" && callJson.result !== "0x") {
+      assert(
+        callJson.result.toLowerCase() === "0x00" || callJson.result.toLowerCase() === "0x",
+        `eth_call create returned ${callJson.result}`,
+      );
+    }
+  } catch (error) {
+    console.log(`note  live Base deploy check skipped: ${error instanceof Error ? error.message : error}`);
+  }
+
+  console.log("ok  payableForwardInitCode bytecode");
+}
 
 console.log("all checks passed");
