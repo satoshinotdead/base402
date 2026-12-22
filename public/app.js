@@ -123,8 +123,15 @@ const STRINGS = {
     browserWallets: "Browser wallets",
     walletConnect: "WalletConnect",
     walletConnectHint: "Scan a QR code with a mobile wallet",
+    walletConnectHintMobile: "Choose a mobile wallet and approve the connection",
     walletConnectDisabled: "WalletConnect is unavailable until a project ID is configured.",
     noBrowserWallets: "No browser wallet detected. Install MetaMask, Rabby, Coinbase Wallet, or another Base wallet.",
+    noBrowserWalletsMobile: "No injected wallet in this browser. Open Base402 in a wallet app, or use WalletConnect.",
+    mobileWallets: "Mobile wallets",
+    mobileWalletHint: "Open this page in the wallet browser",
+    mobileWalletNote:
+      "On a phone, open Base402 in MetaMask, Coinbase Wallet, Rainbow, Zerion, or another wallet browser, then tap Connect Wallet. WalletConnect also works from this page.",
+    openInWallet: "Open in {name}",
     browserWalletFallback: "Browser Wallet",
     connectingWallet: "Connecting…",
     errConnect: "Could not connect that wallet.",
@@ -354,8 +361,15 @@ const STRINGS = {
     browserWallets: "Wallets del navegador",
     walletConnect: "WalletConnect",
     walletConnectHint: "Escanea un código QR con una wallet móvil",
+    walletConnectHintMobile: "Elige una wallet móvil y aprueba la conexión",
     walletConnectDisabled: "WalletConnect no está disponible hasta configurar un project ID.",
     noBrowserWallets: "No se detectó una wallet del navegador. Instala MetaMask, Rabby, Coinbase Wallet u otra wallet de Base.",
+    noBrowserWalletsMobile: "No hay una wallet inyectada en este navegador. Abre Base402 en una app de wallet o usa WalletConnect.",
+    mobileWallets: "Wallets móviles",
+    mobileWalletHint: "Abre esta página en el navegador de la wallet",
+    mobileWalletNote:
+      "En el teléfono, abre Base402 en MetaMask, Coinbase Wallet, Rainbow, Zerion u otro navegador de wallet y luego pulsa Conectar wallet. WalletConnect también funciona desde esta página.",
+    openInWallet: "Abrir en {name}",
     browserWalletFallback: "Wallet del navegador",
     connectingWallet: "Conectando…",
     errConnect: "No se pudo conectar esa wallet.",
@@ -583,8 +597,15 @@ const STRINGS = {
     browserWallets: "浏览器钱包",
     walletConnect: "WalletConnect",
     walletConnectHint: "使用手机钱包扫描二维码",
+    walletConnectHintMobile: "选择手机钱包并批准连接",
     walletConnectDisabled: "配置 Project ID 之前，WalletConnect 不可用。",
     noBrowserWallets: "未检测到浏览器钱包。请安装 MetaMask、Rabby、Coinbase Wallet 或其他 Base 钱包。",
+    noBrowserWalletsMobile: "此浏览器中没有注入钱包。请在钱包应用中打开 Base402，或使用 WalletConnect。",
+    mobileWallets: "手机钱包",
+    mobileWalletHint: "在钱包浏览器中打开此页面",
+    mobileWalletNote:
+      "在手机上，请在 MetaMask、Coinbase Wallet、Rainbow、Zerion 或其他钱包浏览器中打开 Base402，然后点击连接钱包。也可以在此页面使用 WalletConnect。",
+    openInWallet: "在 {name} 中打开",
     browserWalletFallback: "浏览器钱包",
     connectingWallet: "连接中…",
     errConnect: "无法连接该钱包。",
@@ -811,8 +832,15 @@ const STRINGS = {
     browserWallets: "ブラウザウォレット",
     walletConnect: "WalletConnect",
     walletConnectHint: "モバイルウォレットでQRコードをスキャン",
+    walletConnectHintMobile: "モバイルウォレットを選んで接続を承認",
     walletConnectDisabled: "Project ID が設定されるまで WalletConnect は使えません。",
     noBrowserWallets: "ブラウザウォレットが見つかりません。MetaMask、Rabby、Coinbase Wallet など Base 対応ウォレットを入れてください。",
+    noBrowserWalletsMobile: "このブラウザに注入ウォレットがありません。ウォレットアプリで Base402 を開くか、WalletConnect を使ってください。",
+    mobileWallets: "モバイルウォレット",
+    mobileWalletHint: "ウォレットのブラウザでこのページを開く",
+    mobileWalletNote:
+      "スマートフォンでは、MetaMask、Coinbase Wallet、Rainbow、Zerion などのウォレットブラウザで Base402 を開き、ウォレット接続をタップしてください。このページから WalletConnect も使えます。",
+    openInWallet: "{name} で開く",
     browserWalletFallback: "ブラウザウォレット",
     connectingWallet: "接続中…",
     errConnect: "そのウォレットに接続できませんでした。",
@@ -1042,8 +1070,15 @@ const STRINGS = {
     browserWallets: "Кошельки браузера",
     walletConnect: "WalletConnect",
     walletConnectHint: "Отсканируйте QR-код мобильным кошельком",
+    walletConnectHintMobile: "Выберите мобильный кошелёк и подтвердите подключение",
     walletConnectDisabled: "WalletConnect недоступен, пока не задан project ID.",
     noBrowserWallets: "Кошелёк браузера не найден. Установите MetaMask, Rabby, Coinbase Wallet или другой кошелёк Base.",
+    noBrowserWalletsMobile: "В этом браузере нет встроенного кошелька. Откройте Base402 в приложении кошелька или используйте WalletConnect.",
+    mobileWallets: "Мобильные кошельки",
+    mobileWalletHint: "Откройте эту страницу в браузере кошелька",
+    mobileWalletNote:
+      "На телефоне откройте Base402 в MetaMask, Coinbase Wallet, Rainbow, Zerion или другом браузере кошелька, затем нажмите «Подключить кошелёк». WalletConnect тоже работает с этой страницы.",
+    openInWallet: "Открыть в {name}",
     browserWalletFallback: "Кошелёк браузера",
     connectingWallet: "Подключение…",
     errConnect: "Не удалось подключить этот кошелёк.",
@@ -1526,7 +1561,7 @@ function renderTaggedModal() {
     submit.textContent = t("taggedSubmit");
   }
   submit.disabled = taggedBusy || !$("tagged-consent").checked || !taggedConfig.enabled;
-  if (lastTaggedErrorKey) showError("tagged-error", t(lastTaggedErrorKey));
+  if (lastTaggedErrorKey) showError("tagged-error", displayStoredError(lastTaggedErrorKey));
   else showError("tagged-error", "");
   renderTaggedStatus();
 }
@@ -1873,6 +1908,176 @@ function walletErrorCode(error) {
   return error?.code ?? error?.data?.code ?? error?.error?.code ?? null;
 }
 
+function isUserRejected(error) {
+  const code = walletErrorCode(error);
+  if (code === 4001 || code === "4001") return true;
+  const message = String(error?.message || error?.data?.message || error?.error?.message || "");
+  return /user rejected|user denied|rejected the request|request rejected|connection request reset/i.test(message);
+}
+
+function walletErrorDetail(error) {
+  const code = walletErrorCode(error);
+  const message = String(
+    error?.shortMessage ||
+      error?.reason ||
+      error?.data?.message ||
+      error?.error?.message ||
+      error?.message ||
+      "",
+  ).trim();
+  const bits = [];
+  if (message) bits.push(message);
+  if (code != null && code !== "") bits.push(`code ${code}`);
+  return bits.join(" · ");
+}
+
+function displayStoredError(value) {
+  if (!value) return "";
+  if (typeof value === "string" && (STRINGS.en[value] || STRINGS[currentLang]?.[value])) return t(value);
+  return String(value);
+}
+
+function walletTxErrorMessage(error, fallbackKey) {
+  if (isUserRejected(error) || error?.message === "connect-cancelled") return t("errRejected");
+  if (error?.code === "wrong-network" || error?.message === "wrong-network") return t("errWrongNetwork");
+  if (!activeProvider && error?.message !== "missing-hash") return t("errNoWallet");
+  const detail = walletErrorDetail(error);
+  return detail ? `${t(fallbackKey)} ${detail}` : t(fallbackKey);
+}
+
+function normalizeChainId(value) {
+  if (value == null || value === "") return "";
+  try {
+    if (typeof value === "number" && Number.isFinite(value)) return `0x${value.toString(16)}`;
+    const raw = String(value).trim().toLowerCase();
+    if (!raw) return "";
+    if (raw.startsWith("eip155:")) return normalizeChainId(raw.slice(7));
+    if (raw.startsWith("0x")) return `0x${BigInt(raw).toString(16)}`;
+    if (/^\d+$/.test(raw)) return `0x${BigInt(raw).toString(16)}`;
+    return raw;
+  } catch {
+    return String(value).trim().toLowerCase();
+  }
+}
+
+function isMobileBrowser() {
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(
+    navigator.userAgent || "",
+  );
+}
+
+function currentDappUrl() {
+  return window.location.href;
+}
+
+function dappHostPath() {
+  return `${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}`;
+}
+
+function mobileWalletChoices() {
+  const pageUrl = currentDappUrl();
+  const hostPath = dappHostPath().replace(/^\/+/, "");
+  return [
+    {
+      id: "metamask-mobile",
+      name: "MetaMask",
+      href: `https://link.metamask.io/dapp/${hostPath}`,
+    },
+    {
+      id: "coinbase-mobile",
+      name: "Coinbase Wallet",
+      href: `https://go.cb-w.com/dapp?cb_url=${encodeURIComponent(pageUrl)}`,
+    },
+    {
+      id: "rainbow-mobile",
+      name: "Rainbow",
+      href: `https://rainbow.app.link/dapp/${pageUrl}`,
+    },
+    {
+      id: "zerion-mobile",
+      name: "Zerion",
+      action: "walletconnect",
+    },
+    {
+      id: "trust-mobile",
+      name: "Trust Wallet",
+      href: `https://link.trustwallet.com/open_url?coin_id=8453&url=${encodeURIComponent(pageUrl)}`,
+    },
+  ];
+}
+
+const BASE_MAINNET_RPC = "https://mainnet.base.org";
+const DEPLOY_GAS_FALLBACK = "0x493e0";
+const CALL_GAS_FALLBACK = "0x186a0";
+
+function padGas(value) {
+  const gas = BigInt(value);
+  const padded = (gas * 12n) / 10n;
+  return `0x${(padded > gas ? padded : gas).toString(16)}`;
+}
+
+async function estimateTxGas(ethereum, tx) {
+  const estimate = { from: tx.from, value: tx.value, data: tx.data };
+  if (tx.to) estimate.to = tx.to;
+
+  try {
+    const gas = await ethereum.request({ method: "eth_estimateGas", params: [estimate] });
+    if (typeof gas === "string" && /^0x[0-9a-fA-F]+$/.test(gas)) return padGas(gas);
+  } catch {
+    /* wallet may not expose eth_estimateGas */
+  }
+
+  try {
+    const response = await fetch(BASE_MAINNET_RPC, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_estimateGas",
+        params: [estimate],
+      }),
+    });
+    const json = await response.json();
+    if (typeof json?.result === "string" && json.result.startsWith("0x")) return padGas(json.result);
+  } catch {
+    /* public RPC estimate failed */
+  }
+
+  return tx.to ? CALL_GAS_FALLBACK : DEPLOY_GAS_FALLBACK;
+}
+
+async function sendWalletTransaction(ethereum, { from, to, value, data, deploy }) {
+  const base = { from, value, data };
+  if (!deploy && to) base.to = to;
+  const gas = await estimateTxGas(ethereum, base);
+  const attempts = deploy
+    ? [
+        { ...base, gas },
+        { ...base, to: null, gas },
+      ]
+    : [
+        { ...base, gas },
+        { ...base },
+      ];
+
+  let lastError = null;
+  for (const tx of attempts) {
+    try {
+      const hash = await ethereum.request({
+        method: "eth_sendTransaction",
+        params: [tx],
+      });
+      if (TX_HASH_PATTERN.test(String(hash || ""))) return hash;
+      throw new Error("missing-hash");
+    } catch (error) {
+      lastError = error;
+      if (isUserRejected(error)) throw error;
+    }
+  }
+  throw lastError || new Error("missing-hash");
+}
+
 function syncModalOpen() {
   const open =
     !$("tagged-modal").hidden ||
@@ -2158,7 +2363,7 @@ function renderGuildPanel() {
     claim.textContent = t("guildClaim");
   }
 
-  if (lastGuildErrorKey) showError("guild-error", t(lastGuildErrorKey));
+  if (lastGuildErrorKey) showError("guild-error", displayStoredError(lastGuildErrorKey));
   else showError("guild-error", "");
   renderGuildStatus();
 }
@@ -2276,7 +2481,7 @@ function renderDocsQuestsPanel() {
     list.append(article);
   }
 
-  if (lastQuestErrorKey) showError("docs-quests-error", t(lastQuestErrorKey));
+  if (lastQuestErrorKey) showError("docs-quests-error", displayStoredError(lastQuestErrorKey));
   else showError("docs-quests-error", "");
   renderDocsQuestsStatus();
 }
@@ -2332,7 +2537,7 @@ function renderTxModal() {
   }
   submit.disabled = busy || !$("tx-consent").checked || !enabled;
   if (errorKey && !$("tx-modal").hidden) {
-    showError("tx-modal-error", t(errorKey));
+    showError("tx-modal-error", displayStoredError(errorKey));
   } else {
     showError("tx-modal-error", "");
   }
@@ -2463,12 +2668,7 @@ function openDocsQuestAction(questId) {
 }
 
 function guildErrorKey(error) {
-  const code = walletErrorCode(error);
-  if (code === 4001) return "errRejected";
-  if (code === "wrong-network" || error?.message === "wrong-network") return "errWrongNetwork";
-  if (error?.message === "connect-cancelled") return "errRejected";
-  if (!activeProvider) return "errNoWallet";
-  return "errGuild";
+  return walletTxErrorMessage(error, "errGuild");
 }
 
 function validGuildTxAction(action) {
@@ -2503,12 +2703,7 @@ function validDocsQuestAction(quest) {
 }
 
 function docsQuestErrorKey(error) {
-  const code = walletErrorCode(error);
-  if (code === 4001) return "errRejected";
-  if (code === "wrong-network" || error?.message === "wrong-network") return "errWrongNetwork";
-  if (error?.message === "connect-cancelled") return "errRejected";
-  if (!activeProvider) return "errNoWallet";
-  return "errDocsQuest";
+  return walletTxErrorMessage(error, "errDocsQuest");
 }
 
 async function sendDocsQuest() {
@@ -2545,18 +2740,13 @@ async function sendDocsQuest() {
     $("tx-submit").dataset.busyKey = "taggedSending";
     renderTxModal();
 
-    const tx = {
+    const started = Date.now();
+    const hash = await sendWalletTransaction(ethereum, {
       from,
+      to: deploy ? null : action.to,
       value: action.value,
       data: action.data,
-      chainId: BASE_MAINNET_CHAIN_ID,
-    };
-    if (!deploy) tx.to = action.to;
-
-    const started = Date.now();
-    const hash = await ethereum.request({
-      method: "eth_sendTransaction",
-      params: [tx],
+      deploy,
     });
 
     if (!TX_HASH_PATTERN.test(String(hash || ""))) {
@@ -2628,17 +2818,12 @@ async function sendGuildAction() {
     $("tx-submit").dataset.busyKey = "taggedSending";
     renderTxModal();
 
-    const tx = {
+    const hash = await sendWalletTransaction(ethereum, {
       from,
+      to: deploy ? null : action.to,
       value: action.value,
       data: action.data,
-      chainId: BASE_MAINNET_CHAIN_ID,
-    };
-    if (!deploy) tx.to = action.to;
-
-    const hash = await ethereum.request({
-      method: "eth_sendTransaction",
-      params: [tx],
+      deploy,
     });
 
     if (!TX_HASH_PATTERN.test(String(hash || ""))) {
@@ -2674,9 +2859,20 @@ async function sendGuildAction() {
   }
 }
 
+async function readChainId(ethereum) {
+  try {
+    const current = normalizeChainId(await ethereum.request({ method: "eth_chainId" }));
+    if (current) return current;
+  } catch {
+    /* WalletConnect sessions may omit eth_chainId */
+  }
+  return normalizeChainId(ethereum?.chainId);
+}
+
 async function ensureBaseMainnet(ethereum) {
-  const current = String(await ethereum.request({ method: "eth_chainId" }) || "").toLowerCase();
+  const current = await readChainId(ethereum);
   if (current === BASE_MAINNET_CHAIN_ID) return;
+  if (!current && ethereum?.isWalletConnect) return;
 
   try {
     await ethereum.request({
@@ -2684,22 +2880,24 @@ async function ensureBaseMainnet(ethereum) {
       params: [{ chainId: BASE_MAINNET_CHAIN_ID }],
     });
   } catch (error) {
-    if (walletErrorCode(error) === 4001) throw error;
+    if (isUserRejected(error)) throw error;
     try {
       await ethereum.request({
         method: "wallet_addEthereumChain",
         params: [BASE_MAINNET_PARAMS],
       });
     } catch (addError) {
-      if (walletErrorCode(addError) === 4001) throw addError;
+      if (isUserRejected(addError)) throw addError;
+      const afterAdd = await readChainId(ethereum);
+      if (afterAdd === BASE_MAINNET_CHAIN_ID || (!afterAdd && ethereum?.isWalletConnect)) return;
       const next = new Error("wrong-network");
       next.code = "wrong-network";
       throw next;
     }
   }
 
-  const switched = String(await ethereum.request({ method: "eth_chainId" }) || "").toLowerCase();
-  if (switched !== BASE_MAINNET_CHAIN_ID) {
+  const switched = await readChainId(ethereum);
+  if (switched && switched !== BASE_MAINNET_CHAIN_ID) {
     const next = new Error("wrong-network");
     next.code = "wrong-network";
     throw next;
@@ -2707,12 +2905,7 @@ async function ensureBaseMainnet(ethereum) {
 }
 
 function taggedErrorKey(error) {
-  const code = walletErrorCode(error);
-  if (code === 4001) return "errRejected";
-  if (code === "wrong-network" || error?.message === "wrong-network") return "errWrongNetwork";
-  if (error?.message === "connect-cancelled") return "errRejected";
-  if (!activeProvider) return "errNoWallet";
-  return "errTagged";
+  return walletTxErrorMessage(error, "errTagged");
 }
 
 async function sendTaggedTransaction() {
@@ -2740,17 +2933,12 @@ async function sendTaggedTransaction() {
     $("tagged-submit").dataset.busyKey = "taggedSending";
     renderTaggedModal();
 
-    const hash = await ethereum.request({
-      method: "eth_sendTransaction",
-      params: [
-        {
-          from,
-          to: taggedConfig.to,
-          value: taggedConfig.feeWeiHex,
-          data: taggedConfig.data,
-          chainId: BASE_MAINNET_CHAIN_ID,
-        },
-      ],
+    const hash = await sendWalletTransaction(ethereum, {
+      from,
+      to: taggedConfig.to,
+      value: taggedConfig.feeWeiHex,
+      data: taggedConfig.data,
+      deploy: false,
     });
 
     if (!TX_HASH_PATTERN.test(String(hash || ""))) {
@@ -2836,12 +3024,30 @@ function setWalletMenuOpen(open) {
   button.setAttribute("aria-expanded", String(walletMenuOpen));
 }
 
+function renderWalletOptionIcon(target, icon, fallbackText) {
+  if (icon) {
+    const img = document.createElement("img");
+    img.className = "wallet-option-icon";
+    img.src = icon;
+    img.alt = "";
+    target.append(img);
+    return;
+  }
+  const fallback = document.createElement("span");
+  fallback.className = "wallet-option-icon wallet-option-wc";
+  fallback.textContent = fallbackText;
+  target.append(fallback);
+}
+
 function renderConnectModal() {
   const list = $("browser-wallet-list");
   const empty = $("browser-wallet-empty");
+  const mobileList = $("mobile-wallet-list");
+  const mobileLabel = $("mobile-wallets-label");
+  const mobileNote = $("mobile-wallet-note");
   const wcButton = $("walletconnect-btn");
   const wcHint = $("walletconnect-hint");
-  if (!list || !empty || !wcButton || !wcHint) return;
+  if (!list || !empty || !mobileList || !mobileLabel || !mobileNote || !wcButton || !wcHint) return;
 
   const choices = browserWalletChoices();
   list.replaceChildren();
@@ -2850,19 +3056,7 @@ function renderConnectModal() {
     button.className = "wallet-option";
     button.type = "button";
     button.dataset.walletId = choice.id;
-
-    if (choice.icon) {
-      const img = document.createElement("img");
-      img.className = "wallet-option-icon";
-      img.src = choice.icon;
-      img.alt = "";
-      button.append(img);
-    } else {
-      const fallback = document.createElement("span");
-      fallback.className = "wallet-option-icon wallet-option-wc";
-      fallback.textContent = "Ξ";
-      button.append(fallback);
-    }
+    renderWalletOptionIcon(button, choice.icon, "Ξ");
 
     const name = document.createElement("span");
     name.className = "wallet-option-name";
@@ -2874,11 +3068,56 @@ function renderConnectModal() {
     list.append(button);
   }
 
+  const mobile = isMobileBrowser();
+  const showMobile = mobile || (providerDiscoveryReady && choices.length === 0);
+  mobileLabel.hidden = !showMobile;
+  mobileList.hidden = !showMobile;
+  mobileNote.hidden = !showMobile;
+  mobileList.replaceChildren();
+  if (showMobile) {
+    for (const wallet of mobileWalletChoices()) {
+      const option = wallet.href ? document.createElement("a") : document.createElement("button");
+      option.className = "wallet-option";
+      option.dataset.walletId = wallet.id;
+      if (wallet.href) {
+        option.href = wallet.href;
+        option.target = "_blank";
+        option.rel = "noreferrer";
+      } else {
+        option.type = "button";
+        option.disabled = !walletConnectProjectId;
+        option.addEventListener("click", () => {
+          connectWalletConnect();
+        });
+      }
+      renderWalletOptionIcon(option, "", wallet.name.slice(0, 2).toUpperCase());
+      const copy = document.createElement("span");
+      copy.className = "wallet-option-copy";
+      const name = document.createElement("span");
+      name.className = "wallet-option-name";
+      name.textContent = wallet.name;
+      const hint = document.createElement("span");
+      hint.className = "wallet-option-hint";
+      hint.textContent =
+        wallet.action === "walletconnect"
+          ? t("walletConnectHintMobile")
+          : t("openInWallet").replace("{name}", wallet.name);
+      copy.append(name, hint);
+      option.append(copy);
+      mobileList.append(option);
+    }
+  }
+
   empty.hidden = choices.length > 0 || !providerDiscoveryReady;
+  empty.textContent = mobile ? t("noBrowserWalletsMobile") : t("noBrowserWallets");
   const wcEnabled = Boolean(walletConnectProjectId);
   wcButton.disabled = !wcEnabled;
-  wcHint.textContent = wcEnabled ? t("walletConnectHint") : t("walletConnectDisabled");
-  if (lastConnectErrorKey) showError("connect-error", t(lastConnectErrorKey));
+  wcHint.textContent = wcEnabled
+    ? mobile
+      ? t("walletConnectHintMobile")
+      : t("walletConnectHint")
+    : t("walletConnectDisabled");
+  if (lastConnectErrorKey) showError("connect-error", displayStoredError(lastConnectErrorKey));
   else showError("connect-error", "");
 }
 
@@ -2995,7 +3234,11 @@ async function connectBrowserWallet(choice) {
     setActiveWallet(choice.provider, address, "injected");
     setConnectModalOpen(false);
   } catch (error) {
-    lastConnectErrorKey = walletErrorCode(error) === 4001 ? "errRejected" : "errConnect";
+    lastConnectErrorKey = isUserRejected(error)
+      ? "errRejected"
+      : walletErrorDetail(error)
+        ? `${t("errConnect")} ${walletErrorDetail(error)}`
+        : "errConnect";
     renderConnectModal();
   }
 }
@@ -3026,12 +3269,23 @@ async function connectWalletConnect() {
       projectId: walletConnectProjectId,
       chains: [8453],
       optionalChains: [84532],
+      methods: ["eth_sendTransaction", "personal_sign"],
+      optionalMethods: [
+        "eth_accounts",
+        "eth_requestAccounts",
+        "eth_chainId",
+        "eth_estimateGas",
+        "wallet_switchEthereumChain",
+        "wallet_addEthereumChain",
+        "wallet_revokePermissions",
+      ],
+      events: ["chainChanged", "accountsChanged"],
       showQrModal: true,
       metadata: {
         name: "Base402",
-        description: "Base402 wallet connection",
+        description: "Verify Base Builder attribution and send tagged Base Mainnet transactions.",
         url: window.location.origin,
-        icons: [`${window.location.origin}/favicon.ico`],
+        icons: [`${window.location.origin}/icon.svg`],
       },
       rpcMap: {
         8453: "https://mainnet.base.org",
@@ -3048,7 +3302,11 @@ async function connectWalletConnect() {
     if (!ADDRESS_PATTERN.test(address)) throw new Error("missing-account");
     setActiveWallet(walletConnectProvider, address, "walletconnect");
   } catch (error) {
-    lastConnectErrorKey = walletErrorCode(error) === 4001 ? "errRejected" : "errConnect";
+    lastConnectErrorKey = isUserRejected(error)
+      ? "errRejected"
+      : walletErrorDetail(error)
+        ? `${t("errConnect")} ${walletErrorDetail(error)}`
+        : "errConnect";
     setConnectModalOpen(true);
     renderConnectModal();
   }

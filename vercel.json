@@ -4,5 +4,8 @@
   "functions": {
     "api/index.mjs": { "includeFiles": "{public,lib}/**" }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index.mjs" }]
+  "rewrites": [
+    { "source": "/.well-known/walletconnect.txt", "destination": "/api/index.mjs" },
+    { "source": "/(.*)", "destination": "/api/index.mjs" }
+  ]
 }

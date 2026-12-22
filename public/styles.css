@@ -1152,7 +1152,9 @@ input:focus {
 }
 
 .modal-connect {
-  width: min(380px, 100%);
+  width: min(400px, 100%);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
 }
 
 .modal-about {
@@ -1334,8 +1336,21 @@ input:focus {
 .wallet-options {
   display: grid;
   gap: 6px;
+}
+
+#browser-wallet-list {
   max-height: min(180px, 28vh);
   overflow-y: auto;
+}
+
+#mobile-wallet-list {
+  max-height: none;
+  overflow: visible;
+  margin-bottom: 8px;
+}
+
+a.wallet-option {
+  text-decoration: none;
 }
 
 .wallet-option {

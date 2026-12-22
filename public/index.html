@@ -9,10 +9,8 @@
       content="Paste a Base wallet address or transaction hash to check Base Build Season attribution."
     />
     <meta name="theme-color" content="#05070D" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2305070D'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%230052FF'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -649,6 +647,11 @@
         <div class="wallet-options" id="browser-wallet-list"></div>
         <p class="connect-note" id="browser-wallet-empty" hidden data-i18n="noBrowserWallets">
           No browser wallet detected. Install MetaMask, Rabby, Coinbase Wallet, or another Base wallet.
+        </p>
+        <p class="connect-section" id="mobile-wallets-label" data-i18n="mobileWallets">Mobile wallets</p>
+        <div class="wallet-options" id="mobile-wallet-list"></div>
+        <p class="connect-note" id="mobile-wallet-note" data-i18n="mobileWalletNote">
+          On a phone, open Base402 in a wallet browser, then tap Connect Wallet. WalletConnect also works from this page.
         </p>
         <p class="connect-section" data-i18n="walletConnect">WalletConnect</p>
         <button class="wallet-option" type="button" id="walletconnect-btn">
