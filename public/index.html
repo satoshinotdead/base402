@@ -29,19 +29,6 @@
         </a>
         <div class="top-actions">
           <button
-            class="about-btn"
-            type="button"
-            id="about-btn"
-            aria-haspopup="dialog"
-            aria-expanded="false"
-            aria-controls="about-modal"
-            data-i18n-aria="aboutAria"
-            aria-label="What is Base402?"
-          >
-            <span class="about-mark" aria-hidden="true">?</span>
-            <span class="about-label" data-i18n="aboutBtn">About</span>
-          </button>
-          <button
             class="guild-btn"
             type="button"
             id="guild-btn"
@@ -269,9 +256,25 @@
           </section>
         </div>
 
-        <button class="tagged-btn" type="button" id="tagged-btn" data-i18n="taggedTx">
-          Tagged Transaction
-        </button>
+        <div class="tagged-row">
+          <button class="tagged-btn" type="button" id="tagged-btn" data-i18n="taggedTx">
+            Tagged Transaction
+          </button>
+          <button
+            class="about-btn"
+            type="button"
+            id="about-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="about-modal"
+            data-i18n-aria="aboutAria"
+            data-i18n-title="aboutAria"
+            aria-label="What is Base402?"
+            title="What is Base402?"
+          >
+            <span class="about-mark" aria-hidden="true">?</span>
+          </button>
+        </div>
         <p class="tagged-status" id="tagged-status" hidden></p>
       </main>
     </div>

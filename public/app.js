@@ -1015,6 +1015,9 @@ function applyStaticI18n() {
   document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
     node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
   });
+  document.querySelectorAll("[data-i18n-title]").forEach((node) => {
+    node.setAttribute("title", t(node.getAttribute("data-i18n-title")));
+  });
 
   const meta = LANG_META[currentLang] || LANG_META.en;
   setText("lang-flag", meta.flag);

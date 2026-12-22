@@ -142,7 +142,6 @@ body {
 .tx-row,
 .wallet-option,
 .wallet-option-copy,
-.about-btn,
 .guild-btn {
   display: flex;
   align-items: center;
@@ -179,7 +178,6 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.about-btn,
 .guild-btn,
 .wallet-btn {
   appearance: none;
@@ -193,24 +191,6 @@ body {
   cursor: pointer;
   box-shadow: 0 0 16px rgba(0, 82, 255, 0.12);
   white-space: nowrap;
-}
-
-.about-btn {
-  color: var(--muted);
-}
-
-.about-mark {
-  color: var(--cyan);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.about-btn:hover,
-.about-btn[aria-expanded="true"] {
-  color: var(--ink);
-  border-color: var(--blue-2);
-  box-shadow: 0 0 18px rgba(61, 255, 243, 0.18);
 }
 
 .guild-btn {
@@ -453,25 +433,67 @@ h1 {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.tagged-btn {
-  appearance: none;
+.tagged-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   align-self: center;
   margin-top: 10px;
+  max-width: 100%;
+}
+
+.tagged-btn,
+.about-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 28px;
   border: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
-  padding: 6px 10px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  border-radius: 4px;
+  background: rgba(8, 12, 24, 0.78);
   cursor: pointer;
 }
 
+.tagged-btn {
+  color: var(--muted);
+  padding: 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about-btn {
+  flex: 0 0 auto;
+  width: 28px;
+  padding: 0;
+  color: var(--cyan);
+  box-shadow: 0 0 16px rgba(0, 82, 255, 0.12);
+}
+
+.about-mark {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .tagged-btn:hover,
-.tagged-btn:focus-visible {
+.tagged-btn:focus-visible,
+.about-btn:hover,
+.about-btn[aria-expanded="true"] {
   color: var(--ink);
   border-color: var(--blue-2);
   box-shadow: 0 0 16px rgba(0, 82, 255, 0.18);
+}
+
+.about-btn:hover,
+.about-btn[aria-expanded="true"] {
+  color: var(--cyan);
+  box-shadow: 0 0 18px rgba(61, 255, 243, 0.18);
 }
 
 .tagged-status {
@@ -1466,14 +1488,22 @@ input:focus {
     display: none;
   }
 
-  .about-label,
   .guild-label {
     display: none;
   }
 
-  .about-btn,
   .guild-btn {
     padding: 5px 7px;
+  }
+
+  .tagged-row {
+    gap: 5px;
+  }
+
+  .tagged-btn {
+    padding: 0 8px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
   }
 
   .guild-address-form {
@@ -1528,7 +1558,7 @@ input:focus {
     margin-bottom: 10px;
   }
 
-  .tagged-btn {
+  .tagged-row {
     margin-top: 8px;
   }
 
