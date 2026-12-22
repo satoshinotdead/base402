@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { decodeCalldata } from "../lib/erc8021.mjs";
 import {
   PAYABLE_FORWARD_INITCODE_BYTES,
@@ -100,6 +101,9 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Got it"), "landing page missing About close action");
   assert(text.includes('id="connect-modal"'), "landing page missing Connect Wallet modal");
   assert(text.includes('id="walletconnect-btn"'), "landing page missing WalletConnect option");
+  assert(text.includes('id="mobile-wallet-list"'), "landing page missing mobile wallet list");
+  assert(text.includes('id="mobile-wallets-label"'), "landing page missing mobile wallets label");
+  assert(text.includes("/icon.svg"), "landing page missing static WalletConnect icon");
   assert(text.includes('id="wallet-tx-toggle"'), "landing page missing wallet transactions toggle");
   assert(text.includes('id="lang-switch"'), "landing page missing language switcher");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
@@ -161,6 +165,14 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes('$("tx-modal")'), "app.js missing tx-modal stacking");
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
   assert(text.includes("docs-quests-modal"), "app.js missing Docs Quests modal handler");
+  assert(text.includes("sendWalletTransaction"), "app.js missing shared wallet transaction helper");
+  assert(text.includes("eth_estimateGas"), "app.js missing gas estimation for wallet sends");
+  assert(text.includes("window.location.origin}/icon.svg"), "app.js missing WalletConnect SVG icon metadata");
+  assert(!text.includes("favicon.ico"), "app.js still uses favicon.ico for WalletConnect metadata");
+  assert(!/eth_sendTransaction[\s\S]{0,240}chainId:\s*BASE_MAINNET_CHAIN_ID/.test(text), "app.js still sends non-standard chainId in eth_sendTransaction");
+  for (const label of ["Mobile wallets", "Wallets móviles", "手机钱包", "モバイルウォレット", "Мобильные кошельки"]) {
+    assert(text.includes(label), `app.js missing localized mobile wallets label: ${label}`);
+  }
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
   }
@@ -180,6 +192,23 @@ await check("GET /api/v1/health", "/api/v1/health", async ({ response, json, tex
     assert(!text.includes(EXPECTED_BUILDER_CODE), "health leaked BUILDER_CODE");
   }
   assertNoOwnerSecrets("health", text);
+});
+
+await check("GET /icon.svg", "/icon.svg", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert((response.headers.get("content-type") || "").includes("image/svg+xml") || text.includes("<svg"), "icon.svg content type");
+  assert(text.includes("<svg"), "icon.svg missing svg root");
+});
+
+await check("GET /.well-known/walletconnect.txt", "/.well-known/walletconnect.txt", async ({ response, text }) => {
+  const configured = String(process.env.WALLETCONNECT_VERIFY_TOKEN || "").trim();
+  if (!configured) {
+    assert(response.status === 404, `expected 404 when WALLETCONNECT_VERIFY_TOKEN is unset, got ${response.status}`);
+  } else {
+    assert(response.ok, `expected 200, got ${response.status}`);
+    assert((response.headers.get("content-type") || "").includes("text/plain"), "walletconnect.txt content type");
+    assert(text === configured, "walletconnect.txt token mismatch");
+  }
 });
 
 await check("GET /.well-known/x402.json", "/.well-known/x402.json", async ({ response, json, text }) => {
@@ -701,6 +730,61 @@ await assertUnpaid("/api/v1/erc8021/audit?network=sepolia");
   assert(matches.get("chain-block")?.txHash === `0x${"55".repeat(32)}`, "match chain-block");
   assert(!matches.has("upgrade-denim"), "unrelated quests stay incomplete");
   console.log("ok  docs quest payloads and progress matching");
+}
+
+async function waitForHealth(base, timeoutMs = 10000) {
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    try {
+      const response = await fetch(`${base}/api/v1/health`);
+      if (response.ok) return;
+    } catch {
+      /* retry until the temp server is ready */
+    }
+    await new Promise((resolve) => setTimeout(resolve, 120));
+  }
+  throw new Error(`temp server at ${base} did not become ready`);
+}
+
+async function withTempServer(env, fn) {
+  const port = 3400 + Math.floor(Math.random() * 400);
+  const child = spawn(process.execPath, ["server.mjs"], {
+    cwd: new URL("..", import.meta.url).pathname,
+    env: { ...process.env, PORT: String(port), ...env },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    await waitForHealth(base);
+    await fn(base);
+  } finally {
+    child.kill("SIGTERM");
+    await new Promise((resolve) => {
+      const timer = setTimeout(resolve, 1500);
+      child.once("exit", () => {
+        clearTimeout(timer);
+        resolve();
+      });
+    });
+  }
+}
+
+{
+  await withTempServer({ WALLETCONNECT_VERIFY_TOKEN: "" }, async (base) => {
+    const response = await fetch(`${base}/.well-known/walletconnect.txt`);
+    assert(response.status === 404, `unset walletconnect.txt expected 404, got ${response.status}`);
+  });
+  console.log("ok  GET /.well-known/walletconnect.txt unset -> 404");
+
+  const placeholder = "test-walletconnect-verify-token";
+  await withTempServer({ WALLETCONNECT_VERIFY_TOKEN: placeholder }, async (base) => {
+    const response = await fetch(`${base}/.well-known/walletconnect.txt`);
+    const text = await response.text();
+    assert(response.ok, `set walletconnect.txt expected 200, got ${response.status}`);
+    assert((response.headers.get("content-type") || "").includes("text/plain"), "set walletconnect.txt content type");
+    assert(text === placeholder, "set walletconnect.txt body mismatch");
+  });
+  console.log("ok  GET /.well-known/walletconnect.txt set -> 200 plain text");
 }
 
 console.log("all checks passed");

@@ -23,6 +23,7 @@ import {
   CHAINS,
   TX_HASH_PATTERN,
   WALLETCONNECT_PROJECT_ID,
+  WALLETCONNECT_VERIFY_TOKEN,
   resolveInspectNetwork,
   wantsAutoNetwork,
 } from "./lib/config.mjs";
@@ -178,6 +179,16 @@ app.get("/api/v1/health", (_req, res) => {
 app.get(["/.well-known/x402.json", "/.well-known/x402"], (req, res) => {
   res.setHeader("Cache-Control", "public, max-age=60");
   res.json(discoveryManifest(req));
+});
+
+app.get("/.well-known/walletconnect.txt", (_req, res) => {
+  const token = String(process.env.WALLETCONNECT_VERIFY_TOKEN || WALLETCONNECT_VERIFY_TOKEN || "").trim();
+  res.setHeader("Cache-Control", "no-store");
+  if (!token) {
+    res.status(404).type("text/plain; charset=utf-8").send("Not found");
+    return;
+  }
+  res.status(200).type("text/plain; charset=utf-8").send(token);
 });
 
 app.get("/api/public/encode", (req, res) => {

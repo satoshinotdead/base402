@@ -35,6 +35,7 @@ Optional environment variables:
 | `DOCS_QUEST_FEE_ETH` | `0.0001` |
 | `BASESCAN_API_KEY` | unset (wallet scan uses public fallbacks) |
 | `WALLETCONNECT_PROJECT_ID` | unset (WalletConnect stays disabled) |
+| `WALLETCONNECT_VERIFY_TOKEN` | unset (`/.well-known/walletconnect.txt` returns 404) |
 
 `BUILDER_CODE` is read from the environment, trimmed, and used only on the server. If it is unset or empty, paid routes still return HTTP 402, and no Builder Code is invented. Never commit a real code.
 
@@ -54,6 +55,8 @@ The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbas
 
 `WALLETCONNECT_PROJECT_ID` enables the WalletConnect QR option in **Connect Wallet**. The browser reads it from `/api/public/wallet-config`. If it is unset, WalletConnect stays disabled and installed browser wallets still work. Never commit a real project ID.
 
+`WALLETCONNECT_VERIFY_TOKEN` is the optional Reown / WalletConnect domain verification token. When it is set, `GET /.well-known/walletconnect.txt` returns that token as `text/plain`. When it is unset, that path returns HTTP 404. Never commit a real token.
+
 ## Free endpoints
 
 | Method | Path | Purpose |
@@ -61,6 +64,7 @@ The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbas
 | `GET` | `/` | Ultra-minimal Base Builder attribution UI |
 | `GET` | `/api/v1/health` | Service health |
 | `GET` | `/.well-known/x402.json` | Agent discovery manifest |
+| `GET` | `/.well-known/walletconnect.txt` | WalletConnect domain verification token. Returns the token as plain text when `WALLETCONNECT_VERIFY_TOKEN` is set, otherwise HTTP 404 |
 | `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
 | `GET` | `/api/public/inspect?tx=0x…&network=auto\|sepolia\|mainnet` | Decode a live Base transaction, auto-detecting the network when omitted |
 | `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan up to 100 recent outgoing transactions for ERC-8021 tags, including a `transactions` list |
@@ -111,6 +115,7 @@ Set environment variables in Vercel under **Project Settings → Environment Var
 - `DOCS_QUEST_FEE_ETH` — optional Docs Quests fee, default `0.0001`
 - `BASESCAN_API_KEY` — optional Etherscan v2 key for 100-tx wallet history
 - `WALLETCONNECT_PROJECT_ID` — optional Reown / WalletConnect project ID for mobile QR connect
+- `WALLETCONNECT_VERIFY_TOKEN` — optional WalletConnect domain verification token served at `/.well-known/walletconnect.txt`
 - `BASE_SEPOLIA_RPC`, `BASE_MAINNET_RPC` — optional RPC overrides
 
 Do not put a real Builder Code in the repository or the public UI.
