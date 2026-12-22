@@ -159,6 +159,8 @@ const STRINGS = {
       "Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.",
     aboutHowGuild:
       "Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.",
+    aboutHowDocsQuests:
+      "Docs Quests — complete 12 onchain quests across the Base docs with tagged Mainnet transactions.",
     guildOpen: "Open guild.xyz/base ↗",
     guildClaim: "Claim on guild.xyz/base ↗",
     guildDisconnected: "Wallet disconnected",
@@ -203,6 +205,66 @@ const STRINGS = {
     guildSent: "Transaction confirmed.",
     errGuild: "Could not complete that Guild Role action.",
     errGuildStatus: "Could not load Guild Roles status.",
+    docsQuestsBtn: "Docs Quests",
+    docsQuestsAria: "Open Docs Quests",
+    docsQuestsKicker: "Base Docs",
+    docsQuestsTitle: "Docs Quests",
+    docsQuestsSubtitle: "Complete 12 onchain quests across the Base docs.",
+    docsQuestsClose: "Close",
+    docsQuestsAddressLabel: "Wallet address",
+    docsQuestsAddressPlaceholder: "Paste a Base wallet address",
+    docsQuestsCheck: "Check",
+    docsQuestsRefresh: "Refresh",
+    docsQuestsProgress: "{n} / 12 completed",
+    docsQuestsFilterAll: "All",
+    docsQuestsFilterGetStarted: "Get Started",
+    docsQuestsFilterBuild: "Build on Base",
+    docsQuestsFilterSdks: "SDKs & APIs",
+    docsQuestsFilterChain: "Base Chain",
+    docsQuestsFilterSpecs: "Specifications",
+    docsQuestsFilterUpgrades: "Upgrades",
+    docsQuestsNeedWallet: "Connect a wallet or paste an address to track progress.",
+    docsQuestsConnected: "Connected {address}",
+    docsQuestsChecked: "Checked {address}",
+    docsQuestsRun: "Run · {fee}",
+    docsQuestsDone: "Done",
+    docsQuestsReady: "Ready",
+    docsQuestsDocs: "docs.base.org ↗",
+    docsQuestsLatency: "Confirmed in {n} ms",
+    docsQuestModalTxTitle: "Send a Docs Quest transaction",
+    docsQuestModalDeployTitle: "Deploy a minimal inert contract",
+    docsQuestKindTx: "Simple ETH transfer",
+    docsQuestKindDeploy: "Minimal inert contract deploy",
+    docsQuestSubmitTx: "Send transaction",
+    docsQuestSubmitDeploy: "Deploy contract",
+    docsQuestDisabled: "Docs Quests stay unavailable until this app is configured.",
+    docsQuestSent: "Quest confirmed.",
+    errDocsQuest: "Could not complete that Docs Quest.",
+    errDocsQuestsStatus: "Could not load Docs Quests.",
+    questGetStartedTxTitle: "First Tagged Mainnet Tx",
+    questGetStartedTxDesc: "Send a first tagged Base Mainnet transaction from the Get Started docs.",
+    questGetStartedVerifyTitle: "Builder Attribution Check-In",
+    questGetStartedVerifyDesc: "Check in with a tagged Base Mainnet transaction for builder attribution.",
+    questBuildDeployTitle: "Deploy Inert Smart Contract",
+    questBuildDeployDesc: "Deploy a minimal inert contract that forwards the ETH fee and leaves a 1-byte STOP runtime.",
+    questBuildX402Title: "x402 & Micropayments Ping",
+    questBuildX402Desc: "Send a tagged ping for x402 payments and Base micropayments.",
+    questBuildDefiB20Title: "DeFi & RWA (B20) Readiness",
+    questBuildDefiB20Desc: "Check in for DeFi integrations and B20 real-world asset readiness.",
+    questSdkHandshakeTitle: "Wallet Handshake (EIP-6963 / WalletConnect)",
+    questSdkHandshakeDesc: "Record a tagged wallet handshake check-in for EIP-6963 and WalletConnect.",
+    questSdkInspectTitle: "Public Inspector Proof",
+    questSdkInspectDesc: "Send a tagged transaction that the public Base402 inspector can decode.",
+    questChainBlockTitle: "Base Mainnet Block Pulse",
+    questChainBlockDesc: "Pulse the current Base Mainnet block with a tagged transaction.",
+    questChainGasTitle: "Low-Gas Calldata Benchmark",
+    questChainGasDesc: "Send a compact tagged calldata benchmark on Base Mainnet.",
+    questSpecErc8021Title: "ERC-8021 Schema 0 Proof",
+    questSpecErc8021Desc: "Attach an ERC-8021 Schema 0 suffix and prove it onchain.",
+    questSpecB20Title: "B20 Standard Check-In",
+    questSpecB20Desc: "Check in for the B20 token standard on Base.",
+    questUpgradeDenimTitle: "Denim 200ms Flashblock Speed Test",
+    questUpgradeDenimDesc: "Send a tagged transaction and measure Base confirmation latency.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -328,6 +390,8 @@ const STRINGS = {
       "Conectar wallet — conéctate con wallets del navegador o un QR de WalletConnect para revisar tu wallet o enviar una transacción etiquetada.",
     aboutHowGuild:
       "Roles de Guild — revisa requisitos de Guild en Base Mainnet y envía una transacción con tarifa o un deploy inerte, siempre con consentimiento.",
+    aboutHowDocsQuests:
+      "Misiones Docs — completa 12 misiones onchain de la documentación de Base con transacciones etiquetadas en Mainnet.",
     guildOpen: "Abrir guild.xyz/base ↗",
     guildClaim: "Reclamar en guild.xyz/base ↗",
     guildDisconnected: "Wallet desconectada",
@@ -372,6 +436,66 @@ const STRINGS = {
     guildSent: "Transacción confirmada.",
     errGuild: "No se pudo completar esa acción de Roles de Guild.",
     errGuildStatus: "No se pudo cargar el estado de Roles de Guild.",
+    docsQuestsBtn: "Misiones Docs",
+    docsQuestsAria: "Abrir Misiones Docs",
+    docsQuestsKicker: "Docs de Base",
+    docsQuestsTitle: "Misiones Docs",
+    docsQuestsSubtitle: "Completa 12 misiones onchain de la documentación de Base.",
+    docsQuestsClose: "Cerrar",
+    docsQuestsAddressLabel: "Dirección de wallet",
+    docsQuestsAddressPlaceholder: "Pega una dirección de wallet de Base",
+    docsQuestsCheck: "Revisar",
+    docsQuestsRefresh: "Actualizar",
+    docsQuestsProgress: "{n} / 12 completadas",
+    docsQuestsFilterAll: "Todas",
+    docsQuestsFilterGetStarted: "Primeros pasos",
+    docsQuestsFilterBuild: "Construir en Base",
+    docsQuestsFilterSdks: "SDKs y APIs",
+    docsQuestsFilterChain: "Cadena Base",
+    docsQuestsFilterSpecs: "Especificaciones",
+    docsQuestsFilterUpgrades: "Actualizaciones",
+    docsQuestsNeedWallet: "Conecta una wallet o pega una dirección para seguir el progreso.",
+    docsQuestsConnected: "Conectada {address}",
+    docsQuestsChecked: "Revisada {address}",
+    docsQuestsRun: "Ejecutar · {fee}",
+    docsQuestsDone: "Hecho",
+    docsQuestsReady: "Listo",
+    docsQuestsDocs: "docs.base.org ↗",
+    docsQuestsLatency: "Confirmada en {n} ms",
+    docsQuestModalTxTitle: "Enviar una transacción de Misión Docs",
+    docsQuestModalDeployTitle: "Desplegar un contrato inerte mínimo",
+    docsQuestKindTx: "Transferencia ETH simple",
+    docsQuestKindDeploy: "Deploy de contrato inerte mínimo",
+    docsQuestSubmitTx: "Enviar transacción",
+    docsQuestSubmitDeploy: "Desplegar contrato",
+    docsQuestDisabled: "Las Misiones Docs no están disponibles hasta configurar la app.",
+    docsQuestSent: "Misión confirmada.",
+    errDocsQuest: "No se pudo completar esa Misión Docs.",
+    errDocsQuestsStatus: "No se pudieron cargar las Misiones Docs.",
+    questGetStartedTxTitle: "Primera tx etiquetada en Mainnet",
+    questGetStartedTxDesc: "Envía una primera transacción etiquetada en Base Mainnet desde Primeros pasos.",
+    questGetStartedVerifyTitle: "Check-in de atribución builder",
+    questGetStartedVerifyDesc: "Haz check-in con una transacción etiquetada en Base Mainnet para atribución builder.",
+    questBuildDeployTitle: "Desplegar contrato inteligente inerte",
+    questBuildDeployDesc: "Despliega un contrato inerte mínimo que reenvía la tarifa ETH y deja un runtime STOP de 1 byte.",
+    questBuildX402Title: "Ping de x402 y micropagos",
+    questBuildX402Desc: "Envía un ping etiquetado para pagos x402 y micropagos en Base.",
+    questBuildDefiB20Title: "Preparación DeFi y RWA (B20)",
+    questBuildDefiB20Desc: "Haz check-in de integraciones DeFi y preparación de activos reales B20.",
+    questSdkHandshakeTitle: "Handshake de wallet (EIP-6963 / WalletConnect)",
+    questSdkHandshakeDesc: "Registra un check-in etiquetado de handshake para EIP-6963 y WalletConnect.",
+    questSdkInspectTitle: "Prueba del inspector público",
+    questSdkInspectDesc: "Envía una transacción etiquetada que el inspector público de Base402 pueda decodificar.",
+    questChainBlockTitle: "Pulso de bloque de Base Mainnet",
+    questChainBlockDesc: "Marca el bloque actual de Base Mainnet con una transacción etiquetada.",
+    questChainGasTitle: "Benchmark de calldata de bajo gas",
+    questChainGasDesc: "Envía un benchmark compacto de calldata etiquetada en Base Mainnet.",
+    questSpecErc8021Title: "Prueba ERC-8021 Schema 0",
+    questSpecErc8021Desc: "Adjunta un sufijo ERC-8021 Schema 0 y demuéstralo onchain.",
+    questSpecB20Title: "Check-in del estándar B20",
+    questSpecB20Desc: "Haz check-in del estándar de token B20 en Base.",
+    questUpgradeDenimTitle: "Prueba de velocidad Flashblock Denim 200 ms",
+    questUpgradeDenimDesc: "Envía una transacción etiquetada y mide la latencia de confirmación en Base.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -493,6 +617,7 @@ const STRINGS = {
     aboutHowWallet: "检查钱包 — 扫描最多 100 笔最近交易，并查看完整列表。",
     aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，检查自己的钱包或发送标记交易。",
     aboutHowGuild: "Guild 角色 — 检查 Base 主网 Guild 条件，并在确认后发送手续费交易或部署惰性合约。",
+    aboutHowDocsQuests: "文档任务 — 通过 Base 主网标记交易完成 Base 文档中的 12 个链上任务。",
     guildOpen: "打开 guild.xyz/base ↗",
     guildClaim: "在 guild.xyz/base 领取 ↗",
     guildDisconnected: "钱包未连接",
@@ -537,6 +662,66 @@ const STRINGS = {
     guildSent: "交易已确认。",
     errGuild: "无法完成该 Guild 角色操作。",
     errGuildStatus: "无法加载 Guild 角色状态。",
+    docsQuestsBtn: "文档任务",
+    docsQuestsAria: "打开文档任务",
+    docsQuestsKicker: "Base 文档",
+    docsQuestsTitle: "文档任务",
+    docsQuestsSubtitle: "完成 Base 文档中的 12 个链上任务。",
+    docsQuestsClose: "关闭",
+    docsQuestsAddressLabel: "钱包地址",
+    docsQuestsAddressPlaceholder: "粘贴 Base 钱包地址",
+    docsQuestsCheck: "检查",
+    docsQuestsRefresh: "刷新",
+    docsQuestsProgress: "已完成 {n} / 12",
+    docsQuestsFilterAll: "全部",
+    docsQuestsFilterGetStarted: "开始使用",
+    docsQuestsFilterBuild: "在 Base 上构建",
+    docsQuestsFilterSdks: "SDK 与 API",
+    docsQuestsFilterChain: "Base 链",
+    docsQuestsFilterSpecs: "规范",
+    docsQuestsFilterUpgrades: "升级",
+    docsQuestsNeedWallet: "连接钱包或粘贴地址以跟踪进度。",
+    docsQuestsConnected: "已连接 {address}",
+    docsQuestsChecked: "已检查 {address}",
+    docsQuestsRun: "执行 · {fee}",
+    docsQuestsDone: "完成",
+    docsQuestsReady: "就绪",
+    docsQuestsDocs: "docs.base.org ↗",
+    docsQuestsLatency: "{n} 毫秒内确认",
+    docsQuestModalTxTitle: "发送文档任务交易",
+    docsQuestModalDeployTitle: "部署最小惰性合约",
+    docsQuestKindTx: "简单 ETH 转账",
+    docsQuestKindDeploy: "最小惰性合约部署",
+    docsQuestSubmitTx: "发送交易",
+    docsQuestSubmitDeploy: "部署合约",
+    docsQuestDisabled: "应用完成配置前，文档任务不可用。",
+    docsQuestSent: "任务已确认。",
+    errDocsQuest: "无法完成该文档任务。",
+    errDocsQuestsStatus: "无法加载文档任务。",
+    questGetStartedTxTitle: "首笔主网标记交易",
+    questGetStartedTxDesc: "根据开始使用文档发送首笔 Base 主网标记交易。",
+    questGetStartedVerifyTitle: "Builder 归属签到",
+    questGetStartedVerifyDesc: "用一笔 Base 主网标记交易完成 builder 归属签到。",
+    questBuildDeployTitle: "部署惰性智能合约",
+    questBuildDeployDesc: "部署最小惰性合约，转发 ETH 手续费并留下 1 字节 STOP 运行时。",
+    questBuildX402Title: "x402 与微支付探测",
+    questBuildX402Desc: "为 x402 支付和 Base 微支付发送标记探测交易。",
+    questBuildDefiB20Title: "DeFi 与 RWA（B20）就绪",
+    questBuildDefiB20Desc: "为 DeFi 集成和 B20 真实资产就绪进行签到。",
+    questSdkHandshakeTitle: "钱包握手（EIP-6963 / WalletConnect）",
+    questSdkHandshakeDesc: "为 EIP-6963 和 WalletConnect 记录标记钱包握手签到。",
+    questSdkInspectTitle: "公共检查器证明",
+    questSdkInspectDesc: "发送一笔公共 Base402 检查器可解码的标记交易。",
+    questChainBlockTitle: "Base 主网区块脉冲",
+    questChainBlockDesc: "用标记交易记录当前 Base 主网区块。",
+    questChainGasTitle: "低燃料 calldata 基准",
+    questChainGasDesc: "在 Base 主网发送紧凑的标记 calldata 基准交易。",
+    questSpecErc8021Title: "ERC-8021 Schema 0 证明",
+    questSpecErc8021Desc: "附加 ERC-8021 Schema 0 后缀并在链上证明。",
+    questSpecB20Title: "B20 标准签到",
+    questSpecB20Desc: "为 Base 上的 B20 代币标准签到。",
+    questUpgradeDenimTitle: "Denim 200ms Flashblock 速度测试",
+    questUpgradeDenimDesc: "发送标记交易并测量 Base 确认延迟。",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
@@ -662,6 +847,8 @@ const STRINGS = {
       "ウォレット接続 — ブラウザウォレットまたは WalletConnect の QR で接続し、自分のウォレット確認やタグ付き取引の送信ができます。",
     aboutHowGuild:
       "Guildロール — Base メインネットの Guild 条件を確認し、同意のうえで手数料取引または不活性コントラクトのデプロイを送れます。",
+    aboutHowDocsQuests:
+      "Docsクエスト — タグ付きメインネット取引で Base Docs の 12 件のオンチェーンクエストを完了します。",
     guildOpen: "guild.xyz/base を開く ↗",
     guildClaim: "guild.xyz/base で受け取る ↗",
     guildDisconnected: "ウォレット未接続",
@@ -706,6 +893,66 @@ const STRINGS = {
     guildSent: "取引が確認されました。",
     errGuild: "その Guildロール操作を完了できませんでした。",
     errGuildStatus: "Guildロールの状態を読み込めませんでした。",
+    docsQuestsBtn: "Docsクエスト",
+    docsQuestsAria: "Docsクエストを開く",
+    docsQuestsKicker: "Base Docs",
+    docsQuestsTitle: "Docsクエスト",
+    docsQuestsSubtitle: "Base Docs の 12 件のオンチェーンクエストを完了します。",
+    docsQuestsClose: "閉じる",
+    docsQuestsAddressLabel: "ウォレットアドレス",
+    docsQuestsAddressPlaceholder: "Base のウォレットアドレスを貼り付け",
+    docsQuestsCheck: "確認",
+    docsQuestsRefresh: "更新",
+    docsQuestsProgress: "{n} / 12 完了",
+    docsQuestsFilterAll: "すべて",
+    docsQuestsFilterGetStarted: "はじめに",
+    docsQuestsFilterBuild: "Base でビルド",
+    docsQuestsFilterSdks: "SDK と API",
+    docsQuestsFilterChain: "Base チェーン",
+    docsQuestsFilterSpecs: "仕様",
+    docsQuestsFilterUpgrades: "アップグレード",
+    docsQuestsNeedWallet: "進捗を確認するにはウォレットを接続するかアドレスを貼り付けてください。",
+    docsQuestsConnected: "接続中 {address}",
+    docsQuestsChecked: "確認済み {address}",
+    docsQuestsRun: "実行 · {fee}",
+    docsQuestsDone: "完了",
+    docsQuestsReady: "準備完了",
+    docsQuestsDocs: "docs.base.org ↗",
+    docsQuestsLatency: "{n} ms で確認",
+    docsQuestModalTxTitle: "Docsクエスト取引を送信",
+    docsQuestModalDeployTitle: "最小の不活性コントラクトをデプロイ",
+    docsQuestKindTx: "シンプルな ETH 送金",
+    docsQuestKindDeploy: "最小の不活性コントラクトデプロイ",
+    docsQuestSubmitTx: "取引を送信",
+    docsQuestSubmitDeploy: "コントラクトをデプロイ",
+    docsQuestDisabled: "アプリの設定が完了するまで Docsクエストは使えません。",
+    docsQuestSent: "クエストが確認されました。",
+    errDocsQuest: "その Docsクエストを完了できませんでした。",
+    errDocsQuestsStatus: "Docsクエストを読み込めませんでした。",
+    questGetStartedTxTitle: "最初のタグ付きメインネット取引",
+    questGetStartedTxDesc: "はじめにドキュメントに沿って最初の Base メインネットのタグ付き取引を送ります。",
+    questGetStartedVerifyTitle: "ビルダー帰属チェックイン",
+    questGetStartedVerifyDesc: "ビルダー帰属のため Base メインネットのタグ付き取引でチェックインします。",
+    questBuildDeployTitle: "不活性スマートコントラクトをデプロイ",
+    questBuildDeployDesc: "ETH 手数料を転送し、1バイトの STOP ランタイムを残す最小の不活性コントラクトをデプロイします。",
+    questBuildX402Title: "x402 とマイクロペイメントのピング",
+    questBuildX402Desc: "x402 決済と Base のマイクロペイメント向けにタグ付きピングを送ります。",
+    questBuildDefiB20Title: "DeFi と RWA（B20）の準備",
+    questBuildDefiB20Desc: "DeFi 連携と B20 実資産の準備状況をチェックインします。",
+    questSdkHandshakeTitle: "ウォレットハンドシェイク（EIP-6963 / WalletConnect）",
+    questSdkHandshakeDesc: "EIP-6963 と WalletConnect のタグ付きウォレットハンドシェイクを記録します。",
+    questSdkInspectTitle: "公開インスペクター証明",
+    questSdkInspectDesc: "公開 Base402 インスペクターがデコードできるタグ付き取引を送ります。",
+    questChainBlockTitle: "Base メインネットのブロックパルス",
+    questChainBlockDesc: "タグ付き取引で現在の Base メインネットブロックを記録します。",
+    questChainGasTitle: "低ガスコールデータのベンチマーク",
+    questChainGasDesc: "Base メインネットでコンパクトなタグ付きコールデータのベンチマークを送ります。",
+    questSpecErc8021Title: "ERC-8021 Schema 0 証明",
+    questSpecErc8021Desc: "ERC-8021 Schema 0 サフィックスを付けてオンチェーンで証明します。",
+    questSpecB20Title: "B20 標準チェックイン",
+    questSpecB20Desc: "Base 上の B20 トークン標準をチェックインします。",
+    questUpgradeDenimTitle: "Denim 200ms Flashblock 速度テスト",
+    questUpgradeDenimDesc: "タグ付き取引を送り、Base の確認レイテンシを測定します。",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
@@ -831,6 +1078,8 @@ const STRINGS = {
       "Подключить кошелёк — подключитесь через кошелёк браузера или QR WalletConnect, чтобы проверить свой кошелёк или отправить транзакцию с тегом.",
     aboutHowGuild:
       "Роли Guild — проверьте требования Guild в Base Mainnet и после согласия отправьте транзакцию с комиссией или разверните инертный контракт.",
+    aboutHowDocsQuests:
+      "Квесты Docs — выполните 12 ончейн-квестов документации Base с tagged-транзакциями Mainnet.",
     guildOpen: "Открыть guild.xyz/base ↗",
     guildClaim: "Получить на guild.xyz/base ↗",
     guildDisconnected: "Кошелёк не подключён",
@@ -875,6 +1124,66 @@ const STRINGS = {
     guildSent: "Транзакция подтверждена.",
     errGuild: "Не удалось выполнить это действие роли Guild.",
     errGuildStatus: "Не удалось загрузить статус ролей Guild.",
+    docsQuestsBtn: "Квесты Docs",
+    docsQuestsAria: "Открыть квесты Docs",
+    docsQuestsKicker: "Документация Base",
+    docsQuestsTitle: "Квесты Docs",
+    docsQuestsSubtitle: "Выполните 12 ончейн-квестов по документации Base.",
+    docsQuestsClose: "Закрыть",
+    docsQuestsAddressLabel: "Адрес кошелька",
+    docsQuestsAddressPlaceholder: "Вставьте адрес кошелька Base",
+    docsQuestsCheck: "Проверить",
+    docsQuestsRefresh: "Обновить",
+    docsQuestsProgress: "{n} / 12 выполнено",
+    docsQuestsFilterAll: "Все",
+    docsQuestsFilterGetStarted: "Начало работы",
+    docsQuestsFilterBuild: "Сборка на Base",
+    docsQuestsFilterSdks: "SDK и API",
+    docsQuestsFilterChain: "Сеть Base",
+    docsQuestsFilterSpecs: "Спецификации",
+    docsQuestsFilterUpgrades: "Обновления",
+    docsQuestsNeedWallet: "Подключите кошелёк или вставьте адрес, чтобы отслеживать прогресс.",
+    docsQuestsConnected: "Подключён {address}",
+    docsQuestsChecked: "Проверен {address}",
+    docsQuestsRun: "Запуск · {fee}",
+    docsQuestsDone: "Готово",
+    docsQuestsReady: "Можно начать",
+    docsQuestsDocs: "docs.base.org ↗",
+    docsQuestsLatency: "Подтверждено за {n} мс",
+    docsQuestModalTxTitle: "Отправить транзакцию квеста Docs",
+    docsQuestModalDeployTitle: "Развернуть минимальный инертный контракт",
+    docsQuestKindTx: "Простой перевод ETH",
+    docsQuestKindDeploy: "Деплой минимального инертного контракта",
+    docsQuestSubmitTx: "Отправить транзакцию",
+    docsQuestSubmitDeploy: "Развернуть контракт",
+    docsQuestDisabled: "Квесты Docs недоступны, пока приложение не настроено.",
+    docsQuestSent: "Квест подтверждён.",
+    errDocsQuest: "Не удалось выполнить этот квест Docs.",
+    errDocsQuestsStatus: "Не удалось загрузить квесты Docs.",
+    questGetStartedTxTitle: "Первая tagged-транзакция в Mainnet",
+    questGetStartedTxDesc: "Отправьте первую tagged-транзакцию Base Mainnet по разделу «Начало работы».",
+    questGetStartedVerifyTitle: "Чекин атрибуции билдера",
+    questGetStartedVerifyDesc: "Отметьтесь tagged-транзакцией Base Mainnet для атрибуции билдера.",
+    questBuildDeployTitle: "Развернуть инертный смарт-контракт",
+    questBuildDeployDesc: "Разверните минимальный инертный контракт, который пересылает комиссию ETH и оставляет 1-байтовый STOP.",
+    questBuildX402Title: "Пинг x402 и микроплатежей",
+    questBuildX402Desc: "Отправьте tagged-пинг для платежей x402 и микроплатежей Base.",
+    questBuildDefiB20Title: "Готовность DeFi и RWA (B20)",
+    questBuildDefiB20Desc: "Отметьтесь по интеграциям DeFi и готовности реальных активов B20.",
+    questSdkHandshakeTitle: "Рукопожатие кошелька (EIP-6963 / WalletConnect)",
+    questSdkHandshakeDesc: "Запишите tagged-чекин рукопожатия кошелька для EIP-6963 и WalletConnect.",
+    questSdkInspectTitle: "Доказательство публичного инспектора",
+    questSdkInspectDesc: "Отправьте tagged-транзакцию, которую может декодировать публичный инспектор Base402.",
+    questChainBlockTitle: "Пульс блока Base Mainnet",
+    questChainBlockDesc: "Зафиксируйте текущий блок Base Mainnet tagged-транзакцией.",
+    questChainGasTitle: "Бенчмарк calldata с низким газом",
+    questChainGasDesc: "Отправьте компактный tagged-бенчмарк calldata в Base Mainnet.",
+    questSpecErc8021Title: "Доказательство ERC-8021 Schema 0",
+    questSpecErc8021Desc: "Добавьте суффикс ERC-8021 Schema 0 и подтвердите его ончейн.",
+    questSpecB20Title: "Чекин стандарта B20",
+    questSpecB20Desc: "Отметьтесь по стандарту токена B20 в Base.",
+    questUpgradeDenimTitle: "Тест скорости Denim 200 мс Flashblock",
+    questUpgradeDenimDesc: "Отправьте tagged-транзакцию и измерьте задержку подтверждения Base.",
   },
 };
 
@@ -928,19 +1237,27 @@ let verifyBusy = false;
 let walletBusy = false;
 let taggedBusy = false;
 let guildBusy = false;
+let questBusy = false;
 let lastVerify = null;
 let lastWallet = null;
 let lastVerifyError = "";
 let lastWalletError = "";
 let lastTaggedErrorKey = "";
 let lastGuildErrorKey = "";
+let lastQuestErrorKey = "";
 let lastConnectErrorKey = "";
 let taggedConfig = { enabled: false };
 let guildConfig = { enabled: false };
+let docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: 12 };
 let taggedStatus = null;
 let guildStatus = null;
+let docsQuestsStatus = null;
 let guildActionKind = "tx";
 let guildClaimHot = false;
+let txModalOwner = "guild";
+let activeQuestId = "";
+let docsQuestsFilter = "all";
+let docsQuestLatencyMs = null;
 const ERC8021_MARKER = "80218021802180218021802180218021";
 let walletConnectProjectId = null;
 let discoveredProviders = [];
@@ -1170,6 +1487,35 @@ function renderGuildStatus() {
   renderStatusLine("guild-status", guildStatus);
 }
 
+function renderDocsQuestsStatus() {
+  const node = $("docs-quests-status");
+  if (!node) return;
+  if (!docsQuestsStatus) {
+    node.hidden = true;
+    node.textContent = "";
+    return;
+  }
+  node.hidden = false;
+  node.replaceChildren();
+  const label =
+    docsQuestsStatus.key === "docsQuestsLatency"
+      ? t("docsQuestsLatency").replace("{n}", String(docsQuestLatencyMs ?? "—"))
+      : t(docsQuestsStatus.key);
+  node.append(document.createTextNode(`${label} `));
+  if (docsQuestsStatus.href) {
+    const link = document.createElement("a");
+    link.href = docsQuestsStatus.href;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = t("basescan");
+    node.append(link);
+  }
+}
+
+function docsQuestFeeLabel() {
+  return formatFeeWithUsd(docsQuestsConfig?.feeEth || "0.0001", docsQuestsConfig?.feeUsd);
+}
+
 function renderTaggedModal() {
   setText("tagged-network", t("networkMainnet"));
   setText("tagged-fee", feeLabel());
@@ -1192,12 +1538,16 @@ function applyI18n() {
   if ($("guild-check-btn") && !$("guild-check-btn").disabled) {
     $("guild-check-btn").textContent = t("guildCheck");
   }
+  if ($("docs-quests-check-btn") && !$("docs-quests-check-btn").disabled) {
+    $("docs-quests-check-btn").textContent = t("docsQuestsCheck");
+  }
   if (lastVerifyError) showError("verify-error", translateError(lastVerifyError, "errVerify"));
   if (lastWalletError) showError("wallet-error", translateError(lastWalletError, "errWallet"));
   renderVerifyCard();
   renderWalletCard();
   renderTaggedModal();
   renderGuildPanel();
+  renderDocsQuestsPanel();
   renderTxModal();
   renderWalletButton();
   renderConnectModal();
@@ -1255,6 +1605,10 @@ document.addEventListener("keydown", (event) => {
   }
   if (!$("guild-modal").hidden) {
     closeGuildRolesModal();
+    return;
+  }
+  if (!$("docs-quests-modal").hidden) {
+    closeDocsQuestsModal();
     return;
   }
   if (!$("about-modal").hidden) closeAboutModal();
@@ -1523,6 +1877,7 @@ function syncModalOpen() {
   const open =
     !$("tagged-modal").hidden ||
     !$("guild-modal").hidden ||
+    !$("docs-quests-modal").hidden ||
     !$("tx-modal").hidden ||
     !$("connect-modal").hidden ||
     !$("about-modal").hidden;
@@ -1541,6 +1896,20 @@ function guildLookupAddress() {
 
 function refreshGuildIfOpen() {
   if (guildRolesOpen()) loadGuildRoles();
+}
+
+function docsQuestsOpen() {
+  return !$("docs-quests-modal").hidden;
+}
+
+function docsQuestsLookupAddress() {
+  const typed = String($("docs-quests-address-input")?.value || "").trim();
+  if (ADDRESS_PATTERN.test(typed)) return typed;
+  return ADDRESS_PATTERN.test(activeAddress) ? activeAddress : "";
+}
+
+function refreshDocsQuestsIfOpen() {
+  if (docsQuestsOpen()) loadDocsQuests();
 }
 
 function setAboutModalOpen(open) {
@@ -1794,25 +2163,176 @@ function renderGuildPanel() {
   renderGuildStatus();
 }
 
+const QUEST_COPY = {
+  "get-started-tx": { title: "questGetStartedTxTitle", desc: "questGetStartedTxDesc" },
+  "get-started-verify": { title: "questGetStartedVerifyTitle", desc: "questGetStartedVerifyDesc" },
+  "build-deploy": { title: "questBuildDeployTitle", desc: "questBuildDeployDesc" },
+  "build-x402": { title: "questBuildX402Title", desc: "questBuildX402Desc" },
+  "build-defi-b20": { title: "questBuildDefiB20Title", desc: "questBuildDefiB20Desc" },
+  "sdk-handshake": { title: "questSdkHandshakeTitle", desc: "questSdkHandshakeDesc" },
+  "sdk-inspect": { title: "questSdkInspectTitle", desc: "questSdkInspectDesc" },
+  "chain-block": { title: "questChainBlockTitle", desc: "questChainBlockDesc" },
+  "chain-gas": { title: "questChainGasTitle", desc: "questChainGasDesc" },
+  "spec-erc8021": { title: "questSpecErc8021Title", desc: "questSpecErc8021Desc" },
+  "spec-b20": { title: "questSpecB20Title", desc: "questSpecB20Desc" },
+  "upgrade-denim": { title: "questUpgradeDenimTitle", desc: "questUpgradeDenimDesc" },
+};
+
+function activeQuest() {
+  const quests = Array.isArray(docsQuestsConfig?.quests) ? docsQuestsConfig.quests : [];
+  return quests.find((quest) => quest.id === activeQuestId) || null;
+}
+
+function renderDocsQuestsPanel() {
+  const status = $("docs-quests-wallet-status");
+  const connect = $("docs-quests-connect-btn");
+  const list = $("docs-quests-list");
+  const progress = $("docs-quests-progress");
+  const fill = $("docs-quests-bar-fill");
+  if (!status || !connect || !list) return;
+
+  const lookup = docsQuestsLookupAddress();
+  if (activeAddress) {
+    status.textContent = t("docsQuestsConnected").replace("{address}", shortenHex(activeAddress));
+    connect.hidden = true;
+  } else if (lookup) {
+    status.textContent = t("docsQuestsChecked").replace("{address}", shortenHex(lookup));
+    connect.hidden = false;
+    connect.textContent = t("connectWallet");
+  } else {
+    status.textContent = t("docsQuestsNeedWallet");
+    connect.hidden = false;
+    connect.textContent = t("connectWallet");
+  }
+
+  const quests = Array.isArray(docsQuestsConfig?.quests) ? docsQuestsConfig.quests : [];
+  const completedCount = Number(docsQuestsConfig?.completedCount) || quests.filter((quest) => quest.completed).length;
+  const total = Number(docsQuestsConfig?.total) || 12;
+  if (progress) {
+    progress.textContent = t("docsQuestsProgress").replace("{n}", String(completedCount));
+  }
+  if (fill) {
+    fill.style.width = `${Math.max(0, Math.min(100, (completedCount / total) * 100))}%`;
+  }
+
+  document.querySelectorAll("#docs-quests-filters [data-section]").forEach((button) => {
+    button.classList.toggle("is-active", button.dataset.section === docsQuestsFilter);
+  });
+
+  const fee = docsQuestFeeLabel();
+  const canAct = Boolean(docsQuestsConfig?.enabled);
+  const visible =
+    docsQuestsFilter === "all" ? quests : quests.filter((quest) => quest.section === docsQuestsFilter);
+
+  list.replaceChildren();
+  for (const quest of visible) {
+    const copy = QUEST_COPY[quest.id] || {};
+    const article = document.createElement("article");
+    article.className = "role-card";
+
+    const head = document.createElement("div");
+    head.className = "role-card-head";
+    const title = document.createElement("h3");
+    title.textContent = copy.title ? t(copy.title) : quest.title;
+    const badge = document.createElement("span");
+    badge.className = `role-badge${quest.completed ? " is-ready" : ""}`;
+    badge.textContent = quest.completed ? t("docsQuestsDone") : t("docsQuestsReady");
+    head.append(title, badge);
+
+    const desc = document.createElement("p");
+    desc.textContent = copy.desc ? t(copy.desc) : quest.description;
+    article.append(head, desc);
+
+    const actions = document.createElement("div");
+    actions.className = "role-actions";
+    const docs = document.createElement("a");
+    docs.className = "role-link";
+    docs.href = quest.docsUrl || "https://docs.base.org/get-started";
+    docs.target = "_blank";
+    docs.rel = "noreferrer";
+    docs.textContent = t("docsQuestsDocs");
+    actions.append(docs);
+
+    if (quest.completed && quest.basescanUrl) {
+      const txLink = document.createElement("a");
+      txLink.className = "quest-done-link";
+      txLink.href = quest.basescanUrl;
+      txLink.target = "_blank";
+      txLink.rel = "noreferrer";
+      txLink.textContent = t("basescan");
+      actions.append(txLink);
+    } else {
+      const button = document.createElement("button");
+      button.className = "role-action";
+      button.type = "button";
+      button.dataset.questId = quest.id;
+      button.textContent = t("docsQuestsRun").replace("{fee}", fee);
+      button.disabled = !canAct;
+      button.addEventListener("click", () => openDocsQuestAction(quest.id));
+      actions.append(button);
+    }
+
+    article.append(actions);
+    list.append(article);
+  }
+
+  if (lastQuestErrorKey) showError("docs-quests-error", t(lastQuestErrorKey));
+  else showError("docs-quests-error", "");
+  renderDocsQuestsStatus();
+}
+
 function renderTxModal() {
-  const deploy = guildActionKind === "deploy";
-  setText("tx-title", deploy ? t("guildModalDeployTitle") : t("guildModalTxTitle"));
-  setText("tx-point-kind", deploy ? t("guildKindDeploy") : t("guildKindTx"));
+  const questMode = txModalOwner === "quest";
+  const quest = questMode ? activeQuest() : null;
+  const deploy = questMode ? quest?.kind === "inert_deploy" : guildActionKind === "deploy";
+  const busy = questMode ? questBusy : guildBusy;
+  const enabled = questMode ? Boolean(docsQuestsConfig?.enabled) : Boolean(guildConfig?.enabled);
+  const errorKey = questMode ? lastQuestErrorKey : lastGuildErrorKey;
+
+  setText(
+    "tx-title",
+    questMode
+      ? deploy
+        ? t("docsQuestModalDeployTitle")
+        : t("docsQuestModalTxTitle")
+      : deploy
+        ? t("guildModalDeployTitle")
+        : t("guildModalTxTitle"),
+  );
+  setText(
+    "tx-point-kind",
+    questMode
+      ? deploy
+        ? t("docsQuestKindDeploy")
+        : t("docsQuestKindTx")
+      : deploy
+        ? t("guildKindDeploy")
+        : t("guildKindTx"),
+  );
   $("tx-point-deploy").hidden = !deploy;
   setText("tx-network", `${t("networkMainnet")} · 8453`);
   setText(
     "tx-fee",
-    t("taggedFeeValue").replace("{fee}", deploy ? guildDeployFeeLabel() : guildTxFeeLabel()),
+    t("taggedFeeValue").replace(
+      "{fee}",
+      questMode ? docsQuestFeeLabel() : deploy ? guildDeployFeeLabel() : guildTxFeeLabel(),
+    ),
   );
   const submit = $("tx-submit");
-  if (guildBusy) {
+  if (busy) {
     submit.textContent = t(submit.dataset.busyKey || "taggedSending");
   } else {
-    submit.textContent = deploy ? t("guildSubmitDeploy") : t("guildSubmitTx");
+    submit.textContent = questMode
+      ? deploy
+        ? t("docsQuestSubmitDeploy")
+        : t("docsQuestSubmitTx")
+      : deploy
+        ? t("guildSubmitDeploy")
+        : t("guildSubmitTx");
   }
-  submit.disabled = guildBusy || !$("tx-consent").checked || !guildConfig.enabled;
-  if (lastGuildErrorKey && !$("tx-modal").hidden) {
-    showError("tx-modal-error", t(lastGuildErrorKey));
+  submit.disabled = busy || !$("tx-consent").checked || !enabled;
+  if (errorKey && !$("tx-modal").hidden) {
+    showError("tx-modal-error", t(errorKey));
   } else {
     showError("tx-modal-error", "");
   }
@@ -1835,6 +2355,50 @@ async function loadGuildRoles() {
   renderTxModal();
 }
 
+async function loadDocsQuests() {
+  const address = docsQuestsLookupAddress();
+  const query = address ? `?address=${encodeURIComponent(address)}` : "";
+  try {
+    const response = await fetch(`/api/public/docs-quests${query}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "docs-quests-status");
+    docsQuestsConfig = data || { enabled: false, quests: [], completedCount: 0, total: 12 };
+    lastQuestErrorKey = data?.progressError ? "errDocsQuestsStatus" : "";
+  } catch {
+    docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: 12 };
+    lastQuestErrorKey = "errDocsQuestsStatus";
+  }
+  renderDocsQuestsPanel();
+  renderTxModal();
+}
+
+function setDocsQuestsModalOpen(open) {
+  const modal = $("docs-quests-modal");
+  const button = $("docs-quests-btn");
+  modal.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+  syncModalOpen();
+  if (open) {
+    closeAboutModal();
+    closeGuildRolesModal();
+    setWalletMenuOpen(false);
+    setLangMenuOpen(false);
+    if (ADDRESS_PATTERN.test(activeAddress) && !$("docs-quests-address-input").value.trim()) {
+      $("docs-quests-address-input").value = activeAddress;
+    }
+    loadDocsQuests();
+    $("docs-quests-close").focus();
+  } else {
+    button.focus();
+  }
+}
+
+function closeDocsQuestsModal() {
+  if ($("docs-quests-modal").hidden) return;
+  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  setDocsQuestsModalOpen(false);
+}
+
 function setGuildRolesModalOpen(open) {
   const modal = $("guild-modal");
   const button = $("guild-btn");
@@ -1843,6 +2407,7 @@ function setGuildRolesModalOpen(open) {
   syncModalOpen();
   if (open) {
     closeAboutModal();
+    closeDocsQuestsModal();
     setWalletMenuOpen(false);
     setLangMenuOpen(false);
     if (ADDRESS_PATTERN.test(activeAddress) && !$("guild-address-input").value.trim()) {
@@ -1867,7 +2432,11 @@ function setTxModalOpen(open) {
   syncModalOpen();
   if (open) {
     $("tx-consent").checked = false;
-    lastGuildErrorKey = guildConfig.enabled ? "" : "guildDisabled";
+    if (txModalOwner === "quest") {
+      lastQuestErrorKey = docsQuestsConfig.enabled ? "" : "docsQuestDisabled";
+    } else {
+      lastGuildErrorKey = guildConfig.enabled ? "" : "guildDisabled";
+    }
     renderTxModal();
     $("tx-consent").focus();
   }
@@ -1875,13 +2444,21 @@ function setTxModalOpen(open) {
 
 function closeTxModal() {
   if ($("tx-modal").hidden) return;
-  if (guildBusy) return;
+  if (guildBusy || questBusy) return;
   setTxModalOpen(false);
   if (guildRolesOpen()) $("guild-close").focus();
+  else if (docsQuestsOpen()) $("docs-quests-close").focus();
 }
 
 function openGuildAction(kind) {
+  txModalOwner = "guild";
   guildActionKind = kind === "deploy" ? "deploy" : "tx";
+  setTxModalOpen(true);
+}
+
+function openDocsQuestAction(questId) {
+  txModalOwner = "quest";
+  activeQuestId = questId;
   setTxModalOpen(true);
 }
 
@@ -1916,6 +2493,106 @@ function validGuildDeployAction(action) {
       typeof action.data === "string" &&
       action.data.toLowerCase().endsWith(ERC8021_MARKER),
   );
+}
+
+function validDocsQuestAction(quest) {
+  const action = quest?.action;
+  if (!quest || !action) return false;
+  if (quest.kind === "inert_deploy") return validGuildDeployAction(action);
+  return validGuildTxAction(action);
+}
+
+function docsQuestErrorKey(error) {
+  const code = walletErrorCode(error);
+  if (code === 4001) return "errRejected";
+  if (code === "wrong-network" || error?.message === "wrong-network") return "errWrongNetwork";
+  if (error?.message === "connect-cancelled") return "errRejected";
+  if (!activeProvider) return "errNoWallet";
+  return "errDocsQuest";
+}
+
+async function sendDocsQuest() {
+  if (!docsQuestsConfig.enabled) {
+    lastQuestErrorKey = "docsQuestDisabled";
+    renderTxModal();
+    return;
+  }
+  if (!$("tx-consent").checked) return;
+
+  const quest = activeQuest();
+  const action = quest?.action;
+  const deploy = quest?.kind === "inert_deploy";
+  if (!validDocsQuestAction(quest)) {
+    lastQuestErrorKey = "docsQuestDisabled";
+    renderTxModal();
+    return;
+  }
+
+  questBusy = true;
+  lastQuestErrorKey = "";
+  $("tx-submit").dataset.busyKey = "taggedConnecting";
+  renderTxModal();
+
+  try {
+    const connected = await ensureConnectedProvider();
+    const ethereum = connected.provider;
+    const from = connected.from;
+    if (!ethereum?.request || !ADDRESS_PATTERN.test(from || "")) {
+      throw new Error("missing-account");
+    }
+
+    await ensureBaseMainnet(ethereum);
+    $("tx-submit").dataset.busyKey = "taggedSending";
+    renderTxModal();
+
+    const tx = {
+      from,
+      value: action.value,
+      data: action.data,
+      chainId: BASE_MAINNET_CHAIN_ID,
+    };
+    if (!deploy) tx.to = action.to;
+
+    const started = Date.now();
+    const hash = await ethereum.request({
+      method: "eth_sendTransaction",
+      params: [tx],
+    });
+
+    if (!TX_HASH_PATTERN.test(String(hash || ""))) {
+      throw new Error("missing-hash");
+    }
+
+    questBusy = false;
+    setTxModalOpen(false);
+    docsQuestsStatus = {
+      key: "taggedPending",
+      href: `https://basescan.org/tx/${hash}`,
+    };
+    renderDocsQuestsStatus();
+    const report = await runVerify(hash, { poll: true });
+    docsQuestLatencyMs = Date.now() - started;
+    docsQuestsStatus = {
+      key: report ? "docsQuestSent" : "taggedPending",
+      href: `https://basescan.org/tx/${hash}`,
+    };
+    if (quest?.id === "upgrade-denim" && report) {
+      docsQuestsStatus.key = "docsQuestsLatency";
+    }
+    if (ADDRESS_PATTERN.test(from) && $("docs-quests-address-input")) {
+      $("docs-quests-address-input").value = from;
+    }
+    await loadDocsQuests();
+    renderDocsQuestsStatus();
+  } catch (error) {
+    lastQuestErrorKey = docsQuestErrorKey(error);
+    questBusy = false;
+    renderTxModal();
+  } finally {
+    questBusy = false;
+    delete $("tx-submit").dataset.busyKey;
+    renderTxModal();
+  }
 }
 
 async function sendGuildAction() {
@@ -2267,7 +2944,11 @@ function handleAccountsChanged(accounts) {
   if ($("guild-address-input") && ADDRESS_PATTERN.test(next)) {
     $("guild-address-input").value = next;
   }
+  if ($("docs-quests-address-input") && ADDRESS_PATTERN.test(next)) {
+    $("docs-quests-address-input").value = next;
+  }
   refreshGuildIfOpen();
+  refreshDocsQuestsIfOpen();
 }
 
 function handleProviderDisconnect() {
@@ -2283,6 +2964,7 @@ function clearActiveWallet() {
   renderWalletButton();
   guildConfig = { ...guildConfig, wallet: null };
   if (guildRolesOpen()) renderGuildPanel();
+  if (docsQuestsOpen()) renderDocsQuestsPanel();
 }
 
 function setActiveWallet(provider, address, kind) {
@@ -2296,7 +2978,11 @@ function setActiveWallet(provider, address, kind) {
   if ($("guild-address-input") && ADDRESS_PATTERN.test(address)) {
     $("guild-address-input").value = address;
   }
+  if ($("docs-quests-address-input") && ADDRESS_PATTERN.test(address)) {
+    $("docs-quests-address-input").value = address;
+  }
   refreshGuildIfOpen();
+  refreshDocsQuestsIfOpen();
 }
 
 async function connectBrowserWallet(choice) {
@@ -2510,7 +3196,10 @@ $("wallet-tx-tagged").addEventListener("click", () => {
 
 $("about-btn").addEventListener("click", (event) => {
   event.stopPropagation();
-  if ($("about-modal").hidden) closeGuildRolesModal();
+  if ($("about-modal").hidden) {
+    closeGuildRolesModal();
+    closeDocsQuestsModal();
+  }
   setAboutModalOpen($("about-modal").hidden);
 });
 $("about-close").addEventListener("click", closeAboutModal);
@@ -2520,6 +3209,40 @@ $("about-backdrop").addEventListener("click", closeAboutModal);
 $("guild-btn").addEventListener("click", (event) => {
   event.stopPropagation();
   setGuildRolesModalOpen($("guild-modal").hidden);
+});
+$("docs-quests-btn").addEventListener("click", (event) => {
+  event.stopPropagation();
+  setDocsQuestsModalOpen($("docs-quests-modal").hidden);
+});
+$("docs-quests-close").addEventListener("click", closeDocsQuestsModal);
+$("docs-quests-backdrop").addEventListener("click", closeDocsQuestsModal);
+$("docs-quests-refresh").addEventListener("click", () => {
+  loadDocsQuests();
+});
+$("docs-quests-connect-btn").addEventListener("click", () => setConnectModalOpen(true));
+$("docs-quests-address-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const address = $("docs-quests-address-input").value.trim();
+  if (address && !ADDRESS_PATTERN.test(address)) {
+    lastQuestErrorKey = "";
+    showError("docs-quests-error", t("errAddress"));
+    return;
+  }
+  const button = $("docs-quests-check-btn");
+  button.disabled = true;
+  button.textContent = t("checking");
+  try {
+    await loadDocsQuests();
+  } finally {
+    button.disabled = false;
+    button.textContent = t("docsQuestsCheck");
+  }
+});
+document.querySelectorAll("#docs-quests-filters [data-section]").forEach((button) => {
+  button.addEventListener("click", () => {
+    docsQuestsFilter = button.dataset.section || "all";
+    renderDocsQuestsPanel();
+  });
 });
 $("guild-close").addEventListener("click", closeGuildRolesModal);
 $("guild-backdrop").addEventListener("click", closeGuildRolesModal);
@@ -2557,7 +3280,8 @@ $("tx-cancel").addEventListener("click", closeTxModal);
 $("tx-backdrop").addEventListener("click", closeTxModal);
 $("tx-consent").addEventListener("change", () => renderTxModal());
 $("tx-submit").addEventListener("click", () => {
-  sendGuildAction();
+  if (txModalOwner === "quest") sendDocsQuest();
+  else sendGuildAction();
 });
 
 applyI18n();
@@ -2565,4 +3289,5 @@ startGrid();
 loadTaggedConfig();
 loadWalletConfig();
 loadGuildRoles();
+loadDocsQuests();
 document.querySelector(".shell").dataset.mode = currentMode;

@@ -41,6 +41,19 @@
             <span class="guild-mark" aria-hidden="true">G</span>
             <span class="guild-label" data-i18n="guildBtn">Guild Roles</span>
           </button>
+          <button
+            class="docs-quests-btn"
+            type="button"
+            id="docs-quests-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="docs-quests-modal"
+            data-i18n-aria="docsQuestsAria"
+            aria-label="Open Docs Quests"
+          >
+            <span class="docs-quests-mark" aria-hidden="true">Q</span>
+            <span class="docs-quests-label" data-i18n="docsQuestsBtn">Docs Quests</span>
+          </button>
           <div class="wallet-connect" id="wallet-connect">
             <button
               class="wallet-btn"
@@ -337,6 +350,7 @@
               <li data-i18n="aboutHowWallet">Check Wallet — scan up to 100 recent transactions and inspect the full list.</li>
               <li data-i18n="aboutHowConnect">Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.</li>
               <li data-i18n="aboutHowGuild">Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.</li>
+              <li data-i18n="aboutHowDocsQuests">Docs Quests — complete 12 onchain quests across the Base docs with tagged Mainnet transactions.</li>
             </ul>
           </section>
         </div>
@@ -475,6 +489,77 @@
             </a>
           </p>
           <p class="tagged-status" id="guild-status" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="docs-quests-modal" hidden>
+      <div class="modal-backdrop" id="docs-quests-backdrop"></div>
+      <div
+        class="modal modal-guild modal-docs-quests"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="docs-quests-title"
+        id="docs-quests-dialog"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          id="docs-quests-close"
+          data-i18n-aria="docsQuestsClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <div class="guild-modal-head">
+          <p class="modal-kicker" data-i18n="docsQuestsKicker">Base Docs</p>
+          <h2 id="docs-quests-title" data-i18n="docsQuestsTitle">Docs Quests</h2>
+          <p class="guild-sub" data-i18n="docsQuestsSubtitle">
+            Complete 12 onchain quests across the Base docs.
+          </p>
+        </div>
+        <div class="guild-modal-body">
+          <div class="docs-quests-progress-wrap">
+            <p class="docs-quests-progress" id="docs-quests-progress">0 / 12 completed</p>
+            <div class="docs-quests-bar" aria-hidden="true">
+              <span class="docs-quests-bar-fill" id="docs-quests-bar-fill"></span>
+            </div>
+          </div>
+          <div class="guild-head">
+            <p class="guild-wallet" id="docs-quests-wallet-status">Connect Wallet</p>
+            <button class="guild-connect" type="button" id="docs-quests-connect-btn" data-i18n="connectWallet">
+              Connect Wallet
+            </button>
+            <button class="guild-connect" type="button" id="docs-quests-refresh" data-i18n="docsQuestsRefresh">
+              Refresh
+            </button>
+          </div>
+          <form id="docs-quests-address-form" class="guild-address-form">
+            <label class="sr-only" for="docs-quests-address-input" data-i18n="docsQuestsAddressLabel">Wallet address</label>
+            <input
+              id="docs-quests-address-input"
+              type="text"
+              inputmode="text"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              data-i18n-placeholder="docsQuestsAddressPlaceholder"
+              placeholder="Paste a Base wallet address"
+            />
+            <button class="btn" type="submit" id="docs-quests-check-btn" data-i18n="docsQuestsCheck">Check</button>
+          </form>
+          <div class="docs-quests-filters" role="group" id="docs-quests-filters">
+            <button class="tx-filter is-active" type="button" data-section="all" data-i18n="docsQuestsFilterAll">All</button>
+            <button class="tx-filter" type="button" data-section="get-started" data-i18n="docsQuestsFilterGetStarted">Get Started</button>
+            <button class="tx-filter" type="button" data-section="build-on-base" data-i18n="docsQuestsFilterBuild">Build on Base</button>
+            <button class="tx-filter" type="button" data-section="sdks" data-i18n="docsQuestsFilterSdks">SDKs &amp; APIs</button>
+            <button class="tx-filter" type="button" data-section="base-chain" data-i18n="docsQuestsFilterChain">Base Chain</button>
+            <button class="tx-filter" type="button" data-section="specifications" data-i18n="docsQuestsFilterSpecs">Specifications</button>
+            <button class="tx-filter" type="button" data-section="upgrades" data-i18n="docsQuestsFilterUpgrades">Upgrades</button>
+          </div>
+          <p class="error" id="docs-quests-error" hidden></p>
+          <div class="guild-list" id="docs-quests-list"></div>
+          <p class="tagged-status" id="docs-quests-status" hidden></p>
         </div>
       </div>
     </div>
