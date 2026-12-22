@@ -31,6 +31,7 @@ import { encodeBuilderCodes, parseBuilderCodes, snippetsForCodes } from "./lib/e
 import { pickAutoWalletReport, scanWallet } from "./lib/wallet.mjs";
 import { taggedTxPayload } from "./lib/tagged.mjs";
 import { guildRolesPayload } from "./lib/guild.mjs";
+import { docsQuestsPayload } from "./lib/docs-quests.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -155,6 +156,7 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/public/wallet" },
       { method: "GET", path: "/api/public/tagged-tx" },
       { method: "GET", path: "/api/public/guild-roles" },
+      { method: "GET", path: "/api/public/docs-quests" },
       { method: "GET", path: "/api/public/wallet-config" },
       { method: "GET", path: "/api/public/pulse" },
       { method: "GET", path: "/.well-known/x402.json" },
@@ -316,6 +318,22 @@ app.get("/api/public/guild-roles", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   try {
     res.json(await guildRolesPayload(address || null));
+  } catch (error) {
+    const status = error?.status === 400 ? 400 : 502;
+    sendError(res, status, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/api/public/docs-quests", async (req, res) => {
+  const address = String(req.query.address || "").trim();
+  if (address && !ADDRESS_PATTERN.test(address)) {
+    sendError(res, 400, "Provide a 20-byte wallet address via ?address=0x…");
+    return;
+  }
+
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    res.json(await docsQuestsPayload(address || null));
   } catch (error) {
     const status = error?.status === 400 ? 400 : 502;
     sendError(res, status, error instanceof Error ? error.message : String(error));

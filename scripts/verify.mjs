@@ -7,6 +7,13 @@ import {
   simulatePayableForwardInit,
 } from "../lib/deploy.mjs";
 import { parseFeeEth } from "../lib/fees.mjs";
+import {
+  DOCS_QUESTS,
+  buildAllQuestActions,
+  buildTaggedQuestData,
+  matchQuestCompletions,
+  parseDocsQuestFeeEth,
+} from "../lib/docs-quests.mjs";
 
 const BASE = process.env.BASE_URL || `http://127.0.0.1:${process.env.PORT || 3000}`;
 const EXPECTED_BUILDER_CODE = String(process.env.BUILDER_CODE || "").trim();
@@ -48,6 +55,14 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
   assert(text.includes("Guild Roles"), "landing page missing Guild Roles button");
+  assert(text.includes("Docs Quests"), "landing page missing Docs Quests button");
+  assert(text.includes('id="docs-quests-btn"'), "landing page missing Docs Quests header button");
+  assert(text.includes('id="docs-quests-modal"'), "landing page missing Docs Quests modal");
+  assert(text.includes('id="docs-quests-list"'), "landing page missing Docs Quests list");
+  assert(text.includes('id="docs-quests-progress"'), "landing page missing Docs Quests progress");
+  assert(text.includes('id="docs-quests-filters"'), "landing page missing Docs Quests filters");
+  assert(text.includes('id="docs-quests-refresh"'), "landing page missing Docs Quests refresh");
+  assert(text.includes('data-section="get-started"'), "landing page missing Get Started quest filter");
   assert(!text.includes('id="tab-guild"'), "landing page still shows the Guild Roles tab");
   assert(!text.includes('id="panel-guild"'), "landing page still shows the Guild Roles panel");
   assert(text.includes('id="guild-btn"'), "landing page missing Guild Roles header button");
@@ -64,6 +79,11 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('class="tagged-row"'), "landing page missing Tagged Transaction row");
   const headerHtml = text.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
   assert(headerHtml.includes('id="guild-btn"'), "header missing Guild Roles button");
+  assert(headerHtml.includes('id="docs-quests-btn"'), "header missing Docs Quests button");
+  assert(
+    headerHtml.indexOf('id="guild-btn"') < headerHtml.indexOf('id="docs-quests-btn"'),
+    "Docs Quests button should sit beside Guild Roles",
+  );
   assert(!headerHtml.includes('id="about-btn"'), "About button is still in the header");
   const taggedRowHtml = text.match(/<div class="tagged-row">[\s\S]*?<\/div>/)?.[0] || "";
   assert(taggedRowHtml.includes('id="tagged-btn"'), "Tagged Transaction row missing Tagged Transaction button");
@@ -101,9 +121,11 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("grid-template-columns: 1fr 1fr;"), "styles missing 2-tab layout");
   assert(!text.includes("grid-template-columns: 1fr 1fr 1fr;"), "styles still use 3-tab layout");
   assert(text.includes(".modal-guild"), "styles missing Guild Roles modal");
+  assert(text.includes(".modal-docs-quests") || text.includes("#docs-quests-modal"), "styles missing Docs Quests modal");
   assert(text.includes("#tx-modal"), "styles missing tx-modal stacking");
+  assert(text.includes("#docs-quests-modal"), "styles missing Docs Quests stacking");
   assert(text.includes("max-width: 760px") || text.includes("min(760px, 100%)"), "styles missing Guild Roles modal width");
-  assert(text.includes("--header-max: 720px"), "styles missing wider header for Guild Roles button");
+  assert(text.includes("--header-max: 860px") || text.includes("--header-max: 840px"), "styles missing wider header for Docs Quests button");
   assert(text.includes(".tagged-row"), "styles missing Tagged Transaction row");
   assert(text.includes(".about-btn"), "styles missing About button");
   assert(text.includes("width: 28px"), "styles missing compact About button");
@@ -128,8 +150,17 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   }
   assert(text.includes("guildDeployDesc"), "app.js missing Guild Roles translations");
   assert(text.includes("guildSubtitle"), "app.js missing Guild Roles modal subtitle translations");
+  for (const label of ["Docs Quests", "Misiones Docs", "文档任务", "Docsクエスト", "Квесты Docs"]) {
+    assert(text.includes(label), `app.js missing localized Docs Quests label: ${label}`);
+  }
+  for (const label of ["Open Docs Quests", "Abrir Misiones Docs", "打开文档任务", "Docsクエストを開く", "Открыть квесты Docs"]) {
+    assert(text.includes(label), `app.js missing localized Docs Quests aria: ${label}`);
+  }
+  assert(text.includes("docsQuestsSubtitle"), "app.js missing Docs Quests modal subtitle translations");
+  assert(text.includes("questUpgradeDenimTitle"), "app.js missing Docs Quests title translations");
   assert(text.includes('$("tx-modal")'), "app.js missing tx-modal stacking");
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
+  assert(text.includes("docs-quests-modal"), "app.js missing Docs Quests modal handler");
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
   }
@@ -159,6 +190,10 @@ await check("GET /.well-known/x402.json", "/.well-known/x402.json", async ({ res
   assert(json.network === "eip155:84532", "manifest network");
   assert(json.github === "https://github.com/satoshinotdead/base402", "manifest github");
   assert(Array.isArray(json.resources) && json.resources.length >= 2, "manifest resources");
+  assert(
+    Array.isArray(json.free) && json.free.some((entry) => entry.path === "/api/public/docs-quests"),
+    "manifest missing free /api/public/docs-quests",
+  );
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "manifest leaked BUILDER_CODE");
   }
@@ -353,6 +388,106 @@ await check(
   },
 );
 
+await check("GET /api/public/docs-quests missing address", "/api/public/docs-quests?address=nope", async ({ response, json }) => {
+  assert(response.status === 400, `expected 400, got ${response.status}`);
+  assert(json.ok === false, "docs-quests validation should fail");
+});
+
+await check("GET /api/public/docs-quests", "/api/public/docs-quests", async ({ response, json, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(typeof json.enabled === "boolean", "docs-quests.enabled");
+  assert(json.chainId === 8453, "docs-quests.chainId");
+  assert(json.ethUsdPrice === null || typeof json.ethUsdPrice === "number", "docs-quests.ethUsdPrice");
+  if (json.ethUsdPrice != null) {
+    assert(json.ethUsdPrice > 0, "docs-quests.ethUsdPrice must be a live positive number");
+  }
+  assert(typeof json.feeEth === "string" && json.feeEth.length > 0, "docs-quests.feeEth");
+  if (!String(process.env.DOCS_QUEST_FEE_ETH || "").trim()) {
+    assert(json.feeEth === "0.0001", "docs-quests default feeEth");
+  }
+  assert(json.feeUsd === null || typeof json.feeUsd === "string", "docs-quests.feeUsd");
+  assert(json.total === 12, "docs-quests.total");
+  assert(Array.isArray(json.quests) && json.quests.length === 12, "docs-quests.quests");
+  assert(Array.isArray(json.sections) && json.sections.length === 6, "docs-quests.sections");
+  const ids = json.quests.map((quest) => quest.id);
+  for (const id of [
+    "get-started-tx",
+    "get-started-verify",
+    "build-deploy",
+    "build-x402",
+    "build-defi-b20",
+    "sdk-handshake",
+    "sdk-inspect",
+    "chain-block",
+    "chain-gas",
+    "spec-erc8021",
+    "spec-b20",
+    "upgrade-denim",
+  ]) {
+    assert(ids.includes(id), `docs-quests missing ${id}`);
+  }
+  const payTo = String(process.env.PAY_TO || "").trim().toLowerCase();
+  const builder = String(process.env.BUILDER_CODE || "").trim();
+  const placeholder =
+    !payTo ||
+    payTo === "0x0000000000000000000000000000000000000000" ||
+    payTo === "0x0000000000000000000000000000000000008021";
+  if (placeholder || !builder) {
+    assert(json.enabled === false, "docs-quests must stay disabled for placeholder PAY_TO or missing BUILDER_CODE");
+    assert(
+      json.quests.every((quest) => quest.action == null),
+      "disabled docs-quests must not expose quest actions",
+    );
+  } else {
+    assert(json.enabled === true, "docs-quests should be enabled");
+    for (const quest of json.quests) {
+      assert(quest.action?.chainId === 8453, `${quest.id} action.chainId`);
+      assert(typeof quest.action?.value === "string" && quest.action.value.startsWith("0x"), `${quest.id} action.value`);
+      assert(typeof quest.action?.data === "string" && quest.action.data.startsWith("0x"), `${quest.id} action.data`);
+      assert(
+        quest.action.data.toLowerCase().endsWith("80218021802180218021802180218021"),
+        `${quest.id} action marker`,
+      );
+      const decoded = decodeCalldata(quest.action.data);
+      assert(decoded.markerPresent, `${quest.id} suffix marker`);
+      assert(decoded.schemaId === 0, `${quest.id} suffix schema`);
+      if (quest.kind === "inert_deploy") {
+        assert(quest.action.to == null, "build-deploy must omit to");
+        const initCode = buildPayableForwardInitCode(payTo);
+        assert(
+          quest.action.data.toLowerCase().startsWith(initCode.toLowerCase()),
+          "build-deploy must preserve the 52-byte inert initcode",
+        );
+      } else {
+        assert(String(quest.action.to).toLowerCase() === payTo, `${quest.id} action.to`);
+        const prefix = Buffer.from(quest.action.data.slice(2, -((decoded.suffix.length - 2))), "hex").toString("utf8");
+        assert(prefix.startsWith(`base402:q:${quest.id}`), `${quest.id} calldata prefix`);
+      }
+    }
+  }
+  if (builder) {
+    assert(!text.includes(builder), "docs-quests leaked BUILDER_CODE");
+  }
+  assertNoOwnerSecrets("docs-quests", text);
+});
+
+await check(
+  "GET /api/public/docs-quests wallet",
+  "/api/public/docs-quests?address=0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+  async ({ response, json, text }) => {
+    assert(response.ok, `expected 200, got ${response.status}`);
+    assert(json.address === "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001", "docs-quests.address");
+    assert(Array.isArray(json.quests) && json.quests.length === 12, "docs-quests wallet quests");
+    assert(typeof json.completedCount === "number", "docs-quests.completedCount");
+    for (const quest of json.quests) {
+      assert(typeof quest.completed === "boolean", `${quest.id} completed`);
+      assert(quest.txHash === null || /^0x[0-9a-fA-F]{64}$/.test(quest.txHash), `${quest.id} txHash`);
+    }
+    assert(!/"input"\s*:/.test(text), "docs-quests exposed input");
+    assertNoOwnerSecrets("docs-quests wallet", text);
+  },
+);
+
 await check("GET /api/public/pulse", "/api/public/pulse", async ({ response, json }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
   assert(json.networks?.sepolia?.ok, `sepolia pulse failed: ${json.networks?.sepolia?.error}`);
@@ -469,6 +604,103 @@ await assertUnpaid("/api/v1/erc8021/audit?network=sepolia");
   }
 
   console.log("ok  payableForwardInitCode bytecode");
+}
+
+{
+  const suffix = "0x62635f74657374313233340b0080218021802180218021802180218021";
+  const fee = parseDocsQuestFeeEth("0.0001");
+  assert(fee?.feeEth === "0.0001", "docs quest default fee parse");
+  assert(DOCS_QUESTS.length === 12, "docs quest catalog size");
+  assert(new Set(DOCS_QUESTS.map((quest) => quest.section)).size === 6, "docs quests must cover 6 sections");
+
+  const built = buildAllQuestActions({
+    payTo: TEST_PAY_TO,
+    suffix,
+    fee,
+    blockNumber: 12345678,
+  });
+  assert(built.length === 12, "built quest count");
+
+  const initCode = buildPayableForwardInitCode(TEST_PAY_TO);
+  for (const quest of built) {
+    const data = quest.action?.data;
+    assert(typeof data === "string" && data.startsWith("0x"), `${quest.id} data`);
+    const decoded = decodeCalldata(data);
+    assert(decoded.markerPresent, `${quest.id} marker`);
+    assert(decoded.schemaId === 0, `${quest.id} schema 0`);
+    assert(decoded.decodedCodes.includes("bc_test1234"), `${quest.id} decoded code`);
+    assert(data.toLowerCase().endsWith(suffix.slice(2)), `${quest.id} suffix tail`);
+    if (quest.kind === "inert_deploy") {
+      assert(quest.action.to == null, "build-deploy omits to");
+      assert(data.toLowerCase().startsWith(initCode.toLowerCase()), "build-deploy initcode prefix");
+      const initBytes = (initCode.length - 2) / 2;
+      assert(initBytes === PAYABLE_FORWARD_INITCODE_BYTES, "build-deploy initcode length");
+    } else {
+      assert(quest.action.to === TEST_PAY_TO, `${quest.id} to`);
+      const prefixHex = data.slice(2, data.length - (suffix.length - 2));
+      const prefix = Buffer.from(prefixHex, "hex").toString("utf8");
+      if (quest.id === "chain-block") {
+        assert(prefix === "base402:q:chain-block:12345678", "chain-block prefix includes block");
+      } else {
+        assert(prefix === `base402:q:${quest.id}`, `${quest.id} prefix`);
+      }
+    }
+  }
+
+  const tagged = buildTaggedQuestData("get-started-tx", suffix);
+  const verifyTagged = buildTaggedQuestData("get-started-verify", suffix);
+  const blockTagged = buildTaggedQuestData("chain-block", suffix, "99");
+  const deployData = buildPayableForwardDeployData(TEST_PAY_TO, suffix);
+  const matches = matchQuestCompletions([
+    {
+      hash: `0x${"11".repeat(32)}`,
+      status: "reverted",
+      to: TEST_PAY_TO,
+      input: tagged,
+      timestamp: "2026-01-03T00:00:00.000Z",
+    },
+    {
+      hash: `0x${"22".repeat(32)}`,
+      status: "success",
+      to: TEST_PAY_TO,
+      input: tagged,
+      timestamp: "2026-01-02T00:00:00.000Z",
+    },
+    {
+      hash: `0x${"33".repeat(32)}`,
+      status: "success",
+      to: TEST_PAY_TO,
+      input: verifyTagged,
+      timestamp: "2026-01-04T00:00:00.000Z",
+    },
+    {
+      hash: `0x${"44".repeat(32)}`,
+      status: "success",
+      to: null,
+      input: deployData,
+      timestamp: "2026-01-05T00:00:00.000Z",
+    },
+    {
+      hash: `0x${"55".repeat(32)}`,
+      status: "success",
+      to: TEST_PAY_TO,
+      input: blockTagged,
+      timestamp: "2026-01-06T00:00:00.000Z",
+    },
+    {
+      hash: `0x${"66".repeat(32)}`,
+      status: "success",
+      to: TEST_PAY_TO,
+      input: deployData,
+      timestamp: "2026-01-07T00:00:00.000Z",
+    },
+  ]);
+  assert(matches.get("get-started-tx")?.txHash === `0x${"22".repeat(32)}`, "match get-started-tx");
+  assert(matches.get("get-started-verify")?.txHash === `0x${"33".repeat(32)}`, "match get-started-verify");
+  assert(matches.get("build-deploy")?.txHash === `0x${"44".repeat(32)}`, "match build-deploy create");
+  assert(matches.get("chain-block")?.txHash === `0x${"55".repeat(32)}`, "match chain-block");
+  assert(!matches.has("upgrade-denim"), "unrelated quests stay incomplete");
+  console.log("ok  docs quest payloads and progress matching");
 }
 
 console.log("all checks passed");
