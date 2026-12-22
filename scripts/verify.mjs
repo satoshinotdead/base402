@@ -60,7 +60,19 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
   assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
   assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet header button");
-  assert(text.includes('id="about-btn"'), "landing page missing About header button");
+  assert(text.includes('id="about-btn"'), "landing page missing About button");
+  assert(text.includes('class="tagged-row"'), "landing page missing Tagged Transaction row");
+  const headerHtml = text.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
+  assert(headerHtml.includes('id="guild-btn"'), "header missing Guild Roles button");
+  assert(!headerHtml.includes('id="about-btn"'), "About button is still in the header");
+  const taggedRowHtml = text.match(/<div class="tagged-row">[\s\S]*?<\/div>/)?.[0] || "";
+  assert(taggedRowHtml.includes('id="tagged-btn"'), "Tagged Transaction row missing Tagged Transaction button");
+  assert(taggedRowHtml.includes('id="about-btn"'), "Tagged Transaction row missing About button");
+  assert(
+    taggedRowHtml.indexOf('id="tagged-btn"') < taggedRowHtml.indexOf('id="about-btn"'),
+    "About button should sit beside Tagged Transaction",
+  );
+  assert(text.includes('data-i18n-title="aboutAria"'), "About button missing localized tooltip");
   assert(text.includes('id="about-modal"'), "landing page missing About modal");
   assert(text.includes('id="about-dialog"'), "landing page missing About dialog");
   assert(text.includes("What is Base402?"), "landing page missing About copy");
@@ -92,6 +104,10 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("#tx-modal"), "styles missing tx-modal stacking");
   assert(text.includes("max-width: 760px") || text.includes("min(760px, 100%)"), "styles missing Guild Roles modal width");
   assert(text.includes("--header-max: 720px"), "styles missing wider header for Guild Roles button");
+  assert(text.includes(".tagged-row"), "styles missing Tagged Transaction row");
+  assert(text.includes(".about-btn"), "styles missing About button");
+  assert(text.includes("width: 28px"), "styles missing compact About button");
+  assert(text.includes("border-radius: 4px"), "styles missing matched Tagged Transaction and About radius");
 });
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {
@@ -99,6 +115,10 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   for (const label of ["About", "Qué es", "简介", "概要", "Что это?", "Got it", "Entendido", "知道了", "了解", "Понятно"]) {
     assert(text.includes(label), `app.js missing localized About string: ${label}`);
   }
+  for (const label of ["What is Base402?", "¿Qué es Base402?", "Base402 是什么？", "Base402とは？", "Что такое Base402?"]) {
+    assert(text.includes(label), `app.js missing localized About aria/tooltip: ${label}`);
+  }
+  assert(text.includes("data-i18n-title"), "app.js missing localized tooltip handling");
   assert(text.includes("aboutWhatBody"), "app.js missing About translations");
   for (const label of ["Guild Roles", "Roles de Guild", "Guild 角色", "Guildロール", "Роли Guild"]) {
     assert(text.includes(label), `app.js missing localized Guild Roles label: ${label}`);
