@@ -56,6 +56,11 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
   assert(text.includes("Guild Roles"), "landing page missing Guild Roles button");
   assert(text.includes("Docs Quests"), "landing page missing Docs Quests button");
+  assert(text.includes("Sepolia Arena"), "landing page missing Sepolia Arena button");
+  assert(text.includes('id="arena-btn"'), "landing page missing Sepolia Arena header button");
+  assert(text.includes('id="arena-modal"'), "landing page missing Sepolia Arena modal");
+  assert(text.includes("portal.cdp.coinbase.com/products/faucet"), "landing page missing CDP faucet");
+  assert(text.includes("faucet.circle.com"), "landing page missing Circle faucet");
   assert(text.includes('id="docs-quests-btn"'), "landing page missing Docs Quests header button");
   assert(text.includes('id="docs-quests-modal"'), "landing page missing Docs Quests modal");
   assert(text.includes('id="docs-quests-list"'), "landing page missing Docs Quests list");
@@ -193,6 +198,15 @@ await check("GET /.well-known/x402.json", "/.well-known/x402.json", async ({ res
   assert(
     Array.isArray(json.free) && json.free.some((entry) => entry.path === "/api/public/docs-quests"),
     "manifest missing free /api/public/docs-quests",
+  );
+  assert(
+    Array.isArray(json.free) && json.free.some((entry) => entry.path === "/api/sepolia/arena"),
+    "manifest missing free /api/sepolia/arena",
+  );
+  assert(
+    Array.isArray(json.resources) &&
+      json.resources.some((entry) => entry.path === "/api/sepolia/challenges/verify-calldata"),
+    "manifest missing paid Sepolia verify-calldata challenge",
   );
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "manifest leaked BUILDER_CODE");

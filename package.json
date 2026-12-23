@@ -7,7 +7,10 @@
   "scripts": {
     "start": "node server.mjs",
     "build": "node scripts/build-walletconnect.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "compile:arena": "node scripts/compile-arena.mjs",
+    "test:arena": "node scripts/test-sepolia-arena.mjs",
+    "test": "node scripts/verify.mjs && node scripts/test-sepolia-arena.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -33,6 +36,7 @@
     "viem": "^2.48.11"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "solc": "^0.8.28"
   }
 }

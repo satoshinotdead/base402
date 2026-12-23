@@ -54,6 +54,19 @@
             <span class="docs-quests-mark" aria-hidden="true">Q</span>
             <span class="docs-quests-label" data-i18n="docsQuestsBtn">Docs Quests</span>
           </button>
+          <button
+            class="arena-btn"
+            type="button"
+            id="arena-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="arena-modal"
+            data-i18n-aria="arenaAria"
+            aria-label="Open Sepolia Arena"
+          >
+            <span class="arena-mark" aria-hidden="true">A</span>
+            <span class="arena-label" data-i18n="arenaBtn">Sepolia Arena</span>
+          </button>
           <div class="wallet-connect" id="wallet-connect">
             <button
               class="wallet-btn"
@@ -351,6 +364,7 @@
               <li data-i18n="aboutHowConnect">Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.</li>
               <li data-i18n="aboutHowGuild">Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.</li>
               <li data-i18n="aboutHowDocsQuests">Docs Quests — complete 12 onchain quests across the Base docs with tagged Mainnet transactions.</li>
+              <li data-i18n="aboutHowArena">Sepolia Arena — complete ERC-8021 quests and x402 v2 challenges on Base Sepolia.</li>
             </ul>
           </section>
         </div>
@@ -560,6 +574,78 @@
           <p class="error" id="docs-quests-error" hidden></p>
           <div class="guild-list" id="docs-quests-list"></div>
           <p class="tagged-status" id="docs-quests-status" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="arena-modal" hidden>
+      <div class="modal-backdrop" id="arena-backdrop"></div>
+      <div
+        class="modal modal-guild modal-arena"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="arena-title"
+        id="arena-dialog"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          id="arena-close"
+          data-i18n-aria="arenaClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <div class="guild-modal-head">
+          <p class="modal-kicker" data-i18n="arenaKicker">Base Sepolia · 84532</p>
+          <h2 id="arena-title" data-i18n="arenaTitle">Sepolia Arena</h2>
+          <p class="guild-sub" data-i18n="arenaSubtitle">
+            Dual-track builder activity: on-chain ERC-8021 quests and x402 v2 challenges. Testnet only.
+          </p>
+        </div>
+        <div class="guild-modal-body">
+          <p class="arena-status" id="arena-contract-status">Arena contract preview</p>
+          <div class="arena-faucets" id="arena-faucets">
+            <a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noreferrer">CDP Faucet ↗</a>
+            <a href="https://faucet.circle.com" target="_blank" rel="noreferrer">Circle Testnet Faucet ↗</a>
+          </div>
+          <form id="arena-address-form" class="guild-address-form">
+            <label class="sr-only" for="arena-address-input" data-i18n="arenaAddressLabel">Wallet address</label>
+            <input
+              id="arena-address-input"
+              type="text"
+              inputmode="text"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              data-i18n-placeholder="arenaAddressPlaceholder"
+              placeholder="Paste a Base Sepolia wallet address"
+            />
+            <button class="btn" type="submit" id="arena-check-btn" data-i18n="arenaCheck">Check</button>
+          </form>
+          <p class="error" id="arena-error" hidden></p>
+          <p class="arena-progress" id="arena-progress">Progress unavailable until an address is checked.</p>
+          <h3 class="arena-section" data-i18n="arenaTrack1">Track 1 — On-chain ERC-8021 quests</h3>
+          <div class="guild-list" id="arena-quest-list"></div>
+          <h3 class="arena-section" data-i18n="arenaTrack2">Track 2 — x402 v2 challenges</h3>
+          <div class="guild-list" id="arena-challenge-list"></div>
+          <h3 class="arena-section" data-i18n="arenaSnippets">Copyable snippets</h3>
+          <div class="arena-snippets">
+            <div class="arena-snippet">
+              <div class="arena-snippet-head">
+                <span>TypeScript</span>
+                <button class="guild-connect" type="button" id="arena-copy-ts" data-i18n="arenaCopy">Copy</button>
+              </div>
+              <pre id="arena-snippet-ts"></pre>
+            </div>
+            <div class="arena-snippet">
+              <div class="arena-snippet-head">
+                <span>CLI</span>
+                <button class="guild-connect" type="button" id="arena-copy-cli" data-i18n="arenaCopy">Copy</button>
+              </div>
+              <pre id="arena-snippet-cli"></pre>
+            </div>
+          </div>
         </div>
       </div>
     </div>

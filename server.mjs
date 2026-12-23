@@ -32,6 +32,15 @@ import { pickAutoWalletReport, scanWallet } from "./lib/wallet.mjs";
 import { taggedTxPayload } from "./lib/tagged.mjs";
 import { guildRolesPayload } from "./lib/guild.mjs";
 import { docsQuestsPayload } from "./lib/docs-quests.mjs";
+import { arenaMetadata, arenaSnippets, readArenaAddress, readArenaStatus } from "./lib/sepolia-arena.mjs";
+import {
+  batchAuditChallenge,
+  challengeErrorStatus,
+  issueBossVoucher,
+  startChainChallenge,
+  submitChainChallenge,
+  verifyCalldataChallenge,
+} from "./lib/sepolia-challenges.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -54,9 +63,16 @@ const paidAccepts = [
   },
 ];
 
-function paidRoute(description) {
+function paidRoute(description, price = PRICE) {
   const route = {
-    accepts: paidAccepts,
+    accepts: [
+      {
+        scheme: "exact",
+        price,
+        network: NETWORK,
+        payTo: PAY_TO,
+      },
+    ],
     description,
     mimeType: "application/json",
   };
@@ -77,7 +93,7 @@ app.use((req, res, next) => {
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
     "Content-Type, PAYMENT-SIGNATURE, Payment-Signature, Authorization",
@@ -91,6 +107,15 @@ app.use((req, res, next) => {
     return;
   }
   next();
+});
+
+app.use(express.json({ limit: "64kb" }));
+app.use((err, _req, res, next) => {
+  if (err instanceof SyntaxError && "body" in err) {
+    sendError(res, 400, "Invalid JSON body");
+    return;
+  }
+  next(err);
 });
 
 function sendError(res, status, error) {
@@ -148,6 +173,66 @@ function discoveryManifest(req) {
           network: "sepolia | mainnet",
         },
       },
+      {
+        method: "POST",
+        path: "/api/sepolia/challenges/verify-calldata",
+        url: `${origin}/api/sepolia/challenges/verify-calldata`,
+        description: "Decode Base Sepolia calldata or a txHash for ERC-8021 Schema 0 and return audit plus receipt instructions",
+        mimeType: "application/json",
+        price: "$0.001",
+        network: NETWORK,
+        accepts: [{ scheme: "exact", price: "$0.001", network: NETWORK, payTo: PAY_TO }],
+      },
+      {
+        method: "POST",
+        path: "/api/sepolia/challenges/chain/start",
+        url: `${origin}/api/sepolia/challenges/chain/start`,
+        description: "Issue a 10-minute HMAC-SHA256 challengeToken and a dynamic multi-code ERC-8021 puzzle",
+        mimeType: "application/json",
+        price: "$0.001",
+        network: NETWORK,
+        accepts: [{ scheme: "exact", price: "$0.001", network: NETWORK, payTo: PAY_TO }],
+      },
+      {
+        method: "POST",
+        path: "/api/sepolia/challenges/chain/submit",
+        url: `${origin}/api/sepolia/challenges/chain/submit`,
+        description: "Verify a challengeToken and solved ERC-8021 suffix, then return a chainReceipt",
+        mimeType: "application/json",
+        price: "$0.001",
+        network: NETWORK,
+        accepts: [{ scheme: "exact", price: "$0.001", network: NETWORK, payTo: PAY_TO }],
+      },
+      {
+        method: "POST",
+        path: "/api/sepolia/challenges/batch-audit/lite",
+        url: `${origin}/api/sepolia/challenges/batch-audit/lite`,
+        description: "Lite batch audit of ERC-8021 Schema 0 suffixes on Base Sepolia",
+        mimeType: "application/json",
+        price: "$0.001",
+        network: NETWORK,
+        accepts: [{ scheme: "exact", price: "$0.001", network: NETWORK, payTo: PAY_TO }],
+      },
+      {
+        method: "POST",
+        path: "/api/sepolia/challenges/batch-audit/deep",
+        url: `${origin}/api/sepolia/challenges/batch-audit/deep`,
+        description: "Deep batch audit covering Schema 0, multi-code attribution, and same-block execution",
+        mimeType: "application/json",
+        price: "$0.003",
+        network: NETWORK,
+        accepts: [{ scheme: "exact", price: "$0.003", network: NETWORK, payTo: PAY_TO }],
+      },
+      {
+        method: "POST",
+        path: "/api/sepolia/challenges/boss-voucher",
+        url: `${origin}/api/sepolia/challenges/boss-voucher`,
+        description: "Sign an EIP-712 BossVoucher for the Base Sepolia arena after x402 payment",
+        mimeType: "application/json",
+        price: "$0.002",
+        network: NETWORK,
+        accepts: [{ scheme: "exact", price: "$0.002", network: NETWORK, payTo: PAY_TO }],
+      },
     ],
     free: [
       { method: "GET", path: "/api/v1/health" },
@@ -159,9 +244,11 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/public/docs-quests" },
       { method: "GET", path: "/api/public/wallet-config" },
       { method: "GET", path: "/api/public/pulse" },
+      { method: "GET", path: "/api/sepolia/arena" },
+      { method: "GET", path: "/api/sepolia/quests/status" },
       { method: "GET", path: "/.well-known/x402.json" },
     ],
-    updated: "2026-12-20T00:00:00Z",
+    updated: "2026-12-23T00:00:00Z",
   };
 }
 
@@ -357,11 +444,60 @@ app.get("/api/public/pulse", async (_req, res) => {
   }
 });
 
+app.get("/api/sepolia/arena", (req, res) => {
+  const origin = originFrom(req);
+  const payload = arenaMetadata(origin);
+  res.setHeader("Cache-Control", "no-store");
+  res.json({
+    ...payload,
+    snippets: arenaSnippets(readArenaAddress()),
+  });
+});
+
+app.get("/api/sepolia/quests/status", async (req, res) => {
+  const address = String(req.query.address || "").trim();
+  if (!ADDRESS_PATTERN.test(address)) {
+    sendError(res, 400, "Provide a 20-byte wallet address via ?address=0x…");
+    return;
+  }
+
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    res.json(await readArenaStatus(address));
+  } catch (error) {
+    sendError(res, 502, error instanceof Error ? error.message : String(error));
+  }
+});
+
 app.use(
   paymentMiddleware(
     {
       "GET /api/v1/base-pulse": paidRoute("Live multi-network Base telemetry for agents"),
       "GET /api/v1/erc8021/audit": paidRoute("ERC-8021 compliance and Builder Grant attribution audit"),
+      "POST /api/sepolia/challenges/verify-calldata": paidRoute(
+        "Decode Base Sepolia calldata or a txHash for ERC-8021 Schema 0",
+        "$0.001",
+      ),
+      "POST /api/sepolia/challenges/chain/start": paidRoute(
+        "Issue a 10-minute HMAC multi-code ERC-8021 challenge",
+        "$0.001",
+      ),
+      "POST /api/sepolia/challenges/chain/submit": paidRoute(
+        "Verify a solved HMAC ERC-8021 chain challenge",
+        "$0.001",
+      ),
+      "POST /api/sepolia/challenges/batch-audit/lite": paidRoute(
+        "Lite batch audit of ERC-8021 Schema 0 suffixes",
+        "$0.001",
+      ),
+      "POST /api/sepolia/challenges/batch-audit/deep": paidRoute(
+        "Deep batch audit of ERC-8021 suffixes and same-block execution",
+        "$0.003",
+      ),
+      "POST /api/sepolia/challenges/boss-voucher": paidRoute(
+        "Sign an EIP-712 BossVoucher for the Base Sepolia arena",
+        "$0.002",
+      ),
     },
     resourceServer,
   ),
@@ -414,6 +550,58 @@ app.get("/api/v1/erc8021/audit", async (req, res) => {
     const message = error instanceof Error ? error.message : String(error);
     const missing = /not found|could not be found|TransactionNotFound/i.test(message);
     sendError(res, missing ? 404 : 502, missing ? "Transaction not found on the selected Base network." : message);
+  }
+});
+
+function sendChallengeError(res, error) {
+  sendError(res, challengeErrorStatus(error), error instanceof Error ? error.message : String(error));
+}
+
+app.post("/api/sepolia/challenges/verify-calldata", async (req, res) => {
+  try {
+    res.json(await verifyCalldataChallenge(req.body || {}));
+  } catch (error) {
+    sendChallengeError(res, error);
+  }
+});
+
+app.post("/api/sepolia/challenges/chain/start", (_req, res) => {
+  try {
+    res.json(startChainChallenge());
+  } catch (error) {
+    sendChallengeError(res, error);
+  }
+});
+
+app.post("/api/sepolia/challenges/chain/submit", (req, res) => {
+  try {
+    res.json(submitChainChallenge(req.body || {}));
+  } catch (error) {
+    sendChallengeError(res, error);
+  }
+});
+
+app.post("/api/sepolia/challenges/batch-audit/lite", async (req, res) => {
+  try {
+    res.json(await batchAuditChallenge(req.body || {}, "lite"));
+  } catch (error) {
+    sendChallengeError(res, error);
+  }
+});
+
+app.post("/api/sepolia/challenges/batch-audit/deep", async (req, res) => {
+  try {
+    res.json(await batchAuditChallenge(req.body || {}, "deep"));
+  } catch (error) {
+    sendChallengeError(res, error);
+  }
+});
+
+app.post("/api/sepolia/challenges/boss-voucher", async (req, res) => {
+  try {
+    res.json(await issueBossVoucher(req.body || {}));
+  } catch (error) {
+    sendChallengeError(res, error);
   }
 });
 

@@ -161,6 +161,7 @@ const STRINGS = {
       "Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.",
     aboutHowDocsQuests:
       "Docs Quests — complete 12 onchain quests across the Base docs with tagged Mainnet transactions.",
+    aboutHowArena: "Sepolia Arena — complete ERC-8021 quests and x402 v2 challenges on Base Sepolia.",
     guildOpen: "Open guild.xyz/base ↗",
     guildClaim: "Claim on guild.xyz/base ↗",
     guildDisconnected: "Wallet disconnected",
@@ -265,6 +266,30 @@ const STRINGS = {
     questSpecB20Desc: "Check in for the B20 token standard on Base.",
     questUpgradeDenimTitle: "Denim 200ms Flashblock Speed Test",
     questUpgradeDenimDesc: "Send a tagged transaction and measure Base confirmation latency.",
+    arenaBtn: "Sepolia Arena",
+    arenaAria: "Open Sepolia Arena",
+    arenaKicker: "Base Sepolia · 84532",
+    arenaTitle: "Sepolia Arena",
+    arenaSubtitle: "Dual-track builder activity: on-chain ERC-8021 quests and x402 v2 challenges. Testnet only.",
+    arenaClose: "Close",
+    arenaAddressLabel: "Wallet address",
+    arenaAddressPlaceholder: "Paste a Base Sepolia wallet address",
+    arenaCheck: "Check",
+    arenaTrack1: "Track 1 — On-chain ERC-8021 quests",
+    arenaTrack2: "Track 2 — x402 v2 challenges",
+    arenaSnippets: "Copyable snippets",
+    arenaCopy: "Copy",
+    arenaCopied: "Copied",
+    arenaPreview: "Arena contract is in preview until SEPOLIA_ARENA_ADDRESS is configured.",
+    arenaDeployed: "Arena contract {address}",
+    arenaProgressIdle: "Progress unavailable until an address is checked.",
+    arenaProgress: "{n} / 4 quests · Builder Pass {pass} · Boss {boss}",
+    arenaPreviewStatus: "preview / not_deployed",
+    arenaOwned: "owned",
+    arenaMissing: "not minted",
+    errArena: "Could not load Sepolia Arena.",
+    errArenaStatus: "Could not read arena progress.",
+    aboutHowArena: "Sepolia Arena — complete ERC-8021 quests and x402 v2 challenges on Base Sepolia.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -392,6 +417,7 @@ const STRINGS = {
       "Roles de Guild — revisa requisitos de Guild en Base Mainnet y envía una transacción con tarifa o un deploy inerte, siempre con consentimiento.",
     aboutHowDocsQuests:
       "Misiones Docs — completa 12 misiones onchain de la documentación de Base con transacciones etiquetadas en Mainnet.",
+    aboutHowArena: "Arena Sepolia — completa misiones ERC-8021 y retos x402 v2 en Base Sepolia.",
     guildOpen: "Abrir guild.xyz/base ↗",
     guildClaim: "Reclamar en guild.xyz/base ↗",
     guildDisconnected: "Wallet desconectada",
@@ -437,6 +463,8 @@ const STRINGS = {
     errGuild: "No se pudo completar esa acción de Roles de Guild.",
     errGuildStatus: "No se pudo cargar el estado de Roles de Guild.",
     docsQuestsBtn: "Misiones Docs",
+    arenaBtn: "Arena Sepolia",
+    arenaAria: "Abrir Arena Sepolia",
     docsQuestsAria: "Abrir Misiones Docs",
     docsQuestsKicker: "Docs de Base",
     docsQuestsTitle: "Misiones Docs",
@@ -496,6 +524,16 @@ const STRINGS = {
     questSpecB20Desc: "Haz check-in del estándar de token B20 en Base.",
     questUpgradeDenimTitle: "Prueba de velocidad Flashblock Denim 200 ms",
     questUpgradeDenimDesc: "Envía una transacción etiquetada y mide la latencia de confirmación en Base.",
+    arenaBtn: "Arena Sepolia",
+    arenaAria: "Abrir Arena Sepolia",
+    arenaTitle: "Arena Sepolia",
+    arenaSubtitle: "Actividad dual: misiones ERC-8021 on-chain y retos x402 v2. Solo testnet.",
+    arenaCheck: "Revisar",
+    arenaTrack1: "Pista 1 — Misiones ERC-8021 on-chain",
+    arenaTrack2: "Pista 2 — Retos x402 v2",
+    arenaSnippets: "Fragmentos copiables",
+    arenaCopy: "Copiar",
+    aboutHowArena: "Arena Sepolia — completa misiones ERC-8021 y retos x402 v2 en Base Sepolia.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -618,6 +656,7 @@ const STRINGS = {
     aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，检查自己的钱包或发送标记交易。",
     aboutHowGuild: "Guild 角色 — 检查 Base 主网 Guild 条件，并在确认后发送手续费交易或部署惰性合约。",
     aboutHowDocsQuests: "文档任务 — 通过 Base 主网标记交易完成 Base 文档中的 12 个链上任务。",
+    aboutHowArena: "Sepolia 竞技场 — 在 Base Sepolia 完成 ERC-8021 任务和 x402 v2 挑战。",
     guildOpen: "打开 guild.xyz/base ↗",
     guildClaim: "在 guild.xyz/base 领取 ↗",
     guildDisconnected: "钱包未连接",
@@ -663,6 +702,8 @@ const STRINGS = {
     errGuild: "无法完成该 Guild 角色操作。",
     errGuildStatus: "无法加载 Guild 角色状态。",
     docsQuestsBtn: "文档任务",
+    arenaBtn: "Sepolia竞技场",
+    arenaAria: "打开 Sepolia 竞技场",
     docsQuestsAria: "打开文档任务",
     docsQuestsKicker: "Base 文档",
     docsQuestsTitle: "文档任务",
@@ -722,6 +763,12 @@ const STRINGS = {
     questSpecB20Desc: "为 Base 上的 B20 代币标准签到。",
     questUpgradeDenimTitle: "Denim 200ms Flashblock 速度测试",
     questUpgradeDenimDesc: "发送标记交易并测量 Base 确认延迟。",
+    arenaTitle: "Sepolia竞技场",
+    arenaSubtitle: "双轨构建者活动：链上 ERC-8021 任务与 x402 v2 挑战。仅限测试网。",
+    arenaCheck: "检查",
+    arenaTrack1: "赛道 1 — 链上 ERC-8021 任务",
+    arenaTrack2: "赛道 2 — x402 v2 挑战",
+    arenaCopy: "复制",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
@@ -849,6 +896,7 @@ const STRINGS = {
       "Guildロール — Base メインネットの Guild 条件を確認し、同意のうえで手数料取引または不活性コントラクトのデプロイを送れます。",
     aboutHowDocsQuests:
       "Docsクエスト — タグ付きメインネット取引で Base Docs の 12 件のオンチェーンクエストを完了します。",
+    aboutHowArena: "Sepoliaアリーナ — Base Sepolia で ERC-8021 クエストと x402 v2 チャレンジを完了します。",
     guildOpen: "guild.xyz/base を開く ↗",
     guildClaim: "guild.xyz/base で受け取る ↗",
     guildDisconnected: "ウォレット未接続",
@@ -894,6 +942,8 @@ const STRINGS = {
     errGuild: "その Guildロール操作を完了できませんでした。",
     errGuildStatus: "Guildロールの状態を読み込めませんでした。",
     docsQuestsBtn: "Docsクエスト",
+    arenaBtn: "Sepoliaアリーナ",
+    arenaAria: "Sepoliaアリーナを開く",
     docsQuestsAria: "Docsクエストを開く",
     docsQuestsKicker: "Base Docs",
     docsQuestsTitle: "Docsクエスト",
@@ -953,6 +1003,12 @@ const STRINGS = {
     questSpecB20Desc: "Base 上の B20 トークン標準をチェックインします。",
     questUpgradeDenimTitle: "Denim 200ms Flashblock 速度テスト",
     questUpgradeDenimDesc: "タグ付き取引を送り、Base の確認レイテンシを測定します。",
+    arenaTitle: "Sepoliaアリーナ",
+    arenaSubtitle: "オンチェーン ERC-8021 クエストと x402 v2 チャレンジの二本立て。テストネット専用です。",
+    arenaCheck: "確認",
+    arenaTrack1: "トラック 1 — オンチェーン ERC-8021 クエスト",
+    arenaTrack2: "トラック 2 — x402 v2 チャレンジ",
+    arenaCopy: "コピー",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
@@ -1080,6 +1136,7 @@ const STRINGS = {
       "Роли Guild — проверьте требования Guild в Base Mainnet и после согласия отправьте транзакцию с комиссией или разверните инертный контракт.",
     aboutHowDocsQuests:
       "Квесты Docs — выполните 12 ончейн-квестов документации Base с tagged-транзакциями Mainnet.",
+    aboutHowArena: "Арена Sepolia — выполните квесты ERC-8021 и испытания x402 v2 в Base Sepolia.",
     guildOpen: "Открыть guild.xyz/base ↗",
     guildClaim: "Получить на guild.xyz/base ↗",
     guildDisconnected: "Кошелёк не подключён",
@@ -1125,6 +1182,8 @@ const STRINGS = {
     errGuild: "Не удалось выполнить это действие роли Guild.",
     errGuildStatus: "Не удалось загрузить статус ролей Guild.",
     docsQuestsBtn: "Квесты Docs",
+    arenaBtn: "Арена Sepolia",
+    arenaAria: "Открыть арену Sepolia",
     docsQuestsAria: "Открыть квесты Docs",
     docsQuestsKicker: "Документация Base",
     docsQuestsTitle: "Квесты Docs",
@@ -1184,6 +1243,12 @@ const STRINGS = {
     questSpecB20Desc: "Отметьтесь по стандарту токена B20 в Base.",
     questUpgradeDenimTitle: "Тест скорости Denim 200 мс Flashblock",
     questUpgradeDenimDesc: "Отправьте tagged-транзакцию и измерьте задержку подтверждения Base.",
+    arenaTitle: "Арена Sepolia",
+    arenaSubtitle: "Два трека: ончейн-квесты ERC-8021 и испытания x402 v2. Только testnet.",
+    arenaCheck: "Проверить",
+    arenaTrack1: "Трек 1 — ончейн-квесты ERC-8021",
+    arenaTrack2: "Трек 2 — испытания x402 v2",
+    arenaCopy: "Копировать",
   },
 };
 
@@ -1249,6 +1314,8 @@ let lastConnectErrorKey = "";
 let taggedConfig = { enabled: false };
 let guildConfig = { enabled: false };
 let docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: 12 };
+let arenaConfig = { contract: { status: "not_deployed" }, tracks: { track1: { quests: [] }, track2: { challenges: [] } } };
+let arenaStatus = null;
 let taggedStatus = null;
 let guildStatus = null;
 let docsQuestsStatus = null;
@@ -1541,6 +1608,9 @@ function applyI18n() {
   if ($("docs-quests-check-btn") && !$("docs-quests-check-btn").disabled) {
     $("docs-quests-check-btn").textContent = t("docsQuestsCheck");
   }
+  if ($("arena-check-btn") && !$("arena-check-btn").disabled) {
+    $("arena-check-btn").textContent = t("arenaCheck");
+  }
   if (lastVerifyError) showError("verify-error", translateError(lastVerifyError, "errVerify"));
   if (lastWalletError) showError("wallet-error", translateError(lastWalletError, "errWallet"));
   renderVerifyCard();
@@ -1548,6 +1618,7 @@ function applyI18n() {
   renderTaggedModal();
   renderGuildPanel();
   renderDocsQuestsPanel();
+  renderArenaPanel();
   renderTxModal();
   renderWalletButton();
   renderConnectModal();
@@ -1878,6 +1949,7 @@ function syncModalOpen() {
     !$("tagged-modal").hidden ||
     !$("guild-modal").hidden ||
     !$("docs-quests-modal").hidden ||
+    !$("arena-modal").hidden ||
     !$("tx-modal").hidden ||
     !$("connect-modal").hidden ||
     !$("about-modal").hidden;
@@ -2372,6 +2444,155 @@ async function loadDocsQuests() {
   renderTxModal();
 }
 
+function arenaLookupAddress() {
+  const typed = String($("arena-address-input")?.value || "").trim();
+  if (ADDRESS_PATTERN.test(typed)) return typed;
+  return ADDRESS_PATTERN.test(activeAddress) ? activeAddress : "";
+}
+
+function renderArenaPanel() {
+  const contract = arenaConfig.contract || {};
+  const address = contract.address;
+  setText(
+    "arena-contract-status",
+    address ? t("arenaDeployed").replace("{address}", address) : t("arenaPreview"),
+  );
+
+  const quests = arenaConfig.tracks?.track1?.quests || [];
+  const flags = arenaStatus?.quests || {};
+  const questRoot = $("arena-quest-list");
+  if (questRoot) {
+    questRoot.replaceChildren();
+    for (const quest of quests) {
+      const card = document.createElement("article");
+      card.className = "role-card";
+      const done =
+        quest.bit === 0
+          ? flags.attributionCheckIn
+          : quest.bit === 1
+            ? flags.coBuild
+            : quest.bit === 2
+              ? flags.atomicBatch
+              : quest.bit === 3
+                ? flags.sponsoredCall
+                : arenaStatus?.builderPass?.owned;
+      if (done) card.classList.add("is-complete");
+      const title = document.createElement("h3");
+      title.textContent = quest.title;
+      const desc = document.createElement("p");
+      desc.textContent = `${quest.method} — ${quest.summary}`;
+      card.append(title, desc);
+      questRoot.append(card);
+    }
+    const boss = arenaConfig.tracks?.track1?.boss;
+    if (boss) {
+      const card = document.createElement("article");
+      card.className = "role-card";
+      if (arenaStatus?.bossBadge?.owned) card.classList.add("is-complete");
+      const title = document.createElement("h3");
+      title.textContent = "Boss Badge";
+      const desc = document.createElement("p");
+      desc.textContent = `${boss.method} — ${boss.summary}`;
+      card.append(title, desc);
+      questRoot.append(card);
+    }
+  }
+
+  const challengeRoot = $("arena-challenge-list");
+  if (challengeRoot) {
+    challengeRoot.replaceChildren();
+    for (const challenge of arenaConfig.tracks?.track2?.challenges || []) {
+      const card = document.createElement("article");
+      card.className = "role-card";
+      const title = document.createElement("h3");
+      title.textContent = `${challenge.title} · ${challenge.price}${challenge.deepPrice ? ` / ${challenge.deepPrice}` : ""}`;
+      const desc = document.createElement("p");
+      desc.textContent = `${challenge.method} ${challenge.path} — ${challenge.summary}`;
+      card.append(title, desc);
+      challengeRoot.append(card);
+    }
+  }
+
+  if (arenaStatus) {
+    const progress = t("arenaProgress")
+      .replace("{n}", String(arenaStatus.quests?.completedCount || 0))
+      .replace("{pass}", arenaStatus.builderPass?.owned ? t("arenaOwned") : t("arenaMissing"))
+      .replace("{boss}", arenaStatus.bossBadge?.owned ? t("arenaOwned") : t("arenaMissing"));
+    const preview =
+      arenaStatus.preview || arenaStatus.status === "not_deployed" ? ` · ${t("arenaPreviewStatus")}` : "";
+    setText("arena-progress", `${progress}${preview}`);
+  } else {
+    setText("arena-progress", t("arenaProgressIdle"));
+  }
+
+  const snippets = arenaConfig.snippets || {};
+  if ($("arena-snippet-ts")) $("arena-snippet-ts").textContent = snippets.typescript || "";
+  if ($("arena-snippet-cli")) {
+    $("arena-snippet-cli").textContent = String(snippets.cli || "").replaceAll("$ORIGIN", window.location.origin);
+  }
+}
+
+async function loadArena() {
+  try {
+    const response = await fetch("/api/sepolia/arena");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "arena");
+    arenaConfig = data;
+    showError("arena-error", "");
+  } catch {
+    showError("arena-error", t("errArena"));
+  }
+  renderArenaPanel();
+}
+
+async function loadArenaStatus() {
+  const address = arenaLookupAddress();
+  if (!address) {
+    arenaStatus = null;
+    renderArenaPanel();
+    return;
+  }
+  try {
+    const response = await fetch(`/api/sepolia/quests/status?address=${encodeURIComponent(address)}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "arena-status");
+    arenaStatus = data;
+    showError("arena-error", "");
+  } catch {
+    arenaStatus = null;
+    showError("arena-error", t("errArenaStatus"));
+  }
+  renderArenaPanel();
+}
+
+function setArenaModalOpen(open) {
+  const modal = $("arena-modal");
+  const button = $("arena-btn");
+  modal.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+  syncModalOpen();
+  if (open) {
+    closeAboutModal();
+    closeGuildRolesModal();
+    closeDocsQuestsModal();
+    setWalletMenuOpen(false);
+    setLangMenuOpen(false);
+    if (ADDRESS_PATTERN.test(activeAddress) && !$("arena-address-input").value.trim()) {
+      $("arena-address-input").value = activeAddress;
+    }
+    loadArena().then(() => loadArenaStatus());
+    $("arena-close").focus();
+  } else {
+    button.focus();
+  }
+}
+
+function closeArenaModal() {
+  if ($("arena-modal").hidden) return;
+  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  setArenaModalOpen(false);
+}
+
 function setDocsQuestsModalOpen(open) {
   const modal = $("docs-quests-modal");
   const button = $("docs-quests-btn");
@@ -2381,6 +2602,7 @@ function setDocsQuestsModalOpen(open) {
   if (open) {
     closeAboutModal();
     closeGuildRolesModal();
+    closeArenaModal();
     setWalletMenuOpen(false);
     setLangMenuOpen(false);
     if (ADDRESS_PATTERN.test(activeAddress) && !$("docs-quests-address-input").value.trim()) {
@@ -2408,6 +2630,7 @@ function setGuildRolesModalOpen(open) {
   if (open) {
     closeAboutModal();
     closeDocsQuestsModal();
+    closeArenaModal();
     setWalletMenuOpen(false);
     setLangMenuOpen(false);
     if (ADDRESS_PATTERN.test(activeAddress) && !$("guild-address-input").value.trim()) {
@@ -3199,6 +3422,7 @@ $("about-btn").addEventListener("click", (event) => {
   if ($("about-modal").hidden) {
     closeGuildRolesModal();
     closeDocsQuestsModal();
+    closeArenaModal();
   }
   setAboutModalOpen($("about-modal").hidden);
 });
@@ -3214,6 +3438,43 @@ $("docs-quests-btn").addEventListener("click", (event) => {
   event.stopPropagation();
   setDocsQuestsModalOpen($("docs-quests-modal").hidden);
 });
+$("arena-btn").addEventListener("click", (event) => {
+  event.stopPropagation();
+  setArenaModalOpen($("arena-modal").hidden);
+});
+$("arena-close").addEventListener("click", closeArenaModal);
+$("arena-backdrop").addEventListener("click", closeArenaModal);
+$("arena-address-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const address = $("arena-address-input").value.trim();
+  if (address && !ADDRESS_PATTERN.test(address)) {
+    showError("arena-error", t("errAddress"));
+    return;
+  }
+  const button = $("arena-check-btn");
+  button.disabled = true;
+  button.textContent = t("checking");
+  try {
+    await loadArenaStatus();
+  } finally {
+    button.disabled = false;
+    button.textContent = t("arenaCheck");
+  }
+});
+async function copyArenaSnippet(id, buttonId) {
+  const button = $(buttonId);
+  try {
+    await navigator.clipboard.writeText($(id).textContent || "");
+    button.textContent = t("arenaCopied");
+  } catch {
+    button.textContent = t("errGeneric");
+  }
+  setTimeout(() => {
+    button.textContent = t("arenaCopy");
+  }, 1200);
+}
+$("arena-copy-ts").addEventListener("click", () => copyArenaSnippet("arena-snippet-ts", "arena-copy-ts"));
+$("arena-copy-cli").addEventListener("click", () => copyArenaSnippet("arena-snippet-cli", "arena-copy-cli"));
 $("docs-quests-close").addEventListener("click", closeDocsQuestsModal);
 $("docs-quests-backdrop").addEventListener("click", closeDocsQuestsModal);
 $("docs-quests-refresh").addEventListener("click", () => {

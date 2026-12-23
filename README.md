@@ -35,6 +35,9 @@ Optional environment variables:
 | `DOCS_QUEST_FEE_ETH` | `0.0001` |
 | `BASESCAN_API_KEY` | unset (wallet scan uses public fallbacks) |
 | `WALLETCONNECT_PROJECT_ID` | unset (WalletConnect stays disabled) |
+| `SEPOLIA_ARENA_ADDRESS` | unset (Arena stays in preview) |
+| `SEPOLIA_CHALLENGE_SECRET` | unset (ephemeral HMAC secret) |
+| `SEPOLIA_VOUCHER_SIGNER_KEY` | unset (boss voucher returns 503 after payment) |
 
 `BUILDER_CODE` is read from the environment, trimmed, and used only on the server. If it is unset or empty, paid routes still return HTTP 402, and no Builder Code is invented. Never commit a real code.
 
@@ -69,6 +72,8 @@ The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbas
 | `GET` | `/api/public/docs-quests` | Docs Quests catalog and optional Base Mainnet progress via `?address=0x…`. Quest actions stay disabled unless `PAY_TO` and `BUILDER_CODE` are safely configured |
 | `GET` | `/api/public/wallet-config` | Public wallet UI config. Returns `{ walletConnectProjectId: string \| null }` |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
+| `GET` | `/api/sepolia/arena` | Sepolia Arena metadata for Track 1 quests, Track 2 challenges, faucets, and optional contract address |
+| `GET` | `/api/sepolia/quests/status?address=0x…` | On-chain Sepolia Arena quest mask and soulbound token ownership, or a `not_deployed` preview |
 
 ## Paid x402 v2 endpoints
 
@@ -80,10 +85,31 @@ When `BUILDER_CODE` is configured, these routes declare ERC-8021 builder-code at
 | --- | --- | --- |
 | `GET` | `/api/v1/base-pulse` | Live telemetry for Base Mainnet, Base Sepolia, and Base Vibenet |
 | `GET` | `/api/v1/erc8021/audit?tx=0x…&network=sepolia\|mainnet` | ERC-8021 compliance and Builder Grant attribution report |
+| `POST` | `/api/sepolia/challenges/verify-calldata` | `$0.001` ERC-8021 Schema 0 calldata / txHash audit |
+| `POST` | `/api/sepolia/challenges/chain/start` | `$0.001` HMAC multi-code challenge start |
+| `POST` | `/api/sepolia/challenges/chain/submit` | `$0.001` HMAC multi-code challenge submit |
+| `POST` | `/api/sepolia/challenges/batch-audit/lite` | `$0.001` lite batch Schema 0 audit |
+| `POST` | `/api/sepolia/challenges/batch-audit/deep` | `$0.003` deep batch audit |
+| `POST` | `/api/sepolia/challenges/boss-voucher` | `$0.002` EIP-712 BossVoucher for the Sepolia Arena |
 
 ```bash
 curl -i http://localhost:3000/api/v1/base-pulse
 ```
+
+## Sepolia Arena
+
+The header **Sepolia Arena** modal is a Base Sepolia-only (`eip155:84532`) dual-track activity. Track 1 is the non-custodial `Base402SepoliaArena` contract: five ERC-8021 quests plus a combined boss badge. Track 2 is the paid x402 v2 challenge API. Mainnet Tagged Transaction, Guild Roles, Docs Quests, fees, and `PAY_TO` are unchanged.
+
+Compile and deploy with environment variables only:
+
+```bash
+npm run compile:arena
+SEPOLIA_DEPLOYER_KEY=0x… SEPOLIA_VOUCHER_SIGNER=0x… node scripts/deploy-sepolia-arena.mjs
+```
+
+Never commit deployer keys, voucher signer keys, or a personal address. Use placeholder Builder Codes such as `bc_yourcode` in docs and snippets.
+
+Faucets: [CDP Faucet](https://portal.cdp.coinbase.com/products/faucet) and [Circle Testnet Faucet](https://faucet.circle.com).
 
 ## ERC-8021 Schema 0
 

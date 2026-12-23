@@ -1,0 +1,465 @@
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import net from "node:net";
+import { Attribution } from "ox/erc8021";
+import {
+  createPublicClient,
+  createWalletClient,
+  encodeFunctionData,
+  http,
+  concatHex,
+} from "viem";
+import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
+import { compileArenaContract } from "../lib/compile-arena.mjs";
+import {
+  batchAuditChallenge,
+  issueBossVoucher,
+  startChainChallenge,
+  submitChainChallenge,
+  verifyCalldataChallenge,
+} from "../lib/sepolia-challenges.mjs";
+import { decodeCalldata } from "../lib/erc8021.mjs";
+import solc from "solc";
+
+process.env.PATH = `${process.env.HOME}/.foundry/bin:${process.env.PATH || ""}`;
+
+const ANVIL_PORT = 18545;
+const RPC = `http://127.0.0.1:${ANVIL_PORT}`;
+const PLACEHOLDER_CODE = "bc_yourcode";
+const SECOND_CODE = "bc_partner";
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function freePort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.listen(0, "127.0.0.1", () => {
+      const { port } = server.address();
+      server.close((error) => (error ? reject(error) : resolve(port)));
+    });
+    server.on("error", reject);
+  });
+}
+
+function suffixFor(codes) {
+  return Attribution.toDataSuffix({ codes });
+}
+
+function withSuffix(data, codes) {
+  return concatHex([data, suffixFor(codes)]);
+}
+
+async function waitForRpc(url, attempts = 40) {
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }),
+      });
+      if (response.ok) return;
+    } catch {
+      // retry
+    }
+    await sleep(150);
+  }
+  throw new Error(`RPC ${url} did not start`);
+}
+
+async function rpc(method, params = []) {
+  const response = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+  });
+  const json = await response.json();
+  if (json.error) throw new Error(json.error.message || JSON.stringify(json.error));
+  return json.result;
+}
+
+async function fund(address) {
+  await rpc("anvil_setBalance", [address, "0x56BC75E2D63100000"]);
+}
+
+const compiled = compileArenaContract();
+assert(compiled.bytecode.startsWith("0x"), "arena bytecode");
+assert(compiled.abi.some((entry) => entry.name === "claimAttributionCheckIn"), "abi quest 1");
+assert(compiled.abi.some((entry) => entry.name === "claimBossBadge"), "abi boss");
+console.log("ok  arena contract compiles");
+
+const helperSource = `
+pragma solidity ^0.8.24;
+contract ArenaForwarder {
+  function forward(address target, bytes calldata data) external {
+    (bool ok, bytes memory ret) = target.call(data);
+    if (!ok) {
+      assembly { revert(add(ret, 32), mload(ret)) }
+    }
+  }
+  function batch(address target, bytes calldata a, bytes calldata b) external {
+    (bool okA, bytes memory retA) = target.call(a);
+    if (!okA) { assembly { revert(add(retA, 32), mload(retA)) } }
+    (bool okB, bytes memory retB) = target.call(b);
+    if (!okB) { assembly { revert(add(retB, 32), mload(retB)) } }
+  }
+}
+`;
+
+function compileHelper() {
+  const output = JSON.parse(
+    solc.compile(
+      JSON.stringify({
+        language: "Solidity",
+        sources: { "ArenaForwarder.sol": { content: helperSource } },
+        settings: {
+          outputSelection: { "*": { "*": ["abi", "evm.bytecode.object"] } },
+        },
+      }),
+    ),
+  );
+  const errors = (output.errors || []).filter((entry) => entry.severity === "error");
+  if (errors.length) throw new Error(errors.map((entry) => entry.formattedMessage).join("\n"));
+  const contract = output.contracts["ArenaForwarder.sol"].ArenaForwarder;
+  return { abi: contract.abi, bytecode: `0x${contract.evm.bytecode.object}` };
+}
+
+const anvil = spawn("anvil", ["--port", String(ANVIL_PORT), "--chain-id", "84532", "--silent"], {
+  stdio: ["ignore", "pipe", "pipe"],
+});
+
+let server;
+try {
+  await waitForRpc(RPC);
+
+  const deployerKey = generatePrivateKey();
+  const builderKey = generatePrivateKey();
+  const voucherKey = generatePrivateKey();
+  const deployer = privateKeyToAccount(deployerKey);
+  const builder = privateKeyToAccount(builderKey);
+  const voucher = privateKeyToAccount(voucherKey);
+  await fund(deployer.address);
+  await fund(builder.address);
+
+  const publicClient = createPublicClient({ transport: http(RPC) });
+  const deployerWallet = createWalletClient({ account: deployer, transport: http(RPC) });
+  const builderWallet = createWalletClient({ account: builder, transport: http(RPC) });
+
+  const deployHash = await deployerWallet.deployContract({
+    abi: compiled.abi,
+    bytecode: compiled.bytecode,
+    args: [voucher.address],
+  });
+  const deployReceipt = await publicClient.waitForTransactionReceipt({ hash: deployHash });
+  const arena = deployReceipt.contractAddress;
+  assert(arena, "arena deployed");
+  console.log("ok  arena deploys on local chain 84532");
+
+  const helper = compileHelper();
+  const helperHash = await deployerWallet.deployContract({
+    abi: helper.abi,
+    bytecode: helper.bytecode,
+  });
+  const helperReceipt = await publicClient.waitForTransactionReceipt({ hash: helperHash });
+  const forwarder = helperReceipt.contractAddress;
+
+  async function send(data, accountWallet = builderWallet) {
+    const hash = await accountWallet.sendTransaction({ to: arena, data });
+    return publicClient.waitForTransactionReceipt({ hash });
+  }
+
+  async function expectRevert(data, label) {
+    try {
+      const receipt = await send(data);
+      assert(receipt.status !== "success", `${label} should revert`);
+    } catch {
+      // wallet/rpc revert is acceptable
+    }
+  }
+
+  const checkIn = encodeFunctionData({
+    abi: compiled.abi,
+    functionName: "claimAttributionCheckIn",
+  });
+
+  await expectRevert(checkIn, "quest 1 missing suffix");
+  const goodSuffix = suffixFor([PLACEHOLDER_CODE]);
+  const badSchema = concatHex([checkIn, `${goodSuffix.slice(0, -34)}01${goodSuffix.slice(-32)}`]);
+  await expectRevert(badSchema, "quest 1 wrong schema");
+
+  const quest1 = await send(withSuffix(checkIn, [PLACEHOLDER_CODE]));
+  assert(quest1.status === "success", "quest 1 succeeds with schema 0");
+  let mask = await publicClient.readContract({
+    address: arena,
+    abi: compiled.abi,
+    functionName: "completedMask",
+    args: [builder.address],
+  });
+  assert(Number(mask) & 1, "quest 1 sets bit 0");
+  console.log("ok  quest 1 attribution check-in");
+
+  const coBuild = encodeFunctionData({
+    abi: compiled.abi,
+    functionName: "recordCoBuild",
+    args: [`0x${"11".repeat(32)}`],
+  });
+  await expectRevert(withSuffix(coBuild, [PLACEHOLDER_CODE]), "quest 2 single code");
+  const quest2 = await send(withSuffix(coBuild, [PLACEHOLDER_CODE, SECOND_CODE]));
+  assert(quest2.status === "success", "quest 2 succeeds with two codes");
+  mask = await publicClient.readContract({
+    address: arena,
+    abi: compiled.abi,
+    functionName: "completedMask",
+    args: [builder.address],
+  });
+  assert(Number(mask) & 2, "quest 2 sets bit 1");
+  console.log("ok  quest 2 multi-code co-build");
+
+  const stepA = encodeFunctionData({ abi: compiled.abi, functionName: "stepBatchA" });
+  const stepB = encodeFunctionData({ abi: compiled.abi, functionName: "stepBatchB" });
+  await send(withSuffix(stepA, [PLACEHOLDER_CODE]));
+  await expectRevert(withSuffix(stepB, [PLACEHOLDER_CODE]), "quest 3 different block");
+
+  await rpc("evm_setAutomine", [false]);
+  const pendingA = await builderWallet.sendTransaction({
+    to: arena,
+    data: withSuffix(stepA, [PLACEHOLDER_CODE]),
+  });
+  const pendingB = await builderWallet.sendTransaction({
+    to: arena,
+    data: withSuffix(stepB, [PLACEHOLDER_CODE]),
+  });
+  await rpc("evm_mine", []);
+  await rpc("evm_setAutomine", [true]);
+  const receiptA = await publicClient.waitForTransactionReceipt({ hash: pendingA });
+  const receiptB = await publicClient.waitForTransactionReceipt({ hash: pendingB });
+  assert(receiptA.status === "success" && receiptB.status === "success", "quest 3 same-block EOA batch");
+  mask = await publicClient.readContract({
+    address: arena,
+    abi: compiled.abi,
+    functionName: "completedMask",
+    args: [builder.address],
+  });
+  assert(Number(mask) & 4, "quest 3 sets bit 2");
+  console.log("ok  quest 3 same-block batch");
+
+  const sponsored = encodeFunctionData({
+    abi: compiled.abi,
+    functionName: "recordSponsoredCall",
+  });
+  await expectRevert(withSuffix(sponsored, [PLACEHOLDER_CODE]), "quest 4 eoa");
+  const sponsoredInner = withSuffix(sponsored, [PLACEHOLDER_CODE]);
+  const forwardData = encodeFunctionData({
+    abi: helper.abi,
+    functionName: "forward",
+    args: [arena, sponsoredInner],
+  });
+  const sponsoredHash = await builderWallet.sendTransaction({ to: forwarder, data: forwardData });
+  const sponsoredReceipt = await publicClient.waitForTransactionReceipt({ hash: sponsoredHash });
+  assert(sponsoredReceipt.status === "success", "quest 4 sponsored");
+  const forwarderMask = await publicClient.readContract({
+    address: arena,
+    abi: compiled.abi,
+    functionName: "completedMask",
+    args: [forwarder],
+  });
+  assert(Number(forwarderMask) & 8, "quest 4 sets bit 3 on smart account");
+  console.log("ok  quest 4 sponsored call");
+
+  const mintPass = encodeFunctionData({ abi: compiled.abi, functionName: "mintBuilderPass" });
+  const mintReceipt = await send(withSuffix(mintPass, [PLACEHOLDER_CODE]));
+  assert(mintReceipt.status === "success", "builder pass mints");
+  const passId = await publicClient.readContract({
+    address: arena,
+    abi: compiled.abi,
+    functionName: "builderPassId",
+    args: [builder.address],
+  });
+  assert(passId > 0n, "builder pass id");
+  const uri = await publicClient.readContract({
+    address: arena,
+    abi: compiled.abi,
+    functionName: "tokenURI",
+    args: [passId],
+  });
+  assert(String(uri).startsWith("data:application/json;base64,"), "on-chain tokenURI");
+  const transfer = encodeFunctionData({
+    abi: compiled.abi,
+    functionName: "transferFrom",
+    args: [builder.address, deployer.address, passId],
+  });
+  await expectRevert(transfer, "soulbound transfer");
+  console.log("ok  quest 5 soulbound builder pass");
+
+  const deadline = BigInt(Math.floor(Date.now() / 1000) + 600);
+  const nonce = 42n;
+  const signature = await voucher.signTypedData({
+    domain: {
+      name: "Base402SepoliaArena",
+      version: "1",
+      chainId: 84532,
+      verifyingContract: arena,
+    },
+    types: {
+      BossVoucher: [
+        { name: "builder", type: "address" },
+        { name: "builderCode", type: "string" },
+        { name: "nonce", type: "uint256" },
+        { name: "deadline", type: "uint256" },
+      ],
+    },
+    primaryType: "BossVoucher",
+    message: {
+      builder: builder.address,
+      builderCode: PLACEHOLDER_CODE,
+      nonce,
+      deadline,
+    },
+  });
+  const bossData = encodeFunctionData({
+    abi: compiled.abi,
+    functionName: "claimBossBadge",
+    args: [PLACEHOLDER_CODE, nonce, deadline, signature],
+  });
+  await expectRevert(bossData, "boss missing suffix");
+  const bossReceipt = await send(withSuffix(bossData, [PLACEHOLDER_CODE]));
+  assert(bossReceipt.status === "success", "boss badge mints");
+  await expectRevert(withSuffix(bossData, [PLACEHOLDER_CODE]), "boss replay");
+  console.log("ok  boss voucher + suffix");
+
+  const started = startChainChallenge();
+  assert(started.puzzle[0] === "bc_yourcode", "puzzle first code");
+  assert(String(started.puzzle[1]).startsWith("bc_"), "puzzle nonce code");
+  const solved = submitChainChallenge({
+    challengeToken: started.challengeToken,
+    suffix: started.encodeHint,
+  });
+  assert(solved.verified === true, "hmac chain verified");
+  assert(typeof solved.chainReceipt === "string", "chainReceipt");
+  let hmacFailed = false;
+  try {
+    submitChainChallenge({
+      challengeToken: started.challengeToken,
+      suffix: suffixFor([PLACEHOLDER_CODE]),
+    });
+  } catch {
+    hmacFailed = true;
+  }
+  assert(hmacFailed, "hmac rejects unsolved suffix");
+  console.log("ok  hmac chain flow");
+
+  const audit = await verifyCalldataChallenge({ calldata: suffixFor([PLACEHOLDER_CODE]) });
+  assert(audit.audit.validSchema0 === true, "verify-calldata schema 0");
+  const lite = await batchAuditChallenge({ items: [{ calldata: suffixFor([PLACEHOLDER_CODE, SECOND_CODE]) }] }, "lite");
+  assert(lite.allSchema0 === true, "batch lite");
+  const deep = await batchAuditChallenge({ items: [{ calldata: suffixFor([PLACEHOLDER_CODE, SECOND_CODE]) }] }, "deep");
+  assert(deep.deep.multiCodeCount === 1, "batch deep multi-code");
+  console.log("ok  calldata and batch audit helpers");
+
+  let voucherUnavailable = false;
+  try {
+    await issueBossVoucher({ builderAddress: builder.address, builderCode: PLACEHOLDER_CODE });
+  } catch (error) {
+    voucherUnavailable = error.status === 503;
+  }
+  assert(voucherUnavailable, "boss voucher 503 without signer/address env");
+  console.log("ok  boss voucher unavailable without env");
+
+  const port = await freePort();
+  server = spawn("node", ["server.mjs"], {
+    env: {
+      ...process.env,
+      PORT: String(port),
+      SEPOLIA_ARENA_ADDRESS: "",
+      SEPOLIA_VOUCHER_SIGNER_KEY: "",
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const base = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 40; i++) {
+    try {
+      const health = await fetch(`${base}/api/v1/health`);
+      if (health.ok) break;
+    } catch {
+      await sleep(150);
+    }
+    if (i === 39) throw new Error("arena test server did not start");
+  }
+
+  const arenaMeta = await fetch(`${base}/api/sepolia/arena`).then((res) => res.json());
+  assert(arenaMeta.ok === true, "arena metadata");
+  assert(arenaMeta.chainId === 84532, "arena chain id");
+  assert(arenaMeta.contract.status === "not_deployed", "arena preview");
+  assert(Array.isArray(arenaMeta.faucets) && arenaMeta.faucets.length === 2, "faucets");
+  assert(arenaMeta.tracks.track1.quests.length === 5, "five track 1 quests");
+  assert(arenaMeta.tracks.track2.challenges.length === 4, "four track 2 challenges");
+  console.log("ok  GET /api/sepolia/arena");
+
+  const missing = await fetch(`${base}/api/sepolia/quests/status`);
+  assert(missing.status === 400, "status requires address");
+  const preview = await fetch(
+    `${base}/api/sepolia/quests/status?address=0x0000000000000000000000000000000000000001`,
+  ).then((res) => res.json());
+  assert(preview.status === "not_deployed", "status preview");
+  console.log("ok  GET /api/sepolia/quests/status preview");
+
+  const manifest = await fetch(`${base}/.well-known/x402.json`).then((res) => res.json());
+  const paths = (manifest.resources || []).map((entry) => `${entry.method} ${entry.path}`);
+  for (const route of [
+    "POST /api/sepolia/challenges/verify-calldata",
+    "POST /api/sepolia/challenges/chain/start",
+    "POST /api/sepolia/challenges/chain/submit",
+    "POST /api/sepolia/challenges/batch-audit/lite",
+    "POST /api/sepolia/challenges/batch-audit/deep",
+    "POST /api/sepolia/challenges/boss-voucher",
+  ]) {
+    assert(paths.includes(route), `manifest missing ${route}`);
+  }
+  assert(
+    (manifest.free || []).some((entry) => entry.path === "/api/sepolia/arena"),
+    "manifest free arena",
+  );
+  console.log("ok  /.well-known/x402.json sepolia challenges");
+
+  async function assertUnpaid(path) {
+    const response = await fetch(`${base}${path}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+    });
+    assert(response.status === 402, `${path} expected 402, got ${response.status}`);
+    const header = response.headers.get("payment-required") || response.headers.get("PAYMENT-REQUIRED");
+    assert(header, `${path} missing PAYMENT-REQUIRED`);
+    const decoded = JSON.parse(Buffer.from(header, "base64").toString("utf8"));
+    assert(decoded.accepts?.[0]?.network === "eip155:84532", `${path} network`);
+  }
+
+  await assertUnpaid("/api/sepolia/challenges/verify-calldata");
+  await assertUnpaid("/api/sepolia/challenges/chain/start");
+  await assertUnpaid("/api/sepolia/challenges/chain/submit");
+  await assertUnpaid("/api/sepolia/challenges/batch-audit/lite");
+  await assertUnpaid("/api/sepolia/challenges/batch-audit/deep");
+  await assertUnpaid("/api/sepolia/challenges/boss-voucher");
+  console.log("ok  unpaid sepolia challenges return 402");
+
+  const page = await fetch(`${base}/`).then((res) => res.text());
+  assert(page.includes('id="arena-btn"'), "landing missing Sepolia Arena button");
+  assert(page.includes('id="arena-modal"'), "landing missing Sepolia Arena modal");
+  assert(page.includes("portal.cdp.coinbase.com/products/faucet"), "landing missing CDP faucet");
+  assert(page.includes("faucet.circle.com"), "landing missing Circle faucet");
+  console.log("ok  Sepolia Arena UI entry point");
+
+  const decodedHint = decodeCalldata(started.encodeHint);
+  assert(decodedHint.schemaId === 0, "encode hint schema");
+} finally {
+  if (server) server.kill("SIGTERM");
+  anvil.kill("SIGTERM");
+  await Promise.race([once(anvil, "exit"), sleep(1000)]);
+}
+
+console.log("all sepolia arena checks passed");

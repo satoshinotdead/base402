@@ -143,7 +143,8 @@ body {
 .wallet-option,
 .wallet-option-copy,
 .guild-btn,
-.docs-quests-btn {
+.docs-quests-btn,
+.arena-btn {
   display: flex;
   align-items: center;
 }
@@ -178,12 +179,16 @@ body {
 .guild-label,
 .docs-quests-btn,
 .docs-quests-mark,
-.docs-quests-label {
+.docs-quests-label,
+.arena-btn,
+.arena-mark,
+.arena-label {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .guild-btn,
 .docs-quests-btn,
+.arena-btn,
 .wallet-btn {
   appearance: none;
   gap: 7px;
@@ -199,7 +204,8 @@ body {
 }
 
 .guild-btn,
-.docs-quests-btn {
+.docs-quests-btn,
+.arena-btn {
   color: var(--ink);
   border-color: rgba(0, 82, 255, 0.55);
   border-radius: 999px;
@@ -209,7 +215,8 @@ body {
 }
 
 .guild-mark,
-.docs-quests-mark {
+.docs-quests-mark,
+.arena-mark {
   display: grid;
   place-items: center;
   width: 14px;
@@ -225,7 +232,9 @@ body {
 .guild-btn:hover,
 .guild-btn[aria-expanded="true"],
 .docs-quests-btn:hover,
-.docs-quests-btn[aria-expanded="true"] {
+.docs-quests-btn[aria-expanded="true"],
+.arena-btn:hover,
+.arena-btn[aria-expanded="true"] {
   color: var(--ink);
   border-color: var(--blue);
   box-shadow: 0 0 20px rgba(0, 82, 255, 0.38);
@@ -804,6 +813,7 @@ input:focus {
 .about-btn:focus-visible,
 .guild-btn:focus-visible,
 .docs-quests-btn:focus-visible,
+.arena-btn:focus-visible,
 .wallet-menu-item:focus-visible,
 .wallet-option:focus-visible,
 .tx-toggle:focus-visible,
@@ -1207,8 +1217,77 @@ input:focus {
 }
 
 #guild-modal,
-#docs-quests-modal {
+#docs-quests-modal,
+#arena-modal {
   z-index: 24;
+}
+
+.arena-status,
+.arena-progress,
+.arena-section {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.arena-section {
+  margin-top: 12px;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.arena-faucets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.arena-faucets a {
+  color: var(--cyan);
+  font-size: 12px;
+}
+
+.arena-snippets {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.arena-snippet {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: rgba(5, 7, 13, 0.7);
+}
+
+.arena-snippet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.arena-snippet-head .guild-connect {
+  flex: 0 0 auto;
+}
+
+.arena-snippet pre {
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  max-width: 100%;
+  max-height: 180px;
+  color: var(--ink);
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .docs-quests-progress-wrap {
@@ -1538,12 +1617,14 @@ input:focus {
   }
 
   .guild-label,
-  .docs-quests-label {
+  .docs-quests-label,
+  .arena-label {
     display: none;
   }
 
   .guild-btn,
-  .docs-quests-btn {
+  .docs-quests-btn,
+  .arena-btn {
     padding: 5px 7px;
   }
 
@@ -1649,6 +1730,7 @@ input:focus {
   .about-btn,
   .guild-btn,
   .docs-quests-btn,
+  .arena-btn,
   .role-action,
   .guild-connect {
     animation: none !important;
