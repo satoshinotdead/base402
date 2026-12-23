@@ -75,7 +75,9 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Tagged Tx") || text.includes("Tagged Transaction"), "landing page missing Tagged Transaction control");
   assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
   assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet header button");
-  assert(text.includes('id="about-btn"'), "landing page missing About button");
+  assert(!text.includes('id="about-btn"'), "landing page still shows the redundant About button");
+  assert(text.includes('id="info-detail"'), "landing page missing focused info detail panel");
+  assert(text.includes('data-info-card="what"'), "landing page missing What is Base402 card");
   assert(text.includes('id="home-view"'), "landing page missing home view");
   assert(text.includes('id="checker-view"'), "landing page missing checker view");
   assert(text.includes('id="tab-tagged"'), "landing page missing Tagged Tx tab");
@@ -91,13 +93,11 @@ await check("GET /", "/", async ({ response, text }) => {
   );
   assert(!headerHtml.includes('id="about-btn"'), "About button is still in the header");
   assert(text.includes('id="tagged-btn"'), "landing page missing Tagged Transaction button");
-  assert(text.includes('id="about-btn"'), "landing page missing About button");
-  assert(text.includes('data-i18n-title="aboutAria"'), "About button missing localized tooltip");
-  assert(text.includes('id="about-modal"'), "landing page missing About modal");
-  assert(text.includes('id="about-dialog"'), "landing page missing About dialog");
+  assert(!text.includes('id="about-modal"'), "landing page still shows the all-sections About modal");
+  assert(text.includes('id="info-detail-close"'), "landing page missing info detail close button");
   assert(text.includes("What is Base402?"), "landing page missing About copy");
   assert(text.includes("What is Tagged Transaction for?"), "landing page missing Tagged Transaction explainer");
-  assert(text.includes("Got it"), "landing page missing About close action");
+  assert(text.includes("🇺🇸") && text.includes("🇪🇸") && text.includes("🇨🇳") && text.includes("🇯🇵") && text.includes("🇷🇺"), "landing page missing language flags");
   assert(text.includes('id="connect-modal"'), "landing page missing Connect Wallet modal");
   assert(text.includes('id="walletconnect-btn"'), "landing page missing WalletConnect option");
   assert(text.includes('id="wallet-tx-toggle"'), "landing page missing wallet transactions toggle");
@@ -112,6 +112,9 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Verify a tx, scan a wallet, or send a tagged transaction."), "landing page missing distinct How to use card");
   assert(!/infoHowBody[\s\S]{0,180}(Base Quest|Docs Quest)/.test(text), "How to use card mentions quests");
   assert(text.includes("base402-theme"), "landing page missing theme persistence boot");
+  assert(text.includes('data-theme="light"'), "landing page missing default light theme");
+  assert(text.includes('var theme = "light"'), "landing page missing light theme first-load default");
+  assert(text.includes('content="#F4F7FC"'), "landing page missing light theme-color");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
   assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
@@ -142,7 +145,11 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("backdrop-filter:"), "styles missing liquid glass blur");
   assert(text.includes("--nav-control: 38px"), "styles missing uniform navbar control height");
   assert(text.includes("--nav-radius: 12px"), "styles missing uniform navbar control radius");
-  assert(text.includes(".about-btn"), "styles missing About button");
+  assert(text.includes(".info-detail"), "styles missing focused info detail panel");
+  assert(text.includes("grid-template-columns: 1fr auto 1fr"), "styles missing centered desktop navbar");
+  assert(text.includes("background: #0b0f19"), "styles missing opaque dark language menu");
+  assert(text.includes("html[data-theme=\"light\"] .lang-menu") && text.includes("background: #ffffff"), "styles missing opaque light language menu");
+  assert(text.includes("backdrop-filter: blur(28px)"), "styles missing language menu blur");
   assert(text.includes(".ask-ai-btn"), "styles missing Ask AI button");
   assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
   assert(text.includes("background: transparent"), "styles missing hollow logo interior");
@@ -150,13 +157,14 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
-  for (const label of ["About", "Qué es", "简介", "概要", "Что это?", "Got it", "Entendido", "知道了", "了解", "Понятно"]) {
+  for (const label of ["About", "Qué es", "简介", "概要", "Что это?"]) {
     assert(text.includes(label), `app.js missing localized About string: ${label}`);
   }
   for (const label of ["What is Base402?", "¿Qué es Base402?", "Base402 是什么？", "Base402とは？", "Что такое Base402?"]) {
     assert(text.includes(label), `app.js missing localized About aria/tooltip: ${label}`);
   }
-  assert(text.includes("data-i18n-title"), "app.js missing localized tooltip handling");
+  assert(text.includes("toggleInfoCard"), "app.js missing focused info card toggle");
+  assert(text.includes("🇺🇸") && text.includes("🇪🇸") && text.includes("🇨🇳") && text.includes("🇯🇵") && text.includes("🇷🇺"), "app.js missing language flags");
   assert(text.includes("aboutWhatBody"), "app.js missing About translations");
   for (const label of ["Guild Roles", "Roles de Guild", "Guild 角色", "Guildロール", "Роли Guild"]) {
     assert(text.includes(label), `app.js missing localized Guild Roles label: ${label}`);
@@ -179,6 +187,7 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
   assert(text.includes("docs-quests-modal"), "app.js missing Docs Quests modal handler");
   assert(text.includes("base402-theme"), "app.js missing theme persistence");
+  assert(text.includes('return "light"'), "app.js missing light theme fallback");
   assert(text.includes("/api/v1/assistant"), "app.js missing Ask AI endpoint");
   for (const label of ["Ask AI", "Preguntar a la IA", "询问 AI", "AIに質問", "Спросить ИИ"]) {
     assert(text.includes(label), `app.js missing localized Ask AI label: ${label}`);
@@ -293,6 +302,58 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(!/"builderCode"\s*:/.test(text), "assistant quest context exposed builderCode");
   assertNoOwnerSecrets("assistant quest", text);
   console.log("ok  POST /api/v1/assistant quest context");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "привет, что ты умеешь?", lang: "en" }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant Russian detect request failed");
+  assert(json.lang === "ru", `assistant should detect Russian, got ${json.lang}`);
+  assert(/могу|провер|кошел|Base402/i.test(json.reply), "assistant Russian reply missing");
+  console.log("ok  POST /api/v1/assistant detects Russian");
+}
+
+{
+  const switched = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "пиши на русском", lang: "en" }),
+  });
+  const switchedJson = await switched.json();
+  assert(switched.ok, "assistant language switch failed");
+  assert(switchedJson.lang === "ru", "assistant did not switch to Russian");
+  assert(/русск/i.test(switchedJson.reply), "assistant language switch reply missing");
+
+  const follow = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "ok",
+      lang: "en",
+      preferredLang: switchedJson.lang,
+    }),
+  });
+  const followJson = await follow.json();
+  assert(follow.ok, "assistant remembered language request failed");
+  assert(followJson.lang === "ru", "assistant did not remember Russian");
+  console.log("ok  POST /api/v1/assistant remembers requested language");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "What's the weather in Paris?", lang: "en" }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant out-of-scope request failed");
+  assert(/Base402/i.test(json.reply), "assistant out-of-scope reply should stay on Base402");
+  assert(!/Paris|weather forecast/i.test(json.reply), "assistant answered an unrelated question");
+  console.log("ok  POST /api/v1/assistant out of scope");
 }
 
 {

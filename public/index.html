@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,16 +8,18 @@
       name="description"
       content="Paste a Base wallet address or transaction hash to check Base Build Season attribution."
     />
-    <meta name="theme-color" content="#06080E" />
+    <meta name="theme-color" content="#F4F7FC" />
     <script>
       (function () {
-        var theme = "dark";
+        var theme = "light";
         try {
           var stored = localStorage.getItem("base402-theme");
           if (stored === "light" || stored === "dark") theme = stored;
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#F4F7FC" : "#06080E");
       })();
     </script>
     <link
@@ -88,8 +90,8 @@
             class="theme-btn"
             type="button"
             id="theme-btn"
-            data-i18n-aria="themeToLight"
-            aria-label="Switch to light theme"
+            data-i18n-aria="themeToDark"
+            aria-label="Switch to dark theme"
           >
             <span class="theme-icon theme-icon-sun" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -121,7 +123,7 @@
               data-i18n-aria="langAria"
               aria-label="Language"
             >
-              <span class="lang-flag sr-only" id="lang-flag" aria-hidden="true">EN</span>
+              <span class="lang-flag" id="lang-flag" aria-hidden="true">🇺🇸</span>
               <span class="lang-name" id="lang-name">EN</span>
               <span class="lang-caret" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -132,30 +134,35 @@
             <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
               <li role="none">
                 <button class="lang-option is-active" type="button" role="option" data-lang="en" aria-selected="true">
+                  <span class="lang-flag" aria-hidden="true">🇺🇸</span>
                   <span class="lang-code">EN</span>
                   <span>English</span>
                 </button>
               </li>
               <li role="none">
                 <button class="lang-option" type="button" role="option" data-lang="es" aria-selected="false">
+                  <span class="lang-flag" aria-hidden="true">🇪🇸</span>
                   <span class="lang-code">ES</span>
                   <span>Español</span>
                 </button>
               </li>
               <li role="none">
                 <button class="lang-option" type="button" role="option" data-lang="zh" aria-selected="false">
+                  <span class="lang-flag" aria-hidden="true">🇨🇳</span>
                   <span class="lang-code">ZH</span>
                   <span>中文</span>
                 </button>
               </li>
               <li role="none">
                 <button class="lang-option" type="button" role="option" data-lang="ja" aria-selected="false">
+                  <span class="lang-flag" aria-hidden="true">🇯🇵</span>
                   <span class="lang-code">JA</span>
                   <span>日本語</span>
                 </button>
               </li>
               <li role="none">
                 <button class="lang-option" type="button" role="option" data-lang="ru" aria-selected="false">
+                  <span class="lang-flag" aria-hidden="true">🇷🇺</span>
                   <span class="lang-code">RU</span>
                   <span>Русский</span>
                 </button>
@@ -224,23 +231,9 @@
           <div class="about-home">
             <div class="about-home-head">
               <h2 data-i18n="aboutTitle">What is this?</h2>
-              <button
-                class="about-btn"
-                type="button"
-                id="about-btn"
-                aria-haspopup="dialog"
-                aria-expanded="false"
-                aria-controls="about-modal"
-                data-i18n-aria="aboutAria"
-                data-i18n-title="aboutAria"
-                aria-label="What is Base402?"
-                title="What is Base402?"
-              >
-                <span class="about-mark" aria-hidden="true">?</span>
-              </button>
             </div>
             <div class="info-grid">
-              <button class="info-card" type="button" data-about-open>
+              <button class="info-card" type="button" data-info-card="what" aria-expanded="false" aria-controls="info-detail">
                 <span class="info-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -252,7 +245,7 @@
                   <span data-i18n="infoWhatBody">Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia.</span>
                 </span>
               </button>
-              <button class="info-card" type="button" data-about-open>
+              <button class="info-card" type="button" data-info-card="why" aria-expanded="false" aria-controls="info-detail">
                 <span class="info-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -264,7 +257,7 @@
                   <span data-i18n="infoWhyBody">Verifiable onchain impact for Base Build Season, analytics, and ecosystem grants.</span>
                 </span>
               </button>
-              <button class="info-card" type="button" data-about-open>
+              <button class="info-card" type="button" data-info-card="tagged" aria-expanded="false" aria-controls="info-detail">
                 <span class="info-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -278,7 +271,7 @@
                   <span data-i18n="infoTaggedBody">Optional 0.0001 ETH Base Mainnet transfer with an ERC-8021 Builder Code suffix (no token approvals, no eth_sign).</span>
                 </span>
               </button>
-              <button class="info-card" type="button" data-about-open>
+              <button class="info-card" type="button" data-info-card="how" aria-expanded="false" aria-controls="info-detail">
                 <span class="info-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m22 2-7 20-4-9-9-4Z" />
@@ -286,10 +279,28 @@
                   </svg>
                 </span>
                 <span class="info-copy">
-                  <strong data-i18n="aboutHowTitle">How to use Base402?</strong>
+                  <strong data-i18n="aboutHowTitle">How to use Base402</strong>
                   <span data-i18n="infoHowBody">Verify a tx, scan a wallet, or send a tagged transaction.</span>
                 </span>
               </button>
+            </div>
+            <div class="info-detail" id="info-detail" hidden>
+              <div class="info-detail-inner">
+                <button
+                  class="info-detail-close"
+                  type="button"
+                  id="info-detail-close"
+                  data-i18n-aria="aboutClose"
+                  aria-label="Close"
+                >
+                  ×
+                </button>
+                <div class="info-detail-head">
+                  <span class="info-icon" id="info-detail-icon" aria-hidden="true"></span>
+                  <h3 id="info-detail-title"></h3>
+                </div>
+                <div class="info-detail-body" id="info-detail-body"></div>
+              </div>
             </div>
           </div>
         </section>
@@ -488,74 +499,6 @@
           </div>
         </section>
       </main>
-    </div>
-
-    <div class="modal-root" id="about-modal" hidden>
-      <div class="modal-backdrop" id="about-backdrop"></div>
-      <div
-        class="modal modal-about"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="about-title"
-        id="about-dialog"
-      >
-        <button
-          class="modal-close"
-          type="button"
-          id="about-close"
-          data-i18n-aria="aboutClose"
-          aria-label="Close"
-        >
-          ×
-        </button>
-        <p class="modal-kicker" data-i18n="aboutKicker">Base402</p>
-        <h2 id="about-title" data-i18n="aboutTitle">What is this?</h2>
-
-        <div class="about-body">
-          <section class="about-section">
-            <h3 data-i18n="aboutWhatTitle">What is Base402?</h3>
-            <p data-i18n="aboutWhatBody">
-              Base402 is an instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia. It checks whether a transaction or wallet carries a Builder Code suffix appended to calldata.
-            </p>
-          </section>
-
-          <section class="about-section">
-            <h3 data-i18n="aboutWhyTitle">Why does it matter?</h3>
-            <p data-i18n="aboutWhyBody">
-              ERC-8021 Builder Codes make onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants by attributing real activity to the apps and builders behind it.
-            </p>
-          </section>
-
-          <section class="about-section">
-            <h3 data-i18n="aboutTaggedTitle">What is Tagged Transaction for?</h3>
-            <p data-i18n="aboutTaggedBody">
-              A Tagged Transaction is an optional, simple 0.0001 ETH transfer on Base Mainnet with an ERC-8021 Builder Code suffix attached to calldata. It lets anyone:
-            </p>
-            <ul class="about-list">
-              <li data-i18n="aboutTaggedPointLive">
-                Create a live, verifiable ERC-8021 tagged transaction on Base Mainnet right away — useful if a wallet currently has 0 tagged transactions in Check Wallet and wants to test or receive verified attribution immediately on BaseScan and Verify Tx.
-              </li>
-              <li data-i18n="aboutTaggedPointSafe">
-                Record real onchain builder activity in Base Build Season transparently and safely — just one standard ETH transfer with no seed phrases, no token approvals, and no hidden permissions.
-              </li>
-            </ul>
-          </section>
-
-          <section class="about-section">
-            <h3 data-i18n="aboutHowTitle">How to use Base402</h3>
-            <ul class="about-list">
-              <li data-i18n="aboutHowVerify">Verify Tx — paste any Base Mainnet or Sepolia tx hash.</li>
-              <li data-i18n="aboutHowWallet">Check Wallet — scan up to 100 recent transactions and inspect the full list.</li>
-              <li data-i18n="aboutHowTagged">Tagged Transaction — send an optional tagged Base Mainnet transfer.</li>
-              <li data-i18n="aboutHowConnect">Connect Wallet — connect via browser wallets or WalletConnect QR to scan your own wallet or send a tagged transaction.</li>
-            </ul>
-          </section>
-        </div>
-
-        <div class="about-actions">
-          <button class="btn" type="button" id="about-got-it" data-i18n="aboutGotIt">Got it</button>
-        </div>
-      </div>
     </div>
 
     <div class="modal-root" id="tagged-modal" hidden>

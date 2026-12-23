@@ -69,7 +69,7 @@ The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbas
 | `GET` | `/api/public/docs-quests` | Docs Quests catalog and optional Base Mainnet progress via `?address=0x…`. Quest actions stay disabled unless `PAY_TO` and `BUILDER_CODE` are safely configured |
 | `GET` | `/api/public/wallet-config` | Public wallet UI config. Returns `{ walletConnectProjectId: string \| null }` |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
-| `POST` | `/api/v1/assistant` | Free Ask AI helper. Uses `GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENROUTER_API_KEY` when set, otherwise the built-in guide. Quest questions can return a next-quest action that the drawer runs through the official Base Quest transaction flow |
+| `POST` | `/api/v1/assistant` | Free Ask AI helper. Detects the message language, remembers an explicit language switch, and answers Base402 intents from the built-in guide when no free-tier key is set. Quest questions can return a next-quest action that the drawer runs through the official Base Quest transaction flow |
 
 ## Paid x402 v2 endpoints
 

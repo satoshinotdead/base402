@@ -28,12 +28,35 @@ const HTML_LANG = {
   ru: "ru",
 };
 const LANG_META = {
-  en: { code: "EN", name: "English" },
-  es: { code: "ES", name: "Español" },
-  zh: { code: "ZH", name: "中文" },
-  ja: { code: "JA", name: "日本語" },
-  ru: { code: "RU", name: "Русский" },
+  en: { code: "EN", name: "English", flag: "🇺🇸" },
+  es: { code: "ES", name: "Español", flag: "🇪🇸" },
+  zh: { code: "ZH", name: "中文", flag: "🇨🇳" },
+  ja: { code: "JA", name: "日本語", flag: "🇯🇵" },
+  ru: { code: "RU", name: "Русский", flag: "🇷🇺" },
 };
+
+const INFO_CARDS = {
+  what: {
+    title: "aboutWhatTitle",
+    body: ["aboutWhatBody"],
+  },
+  why: {
+    title: "aboutWhyTitle",
+    body: ["aboutWhyBody"],
+  },
+  tagged: {
+    title: "aboutTaggedTitle",
+    body: ["aboutTaggedBody"],
+    points: ["aboutTaggedPointLive", "aboutTaggedPointSafe"],
+  },
+  how: {
+    title: "aboutHowTitle",
+    body: [],
+    points: ["aboutHowVerify", "aboutHowWallet", "aboutHowTagged", "aboutHowConnect"],
+  },
+};
+
+let activeInfoCard = "";
 
 const STRINGS = {
   en: {
@@ -1524,7 +1547,7 @@ function readStoredTheme() {
   } catch {
     /* ignore quota / private mode */
   }
-  return "dark";
+  return "light";
 }
 
 function persistTheme(theme) {
@@ -1538,7 +1561,7 @@ function persistTheme(theme) {
 let currentTheme = readStoredTheme();
 
 function applyTheme(theme) {
-  currentTheme = theme === "light" ? "light" : "dark";
+  currentTheme = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", currentTheme);
   document.documentElement.style.colorScheme = currentTheme;
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -1693,8 +1716,9 @@ function applyStaticI18n() {
   });
 
   const meta = LANG_META[currentLang] || LANG_META.en;
-  setText("lang-flag", meta.code);
+  setText("lang-flag", meta.flag);
   setText("lang-name", meta.code);
+  if (activeInfoCard) renderInfoDetail(activeInfoCard);
 
   document.querySelectorAll(".lang-option").forEach((button) => {
     const active = button.dataset.lang === currentLang;
@@ -1973,6 +1997,7 @@ function applyI18n() {
 function setLang(lang) {
   currentLang = LANGS.includes(lang) ? lang : "en";
   persistLang(currentLang);
+  askAiLang = currentLang;
   applyI18n();
 }
 
@@ -2032,12 +2057,13 @@ document.addEventListener("keydown", (event) => {
     closeDocsQuestsModal();
     return;
   }
-  if (!$("about-modal").hidden) closeAboutModal();
+  if (activeInfoCard) closeInfoDetail();
   if ($("ask-ai-drawer") && !$("ask-ai-drawer").hidden) setAskAiOpen(false);
 });
 
 let askAiBusy = false;
 let askAiMode = "guide";
+let askAiLang = "";
 let askAiQuestWatch = false;
 let askAiPendingQuestId = "";
 
@@ -2236,6 +2262,7 @@ async function sendAskAi(message) {
       body: JSON.stringify({
         message: text,
         lang: currentLang,
+        preferredLang: askAiLang || currentLang,
         context: assistantContext(),
       }),
     });
@@ -2244,6 +2271,7 @@ async function sendAskAi(message) {
       throw new Error(data.error || "assistant");
     }
     askAiMode = data.mode === "live" ? "live" : "guide";
+    if (data.lang) askAiLang = data.lang;
     renderAskAiChrome();
     const action = data.action || (/(quest|misión base|任务|クエスト|квест)/i.test(text) ? localQuestAction() : null);
     appendAskAiMessage("assistant", data.reply || "", action);
@@ -2368,9 +2396,10 @@ $("home-check-wallet")?.addEventListener("click", () => {
   $("wallet-input").focus();
 });
 
-document.querySelectorAll("[data-about-open]").forEach((button) => {
-  button.addEventListener("click", () => setAboutModalOpen(true));
+document.querySelectorAll("[data-info-card]").forEach((button) => {
+  button.addEventListener("click", () => toggleInfoCard(button.dataset.infoCard));
 });
+$("info-detail-close")?.addEventListener("click", () => closeInfoDetail());
 
 document.querySelectorAll("[data-tagged-open]").forEach((button) => {
   button.addEventListener("click", () => setTaggedModalOpen(true));
@@ -2617,8 +2646,7 @@ function syncModalOpen() {
     !$("guild-modal").hidden ||
     !$("docs-quests-modal").hidden ||
     !$("tx-modal").hidden ||
-    !$("connect-modal").hidden ||
-    !$("about-modal").hidden;
+    !$("connect-modal").hidden;
   document.body.classList.toggle("modal-open", open);
 }
 
@@ -2650,24 +2678,62 @@ function refreshDocsQuestsIfOpen() {
   if (docsQuestsOpen()) loadDocsQuests();
 }
 
-function setAboutModalOpen(open) {
-  const modal = $("about-modal");
-  const button = $("about-btn");
-  modal.hidden = !open;
-  button.setAttribute("aria-expanded", String(open));
-  syncModalOpen();
-  if (open) {
-    setWalletMenuOpen(false);
-    setLangMenuOpen(false);
-    $("about-close").focus();
-  } else {
-    button.focus();
+function renderInfoDetail(cardId) {
+  const spec = INFO_CARDS[cardId];
+  const card = document.querySelector(`[data-info-card="${cardId}"]`);
+  const icon = $("info-detail-icon");
+  const title = $("info-detail-title");
+  const body = $("info-detail-body");
+  if (!spec || !card || !icon || !title || !body) return;
+  icon.replaceChildren(card.querySelector(".info-icon")?.cloneNode(true)?.firstElementChild || "");
+  title.textContent = t(spec.title);
+  body.replaceChildren();
+  for (const key of spec.body) {
+    const p = document.createElement("p");
+    p.textContent = t(key);
+    body.append(p);
+  }
+  if (spec.points?.length) {
+    const list = document.createElement("ul");
+    for (const key of spec.points) {
+      const item = document.createElement("li");
+      item.textContent = t(key);
+      list.append(item);
+    }
+    body.append(list);
   }
 }
 
-function closeAboutModal() {
-  if ($("about-modal").hidden) return;
-  setAboutModalOpen(false);
+function setInfoCard(cardId) {
+  const panel = $("info-detail");
+  if (!panel) return;
+  activeInfoCard = cardId || "";
+  document.querySelectorAll("[data-info-card]").forEach((button) => {
+    const active = button.dataset.infoCard === activeInfoCard;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-expanded", String(active));
+  });
+  if (!activeInfoCard) {
+    panel.classList.remove("is-open");
+    const hidePanel = () => {
+      if (!activeInfoCard) panel.hidden = true;
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) hidePanel();
+    else window.setTimeout(hidePanel, 280);
+    return;
+  }
+  renderInfoDetail(activeInfoCard);
+  panel.hidden = false;
+  requestAnimationFrame(() => panel.classList.add("is-open"));
+}
+
+function toggleInfoCard(cardId) {
+  setInfoCard(activeInfoCard === cardId ? "" : cardId);
+}
+
+function closeInfoDetail() {
+  if (!activeInfoCard) return;
+  setInfoCard("");
 }
 
 function setTaggedModalOpen(open) {
@@ -3120,7 +3186,7 @@ function setDocsQuestsModalOpen(open) {
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
-    closeAboutModal();
+    closeInfoDetail();
     closeGuildRolesModal();
     setWalletMenuOpen(false);
     setLangMenuOpen(false);
@@ -3147,7 +3213,7 @@ function setGuildRolesModalOpen(open) {
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
-    closeAboutModal();
+    closeInfoDetail();
     closeDocsQuestsModal();
     setWalletMenuOpen(false);
     setLangMenuOpen(false);
@@ -3943,18 +4009,6 @@ $("wallet-tx-tagged").addEventListener("click", () => {
   walletTxFilter = "tagged";
   renderWalletTransactions();
 });
-
-$("about-btn").addEventListener("click", (event) => {
-  event.stopPropagation();
-  if ($("about-modal").hidden) {
-    closeGuildRolesModal();
-    closeDocsQuestsModal();
-  }
-  setAboutModalOpen($("about-modal").hidden);
-});
-$("about-close").addEventListener("click", closeAboutModal);
-$("about-got-it").addEventListener("click", closeAboutModal);
-$("about-backdrop").addEventListener("click", closeAboutModal);
 
 $("guild-btn").addEventListener("click", (event) => {
   event.stopPropagation();

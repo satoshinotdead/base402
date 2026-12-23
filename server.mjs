@@ -178,6 +178,7 @@ app.post("/api/v1/assistant", async (req, res) => {
     const result = await answerAssistant({
       message: req.body?.message,
       lang: req.body?.lang,
+      preferredLang: req.body?.preferredLang,
       context: req.body?.context,
     });
     if (!result.ok) {
@@ -190,6 +191,7 @@ app.post("/api/v1/assistant", async (req, res) => {
       provider: result.provider,
       reply: result.reply,
       action: result.action || null,
+      lang: result.lang || null,
     });
   } catch (error) {
     sendError(res, 502, error instanceof Error ? error.message : String(error));
