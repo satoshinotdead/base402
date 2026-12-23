@@ -59,6 +59,12 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Sepolia Arena"), "landing page missing Sepolia Arena button");
   assert(text.includes('id="arena-btn"'), "landing page missing Sepolia Arena header button");
   assert(text.includes('id="arena-modal"'), "landing page missing Sepolia Arena modal");
+  assert(text.includes('id="arena-free-pill"'), "landing page missing free testnet badge");
+  assert(text.includes("Free Testnet Activity"), "landing page missing Free Testnet Activity badge");
+  assert(
+    text.includes("Free activity — runs on Base Sepolia testnet with free faucet ETH"),
+    "landing page missing free testnet subtitle",
+  );
   assert(text.includes("portal.cdp.coinbase.com/products/faucet"), "landing page missing CDP faucet");
   assert(text.includes("faucet.circle.com"), "landing page missing Circle faucet");
   assert(text.includes('id="docs-quests-btn"'), "landing page missing Docs Quests header button");
@@ -162,6 +168,23 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
     assert(text.includes(label), `app.js missing localized Docs Quests aria: ${label}`);
   }
   assert(text.includes("docsQuestsSubtitle"), "app.js missing Docs Quests modal subtitle translations");
+  for (const label of [
+    "Free Testnet Activity",
+    "Actividad de testnet gratuita",
+    "免费测试网活动",
+    "無料テストネット活動",
+    "Бесплатная активность",
+  ]) {
+    assert(text.includes(label), `app.js missing localized free testnet badge: ${label}`);
+  }
+  assert(
+    text.includes("Free activity — runs on Base Sepolia testnet with free faucet ETH & USDC, no real funds required"),
+    "app.js missing English free testnet subtitle",
+  );
+  assert(
+    text.includes("Бесплатная активность — работает в тестнете Base Sepolia на бесплатных тестовых ETH и USDC из кранов, реальные средства не нужны"),
+    "app.js missing Russian free testnet subtitle",
+  );
   assert(text.includes("questUpgradeDenimTitle"), "app.js missing Docs Quests title translations");
   assert(text.includes('$("tx-modal")'), "app.js missing tx-modal stacking");
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");

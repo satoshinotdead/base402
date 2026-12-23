@@ -161,7 +161,8 @@ const STRINGS = {
       "Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.",
     aboutHowDocsQuests:
       "Docs Quests — complete 12 onchain quests across the Base docs with tagged Mainnet transactions.",
-    aboutHowArena: "Sepolia Arena — complete ERC-8021 quests and x402 v2 challenges on Base Sepolia.",
+    aboutHowArena:
+      "Sepolia Arena — free activity on Base Sepolia testnet with faucet ETH and USDC. No real funds required.",
     guildOpen: "Open guild.xyz/base ↗",
     guildClaim: "Claim on guild.xyz/base ↗",
     guildDisconnected: "Wallet disconnected",
@@ -270,7 +271,9 @@ const STRINGS = {
     arenaAria: "Open Sepolia Arena",
     arenaKicker: "Base Sepolia · 84532",
     arenaTitle: "Sepolia Arena",
-    arenaSubtitle: "Dual-track builder activity: on-chain ERC-8021 quests and x402 v2 challenges. Testnet only.",
+    arenaFreeBadge: "Free Testnet Activity",
+    arenaSubtitle:
+      "Free activity — runs on Base Sepolia testnet with free faucet ETH & USDC, no real funds required",
     arenaClose: "Close",
     arenaAddressLabel: "Wallet address",
     arenaAddressPlaceholder: "Paste a Base Sepolia wallet address",
@@ -289,7 +292,8 @@ const STRINGS = {
     arenaMissing: "not minted",
     errArena: "Could not load Sepolia Arena.",
     errArenaStatus: "Could not read arena progress.",
-    aboutHowArena: "Sepolia Arena — complete ERC-8021 quests and x402 v2 challenges on Base Sepolia.",
+    aboutHowArena:
+      "Sepolia Arena — free activity on Base Sepolia testnet with faucet ETH and USDC. No real funds required.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -417,7 +421,8 @@ const STRINGS = {
       "Roles de Guild — revisa requisitos de Guild en Base Mainnet y envía una transacción con tarifa o un deploy inerte, siempre con consentimiento.",
     aboutHowDocsQuests:
       "Misiones Docs — completa 12 misiones onchain de la documentación de Base con transacciones etiquetadas en Mainnet.",
-    aboutHowArena: "Arena Sepolia — completa misiones ERC-8021 y retos x402 v2 en Base Sepolia.",
+    aboutHowArena:
+      "Arena Sepolia — actividad gratuita en el testnet Base Sepolia con ETH y USDC de faucet. No se necesitan fondos reales.",
     guildOpen: "Abrir guild.xyz/base ↗",
     guildClaim: "Reclamar en guild.xyz/base ↗",
     guildDisconnected: "Wallet desconectada",
@@ -527,13 +532,16 @@ const STRINGS = {
     arenaBtn: "Arena Sepolia",
     arenaAria: "Abrir Arena Sepolia",
     arenaTitle: "Arena Sepolia",
-    arenaSubtitle: "Actividad dual: misiones ERC-8021 on-chain y retos x402 v2. Solo testnet.",
+    arenaFreeBadge: "Actividad de testnet gratuita",
+    arenaSubtitle:
+      "Actividad gratuita — funciona en el testnet Base Sepolia con ETH y USDC de faucet gratuitos, no se necesitan fondos reales",
     arenaCheck: "Revisar",
     arenaTrack1: "Pista 1 — Misiones ERC-8021 on-chain",
     arenaTrack2: "Pista 2 — Retos x402 v2",
     arenaSnippets: "Fragmentos copiables",
     arenaCopy: "Copiar",
-    aboutHowArena: "Arena Sepolia — completa misiones ERC-8021 y retos x402 v2 en Base Sepolia.",
+    aboutHowArena:
+      "Arena Sepolia — actividad gratuita en el testnet Base Sepolia con ETH y USDC de faucet. No se necesitan fondos reales.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -656,7 +664,7 @@ const STRINGS = {
     aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，检查自己的钱包或发送标记交易。",
     aboutHowGuild: "Guild 角色 — 检查 Base 主网 Guild 条件，并在确认后发送手续费交易或部署惰性合约。",
     aboutHowDocsQuests: "文档任务 — 通过 Base 主网标记交易完成 Base 文档中的 12 个链上任务。",
-    aboutHowArena: "Sepolia 竞技场 — 在 Base Sepolia 完成 ERC-8021 任务和 x402 v2 挑战。",
+    aboutHowArena: "Sepolia 竞技场 — Base Sepolia 测试网上的免费活动，使用水龙头 ETH 和 USDC，无需真实资金。",
     guildOpen: "打开 guild.xyz/base ↗",
     guildClaim: "在 guild.xyz/base 领取 ↗",
     guildDisconnected: "钱包未连接",
@@ -764,7 +772,8 @@ const STRINGS = {
     questUpgradeDenimTitle: "Denim 200ms Flashblock 速度测试",
     questUpgradeDenimDesc: "发送标记交易并测量 Base 确认延迟。",
     arenaTitle: "Sepolia竞技场",
-    arenaSubtitle: "双轨构建者活动：链上 ERC-8021 任务与 x402 v2 挑战。仅限测试网。",
+    arenaFreeBadge: "免费测试网活动",
+    arenaSubtitle: "免费活动 — 在 Base Sepolia 测试网运行，使用水龙头免费测试 ETH 和 USDC，无需真实资金",
     arenaCheck: "检查",
     arenaTrack1: "赛道 1 — 链上 ERC-8021 任务",
     arenaTrack2: "赛道 2 — x402 v2 挑战",
@@ -896,7 +905,8 @@ const STRINGS = {
       "Guildロール — Base メインネットの Guild 条件を確認し、同意のうえで手数料取引または不活性コントラクトのデプロイを送れます。",
     aboutHowDocsQuests:
       "Docsクエスト — タグ付きメインネット取引で Base Docs の 12 件のオンチェーンクエストを完了します。",
-    aboutHowArena: "Sepoliaアリーナ — Base Sepolia で ERC-8021 クエストと x402 v2 チャレンジを完了します。",
+    aboutHowArena:
+      "Sepoliaアリーナ — Base Sepolia テストネットの無料アクティビティです。フォーセットの ETH と USDC を使い、実際の資金は不要です。",
     guildOpen: "guild.xyz/base を開く ↗",
     guildClaim: "guild.xyz/base で受け取る ↗",
     guildDisconnected: "ウォレット未接続",
@@ -1004,7 +1014,9 @@ const STRINGS = {
     questUpgradeDenimTitle: "Denim 200ms Flashblock 速度テスト",
     questUpgradeDenimDesc: "タグ付き取引を送り、Base の確認レイテンシを測定します。",
     arenaTitle: "Sepoliaアリーナ",
-    arenaSubtitle: "オンチェーン ERC-8021 クエストと x402 v2 チャレンジの二本立て。テストネット専用です。",
+    arenaFreeBadge: "無料テストネット活動",
+    arenaSubtitle:
+      "無料アクティビティ — Base Sepolia テストネットで動作し、フォーセットの無料テスト ETH と USDC を使います。実際の資金は不要です",
     arenaCheck: "確認",
     arenaTrack1: "トラック 1 — オンチェーン ERC-8021 クエスト",
     arenaTrack2: "トラック 2 — x402 v2 チャレンジ",
@@ -1136,7 +1148,8 @@ const STRINGS = {
       "Роли Guild — проверьте требования Guild в Base Mainnet и после согласия отправьте транзакцию с комиссией или разверните инертный контракт.",
     aboutHowDocsQuests:
       "Квесты Docs — выполните 12 ончейн-квестов документации Base с tagged-транзакциями Mainnet.",
-    aboutHowArena: "Арена Sepolia — выполните квесты ERC-8021 и испытания x402 v2 в Base Sepolia.",
+    aboutHowArena:
+      "Арена Sepolia — бесплатная активность в тестнете Base Sepolia на ETH и USDC из кранов. Реальные средства не нужны.",
     guildOpen: "Открыть guild.xyz/base ↗",
     guildClaim: "Получить на guild.xyz/base ↗",
     guildDisconnected: "Кошелёк не подключён",
@@ -1244,7 +1257,9 @@ const STRINGS = {
     questUpgradeDenimTitle: "Тест скорости Denim 200 мс Flashblock",
     questUpgradeDenimDesc: "Отправьте tagged-транзакцию и измерьте задержку подтверждения Base.",
     arenaTitle: "Арена Sepolia",
-    arenaSubtitle: "Два трека: ончейн-квесты ERC-8021 и испытания x402 v2. Только testnet.",
+    arenaFreeBadge: "Бесплатная активность",
+    arenaSubtitle:
+      "Бесплатная активность — работает в тестнете Base Sepolia на бесплатных тестовых ETH и USDC из кранов, реальные средства не нужны",
     arenaCheck: "Проверить",
     arenaTrack1: "Трек 1 — ончейн-квесты ERC-8021",
     arenaTrack2: "Трек 2 — испытания x402 v2",

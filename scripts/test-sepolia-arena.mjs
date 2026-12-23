@@ -394,6 +394,13 @@ try {
   const arenaMeta = await fetch(`${base}/api/sepolia/arena`).then((res) => res.json());
   assert(arenaMeta.ok === true, "arena metadata");
   assert(arenaMeta.chainId === 84532, "arena chain id");
+  assert(arenaMeta.freeTestnetActivity === true, "arena free testnet flag");
+  assert(arenaMeta.badge === "Free Testnet Activity", "arena free badge");
+  assert(
+    String(arenaMeta.description || "").includes("Free activity") &&
+      String(arenaMeta.description || "").includes("no real funds required"),
+    "arena free testnet description",
+  );
   assert(arenaMeta.contract.status === "not_deployed", "arena preview");
   assert(Array.isArray(arenaMeta.faucets) && arenaMeta.faucets.length === 2, "faucets");
   assert(arenaMeta.tracks.track1.quests.length === 5, "five track 1 quests");
@@ -450,6 +457,11 @@ try {
   const page = await fetch(`${base}/`).then((res) => res.text());
   assert(page.includes('id="arena-btn"'), "landing missing Sepolia Arena button");
   assert(page.includes('id="arena-modal"'), "landing missing Sepolia Arena modal");
+  assert(page.includes("Free Testnet Activity"), "landing missing free testnet badge");
+  assert(
+    page.includes("Free activity — runs on Base Sepolia testnet with free faucet ETH"),
+    "landing missing free testnet subtitle",
+  );
   assert(page.includes("portal.cdp.coinbase.com/products/faucet"), "landing missing CDP faucet");
   assert(page.includes("faucet.circle.com"), "landing missing Circle faucet");
   console.log("ok  Sepolia Arena UI entry point");

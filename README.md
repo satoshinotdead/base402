@@ -98,7 +98,7 @@ curl -i http://localhost:3000/api/v1/base-pulse
 
 ## Sepolia Arena
 
-The header **Sepolia Arena** modal is a Base Sepolia-only (`eip155:84532`) dual-track activity. Track 1 is the non-custodial `Base402SepoliaArena` contract: five ERC-8021 quests plus a combined boss badge. Track 2 is the paid x402 v2 challenge API. Mainnet Tagged Transaction, Guild Roles, Docs Quests, fees, and `PAY_TO` are unchanged.
+The header **Sepolia Arena** modal is a Base Sepolia-only (`eip155:84532`) dual-track activity. Free activity — runs on Base Sepolia testnet with free faucet ETH & USDC, no real funds required. Track 1 is the non-custodial `Base402SepoliaArena` contract: five ERC-8021 quests plus a combined boss badge. Track 2 is the x402 v2 challenge API, settled in testnet USDC. Mainnet Tagged Transaction, Guild Roles, Docs Quests, fees, and `PAY_TO` are unchanged.
 
 Compile and deploy with environment variables only:
 

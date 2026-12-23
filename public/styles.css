@@ -1222,6 +1222,32 @@ input:focus {
   z-index: 24;
 }
 
+.arena-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 28px 8px 0;
+}
+
+.arena-title-row h2 {
+  margin: 0;
+}
+
+.arena-free-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid rgba(200, 255, 61, 0.38);
+  background: rgba(200, 255, 61, 0.1);
+  color: var(--acid);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .arena-status,
 .arena-progress,
 .arena-section {
