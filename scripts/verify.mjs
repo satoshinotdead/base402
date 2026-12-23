@@ -231,6 +231,21 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
   assert(text.includes("docs-quests-modal"), "app.js missing Docs Quests modal handler");
   assert(text.includes("sendArenaQuest"), "app.js missing Sepolia Arena 1-click quest handler");
+  assert(text.includes("wallet_sendCalls"), "app.js missing native EIP-5792 wallet_sendCalls path");
+  assert(text.includes("sendArenaSequentialBatch"), "app.js missing sequential EIP-5792 fallback");
+  assert(text.includes("isEip5792UnsupportedError"), "app.js missing EIP-5792 unsupported detection");
+  assert(text.includes("isUserRejectedWalletError"), "app.js missing wallet rejection guard");
+  assert(text.includes("arenaBatchFallbackStep"), "app.js missing sequential fallback status copy");
+  assert(text.includes("arenaBatchFallbackSuccess"), "app.js missing sequential fallback success copy");
+  for (const label of [
+    "Sequential fallback step {step}/{total}",
+    "Paso de respaldo secuencial {step}/{total}",
+    "正在按顺序回退执行第 {step}/{total} 步",
+    "順次フォールバック {step}/{total}",
+    "Последовательный запасной шаг {step}/{total}",
+  ]) {
+    assert(text.includes(label), `app.js missing localized sequential fallback step: ${label}`);
+  }
   assert(text.includes("runArenaChallenge"), "app.js missing Sepolia Arena 1-click challenge handler");
   assert(text.includes("arenaNeedAddress"), "app.js missing empty Arena address validation");
   assert(!text.includes("arena-snippet-ts"), "app.js still wires Arena snippet copy buttons");

@@ -85,16 +85,17 @@ contract Base402SepoliaArena {
         emit CoBuildRecorded(msg.sender, projectId, codes);
     }
 
-    /// @notice Quest 3 step A: open an EIP-5792 same-block batch window.
+    /// @notice Quest 3 step A: open a batch window for EIP-5792 or sequential EOA fallback.
     function stepBatchA() external {
         _extractSchema0Codes();
         pendingBatchBlock[msg.sender] = block.number + 1;
     }
 
-    /// @notice Quest 3 step B: close the batch in the same block as step A.
+    /// @notice Quest 3 step B: close the batch after step A.
+    ///         Same-block EIP-5792 batches and later sequential EOA fallback calls both succeed.
     function stepBatchB() external {
         string memory codes = _extractSchema0Codes();
-        if (pendingBatchBlock[msg.sender] != block.number + 1) revert BatchStepMismatch();
+        if (pendingBatchBlock[msg.sender] == 0) revert BatchStepMismatch();
         pendingBatchBlock[msg.sender] = 0;
         completedMask[msg.sender] |= QUEST_BATCH;
         emit BatchQuestCompleted(msg.sender, codes);
