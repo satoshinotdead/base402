@@ -106,6 +106,8 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="ask-ai-btn"'), "landing page missing Ask AI button");
   assert(text.includes('id="ask-ai-drawer"'), "landing page missing Ask AI drawer");
   assert(text.includes('data-prompt="next-quest"'), "landing page missing Complete next Base Quest chip");
+  assert(text.includes("Developer snippet: ERC-8021 code"), "landing page missing developer snippet chip label");
+  assert(text.includes("tagged-cta"), "landing page missing Base Blue tagged CTA");
   assert(text.includes("Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia."), "landing page missing distinct What is Base402 card");
   assert(text.includes("Verifiable onchain impact for Base Build Season, analytics, and ecosystem grants."), "landing page missing distinct Why it matters card");
   assert(text.includes("Optional 0.0001 ETH Base Mainnet transfer with an ERC-8021 Builder Code suffix"), "landing page missing distinct Tagged Transaction card");
@@ -150,6 +152,9 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("background: #0b0f19"), "styles missing opaque dark language menu");
   assert(text.includes("html[data-theme=\"light\"] .lang-menu") && text.includes("background: #ffffff"), "styles missing opaque light language menu");
   assert(text.includes("backdrop-filter: blur(28px)"), "styles missing language menu blur");
+  assert(text.includes(".tagged-cta"), "styles missing tagged CTA");
+  assert(text.includes("tagged-shimmer 8s"), "styles missing tagged CTA shimmer");
+  assert(text.includes("#1e6bff"), "styles missing Base Blue CTA gradient");
   assert(text.includes(".ask-ai-btn"), "styles missing Ask AI button");
   assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
   assert(text.includes("background: transparent"), "styles missing hollow logo interior");
@@ -164,6 +169,8 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
     assert(text.includes(label), `app.js missing localized About aria/tooltip: ${label}`);
   }
   assert(text.includes("toggleInfoCard"), "app.js missing focused info card toggle");
+  assert(text.includes("askAiShowCode"), "app.js missing collapsible code toggle");
+  assert(text.includes("Показать код"), "app.js missing Russian show-code label");
   assert(text.includes("🇺🇸") && text.includes("🇪🇸") && text.includes("🇨🇳") && text.includes("🇯🇵") && text.includes("🇷🇺"), "app.js missing language flags");
   assert(text.includes("aboutWhatBody"), "app.js missing About translations");
   for (const label of ["Guild Roles", "Roles de Guild", "Guild 角色", "Guildロール", "Роли Guild"]) {
@@ -193,11 +200,11 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
     assert(text.includes(label), `app.js missing localized Ask AI label: ${label}`);
   }
   for (const label of [
-    "Complete next Base Quest",
-    "Completar la siguiente Misión Base",
-    "完成下一项 Base 任务",
-    "次の Baseクエストを完了",
-    "Выполнить следующий квест Base",
+    "Start next Base Quest",
+    "Empezar la siguiente Misión Base",
+    "开始下一项 Base 任务",
+    "次の Baseクエストを開始",
+    "Начать следующий квест Base",
   ]) {
     assert(text.includes(label), `app.js missing localized next-quest chip: ${label}`);
   }
@@ -353,7 +360,39 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(response.ok, "assistant out-of-scope request failed");
   assert(/Base402/i.test(json.reply), "assistant out-of-scope reply should stay on Base402");
   assert(!/Paris|weather forecast/i.test(json.reply), "assistant answered an unrelated question");
+  assert(!/I can only help with Base402 right now/i.test(json.reply), "assistant used the robotic refusal");
   console.log("ok  POST /api/v1/assistant out of scope");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "какой chain id у Base?", lang: "en" }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant docs request failed");
+  assert(json.lang === "ru", "assistant docs query should stay Russian");
+  assert(/8453/.test(json.reply), "assistant docs reply missing Base chain ID");
+  assert(/https:\/\/docs\.base\.org\/get-started\/connect-to-base/.test(json.reply), "assistant docs reply missing source link");
+  console.log("ok  POST /api/v1/assistant docs.base.org knowledge");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "Show ERC-8021 integration snippets for viem, wagmi, and ethers.",
+      lang: "en",
+    }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant snippets request failed");
+  assert(/YOUR_BUILDER_CODE/.test(json.reply), "assistant snippets missing placeholder");
+  assert(/```/.test(json.reply), "assistant snippets missing fenced code");
+  assert(/Paste one of these snippets|snippet/i.test(json.reply), "assistant snippets missing prose lead-in");
+  console.log("ok  POST /api/v1/assistant snippets");
 }
 
 {

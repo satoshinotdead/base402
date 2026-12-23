@@ -222,7 +222,7 @@
               <button class="pill-btn" type="button" id="home-check-wallet" data-i18n="checkWallet">
                 Check Wallet
               </button>
-              <button class="pill-btn tagged-fee-btn" type="button" id="tagged-btn">
+              <button class="pill-btn tagged-fee-btn tagged-cta" type="button" id="tagged-btn">
                 Send Tagged Tx · 0.0001 ETH (~$0.15)
               </button>
             </div>
@@ -397,7 +397,7 @@
                   <a class="card-link" id="card-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
                     >View on Basescan</a
                   >
-                  <button class="pill-btn tagged-fee-btn" type="button" data-tagged-open>
+                  <button class="pill-btn tagged-fee-btn tagged-cta" type="button" data-tagged-open>
                     Send Tagged Tx · 0.0001 ETH (~$0.15)
                   </button>
                 </div>
@@ -457,7 +457,7 @@
                   <a class="card-link" id="wallet-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
                     >View on Basescan</a
                   >
-                  <button class="pill-btn tagged-fee-btn" type="button" data-tagged-open>
+                  <button class="pill-btn tagged-fee-btn tagged-cta" type="button" data-tagged-open>
                     Send Tagged Tx · 0.0001 ETH (~$0.15)
                   </button>
                 </div>
@@ -479,7 +479,7 @@
             </section>
 
             <section
-              class="panel"
+              class="panel tagged-panel"
               id="panel-tagged"
               role="tabpanel"
               aria-labelledby="tab-tagged"
@@ -490,7 +490,7 @@
                 Send an optional Base Mainnet transfer with an ERC-8021 Builder Code suffix. Review the fee in your wallet before confirming.
               </p>
               <div class="tagged-panel-actions">
-                <button class="btn tagged-fee-btn" type="button" data-tagged-open>
+                <button class="btn tagged-fee-btn tagged-cta" type="button" data-tagged-open>
                   Send Tagged Tx · 0.0001 ETH (~$0.15)
                 </button>
               </div>
@@ -548,7 +548,7 @@
         </label>
         <p class="error" id="tagged-error" hidden></p>
         <div class="modal-actions">
-          <button class="btn" type="button" id="tagged-submit" disabled data-i18n="taggedSubmit">
+          <button class="btn tagged-cta" type="button" id="tagged-submit" disabled data-i18n="taggedSubmit">
             Send tagged transaction
           </button>
           <button class="btn btn-ghost" type="button" id="tagged-cancel" data-i18n="taggedCancel">
@@ -833,10 +833,10 @@
         </div>
         <div class="ask-ai-chips" id="ask-ai-chips">
           <button class="ask-ai-chip" type="button" data-prompt="last" data-i18n="askAiChipLast">Explain my last check</button>
-          <button class="ask-ai-chip" type="button" data-prompt="viem" data-i18n="askAiChipViem">ERC-8021 in viem</button>
-          <button class="ask-ai-chip" type="button" data-prompt="quest" data-i18n="askAiChipQuest">How Base Quest works</button>
-          <button class="ask-ai-chip" type="button" data-prompt="next-quest" data-i18n="askAiChipNextQuest">Complete next Base Quest</button>
-          <button class="ask-ai-chip" type="button" data-prompt="guild" data-i18n="askAiChipGuild">How Guild Roles work</button>
+          <button class="ask-ai-chip" type="button" data-prompt="viem" data-i18n="askAiChipViem">Developer snippet: ERC-8021 code</button>
+          <button class="ask-ai-chip" type="button" data-prompt="quest" data-i18n="askAiChipQuest">Base Quest guide</button>
+          <button class="ask-ai-chip" type="button" data-prompt="next-quest" data-i18n="askAiChipNextQuest">Start next Base Quest</button>
+          <button class="ask-ai-chip" type="button" data-prompt="guild" data-i18n="askAiChipGuild">Guild Roles guide</button>
         </div>
         <div class="ask-ai-log" id="ask-ai-log"></div>
         <p class="ask-ai-loading" id="ask-ai-loading" hidden data-i18n="askAiThinking">Thinking…</p>

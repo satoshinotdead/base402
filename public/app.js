@@ -74,16 +74,18 @@ const STRINGS = {
     askAiGuide: "Built-in Base402 Guide",
     askAiLive: "Live Free AI",
     askAiChipLast: "Explain my last check",
-    askAiChipViem: "ERC-8021 in viem",
-    askAiChipQuest: "How Base Quest works",
-    askAiChipNextQuest: "Complete next Base Quest",
-    askAiChipGuild: "How Guild Roles work",
+    askAiChipViem: "Developer snippet: ERC-8021 code",
+    askAiChipQuest: "Base Quest guide",
+    askAiChipNextQuest: "Start next Base Quest",
+    askAiChipGuild: "Guild Roles guide",
     askAiThinking: "Thinking…",
     askAiInput: "Ask a question",
     askAiPlaceholder: "Ask about a check, ERC-8021, or Base Quest",
     askAiSend: "Send",
     askAiCopy: "Copy",
     askAiCopied: "Copied",
+    askAiShowCode: "Show code",
+    askAiHideCode: "Hide code",
     askAiError: "Could not reach Ask AI. Try again.",
     askAiPromptLast: "Explain my last check",
     askAiPromptViem: "Show ERC-8021 integration snippets for viem, wagmi, and ethers.",
@@ -366,16 +368,18 @@ const STRINGS = {
     askAiGuide: "Guía integrada de Base402",
     askAiLive: "IA gratuita en vivo",
     askAiChipLast: "Explicar mi última comprobación",
-    askAiChipViem: "ERC-8021 en viem",
-    askAiChipQuest: "Cómo funciona Misión Base",
-    askAiChipNextQuest: "Completar la siguiente Misión Base",
-    askAiChipGuild: "Cómo funcionan los Roles de Guild",
+    askAiChipViem: "Snippet de desarrollador: código ERC-8021",
+    askAiChipQuest: "Guía de Misión Base",
+    askAiChipNextQuest: "Empezar la siguiente Misión Base",
+    askAiChipGuild: "Guía de Roles de Guild",
     askAiThinking: "Pensando…",
     askAiInput: "Haz una pregunta",
     askAiPlaceholder: "Pregunta por una comprobación, ERC-8021 o Misión Base",
     askAiSend: "Enviar",
     askAiCopy: "Copiar",
     askAiCopied: "Copiado",
+    askAiShowCode: "Mostrar código",
+    askAiHideCode: "Ocultar código",
     askAiError: "No se pudo contactar con Preguntar a la IA. Inténtalo de nuevo.",
     askAiPromptLast: "Explica mi última comprobación",
     askAiPromptViem: "Muestra snippets de integración ERC-8021 para viem, wagmi y ethers.",
@@ -658,16 +662,18 @@ const STRINGS = {
     askAiGuide: "内置 Base402 指南",
     askAiLive: "免费在线 AI",
     askAiChipLast: "解释我最近的检查",
-    askAiChipViem: "在 viem 中使用 ERC-8021",
-    askAiChipQuest: "Base 任务如何运作",
-    askAiChipNextQuest: "完成下一项 Base 任务",
-    askAiChipGuild: "Guild 角色如何运作",
+    askAiChipViem: "开发者代码片段：ERC-8021",
+    askAiChipQuest: "Base 任务指南",
+    askAiChipNextQuest: "开始下一项 Base 任务",
+    askAiChipGuild: "Guild 角色指南",
     askAiThinking: "思考中…",
     askAiInput: "提出问题",
     askAiPlaceholder: "询问检查结果、ERC-8021 或 Base 任务",
     askAiSend: "发送",
     askAiCopy: "复制",
     askAiCopied: "已复制",
+    askAiShowCode: "显示代码",
+    askAiHideCode: "隐藏代码",
     askAiError: "无法连接询问 AI，请重试。",
     askAiPromptLast: "解释我最近的检查",
     askAiPromptViem: "给出 viem、wagmi 和 ethers 的 ERC-8021 集成片段。",
@@ -943,16 +949,18 @@ const STRINGS = {
     askAiGuide: "内蔵 Base402 ガイド",
     askAiLive: "無料ライブ AI",
     askAiChipLast: "直前の確認を説明",
-    askAiChipViem: "viem で ERC-8021",
-    askAiChipQuest: "Baseクエストの仕組み",
-    askAiChipNextQuest: "次の Baseクエストを完了",
-    askAiChipGuild: "Guildロールの仕組み",
+    askAiChipViem: "開発者向けスニペット: ERC-8021 コード",
+    askAiChipQuest: "Baseクエストの案内",
+    askAiChipNextQuest: "次の Baseクエストを開始",
+    askAiChipGuild: "Guildロールの案内",
     askAiThinking: "考え中…",
     askAiInput: "質問する",
     askAiPlaceholder: "確認結果、ERC-8021、Baseクエストについて質問",
     askAiSend: "送信",
     askAiCopy: "コピー",
     askAiCopied: "コピーしました",
+    askAiShowCode: "コードを表示",
+    askAiHideCode: "コードを隠す",
     askAiError: "AIに質問へ接続できませんでした。もう一度お試しください。",
     askAiPromptLast: "直前の確認を説明して",
     askAiPromptViem: "viem、wagmi、ethers 向けの ERC-8021 連携スニペットを見せて。",
@@ -1235,16 +1243,18 @@ const STRINGS = {
     askAiGuide: "Встроенный гид Base402",
     askAiLive: "Живой бесплатный ИИ",
     askAiChipLast: "Объяснить последнюю проверку",
-    askAiChipViem: "ERC-8021 в viem",
-    askAiChipQuest: "Как работает квест Base",
-    askAiChipNextQuest: "Выполнить следующий квест Base",
-    askAiChipGuild: "Как работают роли Guild",
+    askAiChipViem: "Сниппет для разработчика: код ERC-8021",
+    askAiChipQuest: "Гид по квесту Base",
+    askAiChipNextQuest: "Начать следующий квест Base",
+    askAiChipGuild: "Гид по ролям Guild",
     askAiThinking: "Думаю…",
     askAiInput: "Задать вопрос",
     askAiPlaceholder: "Спросите о проверке, ERC-8021 или квесте Base",
     askAiSend: "Отправить",
     askAiCopy: "Копировать",
     askAiCopied: "Скопировано",
+    askAiShowCode: "Показать код",
+    askAiHideCode: "Скрыть код",
     askAiError: "Не удалось связаться со Спросить ИИ. Попробуйте ещё раз.",
     askAiPromptLast: "Объясни мою последнюю проверку",
     askAiPromptViem: "Покажи сниппеты интеграции ERC-8021 для viem, wagmi и ethers.",
@@ -2208,39 +2218,105 @@ function resumeAskAiQuestAfterConnect() {
   startAskAiQuest(questId);
 }
 
+function appendAskAiProse(bubble, text) {
+  const value = String(text || "").trim();
+  if (!value) return;
+  const p = document.createElement("p");
+  const pattern = /(https:\/\/docs\.base\.org[^\s]+)/g;
+  let last = 0;
+  let match = pattern.exec(value);
+  if (!match) {
+    p.textContent = value;
+    bubble.append(p);
+    return;
+  }
+  while (match) {
+    if (match.index > last) p.append(document.createTextNode(value.slice(last, match.index)));
+    const link = document.createElement("a");
+    link.href = match[1];
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = match[1];
+    p.append(link);
+    last = match.index + match[1].length;
+    match = pattern.exec(value);
+  }
+  if (last < value.length) p.append(document.createTextNode(value.slice(last)));
+  bubble.append(p);
+}
+
+function appendAskAiCode(bubble, code) {
+  const wrap = document.createElement("div");
+  wrap.className = "ask-ai-code";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "ask-ai-code-toggle";
+  toggle.textContent = t("askAiShowCode");
+  const pre = document.createElement("pre");
+  const block = document.createElement("code");
+  block.textContent = String(code || "").trim();
+  pre.append(block);
+  pre.hidden = true;
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "ask-ai-copy";
+  copy.textContent = t("askAiCopy");
+  copy.hidden = true;
+  toggle.addEventListener("click", () => {
+    const open = pre.hidden;
+    pre.hidden = !open;
+    copy.hidden = !open;
+    toggle.textContent = open ? t("askAiHideCode") : t("askAiShowCode");
+  });
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(block.textContent || "");
+      copy.textContent = t("askAiCopied");
+    } catch {
+      copy.textContent = t("askAiError");
+    }
+  });
+  wrap.append(toggle, pre, copy);
+  bubble.append(wrap);
+}
+
+function splitAskAiParts(text) {
+  const source = String(text || "");
+  const parts = [];
+  const fence = /```(?:js|ts|javascript)?\n?([\s\S]*?)```/g;
+  let last = 0;
+  let match = fence.exec(source);
+  while (match) {
+    if (match.index > last) parts.push({ type: "prose", text: source.slice(last, match.index) });
+    parts.push({ type: "code", text: match[1] });
+    last = match.index + match[0].length;
+    match = fence.exec(source);
+  }
+  const tail = source.slice(last);
+  if (/^\s*(import |const |await |function )/m.test(tail) && /toDataSuffix|sendTransaction/.test(tail)) {
+    const codeStart = tail.search(/^\s*(import |const |await |function )/m);
+    if (codeStart > 0) parts.push({ type: "prose", text: tail.slice(0, codeStart) });
+    parts.push({ type: "code", text: tail.slice(Math.max(codeStart, 0)) });
+  } else if (tail.trim()) {
+    parts.push({ type: "prose", text: tail });
+  }
+  return parts;
+}
+
 function appendAskAiMessage(role, text, action) {
   const log = $("ask-ai-log");
   if (!log) return null;
   const bubble = document.createElement("article");
   bubble.className = `ask-ai-msg is-${role}`;
-  const parts = String(text || "").split(/```(?:js)?\n?/);
-  parts.forEach((part, index) => {
-    if (!part) return;
-    if (index % 2 === 1) {
-      const wrap = document.createElement("div");
-      wrap.className = "ask-ai-code";
-      const pre = document.createElement("pre");
-      pre.textContent = part.replace(/```$/, "").trim();
-      const copy = document.createElement("button");
-      copy.type = "button";
-      copy.className = "ask-ai-copy";
-      copy.textContent = t("askAiCopy");
-      copy.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(pre.textContent || "");
-          copy.textContent = t("askAiCopied");
-        } catch {
-          copy.textContent = t("askAiError");
-        }
-      });
-      wrap.append(pre, copy);
-      bubble.append(wrap);
-      return;
-    }
-    const p = document.createElement("p");
-    p.textContent = part.trim();
-    bubble.append(p);
-  });
+  const parts = splitAskAiParts(text);
+  const hasProse = parts.some((part) => part.type === "prose" && part.text.trim());
+  if (role === "assistant" && !hasProse && parts.some((part) => part.type === "code")) {
+    appendAskAiProse(bubble, t("askAiPromptViem"));
+  }
+  for (const part of parts) {
+    if (part.type === "code") appendAskAiCode(bubble, part.text);
+    else appendAskAiProse(bubble, part.text);
+  }
   if (role === "assistant") appendAskAiQuestAction(bubble, action);
   log.append(bubble);
   log.scrollTop = log.scrollHeight;
