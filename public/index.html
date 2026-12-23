@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,26 +8,64 @@
       name="description"
       content="Paste a Base wallet address or transaction hash to check Base Build Season attribution."
     />
-    <meta name="theme-color" content="#05070D" />
+    <meta name="theme-color" content="#EEF0F4" />
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var stored = localStorage.getItem("base402-theme");
+          if (stored === "light" || stored === "dark") theme = stored;
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#EEF0F4" : "#06080E");
+      })();
+    </script>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2305070D'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%230052FF'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306080E'/%3E%3Crect x='7' y='7' width='18' height='18' rx='2' fill='none' stroke='%230052FF' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <canvas id="fx" aria-hidden="true"></canvas>
-    <div class="orb orb-a" aria-hidden="true"></div>
-    <div class="orb orb-b" aria-hidden="true"></div>
-    <div class="scan" aria-hidden="true"></div>
-
-    <div class="shell">
+    <div class="liquid-orb liquid-orb-a" aria-hidden="true"></div>
+    <div class="liquid-orb liquid-orb-b" aria-hidden="true"></div>
+    <div class="liquid-orb liquid-orb-c" aria-hidden="true"></div>
+    <div class="shell" data-view="home" data-mode="verify">
       <header class="top">
         <a class="logo" href="/" data-i18n-aria="homeAria" aria-label="Base402 home">
           <span class="logo-mark" aria-hidden="true"></span>
           <span class="logo-word">Base402</span>
         </a>
-        <div class="top-actions">
+
+        <div class="top-features">
+          <button
+            class="docs-quests-btn"
+            type="button"
+            id="docs-quests-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="docs-quests-modal"
+            data-i18n-aria="docsQuestsAria"
+            aria-label="Open Base Quest"
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </span>
+            <span class="docs-quests-label" data-i18n="docsQuestsBtn">Base Quest</span>
+            <span class="nav-badge" aria-hidden="true">12</span>
+          </button>
           <button
             class="guild-btn"
             type="button"
@@ -38,22 +76,120 @@
             data-i18n-aria="guildAria"
             aria-label="Guild Roles"
           >
-            <span class="guild-mark" aria-hidden="true">G</span>
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </span>
             <span class="guild-label" data-i18n="guildBtn">Guild Roles</span>
           </button>
           <button
-            class="docs-quests-btn"
+            class="arena-btn"
             type="button"
-            id="docs-quests-btn"
+            id="arena-btn"
             aria-haspopup="dialog"
             aria-expanded="false"
-            aria-controls="docs-quests-modal"
-            data-i18n-aria="docsQuestsAria"
-            aria-label="Open Docs Quests"
+            aria-controls="arena-modal"
+            data-i18n-aria="arenaAria"
+            aria-label="Open Sepolia Arena"
           >
-            <span class="docs-quests-mark" aria-hidden="true">Q</span>
-            <span class="docs-quests-label" data-i18n="docsQuestsBtn">Docs Quests</span>
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 21h8" />
+                <path d="M12 17v4" />
+                <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                <path d="M17 6h2a2 2 0 0 1 0 4h-1" />
+                <path d="M7 6H5a2 2 0 0 0 0 4h1" />
+              </svg>
+            </span>
+            <span class="arena-label" data-i18n="arenaBtn">Sepolia Arena</span>
           </button>
+        </div>
+
+        <div class="top-actions">
+          <button
+            class="theme-btn"
+            type="button"
+            id="theme-btn"
+            data-i18n-aria="themeToDark"
+            aria-label="Switch to dark theme"
+          >
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            </span>
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </span>
+          </button>
+          <div class="lang" id="lang-switch">
+            <button
+              class="lang-trigger"
+              type="button"
+              id="lang-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              data-i18n-aria="langAria"
+              aria-label="Language"
+            >
+              <span class="lang-flag" id="lang-flag" aria-hidden="true">🇺🇸</span>
+              <span class="lang-name" id="lang-name">EN</span>
+              <span class="lang-caret" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </button>
+            <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+              <li role="none">
+                <button class="lang-option is-active" type="button" role="option" data-lang="en" aria-selected="true">
+                  <span class="lang-flag" aria-hidden="true">🇺🇸</span>
+                  <span class="lang-code">EN</span>
+                  <span>English</span>
+                </button>
+              </li>
+              <li role="none">
+                <button class="lang-option" type="button" role="option" data-lang="es" aria-selected="false">
+                  <span class="lang-flag" aria-hidden="true">🇪🇸</span>
+                  <span class="lang-code">ES</span>
+                  <span>Español</span>
+                </button>
+              </li>
+              <li role="none">
+                <button class="lang-option" type="button" role="option" data-lang="zh" aria-selected="false">
+                  <span class="lang-flag" aria-hidden="true">🇨🇳</span>
+                  <span class="lang-code">ZH</span>
+                  <span>中文</span>
+                </button>
+              </li>
+              <li role="none">
+                <button class="lang-option" type="button" role="option" data-lang="ja" aria-selected="false">
+                  <span class="lang-flag" aria-hidden="true">🇯🇵</span>
+                  <span class="lang-code">JA</span>
+                  <span>日本語</span>
+                </button>
+              </li>
+              <li role="none">
+                <button class="lang-option" type="button" role="option" data-lang="ru" aria-selected="false">
+                  <span class="lang-flag" aria-hidden="true">🇷🇺</span>
+                  <span class="lang-code">RU</span>
+                  <span>Русский</span>
+                </button>
+              </li>
+            </ul>
+          </div>
           <div class="wallet-connect" id="wallet-connect">
             <button
               class="wallet-btn"
@@ -76,289 +212,314 @@
               </button>
             </div>
           </div>
-          <div class="lang" id="lang-switch">
-          <button
-            class="lang-trigger"
-            type="button"
-            id="lang-trigger"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            aria-controls="lang-menu"
-            data-i18n-aria="langAria"
-            aria-label="Language"
-          >
-            <span class="lang-flag" id="lang-flag" aria-hidden="true">🇺🇸</span>
-            <span class="lang-name" id="lang-name">English</span>
-            <span class="lang-caret" aria-hidden="true">▾</span>
-          </button>
-          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
-            <li role="none">
-              <button class="lang-option is-active" type="button" role="option" data-lang="en" aria-selected="true">
-                <span class="lang-flag" aria-hidden="true">🇺🇸</span>
-                <span>English</span>
-              </button>
-            </li>
-            <li role="none">
-              <button class="lang-option" type="button" role="option" data-lang="es" aria-selected="false">
-                <span class="lang-flag" aria-hidden="true">🇪🇸</span>
-                <span>Español</span>
-              </button>
-            </li>
-            <li role="none">
-              <button class="lang-option" type="button" role="option" data-lang="zh" aria-selected="false">
-                <span class="lang-flag" aria-hidden="true">🇨🇳</span>
-                <span>中文</span>
-              </button>
-            </li>
-            <li role="none">
-              <button class="lang-option" type="button" role="option" data-lang="ja" aria-selected="false">
-                <span class="lang-flag" aria-hidden="true">🇯🇵</span>
-                <span>日本語</span>
-              </button>
-            </li>
-            <li role="none">
-              <button class="lang-option" type="button" role="option" data-lang="ru" aria-selected="false">
-                <span class="lang-flag" aria-hidden="true">🇷🇺</span>
-                <span>Русский</span>
-              </button>
-            </li>
-          </ul>
-        </div>
         </div>
       </header>
 
       <main>
-        <p class="season-badge" data-i18n="badge">BASE BUILD SEASON · ERC-8021</p>
-        <h1 data-i18n="headline">Verify Base Builder attribution.</h1>
-        <p class="sub" data-i18n="subtitle">
-          Paste a Base wallet or tx hash to check Base Build Season.
-        </p>
+        <section class="home-view" id="home-view">
+          <p class="season-badge" data-i18n="badge">BASE BUILD SEASON · ERC-8021</p>
+          <h1 data-i18n="headline">Verify Base Builder attribution.</h1>
+          <p class="sub" data-i18n="subtitle">
+            Paste a Base wallet or tx hash to check Base Build Season.
+          </p>
 
-        <div class="stage">
-          <div class="tabs" role="tablist" data-i18n-aria="modesAria" aria-label="Modes" data-mode="verify">
-            <button
-              class="tab is-active"
-              type="button"
-              role="tab"
-              id="tab-verify"
-              aria-controls="panel-verify"
-              aria-selected="true"
-              data-i18n="tabVerify"
-            >
-              Verify Tx
-            </button>
-            <button
-              class="tab"
-              type="button"
-              role="tab"
-              id="tab-wallet"
-              aria-controls="panel-wallet"
-              aria-selected="false"
-              data-i18n="tabWallet"
-            >
-              Check Wallet
-            </button>
-            <span class="tab-ink" aria-hidden="true"></span>
+          <div class="hero-card">
+            <form id="home-form" class="hero-form">
+              <label class="sr-only" for="home-input" data-i18n="homeInputLabel">Wallet or transaction hash</label>
+              <input
+                id="home-input"
+                type="text"
+                inputmode="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                data-i18n-placeholder="homePlaceholder"
+                placeholder="Paste Base wallet 0x… or tx hash…"
+              />
+              <button class="btn" type="submit" id="home-verify-btn" data-i18n="verify">Verify</button>
+            </form>
+            <p class="error" id="home-error" hidden></p>
+            <div class="quick-actions">
+              <button class="pill-btn" type="button" id="home-check-wallet" data-i18n="checkWallet">
+                Check Wallet
+              </button>
+              <button class="pill-btn tagged-fee-btn tagged-cta" type="button" id="tagged-btn">
+                Send Tagged Tx · 0.0001 ETH (~$0.15)
+              </button>
+            </div>
           </div>
 
-          <section
-            class="panel is-active"
-            id="panel-verify"
-            role="tabpanel"
-            aria-labelledby="tab-verify"
-          >
-            <form id="verify-form" class="stack">
-              <label class="sr-only" for="tx-input" data-i18n="txLabel">Transaction hash</label>
-              <input
-                id="tx-input"
-                type="text"
-                inputmode="text"
-                spellcheck="false"
-                autocomplete="off"
-                autocapitalize="off"
-                data-i18n-placeholder="txPlaceholder"
-                placeholder="Paste a Base transaction hash"
-              />
-              <button class="btn" type="submit" id="verify-btn" data-i18n="verify">Verify</button>
-            </form>
-            <p class="error" id="verify-error" hidden></p>
-            <article class="card" id="verify-card" hidden>
-              <div class="card-head">
-                <p class="card-kicker" id="card-kicker">Pass</p>
-                <h2 id="card-title">—</h2>
-              </div>
-              <dl class="card-meta">
-                <div>
-                  <dt id="card-metric-1" data-i18n="network">Network</dt>
-                  <dd id="card-network">—</dd>
-                </div>
-                <div>
-                  <dt id="card-metric-2" data-i18n="result">Result</dt>
-                  <dd id="card-result">—</dd>
-                </div>
-                <div>
-                  <dt id="card-metric-3" data-i18n="time">Time</dt>
-                  <dd id="card-time">—</dd>
-                </div>
-              </dl>
-              <a class="card-link" id="card-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
-                >View on Basescan</a
-              >
-            </article>
-          </section>
-
-          <section
-            class="panel"
-            id="panel-wallet"
-            role="tabpanel"
-            aria-labelledby="tab-wallet"
-            hidden
-          >
-            <form id="wallet-form" class="stack">
-              <label class="sr-only" for="wallet-input" data-i18n="walletLabel">Wallet address</label>
-              <input
-                id="wallet-input"
-                type="text"
-                inputmode="text"
-                spellcheck="false"
-                autocomplete="off"
-                autocapitalize="off"
-                data-i18n-placeholder="walletPlaceholder"
-                placeholder="Paste a Base wallet address"
-              />
-              <button class="btn" type="submit" id="wallet-btn" data-i18n="checkWallet">Check Wallet</button>
-            </form>
-            <p class="error" id="wallet-error" hidden></p>
-            <article class="card" id="wallet-card" hidden>
-              <div class="card-head">
-                <p class="card-kicker" id="wallet-kicker">Pass</p>
-                <h2 id="wallet-title">—</h2>
-              </div>
-              <dl class="card-meta">
-                <div>
-                  <dt data-i18n="network">Network</dt>
-                  <dd id="wallet-network">—</dd>
-                </div>
-                <div>
-                  <dt data-i18n="taggedTxs">Tagged txs</dt>
-                  <dd id="wallet-tagged">—</dd>
-                </div>
-                <div>
-                  <dt data-i18n="lastActivity">Last activity</dt>
-                  <dd id="wallet-activity">—</dd>
-                </div>
-              </dl>
-              <a class="card-link" id="wallet-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
-                >View on Basescan</a
-              >
-              <button class="tx-toggle" type="button" id="wallet-tx-toggle" hidden>
-                Transactions (0)
+          <div class="about-home">
+            <div class="about-home-head">
+              <h2 data-i18n="aboutTitle">What is this?</h2>
+            </div>
+            <div class="info-grid">
+              <button class="info-card" type="button" data-info-card="what" aria-expanded="false" aria-controls="info-detail">
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </span>
+                <span class="info-copy">
+                  <strong data-i18n="aboutWhatTitle">What is Base402?</strong>
+                  <span data-i18n="infoWhatBody">Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia.</span>
+                </span>
               </button>
-              <div class="tx-panel" id="wallet-tx-panel" hidden>
-                <div class="tx-filters" role="group" id="wallet-tx-filters">
-                  <button class="tx-filter is-active" type="button" id="wallet-tx-all" data-filter="all">
-                    All (0)
-                  </button>
-                  <button class="tx-filter" type="button" id="wallet-tx-tagged" data-filter="tagged">
-                    Tagged (0)
+              <button class="info-card" type="button" data-info-card="why" aria-expanded="false" aria-controls="info-detail">
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <span class="info-copy">
+                  <strong data-i18n="aboutWhyTitle">Why does it matter?</strong>
+                  <span data-i18n="infoWhyBody">Verifiable onchain impact for Base Build Season, analytics, and ecosystem grants.</span>
+                </span>
+              </button>
+              <button class="info-card" type="button" data-info-card="tagged" aria-expanded="false" aria-controls="info-detail">
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6" />
+                    <path d="M8 13h8" />
+                    <path d="M8 17h5" />
+                  </svg>
+                </span>
+                <span class="info-copy">
+                  <strong data-i18n="aboutTaggedTitle">What is Tagged Transaction for?</strong>
+                  <span data-i18n="infoTaggedBody">Optional 0.0001 ETH Base Mainnet transfer with an ERC-8021 Builder Code suffix (no token approvals, no eth_sign).</span>
+                </span>
+              </button>
+              <button class="info-card" type="button" data-info-card="how" aria-expanded="false" aria-controls="info-detail">
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                </span>
+                <span class="info-copy">
+                  <strong data-i18n="aboutHowTitle">How to use Base402</strong>
+                  <span data-i18n="infoHowBody">Verify a tx, scan a wallet, or send a tagged transaction.</span>
+                </span>
+              </button>
+            </div>
+            <div class="info-detail" id="info-detail" hidden>
+              <div class="info-detail-inner">
+                <button
+                  class="info-detail-close"
+                  type="button"
+                  id="info-detail-close"
+                  data-i18n-aria="aboutClose"
+                  aria-label="Close"
+                >
+                  ×
+                </button>
+                <div class="info-detail-head">
+                  <span class="info-icon" id="info-detail-icon" aria-hidden="true"></span>
+                  <h3 id="info-detail-title"></h3>
+                </div>
+                <div class="info-detail-body" id="info-detail-body"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="checker-view" id="checker-view" hidden>
+          <div class="stage">
+            <div class="tabs" role="tablist" data-i18n-aria="modesAria" aria-label="Modes" data-mode="verify">
+              <button
+                class="tab is-active"
+                type="button"
+                role="tab"
+                id="tab-verify"
+                aria-controls="panel-verify"
+                aria-selected="true"
+                data-i18n="tabVerify"
+              >
+                Verify Tx
+              </button>
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id="tab-wallet"
+                aria-controls="panel-wallet"
+                aria-selected="false"
+                data-i18n="tabWallet"
+              >
+                Check Wallet
+              </button>
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id="tab-tagged"
+                aria-controls="panel-tagged"
+                aria-selected="false"
+                data-i18n="tabTagged"
+              >
+                Tagged Tx
+              </button>
+              <span class="tab-ink" aria-hidden="true"></span>
+            </div>
+
+            <section
+              class="panel is-active"
+              id="panel-verify"
+              role="tabpanel"
+              aria-labelledby="tab-verify"
+            >
+              <h2 class="checker-title" data-i18n="checkerTitle">ERC-8021 suffix Checker</h2>
+              <form id="verify-form" class="stack checker-form">
+                <label class="sr-only" for="tx-input" data-i18n="txLabel">Transaction hash</label>
+                <input
+                  id="tx-input"
+                  type="text"
+                  inputmode="text"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  data-i18n-placeholder="txPlaceholder"
+                  placeholder="Paste a Base transaction hash"
+                />
+                <button class="btn" type="submit" id="verify-btn" data-i18n="verifyTx">Verify Tx</button>
+              </form>
+              <p class="error" id="verify-error" hidden></p>
+              <article class="card" id="verify-card" hidden>
+                <div class="card-head">
+                  <div class="card-head-copy">
+                    <span class="card-status-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </span>
+                    <h2 id="card-title" data-i18n="decodedResult">Decoded Result</h2>
+                  </div>
+                  <p class="card-kicker" id="card-kicker">Pass · Verified</p>
+                </div>
+                <dl class="card-meta">
+                  <div>
+                    <dt id="card-metric-1" data-i18n="network">Network</dt>
+                    <dd id="card-network">—</dd>
+                  </div>
+                  <div>
+                    <dt id="card-metric-2" data-i18n="result">Result</dt>
+                    <dd id="card-result">—</dd>
+                  </div>
+                  <div>
+                    <dt id="card-metric-3" data-i18n="time">Time</dt>
+                    <dd id="card-time">—</dd>
+                  </div>
+                </dl>
+                <p class="card-breakdown" id="card-breakdown">Schema: — · Length: — · Attribution: —</p>
+                <div class="card-actions">
+                  <a class="card-link" id="card-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
+                    >View on Basescan</a
+                  >
+                  <button class="pill-btn tagged-fee-btn tagged-cta" type="button" data-tagged-open>
+                    Send Tagged Tx · 0.0001 ETH (~$0.15)
                   </button>
                 </div>
-                <div class="tx-list" id="wallet-tx-list"></div>
+              </article>
+            </section>
+
+            <section
+              class="panel"
+              id="panel-wallet"
+              role="tabpanel"
+              aria-labelledby="tab-wallet"
+              hidden
+            >
+              <h2 class="checker-title" data-i18n="walletCheckerTitle">Wallet attribution Checker</h2>
+              <form id="wallet-form" class="stack checker-form">
+                <label class="sr-only" for="wallet-input" data-i18n="walletLabel">Wallet address</label>
+                <input
+                  id="wallet-input"
+                  type="text"
+                  inputmode="text"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  data-i18n-placeholder="walletPlaceholder"
+                  placeholder="Paste a Base wallet address"
+                />
+                <button class="btn" type="submit" id="wallet-btn" data-i18n="checkWallet">Check Wallet</button>
+              </form>
+              <p class="error" id="wallet-error" hidden></p>
+              <article class="card" id="wallet-card" hidden>
+                <div class="card-head">
+                  <div class="card-head-copy">
+                    <span class="card-status-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </span>
+                    <h2 id="wallet-title">—</h2>
+                  </div>
+                  <p class="card-kicker" id="wallet-kicker">Pass</p>
+                </div>
+                <dl class="card-meta">
+                  <div>
+                    <dt data-i18n="network">Network</dt>
+                    <dd id="wallet-network">—</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="taggedTxs">Tagged txs</dt>
+                    <dd id="wallet-tagged">—</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="lastActivity">Last activity</dt>
+                    <dd id="wallet-activity">—</dd>
+                  </div>
+                </dl>
+                <div class="card-actions">
+                  <a class="card-link" id="wallet-link" href="#" target="_blank" rel="noreferrer" data-i18n="basescan"
+                    >View on Basescan</a
+                  >
+                  <button class="pill-btn tagged-fee-btn tagged-cta" type="button" data-tagged-open>
+                    Send Tagged Tx · 0.0001 ETH (~$0.15)
+                  </button>
+                </div>
+                <button class="tx-toggle" type="button" id="wallet-tx-toggle" hidden>
+                  Transactions (0)
+                </button>
+                <div class="tx-panel" id="wallet-tx-panel" hidden>
+                  <div class="tx-filters" role="group" id="wallet-tx-filters">
+                    <button class="tx-filter is-active" type="button" id="wallet-tx-all" data-filter="all">
+                      All (0)
+                    </button>
+                    <button class="tx-filter" type="button" id="wallet-tx-tagged" data-filter="tagged">
+                      Tagged (0)
+                    </button>
+                  </div>
+                  <div class="tx-list" id="wallet-tx-list"></div>
+                </div>
+              </article>
+            </section>
+
+            <section
+              class="panel tagged-panel"
+              id="panel-tagged"
+              role="tabpanel"
+              aria-labelledby="tab-tagged"
+              hidden
+            >
+              <h2 class="checker-title" data-i18n="taggedCheckerTitle">Tagged Transaction</h2>
+              <p class="checker-copy" data-i18n="taggedCheckerBody">
+                Send an optional Base Mainnet transfer with an ERC-8021 Builder Code suffix. Review the fee in your wallet before confirming.
+              </p>
+              <div class="tagged-panel-actions">
+                <button class="btn tagged-fee-btn tagged-cta" type="button" data-tagged-open>
+                  Send Tagged Tx · 0.0001 ETH (~$0.15)
+                </button>
               </div>
-            </article>
-          </section>
-        </div>
-
-        <div class="tagged-row">
-          <button class="tagged-btn" type="button" id="tagged-btn" data-i18n="taggedTx">
-            Tagged Transaction
-          </button>
-          <button
-            class="about-btn"
-            type="button"
-            id="about-btn"
-            aria-haspopup="dialog"
-            aria-expanded="false"
-            aria-controls="about-modal"
-            data-i18n-aria="aboutAria"
-            data-i18n-title="aboutAria"
-            aria-label="What is Base402?"
-            title="What is Base402?"
-          >
-            <span class="about-mark" aria-hidden="true">?</span>
-          </button>
-        </div>
-        <p class="tagged-status" id="tagged-status" hidden></p>
+              <p class="tagged-status" id="tagged-status" hidden></p>
+            </section>
+          </div>
+        </section>
       </main>
-    </div>
-
-    <div class="modal-root" id="about-modal" hidden>
-      <div class="modal-backdrop" id="about-backdrop"></div>
-      <div
-        class="modal modal-about"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="about-title"
-        id="about-dialog"
-      >
-        <button
-          class="modal-close"
-          type="button"
-          id="about-close"
-          data-i18n-aria="aboutClose"
-          aria-label="Close"
-        >
-          ×
-        </button>
-        <p class="modal-kicker" data-i18n="aboutKicker">Base402</p>
-        <h2 id="about-title" data-i18n="aboutTitle">What is this?</h2>
-
-        <div class="about-body">
-          <section class="about-section">
-            <h3 data-i18n="aboutWhatTitle">What is Base402?</h3>
-            <p data-i18n="aboutWhatBody">
-              An instant verifier for Base onchain builder attribution (ERC-8021), built for Base Build Season. It checks whether a Base transaction or wallet carries a Builder Code suffix appended to transaction calldata.
-            </p>
-          </section>
-
-          <section class="about-section">
-            <h3 data-i18n="aboutWhyTitle">Why does it matter?</h3>
-            <p data-i18n="aboutWhyBody">
-              Base uses ERC-8021 Builder Codes to attribute real onchain activity back to the apps and builders behind it — making onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants.
-            </p>
-          </section>
-
-          <section class="about-section">
-            <h3 data-i18n="aboutTaggedTitle">What is Tagged Transaction for?</h3>
-            <p data-i18n="aboutTaggedBody">
-              A Tagged Transaction is an optional, simple 0.0001 ETH transfer on Base Mainnet with an ERC-8021 Builder Code suffix attached to calldata. It lets anyone:
-            </p>
-            <ul class="about-list">
-              <li data-i18n="aboutTaggedPointLive">
-                Create a live, verifiable ERC-8021 tagged transaction on Base Mainnet right away — useful if a wallet currently has 0 tagged transactions in Check Wallet and wants to test or receive verified attribution immediately on BaseScan and Verify Tx.
-              </li>
-              <li data-i18n="aboutTaggedPointSafe">
-                Record real onchain builder activity in Base Build Season transparently and safely — just one standard ETH transfer with no seed phrases, no token approvals, and no hidden permissions.
-              </li>
-            </ul>
-          </section>
-
-          <section class="about-section">
-            <h3 data-i18n="aboutHowTitle">How to use Base402</h3>
-            <ul class="about-list">
-              <li data-i18n="aboutHowVerify">Verify Tx — paste any Base Mainnet or Sepolia tx hash.</li>
-              <li data-i18n="aboutHowWallet">Check Wallet — scan up to 100 recent transactions and inspect the full list.</li>
-              <li data-i18n="aboutHowConnect">Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.</li>
-              <li data-i18n="aboutHowGuild">Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.</li>
-              <li data-i18n="aboutHowDocsQuests">Docs Quests — complete 12 onchain quests across the Base docs with tagged Mainnet transactions.</li>
-            </ul>
-          </section>
-        </div>
-
-        <div class="about-actions">
-          <button class="btn" type="button" id="about-got-it" data-i18n="aboutGotIt">Got it</button>
-        </div>
-      </div>
     </div>
 
     <div class="modal-root" id="tagged-modal" hidden>
@@ -408,7 +569,7 @@
         </label>
         <p class="error" id="tagged-error" hidden></p>
         <div class="modal-actions">
-          <button class="btn" type="button" id="tagged-submit" disabled data-i18n="taggedSubmit">
+          <button class="btn tagged-cta" type="button" id="tagged-submit" disabled data-i18n="taggedSubmit">
             Send tagged transaction
           </button>
           <button class="btn btn-ghost" type="button" id="tagged-cancel" data-i18n="taggedCancel">
@@ -436,45 +597,49 @@
         >
           ×
         </button>
-        <div class="guild-modal-head">
-          <p class="modal-kicker" data-i18n="guildKicker">Guild</p>
-          <h2 id="guild-title" data-i18n="guildTitle">Guild Roles</h2>
-          <p class="guild-sub" data-i18n="guildSubtitle">
-            Check Base Mainnet Guild requirements and complete 1-click role actions.
-          </p>
+        <div class="guild-modal-chrome">
+          <div class="guild-modal-head">
+            <p class="modal-kicker" data-i18n="guildKicker">Guild</p>
+            <h2 id="guild-title" data-i18n="guildTitle">Guild Roles</h2>
+            <p class="guild-sub" data-i18n="guildSubtitle">
+              Check Base Mainnet Guild requirements and complete 1-click role actions.
+            </p>
+          </div>
+          <div class="guild-modal-pin">
+            <div class="guild-head">
+              <p class="guild-wallet" id="guild-wallet-status">Connect Wallet</p>
+              <button class="guild-connect" type="button" id="guild-connect-btn" data-i18n="connectWallet">
+                Connect Wallet
+              </button>
+              <a
+                class="guild-open"
+                id="guild-open-link"
+                href="https://guild.xyz/base"
+                target="_blank"
+                rel="noreferrer"
+                data-i18n="guildOpen"
+              >
+                Open guild.xyz/base ↗
+              </a>
+            </div>
+            <form id="guild-address-form" class="guild-address-form">
+              <label class="sr-only" for="guild-address-input" data-i18n="guildAddressLabel">Wallet address</label>
+              <input
+                id="guild-address-input"
+                type="text"
+                inputmode="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                data-i18n-placeholder="guildAddressPlaceholder"
+                placeholder="Paste a Base wallet address"
+              />
+              <button class="btn" type="submit" id="guild-check-btn" data-i18n="guildCheck">Check</button>
+            </form>
+            <p class="error" id="guild-error" hidden></p>
+          </div>
         </div>
         <div class="guild-modal-body">
-          <div class="guild-head">
-            <p class="guild-wallet" id="guild-wallet-status">Connect Wallet</p>
-            <button class="guild-connect" type="button" id="guild-connect-btn" data-i18n="connectWallet">
-              Connect Wallet
-            </button>
-            <a
-              class="guild-open"
-              id="guild-open-link"
-              href="https://guild.xyz/base"
-              target="_blank"
-              rel="noreferrer"
-              data-i18n="guildOpen"
-            >
-              Open guild.xyz/base ↗
-            </a>
-          </div>
-          <form id="guild-address-form" class="guild-address-form">
-            <label class="sr-only" for="guild-address-input" data-i18n="guildAddressLabel">Wallet address</label>
-            <input
-              id="guild-address-input"
-              type="text"
-              inputmode="text"
-              spellcheck="false"
-              autocomplete="off"
-              autocapitalize="off"
-              data-i18n-placeholder="guildAddressPlaceholder"
-              placeholder="Paste a Base wallet address"
-            />
-            <button class="btn" type="submit" id="guild-check-btn" data-i18n="guildCheck">Check</button>
-          </form>
-          <p class="error" id="guild-error" hidden></p>
           <div class="guild-list" id="guild-list"></div>
           <p class="guild-claim-wrap" id="guild-claim-wrap">
             <a
@@ -511,55 +676,152 @@
         >
           ×
         </button>
-        <div class="guild-modal-head">
-          <p class="modal-kicker" data-i18n="docsQuestsKicker">Base Docs</p>
-          <h2 id="docs-quests-title" data-i18n="docsQuestsTitle">Docs Quests</h2>
-          <p class="guild-sub" data-i18n="docsQuestsSubtitle">
-            Complete 12 onchain quests across the Base docs.
-          </p>
+        <div class="guild-modal-chrome">
+          <div class="guild-modal-head">
+            <p class="modal-kicker" data-i18n="docsQuestsKicker">Base Docs</p>
+            <h2 id="docs-quests-title" data-i18n="docsQuestsTitle">Base Quest</h2>
+            <p class="guild-sub" data-i18n="docsQuestsSubtitle">
+              Complete 12 onchain quests across docs.base.org.
+            </p>
+          </div>
+          <div class="guild-modal-pin">
+            <div class="docs-quests-progress-wrap">
+              <p class="docs-quests-progress" id="docs-quests-progress">0 / 12 completed</p>
+              <div class="docs-quests-bar" aria-hidden="true">
+                <span class="docs-quests-bar-fill" id="docs-quests-bar-fill"></span>
+              </div>
+            </div>
+            <div class="guild-head">
+              <p class="guild-wallet" id="docs-quests-wallet-status">Connect Wallet</p>
+              <button class="guild-connect" type="button" id="docs-quests-connect-btn" data-i18n="connectWallet">
+                Connect Wallet
+              </button>
+              <button class="guild-connect" type="button" id="docs-quests-refresh" data-i18n="docsQuestsRefresh">
+                Refresh
+              </button>
+            </div>
+            <form id="docs-quests-address-form" class="guild-address-form">
+              <label class="sr-only" for="docs-quests-address-input" data-i18n="docsQuestsAddressLabel">Wallet address</label>
+              <input
+                id="docs-quests-address-input"
+                type="text"
+                inputmode="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                data-i18n-placeholder="docsQuestsAddressPlaceholder"
+                placeholder="Paste a Base wallet address"
+              />
+              <button class="btn" type="submit" id="docs-quests-check-btn" data-i18n="docsQuestsCheck">Check</button>
+            </form>
+            <div class="docs-quests-filters" role="group" id="docs-quests-filters">
+              <button class="tx-filter is-active" type="button" data-section="all" data-i18n="docsQuestsFilterAll">All</button>
+              <button class="tx-filter" type="button" data-section="get-started" data-i18n="docsQuestsFilterGetStarted">Get Started</button>
+              <button class="tx-filter" type="button" data-section="build-on-base" data-i18n="docsQuestsFilterBuild">Build on Base</button>
+              <button class="tx-filter" type="button" data-section="sdks" data-i18n="docsQuestsFilterSdks">SDKs &amp; APIs</button>
+              <button class="tx-filter" type="button" data-section="base-chain" data-i18n="docsQuestsFilterChain">Base Chain</button>
+              <button class="tx-filter" type="button" data-section="specifications" data-i18n="docsQuestsFilterSpecs">Specifications</button>
+              <button class="tx-filter" type="button" data-section="upgrades" data-i18n="docsQuestsFilterUpgrades">Upgrades</button>
+            </div>
+            <p class="error" id="docs-quests-error" hidden></p>
+          </div>
         </div>
         <div class="guild-modal-body">
-          <div class="docs-quests-progress-wrap">
-            <p class="docs-quests-progress" id="docs-quests-progress">0 / 12 completed</p>
-            <div class="docs-quests-bar" aria-hidden="true">
-              <span class="docs-quests-bar-fill" id="docs-quests-bar-fill"></span>
-            </div>
-          </div>
-          <div class="guild-head">
-            <p class="guild-wallet" id="docs-quests-wallet-status">Connect Wallet</p>
-            <button class="guild-connect" type="button" id="docs-quests-connect-btn" data-i18n="connectWallet">
-              Connect Wallet
-            </button>
-            <button class="guild-connect" type="button" id="docs-quests-refresh" data-i18n="docsQuestsRefresh">
-              Refresh
-            </button>
-          </div>
-          <form id="docs-quests-address-form" class="guild-address-form">
-            <label class="sr-only" for="docs-quests-address-input" data-i18n="docsQuestsAddressLabel">Wallet address</label>
-            <input
-              id="docs-quests-address-input"
-              type="text"
-              inputmode="text"
-              spellcheck="false"
-              autocomplete="off"
-              autocapitalize="off"
-              data-i18n-placeholder="docsQuestsAddressPlaceholder"
-              placeholder="Paste a Base wallet address"
-            />
-            <button class="btn" type="submit" id="docs-quests-check-btn" data-i18n="docsQuestsCheck">Check</button>
-          </form>
-          <div class="docs-quests-filters" role="group" id="docs-quests-filters">
-            <button class="tx-filter is-active" type="button" data-section="all" data-i18n="docsQuestsFilterAll">All</button>
-            <button class="tx-filter" type="button" data-section="get-started" data-i18n="docsQuestsFilterGetStarted">Get Started</button>
-            <button class="tx-filter" type="button" data-section="build-on-base" data-i18n="docsQuestsFilterBuild">Build on Base</button>
-            <button class="tx-filter" type="button" data-section="sdks" data-i18n="docsQuestsFilterSdks">SDKs &amp; APIs</button>
-            <button class="tx-filter" type="button" data-section="base-chain" data-i18n="docsQuestsFilterChain">Base Chain</button>
-            <button class="tx-filter" type="button" data-section="specifications" data-i18n="docsQuestsFilterSpecs">Specifications</button>
-            <button class="tx-filter" type="button" data-section="upgrades" data-i18n="docsQuestsFilterUpgrades">Upgrades</button>
-          </div>
-          <p class="error" id="docs-quests-error" hidden></p>
           <div class="guild-list" id="docs-quests-list"></div>
           <p class="tagged-status" id="docs-quests-status" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="arena-modal" hidden>
+      <div class="modal-backdrop" id="arena-backdrop"></div>
+      <div
+        class="modal modal-guild modal-arena"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="arena-title"
+        id="arena-dialog"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          id="arena-close"
+          data-i18n-aria="arenaClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <div class="guild-modal-chrome">
+          <div class="guild-modal-head">
+            <p class="modal-kicker" data-i18n="arenaKicker">Base Sepolia · 84532</p>
+            <div class="arena-title-row">
+              <h2 id="arena-title" data-i18n="arenaTitle">Sepolia Arena</h2>
+              <span class="arena-free-pill" id="arena-free-pill" data-i18n="arenaFreeBadge">Free Testnet Activity</span>
+            </div>
+            <p class="guild-sub" data-i18n="arenaSubtitle">
+              Free activity — runs on Base Sepolia testnet with free faucet ETH &amp; USDC, no real funds required
+            </p>
+          </div>
+          <div class="guild-modal-pin">
+            <p class="arena-status" id="arena-contract-status">Arena contract preview</p>
+            <div class="guild-head">
+              <p class="guild-wallet" id="arena-wallet-status">Connect Wallet</p>
+              <button class="guild-connect" type="button" id="arena-connect-btn" data-i18n="connectWallet">
+                Connect Wallet
+              </button>
+              <button class="guild-connect" type="button" id="arena-refresh" data-i18n="arenaRefresh">
+                Refresh
+              </button>
+            </div>
+            <form id="arena-address-form" class="guild-address-form">
+              <label class="sr-only" for="arena-address-input" data-i18n="arenaAddressLabel">Wallet address</label>
+              <input
+                id="arena-address-input"
+                type="text"
+                inputmode="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                data-i18n-placeholder="arenaAddressPlaceholder"
+                placeholder="Paste a Base Sepolia wallet address"
+              />
+              <button class="btn" type="submit" id="arena-check-btn" data-i18n="arenaCheck">Check</button>
+            </form>
+            <p class="arena-progress" id="arena-progress">Progress unavailable until an address is checked.</p>
+            <div class="docs-quests-filters arena-track-tabs" role="group" id="arena-track-tabs">
+              <button class="tx-filter is-active" type="button" data-arena-track="all" data-i18n="arenaFilterAll">All</button>
+              <button class="tx-filter" type="button" data-arena-track="track1" data-i18n="arenaFilterTrack1">Track 1</button>
+              <button class="tx-filter" type="button" data-arena-track="track2" data-i18n="arenaFilterTrack2">Track 2</button>
+            </div>
+            <p class="error" id="arena-error" hidden></p>
+          </div>
+        </div>
+        <div class="guild-modal-body">
+          <div class="arena-faucets" id="arena-faucets">
+            <a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noreferrer" data-i18n="arenaFaucetCdp">CDP Faucet · Base Sepolia ETH ↗</a>
+            <a href="https://faucet.circle.com" target="_blank" rel="noreferrer" data-i18n="arenaFaucetCircle">Circle Faucet · Base Sepolia USDC ↗</a>
+          </div>
+          <label class="arena-code-label" for="arena-code-input" data-i18n="arenaCodeLabel">Builder Code (optional)</label>
+          <input
+            id="arena-code-input"
+            class="arena-code-input"
+            type="text"
+            inputmode="text"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            data-i18n-placeholder="arenaCodePlaceholder"
+            placeholder="bc_base402"
+          />
+          <p class="tagged-status" id="arena-tx-status" hidden></p>
+          <section class="arena-track" id="arena-track-1" data-arena-track-panel="track1">
+            <h3 class="arena-section" data-i18n="arenaTrack1">Track 1 — On-chain ERC-8021 quests</h3>
+            <div class="guild-list" id="arena-quest-list"></div>
+          </section>
+          <section class="arena-track" id="arena-track-2" data-arena-track-panel="track2">
+            <h3 class="arena-section" data-i18n="arenaTrack2">Track 2 — x402 v2 challenges</h3>
+            <div class="guild-list" id="arena-challenge-list"></div>
+          </section>
         </div>
       </div>
     </div>
@@ -663,6 +925,50 @@
         <p class="error" id="connect-error" hidden></p>
       </div>
     </div>
+
+    <button class="ask-ai-btn" type="button" id="ask-ai-btn" data-i18n-aria="askAiAria" aria-label="Ask AI">
+      <span class="ask-ai-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v3" />
+          <path d="M12 18v3" />
+          <path d="M3 12h3" />
+          <path d="M18 12h3" />
+          <path d="m5.6 5.6 2.1 2.1" />
+          <path d="m16.3 16.3 2.1 2.1" />
+          <path d="m16.3 7.7 2.1-2.1" />
+          <path d="m5.6 18.4 2.1-2.1" />
+          <circle cx="12" cy="12" r="3.2" />
+        </svg>
+      </span>
+      <span data-i18n="askAi">Ask AI</span>
+    </button>
+
+    <aside class="ask-ai-drawer" id="ask-ai-drawer" hidden>
+      <div class="ask-ai-panel" role="dialog" aria-modal="true" aria-labelledby="ask-ai-title">
+        <div class="ask-ai-head">
+          <div>
+            <p class="modal-kicker" data-i18n="askAiKicker">Base402</p>
+            <h2 id="ask-ai-title" data-i18n="askAiTitle">Ask AI</h2>
+          </div>
+          <span class="ask-ai-mode" id="ask-ai-mode" data-i18n="askAiGuide">Built-in Base402 Guide</span>
+          <button class="modal-close" type="button" id="ask-ai-close" data-i18n-aria="askAiClose" aria-label="Close">×</button>
+        </div>
+        <div class="ask-ai-chips" id="ask-ai-chips">
+          <button class="ask-ai-chip" type="button" data-prompt="last" data-i18n="askAiChipLast">Explain my last check</button>
+          <button class="ask-ai-chip" type="button" data-prompt="viem" data-i18n="askAiChipViem">Developer snippet: ERC-8021 code</button>
+          <button class="ask-ai-chip" type="button" data-prompt="quest" data-i18n="askAiChipQuest">Base Quest guide</button>
+          <button class="ask-ai-chip" type="button" data-prompt="next-quest" data-i18n="askAiChipNextQuest">Start next Base Quest</button>
+          <button class="ask-ai-chip" type="button" data-prompt="guild" data-i18n="askAiChipGuild">Guild Roles guide</button>
+        </div>
+        <div class="ask-ai-log" id="ask-ai-log"></div>
+        <p class="ask-ai-loading" id="ask-ai-loading" hidden data-i18n="askAiThinking">Thinking…</p>
+        <form class="ask-ai-form" id="ask-ai-form">
+          <label class="sr-only" for="ask-ai-input" data-i18n="askAiInput">Ask a question</label>
+          <input id="ask-ai-input" type="text" maxlength="1000" data-i18n-placeholder="askAiPlaceholder" placeholder="Ask about a check, ERC-8021, or Base Quest" />
+          <button class="btn" type="submit" id="ask-ai-send" data-i18n="askAiSend">Send</button>
+        </form>
+      </div>
+    </aside>
 
     <script src="/app.js" type="module"></script>
   </body>

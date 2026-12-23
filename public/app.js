@@ -1,10 +1,21 @@
 const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LANG_KEY = "base402-lang";
+const THEME_KEY = "base402-theme";
 const LANGS = ["en", "es", "zh", "ja", "ru"];
 const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
 const ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
 const BASE_MAINNET_CHAIN_ID = "0x2105";
+const BASE_SEPOLIA_CHAIN_ID = "0x14a34";
+const BASE_SEPOLIA_PARAMS = {
+  chainId: BASE_SEPOLIA_CHAIN_ID,
+  chainName: "Base Sepolia",
+  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: ["https://sepolia.base.org"],
+  blockExplorerUrls: ["https://sepolia.basescan.org"],
+};
+const ARENA_CODE_PATTERN = /^[a-z0-9_]{1,32}$/;
+const DEFAULT_ARENA_CODE = "bc_base402";
 const BASE_MAINNET_PARAMS = {
   chainId: BASE_MAINNET_CHAIN_ID,
   chainName: "Base",
@@ -27,12 +38,35 @@ const HTML_LANG = {
   ru: "ru",
 };
 const LANG_META = {
-  en: { flag: "🇺🇸", name: "English" },
-  es: { flag: "🇪🇸", name: "Español" },
-  zh: { flag: "🇨🇳", name: "中文" },
-  ja: { flag: "🇯🇵", name: "日本語" },
-  ru: { flag: "🇷🇺", name: "Русский" },
+  en: { code: "EN", name: "English", flag: "🇺🇸" },
+  es: { code: "ES", name: "Español", flag: "🇪🇸" },
+  zh: { code: "ZH", name: "中文", flag: "🇨🇳" },
+  ja: { code: "JA", name: "日本語", flag: "🇯🇵" },
+  ru: { code: "RU", name: "Русский", flag: "🇷🇺" },
 };
+
+const INFO_CARDS = {
+  what: {
+    title: "aboutWhatTitle",
+    body: ["aboutWhatBody"],
+  },
+  why: {
+    title: "aboutWhyTitle",
+    body: ["aboutWhyBody"],
+  },
+  tagged: {
+    title: "aboutTaggedTitle",
+    body: ["aboutTaggedBody"],
+    points: ["aboutTaggedPointLive", "aboutTaggedPointSafe"],
+  },
+  how: {
+    title: "aboutHowTitle",
+    body: [],
+    points: ["aboutHowVerify", "aboutHowWallet", "aboutHowTagged", "aboutHowConnect"],
+  },
+};
+
+let activeInfoCard = "";
 
 const STRINGS = {
   en: {
@@ -40,13 +74,71 @@ const STRINGS = {
     description: "Paste a Base wallet address or transaction hash to check Base Build Season attribution.",
     homeAria: "Base402 home",
     langAria: "Language",
+    themeToLight: "Switch to light theme",
+    themeToDark: "Switch to dark theme",
+    askAi: "Ask AI",
+    askAiAria: "Open Ask AI",
+    askAiKicker: "Base402",
+    askAiTitle: "Ask AI",
+    askAiClose: "Close",
+    askAiGuide: "Built-in Base402 Guide",
+    askAiLive: "Live Free AI",
+    askAiChipLast: "Explain my last check",
+    askAiChipViem: "Developer snippet: ERC-8021 code",
+    askAiChipQuest: "Base Quest guide",
+    askAiChipNextQuest: "Start next Base Quest",
+    askAiChipGuild: "Guild Roles guide",
+    askAiThinking: "Thinking…",
+    askAiInput: "Ask a question",
+    askAiPlaceholder: "Ask about a check, ERC-8021, or Base Quest",
+    askAiSend: "Send",
+    askAiCopy: "Copy",
+    askAiCopied: "Copied",
+    askAiShowCode: "Show code",
+    askAiHideCode: "Hide code",
+    askAiError: "Could not reach Ask AI. Try again.",
+    askAiPromptLast: "Explain my last check",
+    askAiPromptViem: "Show ERC-8021 integration snippets for viem, wagmi, and ethers.",
+    askAiPromptQuest: "How does Base Quest work?",
+    askAiPromptNextQuest: "Complete next Base Quest",
+    askAiPromptGuild: "How do Guild Roles work?",
+    askAiQuestConnect: "Connect Wallet to Start",
+    askAiQuestRun: "Complete Quest #{n} · {fee}",
+    askAiQuestDone: "Completed!",
+    askAiQuestAllDone: "All 12 Base Quests are complete.",
     modesAria: "Modes",
     networkAria: "Network",
     badge: "BASE BUILD SEASON · ERC-8021",
     headline: "Verify Base Builder attribution.",
     subtitle: "Paste a Base wallet or tx hash to check Base Build Season.",
+    homeInputLabel: "Wallet or transaction hash",
+    homePlaceholder: "Paste Base wallet 0x… or tx hash…",
     tabVerify: "Verify Tx",
     tabWallet: "Check Wallet",
+    tabTagged: "Tagged Tx",
+    checkerTitle: "ERC-8021 suffix Checker",
+    walletCheckerTitle: "Wallet attribution Checker",
+    taggedCheckerTitle: "Tagged Transaction",
+    taggedCheckerBody:
+      "Send an optional Base Mainnet transfer with an ERC-8021 Builder Code suffix. Review the fee in your wallet before confirming.",
+    decodedResult: "Decoded Result",
+    passVerified: "Pass · Verified",
+    failUnverified: "Fail · Unverified",
+    validSuffix: "Valid ERC-8021 suffix",
+    invalidSuffix: "No ERC-8021 suffix",
+    schemaLabel: "Schema",
+    lengthLabel: "Length",
+    attributionLabel: "Attribution",
+    attributionActive: "Active",
+    attributionInactive: "Inactive",
+    bytesUnit: "bytes",
+    infoWhatBody: "Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia.",
+    infoWhyBody: "Verifiable onchain impact for Base Build Season, analytics, and ecosystem grants.",
+    infoTaggedBody:
+      "Optional 0.0001 ETH Base Mainnet transfer with an ERC-8021 Builder Code suffix (no token approvals, no eth_sign).",
+    infoHowBody: "Verify a tx, scan a wallet, or send a tagged transaction.",
+    sendTaggedTx: "Send Tagged Tx",
+    errHome: "Paste a Base wallet address or transaction hash.",
     tabGuild: "Guild Roles",
     guildBtn: "Guild Roles",
     guildAria: "Open Guild Roles",
@@ -64,6 +156,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Verify",
+    verifyTx: "Verify Tx",
     checkWallet: "Check Wallet",
     checking: "Checking…",
     pass: "Pass",
@@ -74,6 +167,9 @@ const STRINGS = {
     network: "Network",
     result: "Result",
     time: "Time",
+    timeJustNow: "Just now",
+    timeMinutes: "{n}m ago",
+    timeHours: "{n}h ago",
     taggedTxs: "Tagged txs",
     lastActivity: "Last activity",
     basescan: "View on Basescan",
@@ -141,10 +237,10 @@ const STRINGS = {
     aboutGotIt: "Got it",
     aboutWhatTitle: "What is Base402?",
     aboutWhatBody:
-      "An instant verifier for Base onchain builder attribution (ERC-8021), built for Base Build Season. It checks whether a Base transaction or wallet carries a Builder Code suffix appended to transaction calldata.",
+      "Base402 is an instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia. It checks whether a transaction or wallet carries a Builder Code suffix appended to calldata.",
     aboutWhyTitle: "Why does it matter?",
     aboutWhyBody:
-      "Base uses ERC-8021 Builder Codes to attribute real onchain activity back to the apps and builders behind it — making onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants.",
+      "ERC-8021 Builder Codes make onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants by attributing real activity to the apps and builders behind it.",
     aboutTaggedTitle: "What is Tagged Transaction for?",
     aboutTaggedBody:
       "A Tagged Transaction is an optional, simple 0.0001 ETH transfer on Base Mainnet with an ERC-8021 Builder Code suffix attached to calldata. It lets anyone:",
@@ -155,12 +251,13 @@ const STRINGS = {
     aboutHowTitle: "How to use Base402",
     aboutHowVerify: "Verify Tx — paste any Base Mainnet or Sepolia tx hash.",
     aboutHowWallet: "Check Wallet — scan up to 100 recent transactions and inspect the full list.",
+    aboutHowTagged: "Tagged Transaction — send an optional tagged Base Mainnet transfer.",
     aboutHowConnect:
-      "Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.",
+      "Connect Wallet — connect via browser wallets or WalletConnect QR to scan your own wallet or send a tagged transaction.",
     aboutHowGuild:
       "Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.",
     aboutHowDocsQuests:
-      "Docs Quests — complete 12 onchain quests across the Base docs with tagged Mainnet transactions.",
+      "Base Quest — complete 12 onchain quests across docs.base.org with tagged Mainnet transactions.",
     guildOpen: "Open guild.xyz/base ↗",
     guildClaim: "Claim on guild.xyz/base ↗",
     guildDisconnected: "Wallet disconnected",
@@ -205,11 +302,11 @@ const STRINGS = {
     guildSent: "Transaction confirmed.",
     errGuild: "Could not complete that Guild Role action.",
     errGuildStatus: "Could not load Guild Roles status.",
-    docsQuestsBtn: "Docs Quests",
-    docsQuestsAria: "Open Docs Quests",
+    docsQuestsBtn: "Base Quest",
+    docsQuestsAria: "Open Base Quest",
     docsQuestsKicker: "Base Docs",
-    docsQuestsTitle: "Docs Quests",
-    docsQuestsSubtitle: "Complete 12 onchain quests across the Base docs.",
+    docsQuestsTitle: "Base Quest",
+    docsQuestsSubtitle: "Complete 12 onchain quests across docs.base.org.",
     docsQuestsClose: "Close",
     docsQuestsAddressLabel: "Wallet address",
     docsQuestsAddressPlaceholder: "Paste a Base wallet address",
@@ -231,16 +328,16 @@ const STRINGS = {
     docsQuestsReady: "Ready",
     docsQuestsDocs: "docs.base.org ↗",
     docsQuestsLatency: "Confirmed in {n} ms",
-    docsQuestModalTxTitle: "Send a Docs Quest transaction",
+    docsQuestModalTxTitle: "Send a Base Quest transaction",
     docsQuestModalDeployTitle: "Deploy a minimal inert contract",
     docsQuestKindTx: "Simple ETH transfer",
     docsQuestKindDeploy: "Minimal inert contract deploy",
     docsQuestSubmitTx: "Send transaction",
     docsQuestSubmitDeploy: "Deploy contract",
-    docsQuestDisabled: "Docs Quests stay unavailable until this app is configured.",
+    docsQuestDisabled: "Base Quest stays unavailable until this app is configured.",
     docsQuestSent: "Quest confirmed.",
-    errDocsQuest: "Could not complete that Docs Quest.",
-    errDocsQuestsStatus: "Could not load Docs Quests.",
+    errDocsQuest: "Could not complete that Base Quest.",
+    errDocsQuestsStatus: "Could not load Base Quest.",
     questGetStartedTxTitle: "First Tagged Mainnet Tx",
     questGetStartedTxDesc: "Send a first tagged Base Mainnet transaction from the Get Started docs.",
     questGetStartedVerifyTitle: "Builder Attribution Check-In",
@@ -265,19 +362,128 @@ const STRINGS = {
     questSpecB20Desc: "Check in for the B20 token standard on Base.",
     questUpgradeDenimTitle: "Denim 200ms Flashblock Speed Test",
     questUpgradeDenimDesc: "Send a tagged transaction and measure Base confirmation latency.",
+    arenaBtn: "Sepolia Arena",
+    arenaAria: "Open Sepolia Arena",
+    arenaKicker: "Base Sepolia · 84532",
+    arenaTitle: "Sepolia Arena",
+    arenaFreeBadge: "Free Testnet Activity",
+    arenaSubtitle:
+      "Free activity — runs on Base Sepolia testnet with free faucet ETH & USDC, no real funds required",
+    arenaClose: "Close",
+    arenaAddressLabel: "Wallet address",
+    arenaAddressPlaceholder: "Paste a Base Sepolia wallet address",
+    arenaCheck: "Check",
+    arenaTrack1: "Track 1 — On-chain ERC-8021 quests",
+    arenaTrack2: "Track 2 — x402 v2 challenges",
+    arenaFilterAll: "All",
+    arenaFilterTrack1: "Track 1",
+    arenaFilterTrack2: "Track 2",
+    arenaRefresh: "Refresh",
+    arenaFaucetCdp: "CDP Faucet · Base Sepolia ETH ↗",
+    arenaFaucetCircle: "Circle Faucet · Base Sepolia USDC ↗",
+    arenaCodeLabel: "Builder Code (optional)",
+    arenaCodePlaceholder: "bc_base402",
+    arenaPreview: "Arena contract is in preview until SEPOLIA_ARENA_ADDRESS is configured.",
+    arenaDeployed: "Arena contract {address}",
+    arenaProgressIdle: "Progress unavailable until an address is checked.",
+    arenaProgress: "{n} / 5 quests · {eth} ETH · {usdc} USDC",
+    arenaNeedAddress: "Paste a 0x wallet address or connect your wallet",
+    arenaChecking: "Checking Base Sepolia…",
+    arenaDone: "Done",
+    arenaNotDone: "Not done",
+    arenaCompleteQuest: "Complete Quest",
+    arenaRunBatch: "Run Batch",
+    arenaRunSponsored: "Run Sponsored Call",
+    arenaMintPass: "Mint Pass",
+    arenaNeedTwoQuests: "Complete 2 quests first",
+    arenaNeedWallet: "Connect Wallet",
+    arenaConnected: "Connected {address}",
+    arenaChecked: "Checked {address}",
+    arenaBatchUnsupported: "This wallet does not support EIP-5792 batching. Use a batch-capable Base wallet.",
+    arenaEoaSponsored: "This connected account is an EOA. Quest 4 needs a Smart Account / Paymaster so msg.sender is not tx.origin.",
+    arenaPreviewAction: "Quest actions unlock after the Base Sepolia arena contract is configured.",
+    arenaTxPending: "Transaction submitted. Waiting for confirmation…",
+    arenaTxConfirmed: "Transaction confirmed.",
+    arenaRunChallenge: "Run Challenge",
+    arenaPayChallenge: "Pay test USDC and retry",
+    arenaPaymentRequired: "402 Payment Required · {price} test USDC on Base Sepolia",
+    arenaChallengeOk: "Challenge completed.",
+    arenaPreviewStatus: "preview / not_deployed",
+    arenaWrongNetwork: "Switch to Base Sepolia to send this transaction.",
+    errArena: "Could not load Sepolia Arena.",
+    errArenaStatus: "Could not read arena progress.",
+    errArenaAction: "Could not complete that Arena action.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
     description: "Pega una wallet o un hash de Base para comprobar la atribución de Base Build Season.",
     homeAria: "inicio de Base402",
     langAria: "Idioma",
+    themeToLight: "Cambiar a tema claro",
+    themeToDark: "Cambiar a tema oscuro",
+    askAi: "Preguntar a la IA",
+    askAiAria: "Abrir Preguntar a la IA",
+    askAiKicker: "Base402",
+    askAiTitle: "Preguntar a la IA",
+    askAiClose: "Cerrar",
+    askAiGuide: "Guía integrada de Base402",
+    askAiLive: "IA gratuita en vivo",
+    askAiChipLast: "Explicar mi última comprobación",
+    askAiChipViem: "Snippet de desarrollador: código ERC-8021",
+    askAiChipQuest: "Guía de Misión Base",
+    askAiChipNextQuest: "Empezar la siguiente Misión Base",
+    askAiChipGuild: "Guía de Roles de Guild",
+    askAiThinking: "Pensando…",
+    askAiInput: "Haz una pregunta",
+    askAiPlaceholder: "Pregunta por una comprobación, ERC-8021 o Misión Base",
+    askAiSend: "Enviar",
+    askAiCopy: "Copiar",
+    askAiCopied: "Copiado",
+    askAiShowCode: "Mostrar código",
+    askAiHideCode: "Ocultar código",
+    askAiError: "No se pudo contactar con Preguntar a la IA. Inténtalo de nuevo.",
+    askAiPromptLast: "Explica mi última comprobación",
+    askAiPromptViem: "Muestra snippets de integración ERC-8021 para viem, wagmi y ethers.",
+    askAiPromptQuest: "¿Cómo funciona Misión Base?",
+    askAiPromptNextQuest: "Completa la siguiente Misión Base",
+    askAiPromptGuild: "¿Cómo funcionan los Roles de Guild?",
+    askAiQuestConnect: "Conectar wallet para empezar",
+    askAiQuestRun: "Completar misión #{n} · {fee}",
+    askAiQuestDone: "¡Completada!",
+    askAiQuestAllDone: "Las 12 misiones de Misión Base están completas.",
     modesAria: "Modos",
     networkAria: "Red",
     badge: "TEMPORADA BASE BUILD · ERC-8021",
     headline: "Verifica la atribución Base Builder.",
     subtitle: "Pega una wallet o un hash de Base para revisar Base Build Season.",
+    homeInputLabel: "Wallet o hash de transacción",
+    homePlaceholder: "Pega una wallet Base 0x… o un hash…",
     tabVerify: "Verificar tx",
     tabWallet: "Revisar wallet",
+    tabTagged: "Tx etiquetada",
+    checkerTitle: "Comprobador de sufijo ERC-8021",
+    walletCheckerTitle: "Comprobador de atribución de wallet",
+    taggedCheckerTitle: "Transacción etiquetada",
+    taggedCheckerBody:
+      "Envía una transferencia opcional en Base Mainnet con un sufijo ERC-8021. Revisa la tarifa en tu wallet antes de confirmar.",
+    decodedResult: "Resultado decodificado",
+    passVerified: "Aprobado · Verificado",
+    failUnverified: "Fallo · No verificado",
+    validSuffix: "Sufijo ERC-8021 válido",
+    invalidSuffix: "Sin sufijo ERC-8021",
+    schemaLabel: "Esquema",
+    lengthLabel: "Longitud",
+    attributionLabel: "Atribución",
+    attributionActive: "Activa",
+    attributionInactive: "Inactiva",
+    bytesUnit: "bytes",
+    infoWhatBody: "Verificador instantáneo de atribución ERC-8021 para Base Mainnet y Sepolia.",
+    infoWhyBody: "Impacto onchain verificable para Base Build Season, analítica y grants del ecosistema.",
+    infoTaggedBody:
+      "Transferencia opcional de 0.0001 ETH en Base Mainnet con sufijo de Builder Code ERC-8021 (sin aprobaciones de tokens ni eth_sign).",
+    infoHowBody: "Verifica una tx, revisa una wallet o envía una transacción etiquetada.",
+    sendTaggedTx: "Enviar tx etiquetada",
+    errHome: "Pega una wallet o un hash de transacción de Base.",
     tabGuild: "Roles de Guild",
     guildBtn: "Roles de Guild",
     guildAria: "Abrir Roles de Guild",
@@ -295,6 +501,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Verificar",
+    verifyTx: "Verificar tx",
     checkWallet: "Revisar wallet",
     checking: "Comprobando…",
     pass: "Aprobado",
@@ -305,6 +512,9 @@ const STRINGS = {
     network: "Red",
     result: "Resultado",
     time: "Hora",
+    timeJustNow: "Ahora",
+    timeMinutes: "hace {n} min",
+    timeHours: "hace {n} h",
     taggedTxs: "Txs etiquetadas",
     lastActivity: "Última actividad",
     basescan: "Ver en Basescan",
@@ -372,10 +582,10 @@ const STRINGS = {
     aboutGotIt: "Entendido",
     aboutWhatTitle: "¿Qué es Base402?",
     aboutWhatBody:
-      "Un verificador instantáneo de la atribución onchain de builders en Base (ERC-8021), creado para Base Build Season. Comprueba si una transacción o wallet de Base lleva un sufijo de Builder Code añadido a los datos de la transacción.",
+      "Base402 es un verificador instantáneo de atribución de builders ERC-8021 para Base Mainnet y Sepolia. Comprueba si una transacción o wallet lleva un sufijo de Builder Code en los datos de la transacción.",
     aboutWhyTitle: "¿Por qué importa?",
     aboutWhyBody:
-      "Base usa los Builder Codes de ERC-8021 para atribuir la actividad onchain real a las apps y builders que hay detrás. Así el impacto onchain se puede verificar para Base Build Season, la analítica del ecosistema, los rankings y los grants.",
+      "Los Builder Codes de ERC-8021 hacen verificable el impacto onchain para Base Build Season, la analítica del ecosistema, los rankings y los grants, al atribuir la actividad real a las apps y builders que hay detrás.",
     aboutTaggedTitle: "¿Para qué sirve Transacción etiquetada?",
     aboutTaggedBody:
       "Una Transacción etiquetada es una transferencia opcional y sencilla de 0.0001 ETH en Base Mainnet con un sufijo de Builder Code ERC-8021 en los datos de la transacción. Permite a cualquiera:",
@@ -386,12 +596,13 @@ const STRINGS = {
     aboutHowTitle: "Cómo usar Base402",
     aboutHowVerify: "Verificar tx — pega cualquier hash de Base Mainnet o Sepolia.",
     aboutHowWallet: "Revisar wallet — escanea hasta 100 transacciones recientes y revisa la lista completa.",
+    aboutHowTagged: "Transacción etiquetada — envía una transferencia opcional etiquetada en Base Mainnet.",
     aboutHowConnect:
       "Conectar wallet — conéctate con wallets del navegador o un QR de WalletConnect para revisar tu wallet o enviar una transacción etiquetada.",
     aboutHowGuild:
       "Roles de Guild — revisa requisitos de Guild en Base Mainnet y envía una transacción con tarifa o un deploy inerte, siempre con consentimiento.",
     aboutHowDocsQuests:
-      "Misiones Docs — completa 12 misiones onchain de la documentación de Base con transacciones etiquetadas en Mainnet.",
+      "Misión Base — completa 12 misiones onchain en docs.base.org con transacciones etiquetadas en Mainnet.",
     guildOpen: "Abrir guild.xyz/base ↗",
     guildClaim: "Reclamar en guild.xyz/base ↗",
     guildDisconnected: "Wallet desconectada",
@@ -436,11 +647,11 @@ const STRINGS = {
     guildSent: "Transacción confirmada.",
     errGuild: "No se pudo completar esa acción de Roles de Guild.",
     errGuildStatus: "No se pudo cargar el estado de Roles de Guild.",
-    docsQuestsBtn: "Misiones Docs",
-    docsQuestsAria: "Abrir Misiones Docs",
+    docsQuestsBtn: "Misión Base",
+    docsQuestsAria: "Abrir Misión Base",
     docsQuestsKicker: "Docs de Base",
-    docsQuestsTitle: "Misiones Docs",
-    docsQuestsSubtitle: "Completa 12 misiones onchain de la documentación de Base.",
+    docsQuestsTitle: "Misión Base",
+    docsQuestsSubtitle: "Completa 12 misiones onchain en docs.base.org.",
     docsQuestsClose: "Cerrar",
     docsQuestsAddressLabel: "Dirección de wallet",
     docsQuestsAddressPlaceholder: "Pega una dirección de wallet de Base",
@@ -462,16 +673,16 @@ const STRINGS = {
     docsQuestsReady: "Listo",
     docsQuestsDocs: "docs.base.org ↗",
     docsQuestsLatency: "Confirmada en {n} ms",
-    docsQuestModalTxTitle: "Enviar una transacción de Misión Docs",
+    docsQuestModalTxTitle: "Enviar una transacción de Misión Base",
     docsQuestModalDeployTitle: "Desplegar un contrato inerte mínimo",
     docsQuestKindTx: "Transferencia ETH simple",
     docsQuestKindDeploy: "Deploy de contrato inerte mínimo",
     docsQuestSubmitTx: "Enviar transacción",
     docsQuestSubmitDeploy: "Desplegar contrato",
-    docsQuestDisabled: "Las Misiones Docs no están disponibles hasta configurar la app.",
+    docsQuestDisabled: "Misión Base no está disponible hasta configurar la app.",
     docsQuestSent: "Misión confirmada.",
-    errDocsQuest: "No se pudo completar esa Misión Docs.",
-    errDocsQuestsStatus: "No se pudieron cargar las Misiones Docs.",
+    errDocsQuest: "No se pudo completar esa Misión Base.",
+    errDocsQuestsStatus: "No se pudo cargar Misión Base.",
     questGetStartedTxTitle: "Primera tx etiquetada en Mainnet",
     questGetStartedTxDesc: "Envía una primera transacción etiquetada en Base Mainnet desde Primeros pasos.",
     questGetStartedVerifyTitle: "Check-in de atribución builder",
@@ -496,18 +707,125 @@ const STRINGS = {
     questSpecB20Desc: "Haz check-in del estándar de token B20 en Base.",
     questUpgradeDenimTitle: "Prueba de velocidad Flashblock Denim 200 ms",
     questUpgradeDenimDesc: "Envía una transacción etiquetada y mide la latencia de confirmación en Base.",
+    arenaBtn: "Arena Sepolia",
+    arenaAria: "Abrir Arena Sepolia",
+    arenaKicker: "Base Sepolia · 84532",
+    arenaTitle: "Arena Sepolia",
+    arenaFreeBadge: "Actividad de testnet gratuita",
+    arenaSubtitle:
+      "Actividad gratuita — funciona en el testnet Base Sepolia con ETH y USDC de faucet gratuitos, no se necesitan fondos reales",
+    arenaClose: "Cerrar",
+    arenaAddressLabel: "Dirección de wallet",
+    arenaAddressPlaceholder: "Pega una dirección de wallet de Base Sepolia",
+    arenaCheck: "Revisar",
+    arenaTrack1: "Pista 1 — Misiones ERC-8021 on-chain",
+    arenaTrack2: "Pista 2 — Retos x402 v2",
+    arenaFilterAll: "Todas",
+    arenaFilterTrack1: "Pista 1",
+    arenaFilterTrack2: "Pista 2",
+    arenaRefresh: "Actualizar",
+    arenaFaucetCdp: "Faucet CDP · ETH de Base Sepolia ↗",
+    arenaFaucetCircle: "Faucet Circle · USDC de Base Sepolia ↗",
+    arenaCodeLabel: "Builder Code (opcional)",
+    arenaCodePlaceholder: "bc_base402",
+    arenaPreview: "El contrato de la Arena está en vista previa hasta configurar SEPOLIA_ARENA_ADDRESS.",
+    arenaDeployed: "Contrato de la Arena {address}",
+    arenaProgressIdle: "El progreso no está disponible hasta revisar una dirección.",
+    arenaProgress: "{n} / 5 misiones · {eth} ETH · {usdc} USDC",
+    arenaNeedAddress: "Pega una dirección 0x o conecta tu wallet",
+    arenaChecking: "Revisando Base Sepolia…",
+    arenaDone: "Hecho",
+    arenaNotDone: "Pendiente",
+    arenaCompleteQuest: "Completar misión",
+    arenaRunBatch: "Ejecutar lote",
+    arenaRunSponsored: "Ejecutar llamada patrocinada",
+    arenaMintPass: "Acuñar pase",
+    arenaNeedTwoQuests: "Completa 2 misiones primero",
+    arenaNeedWallet: "Conectar wallet",
+    arenaConnected: "Conectada {address}",
+    arenaChecked: "Revisada {address}",
+    arenaBatchUnsupported: "Esta wallet no admite lotes EIP-5792. Usa una wallet Base compatible con lotes.",
+    arenaEoaSponsored: "Esta cuenta es una EOA. La misión 4 necesita una Smart Account / Paymaster para que msg.sender no sea tx.origin.",
+    arenaPreviewAction: "Las acciones se desbloquean cuando el contrato de la Arena en Base Sepolia está configurado.",
+    arenaTxPending: "Transacción enviada. Esperando confirmación…",
+    arenaTxConfirmed: "Transacción confirmada.",
+    arenaRunChallenge: "Ejecutar reto",
+    arenaPayChallenge: "Pagar USDC de prueba y reintentar",
+    arenaPaymentRequired: "402 Pago requerido · {price} USDC de prueba en Base Sepolia",
+    arenaChallengeOk: "Reto completado.",
+    arenaPreviewStatus: "vista previa / no desplegado",
+    arenaWrongNetwork: "Cambia a Base Sepolia para enviar esta transacción.",
+    errArena: "No se pudo cargar la Arena Sepolia.",
+    errArenaStatus: "No se pudo leer el progreso de la Arena.",
+    errArenaAction: "No se pudo completar esa acción de la Arena.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
     description: "粘贴 Base 钱包地址或交易哈希，检查是否计入 Base Build Season。",
     homeAria: "Base402 首页",
     langAria: "语言",
+    themeToLight: "切换到浅色主题",
+    themeToDark: "切换到深色主题",
+    askAi: "询问 AI",
+    askAiAria: "打开询问 AI",
+    askAiKicker: "Base402",
+    askAiTitle: "询问 AI",
+    askAiClose: "关闭",
+    askAiGuide: "内置 Base402 指南",
+    askAiLive: "免费在线 AI",
+    askAiChipLast: "解释我最近的检查",
+    askAiChipViem: "开发者代码片段：ERC-8021",
+    askAiChipQuest: "Base 任务指南",
+    askAiChipNextQuest: "开始下一项 Base 任务",
+    askAiChipGuild: "Guild 角色指南",
+    askAiThinking: "思考中…",
+    askAiInput: "提出问题",
+    askAiPlaceholder: "询问检查结果、ERC-8021 或 Base 任务",
+    askAiSend: "发送",
+    askAiCopy: "复制",
+    askAiCopied: "已复制",
+    askAiShowCode: "显示代码",
+    askAiHideCode: "隐藏代码",
+    askAiError: "无法连接询问 AI，请重试。",
+    askAiPromptLast: "解释我最近的检查",
+    askAiPromptViem: "给出 viem、wagmi 和 ethers 的 ERC-8021 集成片段。",
+    askAiPromptQuest: "Base 任务如何运作？",
+    askAiPromptNextQuest: "完成下一项 Base 任务",
+    askAiPromptGuild: "Guild 角色如何运作？",
+    askAiQuestConnect: "连接钱包以开始",
+    askAiQuestRun: "完成任务 #{n} · {fee}",
+    askAiQuestDone: "已完成！",
+    askAiQuestAllDone: "12 项 Base 任务已全部完成。",
     modesAria: "模式",
     networkAria: "网络",
     badge: "BASE 构建季 · ERC-8021",
     headline: "验证 Base Builder 归属。",
     subtitle: "粘贴 Base 钱包或交易哈希，检查 Base Build Season 归属。",
+    homeInputLabel: "钱包或交易哈希",
+    homePlaceholder: "粘贴 Base 钱包 0x… 或交易哈希…",
     tabVerify: "验证交易",
+    tabTagged: "标记交易",
+    checkerTitle: "ERC-8021 后缀检查器",
+    walletCheckerTitle: "钱包归属检查器",
+    taggedCheckerTitle: "标记交易",
+    taggedCheckerBody: "发送一笔可选的 Base Mainnet 转账，并附带 ERC-8021 Builder Code 后缀。确认前请在钱包中核对费用。",
+    decodedResult: "解码结果",
+    passVerified: "通过 · 已验证",
+    failUnverified: "失败 · 未验证",
+    validSuffix: "有效的 ERC-8021 后缀",
+    invalidSuffix: "未发现 ERC-8021 后缀",
+    schemaLabel: "方案",
+    lengthLabel: "长度",
+    attributionLabel: "归属",
+    attributionActive: "有效",
+    attributionInactive: "无效",
+    bytesUnit: "字节",
+    infoWhatBody: "面向 Base 主网和 Sepolia 的即时 ERC-8021 构建者归属验证工具。",
+    infoWhyBody: "为 Base Build Season、分析和生态资助提供可验证的链上影响。",
+    infoTaggedBody: "可选的 Base 主网 0.0001 ETH 转账，附带 ERC-8021 Builder Code 后缀（无需代币授权，无需 eth_sign）。",
+    infoHowBody: "验证交易、扫描钱包，或发送标记交易。",
+    sendTaggedTx: "发送标记交易",
+    errHome: "请粘贴 Base 钱包地址或交易哈希。",
     tabWallet: "检查钱包",
     tabGuild: "Guild 角色",
     guildBtn: "Guild 角色",
@@ -526,6 +844,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "主网",
     verify: "验证",
+    verifyTx: "验证交易",
     checkWallet: "检查钱包",
     checking: "检查中…",
     pass: "通过",
@@ -536,6 +855,9 @@ const STRINGS = {
     network: "网络",
     result: "结果",
     time: "时间",
+    timeJustNow: "刚刚",
+    timeMinutes: "{n} 分钟前",
+    timeHours: "{n} 小时前",
     taggedTxs: "已标记交易",
     lastActivity: "最近活动",
     basescan: "在 Basescan 查看",
@@ -601,10 +923,10 @@ const STRINGS = {
     aboutGotIt: "知道了",
     aboutWhatTitle: "Base402 是什么？",
     aboutWhatBody:
-      "面向 Base Build Season 的即时验证工具，用于检查 Base 链上 Builder 归属（ERC-8021）。它会查看 Base 交易或钱包的 calldata 是否带有 Builder Code 后缀。",
+      "Base402 是面向 Base 主网和 Sepolia 的即时 ERC-8021 构建者归属验证工具。它会检查交易或钱包的 calldata 是否带有 Builder Code 后缀。",
     aboutWhyTitle: "为什么重要？",
     aboutWhyBody:
-      "Base 使用 ERC-8021 Builder Code，把真实的链上活动归属到背后的应用和 Builder。这样就能为 Base Build Season、生态分析、排行榜和资助核验链上影响。",
+      "ERC-8021 Builder Code 把真实链上活动归属到背后的应用和 Builder，从而为 Base Build Season、生态分析、排行榜和资助提供可验证的链上影响。",
     aboutTaggedTitle: "标记交易有什么用？",
     aboutTaggedBody:
       "标记交易是一笔可选、简单的 Base 主网 0.0001 ETH 转账，并在 calldata 中附带 ERC-8021 Builder Code 后缀。任何人都可以：",
@@ -615,9 +937,10 @@ const STRINGS = {
     aboutHowTitle: "如何使用 Base402",
     aboutHowVerify: "验证交易 — 粘贴任意 Base 主网或 Sepolia 交易哈希。",
     aboutHowWallet: "检查钱包 — 扫描最多 100 笔最近交易，并查看完整列表。",
-    aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，检查自己的钱包或发送标记交易。",
+    aboutHowTagged: "标记交易 — 发送一笔可选的 Base 主网标记转账。",
+    aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，扫描自己的钱包或发送标记交易。",
     aboutHowGuild: "Guild 角色 — 检查 Base 主网 Guild 条件，并在确认后发送手续费交易或部署惰性合约。",
-    aboutHowDocsQuests: "文档任务 — 通过 Base 主网标记交易完成 Base 文档中的 12 个链上任务。",
+    aboutHowDocsQuests: "Base 任务 — 通过 Base 主网标记交易完成 docs.base.org 上的 12 个链上任务。",
     guildOpen: "打开 guild.xyz/base ↗",
     guildClaim: "在 guild.xyz/base 领取 ↗",
     guildDisconnected: "钱包未连接",
@@ -662,11 +985,11 @@ const STRINGS = {
     guildSent: "交易已确认。",
     errGuild: "无法完成该 Guild 角色操作。",
     errGuildStatus: "无法加载 Guild 角色状态。",
-    docsQuestsBtn: "文档任务",
-    docsQuestsAria: "打开文档任务",
+    docsQuestsBtn: "Base 任务",
+    docsQuestsAria: "打开 Base 任务",
     docsQuestsKicker: "Base 文档",
-    docsQuestsTitle: "文档任务",
-    docsQuestsSubtitle: "完成 Base 文档中的 12 个链上任务。",
+    docsQuestsTitle: "Base 任务",
+    docsQuestsSubtitle: "在 docs.base.org 完成 12 个链上任务。",
     docsQuestsClose: "关闭",
     docsQuestsAddressLabel: "钱包地址",
     docsQuestsAddressPlaceholder: "粘贴 Base 钱包地址",
@@ -688,16 +1011,16 @@ const STRINGS = {
     docsQuestsReady: "就绪",
     docsQuestsDocs: "docs.base.org ↗",
     docsQuestsLatency: "{n} 毫秒内确认",
-    docsQuestModalTxTitle: "发送文档任务交易",
+    docsQuestModalTxTitle: "发送 Base 任务交易",
     docsQuestModalDeployTitle: "部署最小惰性合约",
     docsQuestKindTx: "简单 ETH 转账",
     docsQuestKindDeploy: "最小惰性合约部署",
     docsQuestSubmitTx: "发送交易",
     docsQuestSubmitDeploy: "部署合约",
-    docsQuestDisabled: "应用完成配置前，文档任务不可用。",
+    docsQuestDisabled: "应用完成配置前，Base 任务不可用。",
     docsQuestSent: "任务已确认。",
-    errDocsQuest: "无法完成该文档任务。",
-    errDocsQuestsStatus: "无法加载文档任务。",
+    errDocsQuest: "无法完成该 Base 任务。",
+    errDocsQuestsStatus: "无法加载 Base 任务。",
     questGetStartedTxTitle: "首笔主网标记交易",
     questGetStartedTxDesc: "根据开始使用文档发送首笔 Base 主网标记交易。",
     questGetStartedVerifyTitle: "Builder 归属签到",
@@ -722,19 +1045,127 @@ const STRINGS = {
     questSpecB20Desc: "为 Base 上的 B20 代币标准签到。",
     questUpgradeDenimTitle: "Denim 200ms Flashblock 速度测试",
     questUpgradeDenimDesc: "发送标记交易并测量 Base 确认延迟。",
+    arenaBtn: "Sepolia竞技场",
+    arenaAria: "打开 Sepolia 竞技场",
+    arenaKicker: "Base Sepolia · 84532",
+    arenaTitle: "Sepolia竞技场",
+    arenaFreeBadge: "免费测试网活动",
+    arenaSubtitle: "免费活动 — 在 Base Sepolia 测试网运行，使用水龙头免费测试 ETH 和 USDC，无需真实资金",
+    arenaClose: "关闭",
+    arenaAddressLabel: "钱包地址",
+    arenaAddressPlaceholder: "粘贴 Base Sepolia 钱包地址",
+    arenaCheck: "检查",
+    arenaTrack1: "赛道 1 — 链上 ERC-8021 任务",
+    arenaTrack2: "赛道 2 — x402 v2 挑战",
+    arenaFilterAll: "全部",
+    arenaFilterTrack1: "赛道 1",
+    arenaFilterTrack2: "赛道 2",
+    arenaRefresh: "刷新",
+    arenaFaucetCdp: "CDP 水龙头 · Base Sepolia ETH ↗",
+    arenaFaucetCircle: "Circle 水龙头 · Base Sepolia USDC ↗",
+    arenaCodeLabel: "Builder Code（可选）",
+    arenaCodePlaceholder: "bc_base402",
+    arenaPreview: "在配置 SEPOLIA_ARENA_ADDRESS 之前，竞技场合约处于预览状态。",
+    arenaDeployed: "竞技场合约 {address}",
+    arenaProgressIdle: "检查地址之前无法显示进度。",
+    arenaProgress: "{n} / 5 个任务 · {eth} ETH · {usdc} USDC",
+    arenaNeedAddress: "请粘贴 0x 钱包地址或连接钱包",
+    arenaChecking: "正在检查 Base Sepolia…",
+    arenaDone: "已完成",
+    arenaNotDone: "未完成",
+    arenaCompleteQuest: "完成任务",
+    arenaRunBatch: "执行批量",
+    arenaRunSponsored: "执行赞助调用",
+    arenaMintPass: "铸造通行证",
+    arenaNeedTwoQuests: "请先完成 2 个任务",
+    arenaNeedWallet: "连接钱包",
+    arenaConnected: "已连接 {address}",
+    arenaChecked: "已检查 {address}",
+    arenaBatchUnsupported: "此钱包不支持 EIP-5792 批量交易。请使用支持批量的 Base 钱包。",
+    arenaEoaSponsored: "当前账户是 EOA。任务 4 需要智能账户 / Paymaster，使 msg.sender 不等于 tx.origin。",
+    arenaPreviewAction: "配置 Base Sepolia 竞技场合约后即可执行任务。",
+    arenaTxPending: "交易已提交，正在等待确认…",
+    arenaTxConfirmed: "交易已确认。",
+    arenaRunChallenge: "运行挑战",
+    arenaPayChallenge: "支付测试 USDC 并重试",
+    arenaPaymentRequired: "402 需要付款 · Base Sepolia 上 {price} 测试 USDC",
+    arenaChallengeOk: "挑战已完成。",
+    arenaPreviewStatus: "预览 / 未部署",
+    arenaWrongNetwork: "请切换到 Base Sepolia 后再发送该交易。",
+    errArena: "无法加载 Sepolia 竞技场。",
+    errArenaStatus: "无法读取竞技场进度。",
+    errArenaAction: "无法完成该竞技场操作。",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
     description: "Base のウォレットまたは tx ハッシュを貼り付けて Base Build Season の帰属を確認します。",
     homeAria: "Base402 ホーム",
     langAria: "言語",
+    themeToLight: "ライトテーマに切り替え",
+    themeToDark: "ダークテーマに切り替え",
+    askAi: "AIに質問",
+    askAiAria: "AIに質問を開く",
+    askAiKicker: "Base402",
+    askAiTitle: "AIに質問",
+    askAiClose: "閉じる",
+    askAiGuide: "内蔵 Base402 ガイド",
+    askAiLive: "無料ライブ AI",
+    askAiChipLast: "直前の確認を説明",
+    askAiChipViem: "開発者向けスニペット: ERC-8021 コード",
+    askAiChipQuest: "Baseクエストの案内",
+    askAiChipNextQuest: "次の Baseクエストを開始",
+    askAiChipGuild: "Guildロールの案内",
+    askAiThinking: "考え中…",
+    askAiInput: "質問する",
+    askAiPlaceholder: "確認結果、ERC-8021、Baseクエストについて質問",
+    askAiSend: "送信",
+    askAiCopy: "コピー",
+    askAiCopied: "コピーしました",
+    askAiShowCode: "コードを表示",
+    askAiHideCode: "コードを隠す",
+    askAiError: "AIに質問へ接続できませんでした。もう一度お試しください。",
+    askAiPromptLast: "直前の確認を説明して",
+    askAiPromptViem: "viem、wagmi、ethers 向けの ERC-8021 連携スニペットを見せて。",
+    askAiPromptQuest: "Baseクエストの仕組みは？",
+    askAiPromptNextQuest: "次の Baseクエストを完了して",
+    askAiPromptGuild: "Guildロールの仕組みは？",
+    askAiQuestConnect: "ウォレットを接続して開始",
+    askAiQuestRun: "クエスト #{n} を完了 · {fee}",
+    askAiQuestDone: "完了しました！",
+    askAiQuestAllDone: "12 件の Baseクエストはすべて完了しています。",
     modesAria: "モード",
     networkAria: "ネットワーク",
     badge: "BASE BUILD シーズン · ERC-8021",
     headline: "Base Builder の帰属を確認。",
     subtitle: "Base のウォレットか tx ハッシュを貼り、Base Build Season を確認。",
+    homeInputLabel: "ウォレットまたはトランザクションハッシュ",
+    homePlaceholder: "Base ウォレット 0x… または tx ハッシュを貼り付け…",
     tabVerify: "Txを検証",
     tabWallet: "ウォレット確認",
+    tabTagged: "タグ付きTx",
+    checkerTitle: "ERC-8021 サフィックスチェッカー",
+    walletCheckerTitle: "ウォレット帰属チェッカー",
+    taggedCheckerTitle: "タグ付き取引",
+    taggedCheckerBody:
+      "ERC-8021 Builder Code サフィックス付きの任意の Base メインネット送金を送ります。確認前にウォレットで手数料を確認してください。",
+    decodedResult: "デコード結果",
+    passVerified: "合格 · 検証済み",
+    failUnverified: "不合格 · 未検証",
+    validSuffix: "有効な ERC-8021 サフィックス",
+    invalidSuffix: "ERC-8021 サフィックスなし",
+    schemaLabel: "スキーマ",
+    lengthLabel: "長さ",
+    attributionLabel: "帰属",
+    attributionActive: "有効",
+    attributionInactive: "無効",
+    bytesUnit: "バイト",
+    infoWhatBody: "Base メインネットと Sepolia 向けの即時 ERC-8021 ビルダー帰属検証ツールです。",
+    infoWhyBody: "Base Build Season、分析、エコシステムグラント向けの検証可能なオンチェーン実績です。",
+    infoTaggedBody:
+      "ERC-8021 Builder Code サフィックス付きの任意の Base メインネット 0.0001 ETH 送金です（トークン承認なし、eth_sign なし）。",
+    infoHowBody: "Tx を検証し、ウォレットをスキャンするか、タグ付き取引を送ります。",
+    sendTaggedTx: "タグ付きTxを送信",
+    errHome: "Base のウォレットアドレスかトランザクションハッシュを貼り付けてください。",
     tabGuild: "Guildロール",
     guildBtn: "Guildロール",
     guildAria: "Guildロールを開く",
@@ -752,6 +1183,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "メインネット",
     verify: "検証",
+    verifyTx: "Txを検証",
     checkWallet: "ウォレット確認",
     checking: "確認中…",
     pass: "合格",
@@ -762,6 +1194,9 @@ const STRINGS = {
     network: "ネットワーク",
     result: "結果",
     time: "時刻",
+    timeJustNow: "たった今",
+    timeMinutes: "{n}分前",
+    timeHours: "{n}時間前",
     taggedTxs: "タグ付きTx",
     lastActivity: "最終アクティビティ",
     basescan: "Basescan で見る",
@@ -829,10 +1264,10 @@ const STRINGS = {
     aboutGotIt: "了解",
     aboutWhatTitle: "Base402とは？",
     aboutWhatBody:
-      "Base Build Season 向けに作られた、Base のオンチェーン Builder 帰属（ERC-8021）の即時検証ツールです。Base のトランザクションやウォレットの calldata に Builder Code のサフィックスが付いているかを確認します。",
+      "Base402 は Base メインネットと Sepolia 向けの即時 ERC-8021 ビルダー帰属検証ツールです。トランザクションやウォレットの calldata に Builder Code のサフィックスが付いているかを確認します。",
     aboutWhyTitle: "なぜ重要？",
     aboutWhyBody:
-      "Base は ERC-8021 Builder Code を使い、実際のオンチェーン活動を背後のアプリと Builder に帰属させます。これにより Base Build Season、エコシステム分析、リーダーボード、グラント向けにオンチェーンの影響を検証できます。",
+      "ERC-8021 Builder Code は実際のオンチェーン活動を背後のアプリと Builder に帰属させ、Base Build Season、エコシステム分析、リーダーボード、グラント向けにオンチェーンの影響を検証できるようにします。",
     aboutTaggedTitle: "タグ付き取引は何のため？",
     aboutTaggedBody:
       "タグ付き取引は、calldata に ERC-8021 Builder Code サフィックスを付けた、任意のシンプルな Base メインネット 0.0001 ETH 送金です。誰でも次のことができます。",
@@ -843,12 +1278,13 @@ const STRINGS = {
     aboutHowTitle: "Base402 の使い方",
     aboutHowVerify: "Txを検証 — Base メインネットまたは Sepolia の tx ハッシュを貼り付けます。",
     aboutHowWallet: "ウォレット確認 — 直近最大100件の取引をスキャンし、一覧を確認します。",
+    aboutHowTagged: "タグ付き取引 — 任意のタグ付き Base メインネット送金を送ります。",
     aboutHowConnect:
-      "ウォレット接続 — ブラウザウォレットまたは WalletConnect の QR で接続し、自分のウォレット確認やタグ付き取引の送信ができます。",
+      "ウォレット接続 — ブラウザウォレットまたは WalletConnect の QR で接続し、自分のウォレットをスキャンするかタグ付き取引を送ります。",
     aboutHowGuild:
       "Guildロール — Base メインネットの Guild 条件を確認し、同意のうえで手数料取引または不活性コントラクトのデプロイを送れます。",
     aboutHowDocsQuests:
-      "Docsクエスト — タグ付きメインネット取引で Base Docs の 12 件のオンチェーンクエストを完了します。",
+      "Baseクエスト — タグ付きメインネット取引で docs.base.org の 12 件のオンチェーンクエストを完了します。",
     guildOpen: "guild.xyz/base を開く ↗",
     guildClaim: "guild.xyz/base で受け取る ↗",
     guildDisconnected: "ウォレット未接続",
@@ -893,11 +1329,11 @@ const STRINGS = {
     guildSent: "取引が確認されました。",
     errGuild: "その Guildロール操作を完了できませんでした。",
     errGuildStatus: "Guildロールの状態を読み込めませんでした。",
-    docsQuestsBtn: "Docsクエスト",
-    docsQuestsAria: "Docsクエストを開く",
+    docsQuestsBtn: "Baseクエスト",
+    docsQuestsAria: "Baseクエストを開く",
     docsQuestsKicker: "Base Docs",
-    docsQuestsTitle: "Docsクエスト",
-    docsQuestsSubtitle: "Base Docs の 12 件のオンチェーンクエストを完了します。",
+    docsQuestsTitle: "Baseクエスト",
+    docsQuestsSubtitle: "docs.base.org の 12 件のオンチェーンクエストを完了します。",
     docsQuestsClose: "閉じる",
     docsQuestsAddressLabel: "ウォレットアドレス",
     docsQuestsAddressPlaceholder: "Base のウォレットアドレスを貼り付け",
@@ -919,16 +1355,16 @@ const STRINGS = {
     docsQuestsReady: "準備完了",
     docsQuestsDocs: "docs.base.org ↗",
     docsQuestsLatency: "{n} ms で確認",
-    docsQuestModalTxTitle: "Docsクエスト取引を送信",
+    docsQuestModalTxTitle: "Baseクエスト取引を送信",
     docsQuestModalDeployTitle: "最小の不活性コントラクトをデプロイ",
     docsQuestKindTx: "シンプルな ETH 送金",
     docsQuestKindDeploy: "最小の不活性コントラクトデプロイ",
     docsQuestSubmitTx: "取引を送信",
     docsQuestSubmitDeploy: "コントラクトをデプロイ",
-    docsQuestDisabled: "アプリの設定が完了するまで Docsクエストは使えません。",
+    docsQuestDisabled: "アプリの設定が完了するまで Baseクエストは使えません。",
     docsQuestSent: "クエストが確認されました。",
-    errDocsQuest: "その Docsクエストを完了できませんでした。",
-    errDocsQuestsStatus: "Docsクエストを読み込めませんでした。",
+    errDocsQuest: "その Baseクエストを完了できませんでした。",
+    errDocsQuestsStatus: "Baseクエストを読み込めませんでした。",
     questGetStartedTxTitle: "最初のタグ付きメインネット取引",
     questGetStartedTxDesc: "はじめにドキュメントに沿って最初の Base メインネットのタグ付き取引を送ります。",
     questGetStartedVerifyTitle: "ビルダー帰属チェックイン",
@@ -953,19 +1389,128 @@ const STRINGS = {
     questSpecB20Desc: "Base 上の B20 トークン標準をチェックインします。",
     questUpgradeDenimTitle: "Denim 200ms Flashblock 速度テスト",
     questUpgradeDenimDesc: "タグ付き取引を送り、Base の確認レイテンシを測定します。",
+    arenaBtn: "Sepoliaアリーナ",
+    arenaAria: "Sepoliaアリーナを開く",
+    arenaKicker: "Base Sepolia · 84532",
+    arenaTitle: "Sepoliaアリーナ",
+    arenaFreeBadge: "無料テストネット活動",
+    arenaSubtitle:
+      "無料アクティビティ — Base Sepolia テストネットで動作し、フォーセットの無料テスト ETH と USDC を使います。実際の資金は不要です",
+    arenaClose: "閉じる",
+    arenaAddressLabel: "ウォレットアドレス",
+    arenaAddressPlaceholder: "Base Sepolia のウォレットアドレスを貼り付け",
+    arenaCheck: "確認",
+    arenaTrack1: "トラック 1 — オンチェーン ERC-8021 クエスト",
+    arenaTrack2: "トラック 2 — x402 v2 チャレンジ",
+    arenaFilterAll: "すべて",
+    arenaFilterTrack1: "トラック 1",
+    arenaFilterTrack2: "トラック 2",
+    arenaRefresh: "更新",
+    arenaFaucetCdp: "CDP フォーセット · Base Sepolia ETH ↗",
+    arenaFaucetCircle: "Circle フォーセット · Base Sepolia USDC ↗",
+    arenaCodeLabel: "Builder Code（任意）",
+    arenaCodePlaceholder: "bc_base402",
+    arenaPreview: "SEPOLIA_ARENA_ADDRESS が設定されるまで、アリーナ契約はプレビューです。",
+    arenaDeployed: "アリーナ契約 {address}",
+    arenaProgressIdle: "アドレスを確認するまで進捗は表示されません。",
+    arenaProgress: "{n} / 5 クエスト · {eth} ETH · {usdc} USDC",
+    arenaNeedAddress: "0x のウォレットアドレスを貼り付けるか、ウォレットを接続してください",
+    arenaChecking: "Base Sepolia を確認しています…",
+    arenaDone: "完了",
+    arenaNotDone: "未完了",
+    arenaCompleteQuest: "クエストを完了",
+    arenaRunBatch: "バッチを実行",
+    arenaRunSponsored: "スポンサー呼び出しを実行",
+    arenaMintPass: "パスをミント",
+    arenaNeedTwoQuests: "先に 2 つのクエストを完了してください",
+    arenaNeedWallet: "ウォレットを接続",
+    arenaConnected: "接続中 {address}",
+    arenaChecked: "確認済み {address}",
+    arenaBatchUnsupported: "このウォレットは EIP-5792 バッチに対応していません。バッチ対応の Base ウォレットを使ってください。",
+    arenaEoaSponsored: "接続中のアカウントは EOA です。クエスト 4 では msg.sender が tx.origin と異なるよう、スマートアカウント / Paymaster が必要です。",
+    arenaPreviewAction: "Base Sepolia のアリーナ契約が設定されるとクエスト操作が使えます。",
+    arenaTxPending: "取引を送信しました。確認を待っています…",
+    arenaTxConfirmed: "取引が確認されました。",
+    arenaRunChallenge: "チャレンジを実行",
+    arenaPayChallenge: "テスト USDC を支払って再試行",
+    arenaPaymentRequired: "402 支払いが必要 · Base Sepolia のテスト USDC {price}",
+    arenaChallengeOk: "チャレンジが完了しました。",
+    arenaPreviewStatus: "プレビュー / 未デプロイ",
+    arenaWrongNetwork: "この取引を送るには Base Sepolia へ切り替えてください。",
+    errArena: "Sepoliaアリーナを読み込めませんでした。",
+    errArenaStatus: "アリーナの進捗を読み取れませんでした。",
+    errArenaAction: "そのアリーナ操作を完了できませんでした。",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
     description: "Вставьте адрес кошелька или хеш Base, чтобы проверить атрибуцию Base Build Season.",
     homeAria: "главная Base402",
     langAria: "Язык",
+    themeToLight: "Переключить на светлую тему",
+    themeToDark: "Переключить на тёмную тему",
+    askAi: "Спросить ИИ",
+    askAiAria: "Открыть Спросить ИИ",
+    askAiKicker: "Base402",
+    askAiTitle: "Спросить ИИ",
+    askAiClose: "Закрыть",
+    askAiGuide: "Встроенный гид Base402",
+    askAiLive: "Живой бесплатный ИИ",
+    askAiChipLast: "Объяснить последнюю проверку",
+    askAiChipViem: "Сниппет для разработчика: код ERC-8021",
+    askAiChipQuest: "Гид по квесту Base",
+    askAiChipNextQuest: "Начать следующий квест Base",
+    askAiChipGuild: "Гид по ролям Guild",
+    askAiThinking: "Думаю…",
+    askAiInput: "Задать вопрос",
+    askAiPlaceholder: "Спросите о проверке, ERC-8021 или квесте Base",
+    askAiSend: "Отправить",
+    askAiCopy: "Копировать",
+    askAiCopied: "Скопировано",
+    askAiShowCode: "Показать код",
+    askAiHideCode: "Скрыть код",
+    askAiError: "Не удалось связаться со Спросить ИИ. Попробуйте ещё раз.",
+    askAiPromptLast: "Объясни мою последнюю проверку",
+    askAiPromptViem: "Покажи сниппеты интеграции ERC-8021 для viem, wagmi и ethers.",
+    askAiPromptQuest: "Как работает квест Base?",
+    askAiPromptNextQuest: "Выполни следующий квест Base",
+    askAiPromptGuild: "Как работают роли Guild?",
+    askAiQuestConnect: "Подключить кошелёк, чтобы начать",
+    askAiQuestRun: "Выполнить квест #{n} · {fee}",
+    askAiQuestDone: "Выполнено!",
+    askAiQuestAllDone: "Все 12 заданий квеста Base выполнены.",
     modesAria: "Режимы",
     networkAria: "Сеть",
     badge: "СЕЗОН BASE BUILD · ERC-8021",
     headline: "Проверьте атрибуцию Base Builder.",
     subtitle: "Вставьте кошелёк или хеш Base, чтобы проверить Base Build Season.",
+    homeInputLabel: "Кошелёк или хеш транзакции",
+    homePlaceholder: "Вставьте кошелёк Base 0x… или хеш tx…",
     tabVerify: "Проверить tx",
     tabWallet: "Проверить кошелёк",
+    tabTagged: "Tx с тегом",
+    checkerTitle: "Проверка суффикса ERC-8021",
+    walletCheckerTitle: "Проверка атрибуции кошелька",
+    taggedCheckerTitle: "Транзакция с тегом",
+    taggedCheckerBody:
+      "Отправьте необязательный перевод в Base Mainnet с суффиксом ERC-8021. Перед подтверждением проверьте комиссию в кошельке.",
+    decodedResult: "Результат декодирования",
+    passVerified: "Успех · Проверено",
+    failUnverified: "Ошибка · Не проверено",
+    validSuffix: "Действительный суффикс ERC-8021",
+    invalidSuffix: "Суффикс ERC-8021 не найден",
+    schemaLabel: "Схема",
+    lengthLabel: "Длина",
+    attributionLabel: "Атрибуция",
+    attributionActive: "Активна",
+    attributionInactive: "Неактивна",
+    bytesUnit: "байт",
+    infoWhatBody: "Мгновенная проверка атрибуции билдеров ERC-8021 для Base Mainnet и Sepolia.",
+    infoWhyBody: "Проверяемый ончейн-вклад для Base Build Season, аналитики и грантов экосистемы.",
+    infoTaggedBody:
+      "Необязательный перевод 0.0001 ETH в Base Mainnet с суффиксом Builder Code ERC-8021 (без разрешений на токены и без eth_sign).",
+    infoHowBody: "Проверьте tx, просканируйте кошелёк или отправьте транзакцию с тегом.",
+    sendTaggedTx: "Отправить tx с тегом",
+    errHome: "Вставьте адрес кошелька или хеш транзакции Base.",
     tabGuild: "Роли Guild",
     guildBtn: "Роли Guild",
     guildAria: "Открыть роли Guild",
@@ -983,6 +1528,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Проверить",
+    verifyTx: "Проверить tx",
     checkWallet: "Проверить кошелёк",
     checking: "Проверка…",
     pass: "Успех",
@@ -993,6 +1539,9 @@ const STRINGS = {
     network: "Сеть",
     result: "Результат",
     time: "Время",
+    timeJustNow: "Только что",
+    timeMinutes: "{n} мин назад",
+    timeHours: "{n} ч назад",
     taggedTxs: "Tx с тегом",
     lastActivity: "Активность",
     basescan: "Открыть в Basescan",
@@ -1060,10 +1609,10 @@ const STRINGS = {
     aboutGotIt: "Понятно",
     aboutWhatTitle: "Что такое Base402?",
     aboutWhatBody:
-      "Мгновенная проверка ончейн-атрибуции билдеров Base (ERC-8021), созданная для Base Build Season. Она смотрит, есть ли у транзакции или кошелька Base суффикс Builder Code в calldata.",
+      "Base402 — мгновенная проверка атрибуции билдеров ERC-8021 для Base Mainnet и Sepolia. Она смотрит, есть ли у транзакции или кошелька суффикс Builder Code в calldata.",
     aboutWhyTitle: "Почему это важно?",
     aboutWhyBody:
-      "Base использует Builder Code стандарта ERC-8021, чтобы привязать реальную ончейн-активность к приложениям и билдерам. Так ончейн-влияние можно проверить для Base Build Season, аналитики экосистемы, таблиц лидеров и грантов.",
+      "Builder Code стандарта ERC-8021 привязывает реальную ончейн-активность к приложениям и билдерам, чтобы ончейн-влияние можно было проверить для Base Build Season, аналитики экосистемы, таблиц лидеров и грантов.",
     aboutTaggedTitle: "Зачем нужна транзакция с тегом?",
     aboutTaggedBody:
       "Транзакция с тегом — это необязательный простой перевод 0.0001 ETH в Base Mainnet с суффиксом Builder Code ERC-8021 в calldata. Она позволяет любому:",
@@ -1074,12 +1623,13 @@ const STRINGS = {
     aboutHowTitle: "Как пользоваться Base402",
     aboutHowVerify: "Проверить tx — вставьте любой хеш Base Mainnet или Sepolia.",
     aboutHowWallet: "Проверить кошелёк — просканируйте до 100 недавних транзакций и откройте полный список.",
+    aboutHowTagged: "Транзакция с тегом — отправьте необязательный tagged-перевод в Base Mainnet.",
     aboutHowConnect:
-      "Подключить кошелёк — подключитесь через кошелёк браузера или QR WalletConnect, чтобы проверить свой кошелёк или отправить транзакцию с тегом.",
+      "Подключить кошелёк — подключитесь через кошелёк браузера или QR WalletConnect, чтобы просканировать свой кошелёк или отправить транзакцию с тегом.",
     aboutHowGuild:
       "Роли Guild — проверьте требования Guild в Base Mainnet и после согласия отправьте транзакцию с комиссией или разверните инертный контракт.",
     aboutHowDocsQuests:
-      "Квесты Docs — выполните 12 ончейн-квестов документации Base с tagged-транзакциями Mainnet.",
+      "Квест Base — выполните 12 ончейн-квестов на docs.base.org с tagged-транзакциями Mainnet.",
     guildOpen: "Открыть guild.xyz/base ↗",
     guildClaim: "Получить на guild.xyz/base ↗",
     guildDisconnected: "Кошелёк не подключён",
@@ -1124,11 +1674,11 @@ const STRINGS = {
     guildSent: "Транзакция подтверждена.",
     errGuild: "Не удалось выполнить это действие роли Guild.",
     errGuildStatus: "Не удалось загрузить статус ролей Guild.",
-    docsQuestsBtn: "Квесты Docs",
-    docsQuestsAria: "Открыть квесты Docs",
+    docsQuestsBtn: "Квест Base",
+    docsQuestsAria: "Открыть квест Base",
     docsQuestsKicker: "Документация Base",
-    docsQuestsTitle: "Квесты Docs",
-    docsQuestsSubtitle: "Выполните 12 ончейн-квестов по документации Base.",
+    docsQuestsTitle: "Квест Base",
+    docsQuestsSubtitle: "Выполните 12 ончейн-квестов на docs.base.org.",
     docsQuestsClose: "Закрыть",
     docsQuestsAddressLabel: "Адрес кошелька",
     docsQuestsAddressPlaceholder: "Вставьте адрес кошелька Base",
@@ -1150,16 +1700,16 @@ const STRINGS = {
     docsQuestsReady: "Можно начать",
     docsQuestsDocs: "docs.base.org ↗",
     docsQuestsLatency: "Подтверждено за {n} мс",
-    docsQuestModalTxTitle: "Отправить транзакцию квеста Docs",
+    docsQuestModalTxTitle: "Отправить транзакцию квеста Base",
     docsQuestModalDeployTitle: "Развернуть минимальный инертный контракт",
     docsQuestKindTx: "Простой перевод ETH",
     docsQuestKindDeploy: "Деплой минимального инертного контракта",
     docsQuestSubmitTx: "Отправить транзакцию",
     docsQuestSubmitDeploy: "Развернуть контракт",
-    docsQuestDisabled: "Квесты Docs недоступны, пока приложение не настроено.",
+    docsQuestDisabled: "Квест Base недоступен, пока приложение не настроено.",
     docsQuestSent: "Квест подтверждён.",
-    errDocsQuest: "Не удалось выполнить этот квест Docs.",
-    errDocsQuestsStatus: "Не удалось загрузить квесты Docs.",
+    errDocsQuest: "Не удалось выполнить этот квест Base.",
+    errDocsQuestsStatus: "Не удалось загрузить квест Base.",
     questGetStartedTxTitle: "Первая tagged-транзакция в Mainnet",
     questGetStartedTxDesc: "Отправьте первую tagged-транзакцию Base Mainnet по разделу «Начало работы».",
     questGetStartedVerifyTitle: "Чекин атрибуции билдера",
@@ -1184,6 +1734,57 @@ const STRINGS = {
     questSpecB20Desc: "Отметьтесь по стандарту токена B20 в Base.",
     questUpgradeDenimTitle: "Тест скорости Denim 200 мс Flashblock",
     questUpgradeDenimDesc: "Отправьте tagged-транзакцию и измерьте задержку подтверждения Base.",
+    arenaBtn: "Арена Sepolia",
+    arenaAria: "Открыть арену Sepolia",
+    arenaKicker: "Base Sepolia · 84532",
+    arenaTitle: "Арена Sepolia",
+    arenaFreeBadge: "Бесплатная активность",
+    arenaSubtitle:
+      "Бесплатная активность — работает в тестнете Base Sepolia на бесплатных тестовых ETH и USDC из кранов, реальные средства не нужны",
+    arenaClose: "Закрыть",
+    arenaAddressLabel: "Адрес кошелька",
+    arenaAddressPlaceholder: "Вставьте адрес кошелька Base Sepolia",
+    arenaCheck: "Проверить",
+    arenaTrack1: "Трек 1 — ончейн-квесты ERC-8021",
+    arenaTrack2: "Трек 2 — испытания x402 v2",
+    arenaFilterAll: "Все",
+    arenaFilterTrack1: "Трек 1",
+    arenaFilterTrack2: "Трек 2",
+    arenaRefresh: "Обновить",
+    arenaFaucetCdp: "Кран CDP · ETH Base Sepolia ↗",
+    arenaFaucetCircle: "Кран Circle · USDC Base Sepolia ↗",
+    arenaCodeLabel: "Builder Code (необязательно)",
+    arenaCodePlaceholder: "bc_base402",
+    arenaPreview: "Контракт арены в режиме предпросмотра, пока не задан SEPOLIA_ARENA_ADDRESS.",
+    arenaDeployed: "Контракт арены {address}",
+    arenaProgressIdle: "Прогресс появится после проверки адреса.",
+    arenaProgress: "{n} / 5 квестов · {eth} ETH · {usdc} USDC",
+    arenaNeedAddress: "Вставьте адрес 0x или подключите кошелёк",
+    arenaChecking: "Проверяем Base Sepolia…",
+    arenaDone: "Готово",
+    arenaNotDone: "Не выполнено",
+    arenaCompleteQuest: "Выполнить квест",
+    arenaRunBatch: "Запустить пакет",
+    arenaRunSponsored: "Выполнить спонсируемый вызов",
+    arenaMintPass: "Выпустить пропуск",
+    arenaNeedTwoQuests: "Сначала выполните 2 квеста",
+    arenaNeedWallet: "Подключить кошелёк",
+    arenaConnected: "Подключён {address}",
+    arenaChecked: "Проверен {address}",
+    arenaBatchUnsupported: "Этот кошелёк не поддерживает пакеты EIP-5792. Используйте кошелёк Base с поддержкой пакетов.",
+    arenaEoaSponsored: "Подключённый аккаунт — EOA. Для квеста 4 нужен Smart Account / Paymaster, чтобы msg.sender не совпадал с tx.origin.",
+    arenaPreviewAction: "Действия квестов откроются после настройки контракта арены в Base Sepolia.",
+    arenaTxPending: "Транзакция отправлена. Ждём подтверждения…",
+    arenaTxConfirmed: "Транзакция подтверждена.",
+    arenaRunChallenge: "Запустить испытание",
+    arenaPayChallenge: "Оплатить тестовый USDC и повторить",
+    arenaPaymentRequired: "402 Требуется оплата · {price} тестового USDC в Base Sepolia",
+    arenaChallengeOk: "Испытание выполнено.",
+    arenaPreviewStatus: "предпросмотр / не развёрнут",
+    arenaWrongNetwork: "Переключитесь на Base Sepolia, чтобы отправить эту транзакцию.",
+    errArena: "Не удалось загрузить арену Sepolia.",
+    errArenaStatus: "Не удалось прочитать прогресс арены.",
+    errArenaAction: "Не удалось выполнить это действие арены.",
   },
 };
 
@@ -1213,6 +1814,43 @@ function showError(id, message) {
   node.textContent = message;
 }
 
+function readStoredTheme() {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+  } catch {
+    /* ignore quota / private mode */
+  }
+  return "light";
+}
+
+function persistTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    /* ignore quota / private mode */
+  }
+}
+
+let currentTheme = readStoredTheme();
+
+function applyTheme(theme) {
+  currentTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  document.documentElement.style.colorScheme = currentTheme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", currentTheme === "light" ? "#EEF0F4" : "#06080E");
+  const button = $("theme-btn");
+  if (button) {
+    const nextKey = currentTheme === "light" ? "themeToDark" : "themeToLight";
+    button.setAttribute("aria-label", t(nextKey));
+    button.setAttribute("aria-pressed", String(currentTheme === "light"));
+    button.setAttribute("data-i18n-aria", nextKey);
+  }
+  persistTheme(currentTheme);
+  window.dispatchEvent(new Event("base402-theme"));
+}
+
 function readStoredLang() {
   try {
     const stored = localStorage.getItem(LANG_KEY);
@@ -1232,7 +1870,9 @@ function persistLang(lang) {
 }
 
 let currentLang = readStoredLang();
+let currentView = "home";
 let currentMode = "verify";
+let lastHomeError = "";
 let verifyBusy = false;
 let walletBusy = false;
 let taggedBusy = false;
@@ -1249,6 +1889,13 @@ let lastConnectErrorKey = "";
 let taggedConfig = { enabled: false };
 let guildConfig = { enabled: false };
 let docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: 12 };
+let arenaConfig = { contract: { status: "not_deployed" }, tracks: { track1: { quests: [] }, track2: { challenges: [] } } };
+let arenaStatus = null;
+let arenaActions = null;
+let arenaBusy = false;
+let arenaTxStatus = null;
+let arenaTrackFilter = "all";
+const arenaChallengeState = {};
 let taggedStatus = null;
 let guildStatus = null;
 let docsQuestsStatus = null;
@@ -1257,6 +1904,18 @@ let guildClaimHot = false;
 let txModalOwner = "guild";
 let activeQuestId = "";
 let docsQuestsFilter = "all";
+let docsQuestsSpy = "all";
+let docsQuestsSpyLock = false;
+let docsQuestsSpyTimer = 0;
+let docsQuestsSpyRaf = 0;
+const QUEST_SECTIONS = [
+  { id: "get-started", label: "docsQuestsFilterGetStarted" },
+  { id: "build-on-base", label: "docsQuestsFilterBuild" },
+  { id: "sdks", label: "docsQuestsFilterSdks" },
+  { id: "base-chain", label: "docsQuestsFilterChain" },
+  { id: "specifications", label: "docsQuestsFilterSpecs" },
+  { id: "upgrades", label: "docsQuestsFilterUpgrades" },
+];
 let docsQuestLatencyMs = null;
 const ERC8021_MARKER = "80218021802180218021802180218021";
 let walletConnectProjectId = null;
@@ -1289,6 +1948,19 @@ function formatTime(iso) {
     dateStyle: "medium",
     timeStyle: "short",
   });
+}
+
+function formatRelative(iso) {
+  if (!iso) return "—";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  const delta = Date.now() - date.getTime();
+  const minutes = Math.round(delta / 60000);
+  if (Math.abs(minutes) < 1) return t("timeJustNow");
+  if (Math.abs(minutes) < 60) return t("timeMinutes").replace("{n}", String(Math.abs(minutes)));
+  const hours = Math.round(minutes / 60);
+  if (Math.abs(hours) < 48) return t("timeHours").replace("{n}", String(Math.abs(hours)));
+  return formatTime(iso);
 }
 
 function networkName(key) {
@@ -1338,13 +2010,25 @@ function applyStaticI18n() {
 
   const meta = LANG_META[currentLang] || LANG_META.en;
   setText("lang-flag", meta.flag);
-  setText("lang-name", meta.name);
+  setText("lang-name", meta.code);
+  if (activeInfoCard) renderInfoDetail(activeInfoCard);
 
   document.querySelectorAll(".lang-option").forEach((button) => {
     const active = button.dataset.lang === currentLang;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-selected", String(active));
   });
+  applyTheme(currentTheme);
+}
+
+function suffixLengthBytes(report) {
+  if (report?.codesLength != null && Number.isFinite(Number(report.codesLength))) {
+    return Number(report.codesLength) + 18;
+  }
+  if (report?.calldataBytes != null && Number.isFinite(Number(report.calldataBytes))) {
+    return Number(report.calldataBytes);
+  }
+  return null;
 }
 
 function renderVerifyCard() {
@@ -1353,11 +2037,25 @@ function renderVerifyCard() {
   const card = $("verify-card");
   card.classList.toggle("is-pass", attributed);
   card.classList.toggle("is-fail", !attributed);
-  setText("card-kicker", attributed ? t("pass") : t("fail"));
-  setText("card-title", attributed ? t("tagged") : t("notTagged"));
+  setText("card-kicker", attributed ? t("passVerified") : t("failUnverified"));
+  setText("card-title", t("decodedResult"));
   setText("card-network", networkName(lastVerify.network));
-  setText("card-result", resultLabel(lastVerify.status));
-  setText("card-time", formatTime(lastVerify.timestamp));
+  setText("card-result", attributed ? t("validSuffix") : t("invalidSuffix"));
+  setText("card-time", formatRelative(lastVerify.timestamp));
+  const schema = lastVerify.schemaId == null ? "—" : String(lastVerify.schemaId);
+  const length = suffixLengthBytes(lastVerify);
+  const lengthLabel = length == null ? "—" : `${length} ${t("bytesUnit")}`;
+  const attribution = attributed ? t("attributionActive") : t("attributionInactive");
+  setText(
+    "card-breakdown",
+    `${t("schemaLabel")}: ${schema} · ${t("lengthLabel")}: ${lengthLabel} · ${t("attributionLabel")}: ${attribution}`,
+  );
+  const icon = card.querySelector(".card-status-icon");
+  if (icon) {
+    icon.innerHTML = attributed
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>';
+  }
   $("card-link").href = lastVerify.basescanUrl || "#";
   card.hidden = false;
 }
@@ -1430,11 +2128,17 @@ function renderWalletCard() {
   const card = $("wallet-card");
   card.classList.toggle("is-pass", attributed);
   card.classList.toggle("is-fail", !attributed);
-  setText("wallet-kicker", attributed ? t("pass") : t("fail"));
+  setText("wallet-kicker", attributed ? t("passVerified") : t("failUnverified"));
   setText("wallet-title", empty ? t("noTxs") : attributed ? t("tagged") : t("notTagged"));
   setText("wallet-network", networkName(lastWallet.network));
   setText("wallet-tagged", `${lastWallet.taggedCount} / ${lastWallet.checkedCount}`);
   setText("wallet-activity", formatTime(lastWallet.latestTaggedAt || lastWallet.latestActivityAt));
+  const walletIcon = card.querySelector(".card-status-icon");
+  if (walletIcon) {
+    walletIcon.innerHTML = attributed
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>';
+  }
   $("wallet-link").href = lastWallet.explorerUrl || "#";
   card.hidden = false;
   renderWalletTransactions();
@@ -1445,9 +2149,32 @@ function formatFeeWithUsd(feeEth, feeUsd) {
   return feeUsd ? `${eth} ETH (${feeUsd})` : `${eth} ETH`;
 }
 
-function feeLabel() {
+function liveFeeUsd(feeEth, feeUsd, ethUsdPrice) {
+  if (feeUsd) return feeUsd;
+  const eth = Number(feeEth);
+  if (typeof ethUsdPrice !== "number" || !Number.isFinite(ethUsdPrice) || !Number.isFinite(eth) || eth <= 0) {
+    return null;
+  }
+  const usd = eth * ethUsdPrice;
+  if (usd >= 0.01) return `~$${usd.toFixed(2)}`;
+  if (usd >= 0.0001) return `~$${usd.toFixed(4)}`;
+  return `~$${usd.toFixed(6)}`;
+}
+
+function taggedFeeSummary() {
   const fee = taggedConfig?.feeEth || "0.0001";
-  return t("taggedFeeValue").replace("{fee}", formatFeeWithUsd(fee, taggedConfig?.feeUsd));
+  return formatFeeWithUsd(fee, liveFeeUsd(fee, taggedConfig?.feeUsd, taggedConfig?.ethUsdPrice));
+}
+
+function feeLabel() {
+  return t("taggedFeeValue").replace("{fee}", taggedFeeSummary());
+}
+
+function renderTaggedFeeButtons() {
+  const label = `${t("sendTaggedTx")} · ${taggedFeeSummary()}`;
+  document.querySelectorAll(".tagged-fee-btn").forEach((button) => {
+    button.textContent = label;
+  });
 }
 
 function guildTxFeeLabel() {
@@ -1513,7 +2240,8 @@ function renderDocsQuestsStatus() {
 }
 
 function docsQuestFeeLabel() {
-  return formatFeeWithUsd(docsQuestsConfig?.feeEth || "0.0001", docsQuestsConfig?.feeUsd);
+  const fee = docsQuestsConfig?.feeEth || "0.0001";
+  return formatFeeWithUsd(fee, liveFeeUsd(fee, docsQuestsConfig?.feeUsd, docsQuestsConfig?.ethUsdPrice));
 }
 
 function renderTaggedModal() {
@@ -1533,13 +2261,21 @@ function renderTaggedModal() {
 
 function applyI18n() {
   applyStaticI18n();
-  $("verify-btn").textContent = verifyBusy ? t("checking") : t("verify");
+  if ($("home-verify-btn")) {
+    $("home-verify-btn").textContent = verifyBusy || walletBusy ? t("checking") : t("verify");
+  }
+  $("verify-btn").textContent = verifyBusy ? t("checking") : t("verifyTx");
   $("wallet-btn").textContent = walletBusy ? t("checking") : t("checkWallet");
+  renderTaggedFeeButtons();
+  if (lastHomeError) showError("home-error", t(lastHomeError));
   if ($("guild-check-btn") && !$("guild-check-btn").disabled) {
     $("guild-check-btn").textContent = t("guildCheck");
   }
   if ($("docs-quests-check-btn") && !$("docs-quests-check-btn").disabled) {
     $("docs-quests-check-btn").textContent = t("docsQuestsCheck");
+  }
+  if ($("arena-check-btn") && !$("arena-check-btn").disabled) {
+    $("arena-check-btn").textContent = t("arenaCheck");
   }
   if (lastVerifyError) showError("verify-error", translateError(lastVerifyError, "errVerify"));
   if (lastWalletError) showError("wallet-error", translateError(lastWalletError, "errWallet"));
@@ -1548,14 +2284,17 @@ function applyI18n() {
   renderTaggedModal();
   renderGuildPanel();
   renderDocsQuestsPanel();
+  renderArenaPanel();
   renderTxModal();
   renderWalletButton();
   renderConnectModal();
+  renderAskAiChrome();
 }
 
 function setLang(lang) {
   currentLang = LANGS.includes(lang) ? lang : "en";
   persistLang(currentLang);
+  askAiLang = currentLang;
   applyI18n();
 }
 
@@ -1567,6 +2306,10 @@ function setLangMenuOpen(open) {
   wrap.classList.toggle("is-open", open);
   trigger.setAttribute("aria-expanded", String(open));
 }
+
+$("theme-btn")?.addEventListener("click", () => {
+  applyTheme(currentTheme === "light" ? "dark" : "light");
+});
 
 $("lang-trigger").addEventListener("click", (event) => {
   event.stopPropagation();
@@ -1611,21 +2354,350 @@ document.addEventListener("keydown", (event) => {
     closeDocsQuestsModal();
     return;
   }
-  if (!$("about-modal").hidden) closeAboutModal();
+  if (!$("arena-modal").hidden) {
+    closeArenaModal();
+    return;
+  }
+  if (activeInfoCard) closeInfoDetail();
+  if ($("ask-ai-drawer") && !$("ask-ai-drawer").hidden) setAskAiOpen(false);
 });
 
+let askAiBusy = false;
+let askAiMode = "guide";
+let askAiLang = "";
+let askAiQuestWatch = false;
+let askAiPendingQuestId = "";
+
+function nextOpenQuest() {
+  const quests = Array.isArray(docsQuestsConfig?.quests) ? docsQuestsConfig.quests : [];
+  return quests.find((quest) => !quest.completed) || null;
+}
+
+function questAssistantState() {
+  const quests = Array.isArray(docsQuestsConfig?.quests) ? docsQuestsConfig.quests : [];
+  const completed = quests.filter((quest) => quest.completed);
+  const next = nextOpenQuest();
+  const nextIndex = next ? quests.findIndex((quest) => quest.id === next.id) + 1 : 12;
+  const copy = next ? QUEST_COPY[next.id] || {} : {};
+  return {
+    completedCount: Number(docsQuestsConfig?.completedCount) || completed.length,
+    total: 12,
+    completedIds: completed.map((quest) => quest.id),
+    nextQuestId: next?.id || null,
+    nextQuestTitle: next ? (copy.title ? t(copy.title) : next.title) : "",
+    nextQuestDocs: next?.docsUrl || "https://docs.base.org",
+    nextQuestNumber: next ? nextIndex : 12,
+    feeEth: docsQuestsConfig?.feeEth || "0.0001",
+    feeUsd: liveFeeUsd(
+      docsQuestsConfig?.feeEth || "0.0001",
+      docsQuestsConfig?.feeUsd,
+      docsQuestsConfig?.ethUsdPrice,
+    ),
+    connected: ADDRESS_PATTERN.test(activeAddress),
+    enabled: Boolean(docsQuestsConfig?.enabled),
+  };
+}
+
+function assistantContext() {
+  const context = { quests: questAssistantState() };
+  if (lastVerify) {
+    context.kind = "verify";
+    context.attributed = Boolean(lastVerify.attributed);
+    context.network = lastVerify.network;
+    context.result = lastVerify.status || "";
+    context.schemaId = lastVerify.schemaId;
+  } else if (lastWallet) {
+    context.kind = "wallet";
+    context.attributed = Boolean(lastWallet.hasTagged);
+    context.network = lastWallet.network;
+    context.taggedCount = lastWallet.taggedCount;
+    context.checkedCount = lastWallet.checkedCount;
+  }
+  return context;
+}
+
+function renderAskAiChrome() {
+  const mode = $("ask-ai-mode");
+  if (mode) mode.textContent = askAiMode === "live" ? t("askAiLive") : t("askAiGuide");
+}
+
+function setAskAiOpen(open) {
+  const drawer = $("ask-ai-drawer");
+  const button = $("ask-ai-btn");
+  if (!drawer || !button) return;
+  drawer.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+  if (open) {
+    loadDocsQuests();
+    $("ask-ai-input")?.focus();
+  }
+}
+
+function localQuestAction() {
+  const state = questAssistantState();
+  if (!state.nextQuestId || state.completedCount >= 12) return { type: "quests-complete" };
+  return {
+    type: state.connected ? "complete-quest" : "connect-wallet",
+    questId: state.nextQuestId,
+    questNumber: state.nextQuestNumber,
+  };
+}
+
+function appendAskAiQuestAction(bubble, action) {
+  if (!bubble || !action) return;
+  if (action.type === "quests-complete") {
+    const done = document.createElement("p");
+    done.className = "ask-ai-quest-status";
+    done.textContent = t("askAiQuestAllDone");
+    bubble.append(done);
+    return;
+  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn ask-ai-quest-btn";
+  button.dataset.questAction = action.type;
+  button.dataset.questId = action.questId || "";
+  if (action.type === "connect-wallet" || !ADDRESS_PATTERN.test(activeAddress)) {
+    button.textContent = t("askAiQuestConnect");
+  } else {
+    button.textContent = t("askAiQuestRun")
+      .replace("{n}", String(action.questNumber || questAssistantState().nextQuestNumber || 1))
+      .replace("{fee}", docsQuestFeeLabel());
+  }
+  button.addEventListener("click", () => startAskAiQuest(button.dataset.questId));
+  bubble.append(button);
+}
+
+async function startAskAiQuest(questId) {
+  if (!ADDRESS_PATTERN.test(activeAddress)) {
+    askAiPendingQuestId = questId || nextOpenQuest()?.id || "";
+    setConnectModalOpen(true);
+    return;
+  }
+  await loadDocsQuests();
+  const next = questId
+    ? (docsQuestsConfig.quests || []).find((quest) => quest.id === questId)
+    : nextOpenQuest();
+  if (!next || next.completed) {
+    appendAskAiMessage("assistant", t("askAiQuestAllDone"), localQuestAction());
+    return;
+  }
+  askAiQuestWatch = true;
+  openDocsQuestAction(next.id);
+}
+
+function reportAskAiQuestResult(hash, report) {
+  if (!askAiQuestWatch) return;
+  askAiQuestWatch = false;
+  const bubble = appendAskAiMessage("assistant", report ? t("askAiQuestDone") : t("taggedPending"));
+  if (bubble && TX_HASH_PATTERN.test(String(hash || ""))) {
+    const link = document.createElement("a");
+    link.className = "ask-ai-quest-link";
+    link.href = `https://basescan.org/tx/${hash}`;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = t("basescan");
+    bubble.append(link);
+  }
+  if (report) appendAskAiQuestAction(bubble, localQuestAction());
+}
+
+function resumeAskAiQuestAfterConnect() {
+  if (!askAiPendingQuestId || !ADDRESS_PATTERN.test(activeAddress)) return;
+  const questId = askAiPendingQuestId;
+  askAiPendingQuestId = "";
+  startAskAiQuest(questId);
+}
+
+function appendAskAiProse(bubble, text) {
+  const value = String(text || "").trim();
+  if (!value) return;
+  const p = document.createElement("p");
+  const pattern = /(https:\/\/docs\.base\.org[^\s]+)/g;
+  let last = 0;
+  let match = pattern.exec(value);
+  if (!match) {
+    p.textContent = value;
+    bubble.append(p);
+    return;
+  }
+  while (match) {
+    if (match.index > last) p.append(document.createTextNode(value.slice(last, match.index)));
+    const link = document.createElement("a");
+    link.href = match[1];
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = match[1];
+    p.append(link);
+    last = match.index + match[1].length;
+    match = pattern.exec(value);
+  }
+  if (last < value.length) p.append(document.createTextNode(value.slice(last)));
+  bubble.append(p);
+}
+
+function appendAskAiCode(bubble, code) {
+  const wrap = document.createElement("div");
+  wrap.className = "ask-ai-code";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "ask-ai-code-toggle";
+  toggle.textContent = t("askAiShowCode");
+  const pre = document.createElement("pre");
+  const block = document.createElement("code");
+  block.textContent = String(code || "").trim();
+  pre.append(block);
+  pre.hidden = true;
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "ask-ai-copy";
+  copy.textContent = t("askAiCopy");
+  copy.hidden = true;
+  toggle.addEventListener("click", () => {
+    const open = pre.hidden;
+    pre.hidden = !open;
+    copy.hidden = !open;
+    toggle.textContent = open ? t("askAiHideCode") : t("askAiShowCode");
+  });
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(block.textContent || "");
+      copy.textContent = t("askAiCopied");
+    } catch {
+      copy.textContent = t("askAiError");
+    }
+  });
+  wrap.append(toggle, pre, copy);
+  bubble.append(wrap);
+}
+
+function splitAskAiParts(text) {
+  const source = String(text || "");
+  const parts = [];
+  const fence = /```(?:js|ts|javascript)?\n?([\s\S]*?)```/g;
+  let last = 0;
+  let match = fence.exec(source);
+  while (match) {
+    if (match.index > last) parts.push({ type: "prose", text: source.slice(last, match.index) });
+    parts.push({ type: "code", text: match[1] });
+    last = match.index + match[0].length;
+    match = fence.exec(source);
+  }
+  const tail = source.slice(last);
+  if (/^\s*(import |const |await |function )/m.test(tail) && /toDataSuffix|sendTransaction/.test(tail)) {
+    const codeStart = tail.search(/^\s*(import |const |await |function )/m);
+    if (codeStart > 0) parts.push({ type: "prose", text: tail.slice(0, codeStart) });
+    parts.push({ type: "code", text: tail.slice(Math.max(codeStart, 0)) });
+  } else if (tail.trim()) {
+    parts.push({ type: "prose", text: tail });
+  }
+  return parts;
+}
+
+function appendAskAiMessage(role, text, action) {
+  const log = $("ask-ai-log");
+  if (!log) return null;
+  const bubble = document.createElement("article");
+  bubble.className = `ask-ai-msg is-${role}`;
+  const parts = splitAskAiParts(text);
+  const hasProse = parts.some((part) => part.type === "prose" && part.text.trim());
+  if (role === "assistant" && !hasProse && parts.some((part) => part.type === "code")) {
+    appendAskAiProse(bubble, t("askAiPromptViem"));
+  }
+  for (const part of parts) {
+    if (part.type === "code") appendAskAiCode(bubble, part.text);
+    else appendAskAiProse(bubble, part.text);
+  }
+  if (role === "assistant") appendAskAiQuestAction(bubble, action);
+  log.append(bubble);
+  log.scrollTop = log.scrollHeight;
+  return bubble;
+}
+
+async function sendAskAi(message) {
+  const text = String(message || "").trim();
+  if (!text || askAiBusy) return;
+  askAiBusy = true;
+  appendAskAiMessage("user", text);
+  const loading = $("ask-ai-loading");
+  if (loading) loading.hidden = false;
+  try {
+    await loadDocsQuests();
+    const response = await fetch("/api/v1/assistant", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        message: text,
+        lang: currentLang,
+        preferredLang: askAiLang || currentLang,
+        context: assistantContext(),
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || "assistant");
+    }
+    askAiMode = data.mode === "live" ? "live" : "guide";
+    if (data.lang) askAiLang = data.lang;
+    renderAskAiChrome();
+    const action = data.action || (/(quest|misión base|任务|クエスト|квест)/i.test(text) ? localQuestAction() : null);
+    appendAskAiMessage("assistant", data.reply || "", action);
+  } catch {
+    appendAskAiMessage("assistant", t("askAiError"));
+  } finally {
+    askAiBusy = false;
+    if (loading) loading.hidden = true;
+  }
+}
+
+$("ask-ai-btn")?.addEventListener("click", () => setAskAiOpen($("ask-ai-drawer").hidden));
+$("ask-ai-close")?.addEventListener("click", () => setAskAiOpen(false));
+$("ask-ai-form")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = $("ask-ai-input");
+  const value = input?.value || "";
+  if (input) input.value = "";
+  sendAskAi(value);
+});
+document.querySelectorAll("#ask-ai-chips [data-prompt]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const key = {
+      last: "askAiPromptLast",
+      viem: "askAiPromptViem",
+      quest: "askAiPromptQuest",
+      "next-quest": "askAiPromptNextQuest",
+      guild: "askAiPromptGuild",
+    }[button.dataset.prompt];
+    sendAskAi(t(key || "askAiPromptLast"));
+  });
+});
+
+function setView(view) {
+  currentView = view === "checker" ? "checker" : "home";
+  const home = $("home-view");
+  const checker = $("checker-view");
+  if (home) home.hidden = currentView !== "home";
+  if (checker) checker.hidden = currentView !== "checker";
+  document.querySelector(".shell").dataset.view = currentView;
+}
+
 function setMode(mode) {
-  currentMode = mode === "wallet" ? "wallet" : "verify";
+  currentMode = mode === "wallet" || mode === "tagged" ? mode : "verify";
   const verify = currentMode === "verify";
   const wallet = currentMode === "wallet";
+  const tagged = currentMode === "tagged";
   $("tab-verify").classList.toggle("is-active", verify);
   $("tab-wallet").classList.toggle("is-active", wallet);
+  $("tab-tagged").classList.toggle("is-active", tagged);
   $("tab-verify").setAttribute("aria-selected", String(verify));
   $("tab-wallet").setAttribute("aria-selected", String(wallet));
+  $("tab-tagged").setAttribute("aria-selected", String(tagged));
   $("panel-verify").classList.toggle("is-active", verify);
   $("panel-wallet").classList.toggle("is-active", wallet);
+  $("panel-tagged").classList.toggle("is-active", tagged);
   $("panel-verify").hidden = !verify;
   $("panel-wallet").hidden = !wallet;
+  $("panel-tagged").hidden = !tagged;
   document.querySelector(".tabs").dataset.mode = currentMode;
   document.querySelector(".shell").dataset.mode = currentMode;
 }
@@ -1649,6 +2721,56 @@ function maybeSwitchMode(value, fromMode) {
 
 $("tab-verify").addEventListener("click", () => setMode("verify"));
 $("tab-wallet").addEventListener("click", () => setMode("wallet"));
+$("tab-tagged").addEventListener("click", () => setMode("tagged"));
+
+document.querySelector(".logo")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  setView("home");
+});
+
+$("home-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const value = $("home-input").value.trim();
+  const kind = detectInput(value);
+  lastHomeError = "";
+  showError("home-error", "");
+  if (!kind) {
+    lastHomeError = "errHome";
+    showError("home-error", t("errHome"));
+    return;
+  }
+  setView("checker");
+  if (kind === "wallet") {
+    $("wallet-input").value = value;
+    setMode("wallet");
+    $("wallet-form").requestSubmit();
+    return;
+  }
+  $("tx-input").value = value;
+  setMode("verify");
+  $("verify-form").requestSubmit();
+});
+
+$("home-check-wallet")?.addEventListener("click", () => {
+  const value = $("home-input").value.trim();
+  setView("checker");
+  setMode("wallet");
+  if (ADDRESS_PATTERN.test(value)) {
+    $("wallet-input").value = value;
+    $("wallet-form").requestSubmit();
+    return;
+  }
+  $("wallet-input").focus();
+});
+
+document.querySelectorAll("[data-info-card]").forEach((button) => {
+  button.addEventListener("click", () => toggleInfoCard(button.dataset.infoCard));
+});
+$("info-detail-close")?.addEventListener("click", () => closeInfoDetail());
+
+document.querySelectorAll("[data-tagged-open]").forEach((button) => {
+  button.addEventListener("click", () => setTaggedModalOpen(true));
+});
 
 $("tx-input").addEventListener("input", () => {
   maybeSwitchMode($("tx-input").value, "verify");
@@ -1695,6 +2817,9 @@ function applyVerifyReport(data) {
     status: data.status,
     timestamp: data.timestamp,
     basescanUrl: data.basescanUrl,
+    schemaId: data.erc8021?.schemaId ?? null,
+    codesLength: data.erc8021?.codesLength ?? null,
+    calldataBytes: data.calldataBytes ?? null,
   };
   renderVerifyCard();
 }
@@ -1740,12 +2865,13 @@ async function runVerify(tx, { poll = false } = {}) {
   } finally {
     verifyBusy = false;
     button.disabled = false;
-    button.textContent = t("verify");
+    button.textContent = t("verifyTx");
   }
 }
 
 $("verify-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  setView("checker");
   const tx = $("tx-input").value.trim();
   if (maybeSwitchMode(tx, "verify")) {
     $("wallet-form").requestSubmit();
@@ -1756,6 +2882,7 @@ $("verify-form").addEventListener("submit", async (event) => {
 
 $("wallet-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  setView("checker");
   const address = $("wallet-input").value.trim();
   if (maybeSwitchMode(address, "wallet")) {
     $("verify-form").requestSubmit();
@@ -1811,15 +2938,18 @@ $("wallet-form").addEventListener("submit", async (event) => {
 
 function startGrid() {
   const canvas = $("fx");
-  if (!canvas || reduceMotion) {
-    if (canvas) canvas.hidden = true;
-    return;
-  }
+  if (!canvas) return;
 
   const ctx = canvas.getContext("2d");
   let width = 0;
   let height = 0;
   let frame = 0;
+  const blobs = [
+    { x: 0.18, y: 0.22, r: 0.34, color: "0, 82, 255", speed: 0.00018, phase: 0.2 },
+    { x: 0.78, y: 0.18, r: 0.28, color: "37, 99, 235", speed: 0.00014, phase: 1.4 },
+    { x: 0.62, y: 0.74, r: 0.32, color: "56, 189, 248", speed: 0.00016, phase: 2.6 },
+    { x: 0.28, y: 0.78, r: 0.26, color: "99, 102, 241", speed: 0.00012, phase: 3.8 },
+  ];
 
   function resize() {
     width = canvas.width = window.innerWidth * devicePixelRatio;
@@ -1828,44 +2958,48 @@ function startGrid() {
     canvas.style.height = `${window.innerHeight}px`;
   }
 
-  function draw() {
-    frame += 1;
+  function draw(now = 0) {
+    frame = now;
     ctx.clearRect(0, 0, width, height);
     ctx.save();
     ctx.scale(devicePixelRatio, devicePixelRatio);
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const step = 42;
-    const drift = (frame * 0.15) % step;
-
-    ctx.strokeStyle = "rgba(43, 127, 255, 0.08)";
-    ctx.lineWidth = 1;
-    for (let x = -step + drift; x < w + step; x += step) {
+    const light = document.documentElement.getAttribute("data-theme") === "light";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+    for (const blob of blobs) {
+      const t = reduceMotion ? blob.phase : blob.phase + frame * blob.speed;
+      const x = (blob.x + Math.sin(t) * 0.08) * w;
+      const y = (blob.y + Math.cos(t * 0.85) * 0.07) * h;
+      const radius = blob.r * Math.max(w, h);
+      const color = light
+        ? blob.color === "56, 189, 248"
+          ? "147, 197, 253"
+          : blob.color === "37, 99, 235"
+            ? "59, 130, 246"
+            : blob.color
+        : blob.color;
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, `rgba(${color}, ${light ? 0.22 : 0.28})`);
+      gradient.addColorStop(0.45, `rgba(${color}, ${light ? 0.1 : 0.1})`);
+      gradient.addColorStop(1, `rgba(${color}, 0)`);
+      ctx.fillStyle = gradient;
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
     }
-    for (let y = -step + drift * 0.6; y < h + step; y += step) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-
-    const scanY = ((frame * 0.7) % (h + 80)) - 40;
-    const gradient = ctx.createLinearGradient(0, scanY - 30, 0, scanY + 30);
-    gradient.addColorStop(0, "rgba(61, 255, 243, 0)");
-    gradient.addColorStop(0.5, "rgba(61, 255, 243, 0.08)");
-    gradient.addColorStop(1, "rgba(61, 255, 243, 0)");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, scanY - 30, w, 60);
     ctx.restore();
-    requestAnimationFrame(draw);
+    if (!reduceMotion) requestAnimationFrame(draw);
   }
 
   resize();
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", () => {
+    resize();
+    if (reduceMotion) draw(0);
+  });
+  window.addEventListener("base402-theme", () => {
+    if (reduceMotion) draw(0);
+  });
   requestAnimationFrame(draw);
 }
 
@@ -1878,9 +3012,9 @@ function syncModalOpen() {
     !$("tagged-modal").hidden ||
     !$("guild-modal").hidden ||
     !$("docs-quests-modal").hidden ||
+    !$("arena-modal").hidden ||
     !$("tx-modal").hidden ||
-    !$("connect-modal").hidden ||
-    !$("about-modal").hidden;
+    !$("connect-modal").hidden;
   document.body.classList.toggle("modal-open", open);
 }
 
@@ -1912,24 +3046,92 @@ function refreshDocsQuestsIfOpen() {
   if (docsQuestsOpen()) loadDocsQuests();
 }
 
-function setAboutModalOpen(open) {
-  const modal = $("about-modal");
-  const button = $("about-btn");
-  modal.hidden = !open;
-  button.setAttribute("aria-expanded", String(open));
-  syncModalOpen();
-  if (open) {
-    setWalletMenuOpen(false);
-    setLangMenuOpen(false);
-    $("about-close").focus();
-  } else {
-    button.focus();
+function arenaModalOpen() {
+  return Boolean($("arena-modal") && !$("arena-modal").hidden);
+}
+
+function refreshArenaIfOpen() {
+  if (!arenaModalOpen()) return;
+  if (ADDRESS_PATTERN.test(activeAddress) && $("arena-address-input") && !$("arena-address-input").value.trim()) {
+    $("arena-address-input").value = activeAddress;
+  }
+  loadArena()
+    .then(() => loadArenaActions())
+    .then(() => {
+      if (arenaLookupAddress()) return loadArenaStatus();
+      renderArenaPanel();
+    });
+}
+
+function renderInfoDetail(cardId) {
+  const spec = INFO_CARDS[cardId];
+  const card = document.querySelector(`[data-info-card="${cardId}"]`);
+  const icon = $("info-detail-icon");
+  const title = $("info-detail-title");
+  const body = $("info-detail-body");
+  if (!spec || !card || !icon || !title || !body) return;
+  icon.replaceChildren(card.querySelector(".info-icon")?.cloneNode(true)?.firstElementChild || "");
+  title.textContent = t(spec.title);
+  body.replaceChildren();
+  for (const key of spec.body) {
+    const p = document.createElement("p");
+    p.textContent = t(key);
+    body.append(p);
+  }
+  if (spec.points?.length) {
+    const list = document.createElement("ul");
+    for (const key of spec.points) {
+      const item = document.createElement("li");
+      item.textContent = t(key);
+      list.append(item);
+    }
+    body.append(list);
   }
 }
 
-function closeAboutModal() {
-  if ($("about-modal").hidden) return;
-  setAboutModalOpen(false);
+function setInfoCard(cardId) {
+  const panel = $("info-detail");
+  if (!panel) return;
+  activeInfoCard = cardId || "";
+  document.querySelectorAll("[data-info-card]").forEach((button) => {
+    const active = button.dataset.infoCard === activeInfoCard;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-expanded", String(active));
+  });
+  if (!activeInfoCard) {
+    panel.classList.remove("is-open");
+    const hidePanel = () => {
+      if (!activeInfoCard) panel.hidden = true;
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) hidePanel();
+    else window.setTimeout(hidePanel, 280);
+    return;
+  }
+  renderInfoDetail(activeInfoCard);
+  panel.hidden = false;
+  requestAnimationFrame(() => {
+    panel.classList.add("is-open");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => {
+      if (!activeInfoCard) return;
+      const rect = panel.getBoundingClientRect();
+      const ask = $("ask-ai-btn")?.getBoundingClientRect();
+      const limit = Math.min(window.innerHeight, ask?.top || window.innerHeight) - 8;
+      const overflow = rect.bottom - limit;
+      if (rect.top < 0 || overflow > 0) {
+        window.scrollBy({ top: Math.max(overflow, rect.top < 0 ? rect.top - 12 : 0), behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    }, reduceMotion ? 0 : 280);
+  });
+}
+
+function toggleInfoCard(cardId) {
+  setInfoCard(activeInfoCard === cardId ? "" : cardId);
+}
+
+function closeInfoDetail() {
+  if (!activeInfoCard) return;
+  setInfoCard("");
 }
 
 function setTaggedModalOpen(open) {
@@ -1954,14 +3156,17 @@ async function loadTaggedConfig() {
   try {
     const response = await fetch("/api/public/tagged-tx");
     const data = await response.json();
-    taggedConfig = data && data.enabled ? data : { enabled: false, feeUsd: data?.feeUsd || null };
+    taggedConfig = data && data.enabled
+      ? data
+      : { enabled: false, feeEth: data?.feeEth || "0.0001", feeUsd: data?.feeUsd || null };
     if (!taggedConfig.enabled) {
       taggedConfig.ethUsdPrice = data?.ethUsdPrice ?? null;
     }
   } catch {
-    taggedConfig = { enabled: false };
+    taggedConfig = { enabled: false, feeEth: "0.0001" };
   }
   renderTaggedModal();
+  renderTaggedFeeButtons();
 }
 
 function nextBasedMilestone(txCount) {
@@ -2102,16 +3307,13 @@ function renderGuildPanel() {
   list.replaceChildren();
   for (const card of cards) {
     const article = document.createElement("article");
-    article.className = "role-card";
+    article.className = card.badge.ready ? "role-card is-complete" : "role-card";
 
     const head = document.createElement("div");
     head.className = "role-card-head";
     const title = document.createElement("h3");
     title.textContent = card.title;
-    const badge = document.createElement("span");
-    badge.className = `role-badge${card.badge.ready ? " is-ready" : ""}`;
-    badge.textContent = t(card.badge.key);
-    head.append(title, badge);
+    head.append(title);
 
     const desc = document.createElement("p");
     desc.textContent = card.desc;
@@ -2183,6 +3385,93 @@ function activeQuest() {
   return quests.find((quest) => quest.id === activeQuestId) || null;
 }
 
+function docsQuestsScrollBody() {
+  return document.querySelector("#docs-quests-dialog .guild-modal-body");
+}
+
+function setDocsQuestsSpy(section) {
+  docsQuestsSpy = section || "all";
+  document.querySelectorAll("#docs-quests-filters [data-section]").forEach((button) => {
+    const active = button.dataset.section === docsQuestsSpy;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function updateDocsQuestsSpy() {
+  if (docsQuestsSpyLock || $("docs-quests-modal")?.hidden) return;
+  const body = docsQuestsScrollBody();
+  if (!body) return;
+  if (body.scrollTop <= 8) {
+    setDocsQuestsSpy("all");
+    return;
+  }
+  const sections = [...body.querySelectorAll("[data-quest-section]")];
+  if (!sections.length) {
+    setDocsQuestsSpy("all");
+    return;
+  }
+  const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 4;
+  if (atBottom) {
+    setDocsQuestsSpy(sections[sections.length - 1].dataset.questSection || "all");
+    return;
+  }
+  const marker = body.getBoundingClientRect().top + 16;
+  let current = sections[0].dataset.questSection || "get-started";
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= marker) current = section.dataset.questSection;
+  }
+  setDocsQuestsSpy(current);
+}
+
+function scrollDocsQuestsTo(section) {
+  const body = docsQuestsScrollBody();
+  docsQuestsFilter = section || "all";
+  setDocsQuestsSpy(docsQuestsFilter);
+  if (!body) return;
+  docsQuestsSpyLock = true;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior = reduceMotion ? "auto" : "smooth";
+  if (docsQuestsFilter === "all") {
+    body.scrollTo({ top: 0, behavior });
+  } else {
+    const target = body.querySelector(`[data-quest-section="${docsQuestsFilter}"]`);
+    if (target) {
+      const delta = target.getBoundingClientRect().top - body.getBoundingClientRect().top;
+      body.scrollTo({ top: Math.max(0, body.scrollTop + delta - 4), behavior });
+    }
+  }
+  window.clearTimeout(docsQuestsSpyTimer);
+  const unlock = () => {
+    docsQuestsSpyLock = false;
+    updateDocsQuestsSpy();
+  };
+  docsQuestsSpyTimer = window.setTimeout(unlock, reduceMotion ? 40 : 720);
+}
+
+function bindDocsQuestsSpy() {
+  const body = docsQuestsScrollBody();
+  if (!body || body.dataset.spyBound === "1") return;
+  body.dataset.spyBound = "1";
+  body.addEventListener(
+    "scroll",
+    () => {
+      if (docsQuestsSpyRaf) return;
+      docsQuestsSpyRaf = window.requestAnimationFrame(() => {
+        docsQuestsSpyRaf = 0;
+        updateDocsQuestsSpy();
+      });
+    },
+    { passive: true },
+  );
+  body.addEventListener("scrollend", () => {
+    if (!docsQuestsSpyLock) return;
+    window.clearTimeout(docsQuestsSpyTimer);
+    docsQuestsSpyLock = false;
+    updateDocsQuestsSpy();
+  });
+}
+
 function renderDocsQuestsPanel() {
   const status = $("docs-quests-wallet-status");
   const connect = $("docs-quests-connect-btn");
@@ -2215,66 +3504,76 @@ function renderDocsQuestsPanel() {
     fill.style.width = `${Math.max(0, Math.min(100, (completedCount / total) * 100))}%`;
   }
 
-  document.querySelectorAll("#docs-quests-filters [data-section]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.section === docsQuestsFilter);
-  });
-
   const fee = docsQuestFeeLabel();
   const canAct = Boolean(docsQuestsConfig?.enabled);
-  const visible =
-    docsQuestsFilter === "all" ? quests : quests.filter((quest) => quest.section === docsQuestsFilter);
+  const scrollBody = docsQuestsScrollBody();
+  const savedScroll = scrollBody ? scrollBody.scrollTop : 0;
 
   list.replaceChildren();
-  for (const quest of visible) {
-    const copy = QUEST_COPY[quest.id] || {};
-    const article = document.createElement("article");
-    article.className = "role-card";
+  for (const section of QUEST_SECTIONS) {
+    const sectionQuests = quests.filter((quest) => quest.section === section.id);
+    if (!sectionQuests.length) continue;
+    const group = document.createElement("section");
+    group.className = "quest-section";
+    group.dataset.questSection = section.id;
+    const heading = document.createElement("h3");
+    heading.className = "quest-section-title";
+    heading.textContent = t(section.label);
+    group.append(heading);
 
-    const head = document.createElement("div");
-    head.className = "role-card-head";
-    const title = document.createElement("h3");
-    title.textContent = copy.title ? t(copy.title) : quest.title;
-    const badge = document.createElement("span");
-    badge.className = `role-badge${quest.completed ? " is-ready" : ""}`;
-    badge.textContent = quest.completed ? t("docsQuestsDone") : t("docsQuestsReady");
-    head.append(title, badge);
+    for (const quest of sectionQuests) {
+      const copy = QUEST_COPY[quest.id] || {};
+      const article = document.createElement("article");
+      article.className = quest.completed ? "role-card is-complete" : "role-card";
 
-    const desc = document.createElement("p");
-    desc.textContent = copy.desc ? t(copy.desc) : quest.description;
-    article.append(head, desc);
+      const head = document.createElement("div");
+      head.className = "role-card-head";
+      const title = document.createElement("h3");
+      title.textContent = copy.title ? t(copy.title) : quest.title;
+      head.append(title);
 
-    const actions = document.createElement("div");
-    actions.className = "role-actions";
-    const docs = document.createElement("a");
-    docs.className = "role-link";
-    docs.href = quest.docsUrl || "https://docs.base.org/get-started";
-    docs.target = "_blank";
-    docs.rel = "noreferrer";
-    docs.textContent = t("docsQuestsDocs");
-    actions.append(docs);
+      const desc = document.createElement("p");
+      desc.textContent = copy.desc ? t(copy.desc) : quest.description;
+      article.append(head, desc);
 
-    if (quest.completed && quest.basescanUrl) {
-      const txLink = document.createElement("a");
-      txLink.className = "quest-done-link";
-      txLink.href = quest.basescanUrl;
-      txLink.target = "_blank";
-      txLink.rel = "noreferrer";
-      txLink.textContent = t("basescan");
-      actions.append(txLink);
-    } else {
-      const button = document.createElement("button");
-      button.className = "role-action";
-      button.type = "button";
-      button.dataset.questId = quest.id;
-      button.textContent = t("docsQuestsRun").replace("{fee}", fee);
-      button.disabled = !canAct;
-      button.addEventListener("click", () => openDocsQuestAction(quest.id));
-      actions.append(button);
+      const actions = document.createElement("div");
+      actions.className = "role-actions";
+      const docs = document.createElement("a");
+      docs.className = "role-link";
+      docs.href = quest.docsUrl || "https://docs.base.org/get-started";
+      docs.target = "_blank";
+      docs.rel = "noreferrer";
+      docs.textContent = t("docsQuestsDocs");
+      actions.append(docs);
+
+      if (quest.completed && quest.basescanUrl) {
+        const txLink = document.createElement("a");
+        txLink.className = "quest-done-link";
+        txLink.href = quest.basescanUrl;
+        txLink.target = "_blank";
+        txLink.rel = "noreferrer";
+        txLink.textContent = t("basescan");
+        actions.append(txLink);
+      } else {
+        const button = document.createElement("button");
+        button.className = "role-action";
+        button.type = "button";
+        button.dataset.questId = quest.id;
+        button.textContent = t("docsQuestsRun").replace("{fee}", fee);
+        button.disabled = !canAct;
+        button.addEventListener("click", () => openDocsQuestAction(quest.id));
+        actions.append(button);
+      }
+
+      article.append(actions);
+      group.append(article);
     }
-
-    article.append(actions);
-    list.append(article);
+    list.append(group);
   }
+
+  if (scrollBody) scrollBody.scrollTop = savedScroll;
+  if (docsQuestsSpyLock) setDocsQuestsSpy(docsQuestsSpy);
+  else updateDocsQuestsSpy();
 
   if (lastQuestErrorKey) showError("docs-quests-error", t(lastQuestErrorKey));
   else showError("docs-quests-error", "");
@@ -2372,6 +3671,569 @@ async function loadDocsQuests() {
   renderTxModal();
 }
 
+function arenaLookupAddress() {
+  const typed = String($("arena-address-input")?.value || "").trim();
+  if (ADDRESS_PATTERN.test(typed)) return typed;
+  return ADDRESS_PATTERN.test(activeAddress) ? activeAddress : "";
+}
+
+function arenaBuilderCode() {
+  const typed = String($("arena-code-input")?.value || "").trim();
+  if (!typed) return DEFAULT_ARENA_CODE;
+  return ARENA_CODE_PATTERN.test(typed) ? typed : "";
+}
+
+function arenaQuestDone(quest) {
+  const flags = arenaStatus?.quests || {};
+  if (quest.bit === 0) return Boolean(flags.attributionCheckIn);
+  if (quest.bit === 1) return Boolean(flags.coBuild);
+  if (quest.bit === 2) return Boolean(flags.atomicBatch);
+  if (quest.bit === 3) return Boolean(flags.sponsoredCall);
+  return Boolean(arenaStatus?.builderPass?.owned);
+}
+
+function arenaQuestActionLabel(quest) {
+  if (quest.action === "batch") return t("arenaRunBatch");
+  if (quest.action === "sponsored") return t("arenaRunSponsored");
+  if (quest.action === "mint") return t("arenaMintPass");
+  return t("arenaCompleteQuest");
+}
+
+function renderArenaTxStatus() {
+  const node = $("arena-tx-status");
+  if (!node) return;
+  if (!arenaTxStatus) {
+    node.hidden = true;
+    node.replaceChildren();
+    return;
+  }
+  node.hidden = false;
+  node.replaceChildren();
+  node.append(document.createTextNode(arenaTxStatus.text));
+  if (arenaTxStatus.href) {
+    node.append(document.createTextNode(" "));
+    const link = document.createElement("a");
+    link.href = arenaTxStatus.href;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = t("basescan");
+    node.append(link);
+  }
+}
+
+function renderArenaPanel() {
+  if (!$("arena-modal")) return;
+  const contract = arenaConfig.contract || {};
+  const address = contract.address;
+  setText(
+    "arena-contract-status",
+    address ? t("arenaDeployed").replace("{address}", address) : t("arenaPreview"),
+  );
+
+  const walletStatus = $("arena-wallet-status");
+  const connect = $("arena-connect-btn");
+  const lookup = arenaLookupAddress();
+  if (walletStatus && connect) {
+    if (activeAddress) {
+      walletStatus.textContent = t("arenaConnected").replace("{address}", shortenHex(activeAddress));
+      connect.hidden = true;
+    } else if (lookup) {
+      walletStatus.textContent = t("arenaChecked").replace("{address}", shortenHex(lookup));
+      connect.hidden = false;
+      connect.textContent = t("connectWallet");
+    } else {
+      walletStatus.textContent = t("arenaNeedWallet");
+      connect.hidden = false;
+      connect.textContent = t("connectWallet");
+    }
+  }
+
+  document.querySelectorAll("#arena-track-tabs [data-arena-track]").forEach((button) => {
+    button.classList.toggle("is-active", button.dataset.arenaTrack === arenaTrackFilter);
+  });
+  document.querySelectorAll("[data-arena-track-panel]").forEach((panel) => {
+    panel.hidden = arenaTrackFilter !== "all" && panel.dataset.arenaTrackPanel !== arenaTrackFilter;
+  });
+
+  const deployed = Boolean(address);
+  const completedBits = Number(arenaStatus?.quests?.mask) || 0;
+  const completedQuestBits = [1, 2, 4, 8].filter((bit) => completedBits & bit).length;
+  const quests = arenaConfig.tracks?.track1?.quests || [];
+  const questRoot = $("arena-quest-list");
+  if (questRoot) {
+    questRoot.replaceChildren();
+    for (const quest of quests) {
+      const done = arenaQuestDone(quest);
+      const card = document.createElement("article");
+      card.className = `role-card${done ? " is-complete" : ""}`;
+      const head = document.createElement("div");
+      head.className = "role-card-head";
+      const title = document.createElement("h3");
+      title.textContent = quest.title;
+      head.append(title);
+      const desc = document.createElement("p");
+      desc.textContent = quest.summary;
+      const actions = document.createElement("div");
+      actions.className = "role-actions";
+      const button = document.createElement("button");
+      button.className = "role-action";
+      button.type = "button";
+      button.dataset.arenaQuest = quest.id;
+      const mintLocked = quest.action === "mint" && completedQuestBits < 2;
+      button.textContent = done
+        ? t("arenaDone")
+        : mintLocked
+          ? t("arenaNeedTwoQuests")
+          : arenaQuestActionLabel(quest);
+      button.disabled = arenaBusy || done || !deployed || mintLocked;
+      actions.append(button);
+      card.append(head, desc, actions);
+      questRoot.append(card);
+    }
+  }
+
+  const challengeRoot = $("arena-challenge-list");
+  if (challengeRoot) {
+    challengeRoot.replaceChildren();
+    for (const challenge of arenaConfig.tracks?.track2?.challenges || []) {
+      const state = arenaChallengeState[challenge.id] || {};
+      const card = document.createElement("article");
+      card.className = `role-card${state.ok ? " is-complete" : ""}`;
+      const head = document.createElement("div");
+      head.className = "role-card-head";
+      const title = document.createElement("h3");
+      title.textContent = `${challenge.title} · ${challenge.price}${challenge.deepPrice ? ` / ${challenge.deepPrice}` : ""}`;
+      head.append(title);
+      const desc = document.createElement("p");
+      desc.textContent = challenge.summary;
+      const actions = document.createElement("div");
+      actions.className = "role-actions";
+      const button = document.createElement("button");
+      button.className = "role-action";
+      button.type = "button";
+      button.dataset.arenaChallenge = challenge.id;
+      button.textContent = state.ok
+        ? t("arenaDone")
+        : state.needsPayment
+          ? t("arenaPayChallenge")
+          : t("arenaRunChallenge");
+      button.disabled = arenaBusy || Boolean(state.ok);
+      actions.append(button);
+      card.append(head, desc, actions);
+      if (state.message) {
+        const result = document.createElement("p");
+        result.className = "arena-card-result";
+        result.textContent = state.message;
+        card.append(result);
+      }
+      challengeRoot.append(card);
+    }
+  }
+
+  if (arenaStatus) {
+    const eth = Number(arenaStatus.ethBalance);
+    const ethLabel = arenaStatus.ethBalance == null || !Number.isFinite(eth) ? "—" : eth.toFixed(5);
+    const progress = t("arenaProgress")
+      .replace("{n}", String(arenaStatus.quests?.completedCount || 0))
+      .replace("{eth}", ethLabel)
+      .replace("{usdc}", arenaStatus.usdcBalance == null ? "—" : String(arenaStatus.usdcBalance));
+    const preview =
+      arenaStatus.preview || arenaStatus.status === "not_deployed" ? ` · ${t("arenaPreviewStatus")}` : "";
+    setText("arena-progress", `${progress}${preview}`);
+  } else if ($("arena-error")?.hidden !== false) {
+    setText("arena-progress", t("arenaProgressIdle"));
+  }
+  renderArenaTxStatus();
+}
+
+async function loadArena() {
+  try {
+    const response = await fetch("/api/sepolia/arena");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "arena");
+    arenaConfig = data;
+    showError("arena-error", "");
+  } catch {
+    showError("arena-error", t("errArena"));
+  }
+  renderArenaPanel();
+}
+
+async function loadArenaActions() {
+  const code = arenaBuilderCode() || DEFAULT_ARENA_CODE;
+  try {
+    const response = await fetch(`/api/sepolia/quests/actions?code=${encodeURIComponent(code)}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "arena-actions");
+    arenaActions = data;
+  } catch {
+    arenaActions = null;
+  }
+}
+
+async function loadArenaStatus() {
+  const typed = String($("arena-address-input")?.value || "").trim();
+  if (!typed && ADDRESS_PATTERN.test(activeAddress)) {
+    $("arena-address-input").value = activeAddress;
+  }
+  const address = arenaLookupAddress();
+  if (!address) {
+    arenaStatus = null;
+    showError("arena-error", typed ? t("errAddress") : t("arenaNeedAddress"));
+    setText("arena-progress", t("arenaNeedAddress"));
+    renderArenaPanel();
+    return;
+  }
+  showError("arena-error", "");
+  setText("arena-progress", t("arenaChecking"));
+  try {
+    const response = await fetch(`/api/sepolia/quests/status?address=${encodeURIComponent(address)}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "arena-status");
+    arenaStatus = data;
+    showError("arena-error", "");
+  } catch (error) {
+    arenaStatus = null;
+    showError("arena-error", error instanceof Error && error.message ? error.message : t("errArenaStatus"));
+    setText("arena-progress", t("errArenaStatus"));
+  }
+  renderArenaPanel();
+}
+
+function setArenaModalOpen(open) {
+  const modal = $("arena-modal");
+  const button = $("arena-btn");
+  modal.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+  syncModalOpen();
+  if (open) {
+    closeInfoDetail();
+    closeGuildRolesModal();
+    closeDocsQuestsModal();
+    setWalletMenuOpen(false);
+    setLangMenuOpen(false);
+    if (ADDRESS_PATTERN.test(activeAddress) && !$("arena-address-input").value.trim()) {
+      $("arena-address-input").value = activeAddress;
+    }
+    const body = modal.querySelector(".guild-modal-body");
+    if (body) body.scrollTop = 0;
+    loadArena()
+      .then(() => loadArenaActions())
+      .then(() => {
+        if (arenaLookupAddress()) return loadArenaStatus();
+        renderArenaPanel();
+      });
+    $("arena-close").focus();
+  } else {
+    button.focus();
+  }
+}
+
+function closeArenaModal() {
+  if (!$("arena-modal") || $("arena-modal").hidden) return;
+  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  setArenaModalOpen(false);
+}
+
+async function ensureBaseSepolia(ethereum) {
+  const current = String((await ethereum.request({ method: "eth_chainId" })) || "").toLowerCase();
+  if (current === BASE_SEPOLIA_CHAIN_ID) return;
+  try {
+    await ethereum.request({
+      method: "wallet_switchEthereumChain",
+      params: [{ chainId: BASE_SEPOLIA_CHAIN_ID }],
+    });
+  } catch (error) {
+    if (walletErrorCode(error) === 4001) throw error;
+    try {
+      await ethereum.request({
+        method: "wallet_addEthereumChain",
+        params: [BASE_SEPOLIA_PARAMS],
+      });
+    } catch (addError) {
+      if (walletErrorCode(addError) === 4001) throw addError;
+      const next = new Error("wrong-network");
+      next.code = "wrong-network";
+      throw next;
+    }
+  }
+  const switched = String((await ethereum.request({ method: "eth_chainId" })) || "").toLowerCase();
+  if (switched !== BASE_SEPOLIA_CHAIN_ID) {
+    const next = new Error("wrong-network");
+    next.code = "wrong-network";
+    throw next;
+  }
+}
+
+async function waitForArenaReceipt(hash) {
+  for (let i = 0; i < 20; i++) {
+    const response = await fetch("https://sepolia.base.org", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_getTransactionReceipt",
+        params: [hash],
+      }),
+    });
+    const json = await response.json();
+    if (json.result) return json.result;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+  }
+  return null;
+}
+
+async function sendArenaQuest(questId) {
+  const quest = (arenaConfig.tracks?.track1?.quests || []).find((entry) => entry.id === questId);
+  if (!quest) return;
+  if (!arenaConfig.contract?.address) {
+    showError("arena-error", t("arenaPreviewAction"));
+    return;
+  }
+  if (!arenaBuilderCode()) {
+    showError("arena-error", t("errArenaAction"));
+    return;
+  }
+
+  arenaBusy = true;
+  showError("arena-error", "");
+  renderArenaPanel();
+  try {
+    const connected = await ensureConnectedProvider();
+    const ethereum = connected.provider;
+    const from = connected.from;
+    if ($("arena-address-input")) $("arena-address-input").value = from;
+    await ensureBaseSepolia(ethereum);
+    await loadArenaActions();
+    const action = arenaActions?.actions?.[questId];
+    if (!action?.to) throw new Error("missing-action");
+
+    if (quest.action === "sponsored" && !arenaStatus?.smartAccount) {
+      await loadArenaStatus();
+      if (!arenaStatus?.smartAccount) {
+        showError("arena-error", t("arenaEoaSponsored"));
+        return;
+      }
+    }
+
+    let hash = "";
+    if (quest.action === "batch") {
+      try {
+        const result = await ethereum.request({
+          method: "wallet_sendCalls",
+          params: [
+            {
+              version: "2.0.0",
+              from,
+              chainId: BASE_SEPOLIA_CHAIN_ID,
+              atomicRequired: true,
+              calls: action.calls.map((call) => ({ to: call.to, data: call.data, value: "0x0" })),
+              capabilities: { dataSuffix: { value: action.dataSuffix } },
+            },
+          ],
+        });
+        hash = typeof result === "string" ? result : result?.id || "";
+      } catch (error) {
+        if (walletErrorCode(error) === 4001) throw error;
+        showError("arena-error", t("arenaBatchUnsupported"));
+        return;
+      }
+    } else {
+      hash = await ethereum.request({
+        method: "eth_sendTransaction",
+        params: [{ from, to: action.to, data: action.data, value: "0x0" }],
+      });
+    }
+
+    if (TX_HASH_PATTERN.test(String(hash || ""))) {
+      arenaTxStatus = {
+        text: t("arenaTxPending"),
+        href: `https://sepolia.basescan.org/tx/${hash}`,
+      };
+      renderArenaTxStatus();
+      await waitForArenaReceipt(hash);
+      arenaTxStatus = {
+        text: t("arenaTxConfirmed"),
+        href: `https://sepolia.basescan.org/tx/${hash}`,
+      };
+    } else {
+      arenaTxStatus = { text: t("arenaTxPending") };
+    }
+    await loadArenaStatus();
+  } catch (error) {
+    const code = walletErrorCode(error);
+    showError(
+      "arena-error",
+      code === 4001 ? t("errRejected") : error?.message === "wrong-network" ? t("arenaWrongNetwork") : t("errArenaAction"),
+    );
+  } finally {
+    arenaBusy = false;
+    renderArenaPanel();
+  }
+}
+
+async function arenaChallengeBody(challenge) {
+  const address = arenaLookupAddress() || activeAddress;
+  const code = arenaBuilderCode() || DEFAULT_ARENA_CODE;
+  if (challenge.id === "verify-calldata") {
+    const encoded = await fetch(`/api/public/encode?code=${encodeURIComponent(code)}`).then((res) => res.json());
+    return { calldata: encoded.suffix };
+  }
+  if (challenge.id === "batch-audit") {
+    const encoded = await fetch(`/api/public/encode?code=${encodeURIComponent(`${code},bc_partner`)}`).then((res) =>
+      res.json(),
+    );
+    return { items: [{ calldata: encoded.suffix }] };
+  }
+  if (challenge.id === "boss-voucher") {
+    return { builderAddress: address, builderCode: code };
+  }
+  return {};
+}
+
+async function payArenaChallenge(url, body, paymentRequiredHeader) {
+  const connected = await ensureConnectedProvider();
+  await ensureBaseSepolia(connected.provider);
+  const x402 = await import("/vendor/x402-arena.js");
+  const paymentRequired = x402.decodePaymentRequiredHeader(paymentRequiredHeader);
+  const client = new x402.x402Client();
+  x402.registerExactEvmScheme(client, {
+    signer: {
+      address: connected.from,
+      signTypedData: ({ domain, types, primaryType, message }) =>
+        connected.provider.request({
+          method: "eth_signTypedData_v4",
+          params: [
+            connected.from,
+            JSON.stringify({
+              domain,
+              types: {
+                EIP712Domain: [
+                  { name: "name", type: "string" },
+                  { name: "version", type: "string" },
+                  { name: "chainId", type: "uint256" },
+                  { name: "verifyingContract", type: "address" },
+                ],
+                ...types,
+              },
+              primaryType,
+              message,
+            }),
+          ],
+        }),
+    },
+    networks: ["eip155:84532"],
+  });
+  const payload = await client.createPaymentPayload(paymentRequired);
+  const headers = {
+    "content-type": "application/json",
+    ...x402.encodePaymentSignatureHeader(payload),
+  };
+  return fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
+}
+
+async function runArenaChallenge(challengeId, pay = false) {
+  const challenge = (arenaConfig.tracks?.track2?.challenges || []).find((entry) => entry.id === challengeId);
+  if (!challenge) return;
+  if (challenge.id === "boss-voucher" && !ADDRESS_PATTERN.test(arenaLookupAddress() || activeAddress || "")) {
+    showError("arena-error", t("arenaNeedAddress"));
+    return;
+  }
+
+  arenaBusy = true;
+  arenaChallengeState[challengeId] = { message: t("checking") };
+  renderArenaPanel();
+  try {
+    const path = challenge.path;
+    const body = await arenaChallengeBody(challenge);
+    let response;
+    if (challenge.id === "hmac-chain") {
+      const start = await fetch(challenge.path, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: "{}",
+      });
+      if (start.status === 402) {
+        response = start;
+      } else {
+        const started = await start.json();
+        response = await fetch(challenge.submitPath, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ challengeToken: started.challengeToken, suffix: started.encodeHint }),
+        });
+      }
+    } else {
+      response = await fetch(path, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    }
+
+    if (response.status === 402) {
+      const header = response.headers.get("payment-required") || response.headers.get("PAYMENT-REQUIRED");
+      arenaChallengeState[challengeId] = {
+        needsPayment: true,
+        message: t("arenaPaymentRequired").replace("{price}", challenge.price),
+        header,
+        path: challenge.id === "hmac-chain" ? challenge.path : path,
+        body,
+      };
+      if (pay && header) {
+        if (challenge.id === "hmac-chain") {
+          const paidStart = await payArenaChallenge(challenge.path, {}, header);
+          const started = await paidStart.json().catch(() => ({}));
+          if (!paidStart.ok) throw new Error(started.error || t("errArenaAction"));
+          let submit = await fetch(challenge.submitPath, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ challengeToken: started.challengeToken, suffix: started.encodeHint }),
+          });
+          if (submit.status === 402) {
+            const submitHeader = submit.headers.get("payment-required") || submit.headers.get("PAYMENT-REQUIRED");
+            submit = await payArenaChallenge(
+              challenge.submitPath,
+              { challengeToken: started.challengeToken, suffix: started.encodeHint },
+              submitHeader,
+            );
+          }
+          const submitJson = await submit.json().catch(() => ({}));
+          if (!submit.ok) throw new Error(submitJson.error || t("errArenaAction"));
+          arenaChallengeState[challengeId] = {
+            ok: true,
+            message: `${t("arenaChallengeOk")} ${JSON.stringify(submitJson).slice(0, 280)}`,
+          };
+        } else {
+          const paid = await payArenaChallenge(path, body, header);
+          const paidJson = await paid.json().catch(() => ({}));
+          if (!paid.ok) throw new Error(paidJson.error || t("errArenaAction"));
+          arenaChallengeState[challengeId] = {
+            ok: true,
+            message: `${t("arenaChallengeOk")} ${JSON.stringify(paidJson).slice(0, 280)}`,
+          };
+        }
+      }
+      return;
+    }
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || t("errArenaAction"));
+    arenaChallengeState[challengeId] = {
+      ok: true,
+      message: `${t("arenaChallengeOk")} ${JSON.stringify(data).slice(0, 280)}`,
+    };
+  } catch (error) {
+    arenaChallengeState[challengeId] = {
+      message: error instanceof Error ? error.message : t("errArenaAction"),
+    };
+  } finally {
+    arenaBusy = false;
+    renderArenaPanel();
+  }
+}
+
 function setDocsQuestsModalOpen(open) {
   const modal = $("docs-quests-modal");
   const button = $("docs-quests-btn");
@@ -2379,13 +4241,19 @@ function setDocsQuestsModalOpen(open) {
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
-    closeAboutModal();
+    closeInfoDetail();
     closeGuildRolesModal();
+    closeArenaModal();
     setWalletMenuOpen(false);
     setLangMenuOpen(false);
     if (ADDRESS_PATTERN.test(activeAddress) && !$("docs-quests-address-input").value.trim()) {
       $("docs-quests-address-input").value = activeAddress;
     }
+    bindDocsQuestsSpy();
+    const body = docsQuestsScrollBody();
+    if (body) body.scrollTop = 0;
+    docsQuestsFilter = "all";
+    setDocsQuestsSpy("all");
     loadDocsQuests();
     $("docs-quests-close").focus();
   } else {
@@ -2406,8 +4274,9 @@ function setGuildRolesModalOpen(open) {
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
-    closeAboutModal();
+    closeInfoDetail();
     closeDocsQuestsModal();
+    closeArenaModal();
     setWalletMenuOpen(false);
     setLangMenuOpen(false);
     if (ADDRESS_PATTERN.test(activeAddress) && !$("guild-address-input").value.trim()) {
@@ -2584,10 +4453,15 @@ async function sendDocsQuest() {
     }
     await loadDocsQuests();
     renderDocsQuestsStatus();
+    reportAskAiQuestResult(hash, report);
   } catch (error) {
     lastQuestErrorKey = docsQuestErrorKey(error);
     questBusy = false;
     renderTxModal();
+    if (askAiQuestWatch) {
+      askAiQuestWatch = false;
+      appendAskAiMessage("assistant", t(docsQuestErrorKey(error)));
+    }
   } finally {
     questBusy = false;
     delete $("tx-submit").dataset.busyKey;
@@ -2764,6 +4638,7 @@ async function sendTaggedTransaction() {
       href: `https://basescan.org/tx/${hash}`,
     };
     renderTaggedStatus();
+    setView("checker");
     setMode("verify");
     $("tx-input").value = hash;
     const report = await runVerify(hash, { poll: true });
@@ -2947,8 +4822,13 @@ function handleAccountsChanged(accounts) {
   if ($("docs-quests-address-input") && ADDRESS_PATTERN.test(next)) {
     $("docs-quests-address-input").value = next;
   }
+  if ($("arena-address-input") && ADDRESS_PATTERN.test(next)) {
+    $("arena-address-input").value = next;
+  }
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
+  refreshArenaIfOpen();
+  resumeAskAiQuestAfterConnect();
 }
 
 function handleProviderDisconnect() {
@@ -2965,6 +4845,7 @@ function clearActiveWallet() {
   guildConfig = { ...guildConfig, wallet: null };
   if (guildRolesOpen()) renderGuildPanel();
   if (docsQuestsOpen()) renderDocsQuestsPanel();
+  if (arenaModalOpen()) renderArenaPanel();
 }
 
 function setActiveWallet(provider, address, kind) {
@@ -2981,8 +4862,13 @@ function setActiveWallet(provider, address, kind) {
   if ($("docs-quests-address-input") && ADDRESS_PATTERN.test(address)) {
     $("docs-quests-address-input").value = address;
   }
+  if ($("arena-address-input") && ADDRESS_PATTERN.test(address)) {
+    $("arena-address-input").value = address;
+  }
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
+  refreshArenaIfOpen();
+  resumeAskAiQuestAfterConnect();
 }
 
 async function connectBrowserWallet(choice) {
@@ -3150,6 +5036,7 @@ $("wallet-connect-btn").addEventListener("click", (event) => {
 $("wallet-check-btn").addEventListener("click", async () => {
   if (!ADDRESS_PATTERN.test(activeAddress)) return;
   setWalletMenuOpen(false);
+  setView("checker");
   setMode("wallet");
   $("wallet-input").value = activeAddress;
   $("wallet-form").requestSubmit();
@@ -3194,18 +5081,6 @@ $("wallet-tx-tagged").addEventListener("click", () => {
   renderWalletTransactions();
 });
 
-$("about-btn").addEventListener("click", (event) => {
-  event.stopPropagation();
-  if ($("about-modal").hidden) {
-    closeGuildRolesModal();
-    closeDocsQuestsModal();
-  }
-  setAboutModalOpen($("about-modal").hidden);
-});
-$("about-close").addEventListener("click", closeAboutModal);
-$("about-got-it").addEventListener("click", closeAboutModal);
-$("about-backdrop").addEventListener("click", closeAboutModal);
-
 $("guild-btn").addEventListener("click", (event) => {
   event.stopPropagation();
   setGuildRolesModalOpen($("guild-modal").hidden);
@@ -3213,6 +5088,51 @@ $("guild-btn").addEventListener("click", (event) => {
 $("docs-quests-btn").addEventListener("click", (event) => {
   event.stopPropagation();
   setDocsQuestsModalOpen($("docs-quests-modal").hidden);
+});
+$("arena-btn").addEventListener("click", (event) => {
+  event.stopPropagation();
+  setArenaModalOpen($("arena-modal").hidden);
+});
+$("arena-close").addEventListener("click", closeArenaModal);
+$("arena-backdrop").addEventListener("click", closeArenaModal);
+$("arena-address-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = $("arena-check-btn");
+  button.disabled = true;
+  button.textContent = t("checking");
+  setText("arena-progress", t("arenaChecking"));
+  try {
+    await loadArenaStatus();
+  } finally {
+    button.disabled = false;
+    button.textContent = t("arenaCheck");
+  }
+});
+$("arena-connect-btn").addEventListener("click", () => setConnectModalOpen(true));
+$("arena-refresh").addEventListener("click", () => {
+  loadArena()
+    .then(() => loadArenaActions())
+    .then(() => loadArenaStatus());
+});
+$("arena-code-input").addEventListener("change", () => {
+  loadArenaActions();
+});
+$("arena-quest-list").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-arena-quest]");
+  if (!button || button.disabled) return;
+  sendArenaQuest(button.dataset.arenaQuest);
+});
+$("arena-challenge-list").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-arena-challenge]");
+  if (!button || button.disabled) return;
+  const id = button.dataset.arenaChallenge;
+  runArenaChallenge(id, Boolean(arenaChallengeState[id]?.needsPayment));
+});
+document.querySelectorAll("#arena-track-tabs [data-arena-track]").forEach((button) => {
+  button.addEventListener("click", () => {
+    arenaTrackFilter = button.dataset.arenaTrack || "all";
+    renderArenaPanel();
+  });
 });
 $("docs-quests-close").addEventListener("click", closeDocsQuestsModal);
 $("docs-quests-backdrop").addEventListener("click", closeDocsQuestsModal);
@@ -3240,10 +5160,10 @@ $("docs-quests-address-form").addEventListener("submit", async (event) => {
 });
 document.querySelectorAll("#docs-quests-filters [data-section]").forEach((button) => {
   button.addEventListener("click", () => {
-    docsQuestsFilter = button.dataset.section || "all";
-    renderDocsQuestsPanel();
+    scrollDocsQuestsTo(button.dataset.section || "all");
   });
 });
+bindDocsQuestsSpy();
 $("guild-close").addEventListener("click", closeGuildRolesModal);
 $("guild-backdrop").addEventListener("click", closeGuildRolesModal);
 $("guild-address-form").addEventListener("submit", async (event) => {
@@ -3290,4 +5210,6 @@ loadTaggedConfig();
 loadWalletConfig();
 loadGuildRoles();
 loadDocsQuests();
+setView("home");
+setMode(currentMode);
 document.querySelector(".shell").dataset.mode = currentMode;

@@ -38,3 +38,33 @@ if (result.errors.length) {
 }
 
 console.log(`[base402] bundled WalletConnect client -> ${path.relative(projectRoot, outfile)}`);
+
+const x402Out = path.join(projectRoot, "public", "vendor", "x402-arena.js");
+const x402Result = await esbuild.build({
+  absWorkingDir: projectRoot,
+  entryPoints: [path.join(root, "x402-arena-entry.mjs")],
+  outfile: x402Out,
+  bundle: true,
+  format: "esm",
+  platform: "browser",
+  target: ["es2020"],
+  minify: true,
+  sourcemap: false,
+  legalComments: "none",
+  logLevel: "info",
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    global: "globalThis",
+  },
+  banner: {
+    js: "var process=globalThis.process||{env:{NODE_ENV:'production'}};globalThis.process=process;",
+  },
+  mainFields: ["browser", "module", "main"],
+  conditions: ["browser", "import", "module", "default"],
+});
+
+if (x402Result.errors.length) {
+  process.exit(1);
+}
+
+console.log(`[base402] bundled x402 arena client -> ${path.relative(projectRoot, x402Out)}`);
