@@ -33,6 +33,11 @@ import { taggedTxPayload } from "./lib/tagged.mjs";
 import { guildRolesPayload } from "./lib/guild.mjs";
 import { docsQuestsPayload } from "./lib/docs-quests.mjs";
 import { arenaMetadata, arenaQuestActions, readArenaStatus } from "./lib/sepolia-arena.mjs";
+import { equitiesCatalogPayload } from "./lib/equities.mjs";
+import { buildHandleLinkMessage, linkHandle } from "./lib/handles.mjs";
+import { leaderboardPayload, progressPayload } from "./lib/leaderboard.mjs";
+import { handleMcpRpc, mcpDiscovery } from "./lib/mcp.mjs";
+import { ogProgressSvg, shareProgressHtml } from "./lib/og-progress.mjs";
 import {
   batchAuditChallenge,
   challengeErrorStatus,
@@ -97,7 +102,7 @@ app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "Content-Type, PAYMENT-SIGNATURE, Payment-Signature, Authorization",
+    "Content-Type, PAYMENT-SIGNATURE, Payment-Signature, Authorization, MCP-Protocol-Version, Mcp-Session-Id",
   );
   res.setHeader(
     "Access-Control-Expose-Headers",
@@ -245,6 +250,11 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/public/docs-quests" },
       { method: "GET", path: "/api/public/wallet-config" },
       { method: "GET", path: "/api/public/pulse" },
+      { method: "GET", path: "/api/public/leaderboard" },
+      { method: "GET", path: "/api/public/equities" },
+      { method: "GET", path: "/api/og/progress" },
+      { method: "GET", path: "/api/mcp" },
+      { method: "POST", path: "/api/mcp" },
       { method: "GET", path: "/api/sepolia/arena" },
       { method: "GET", path: "/api/sepolia/quests/status" },
       { method: "GET", path: "/api/sepolia/quests/actions" },
@@ -440,6 +450,108 @@ app.get("/api/public/guild-roles", async (req, res) => {
   } catch (error) {
     const status = error?.status === 400 ? 400 : 502;
     sendError(res, status, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/api/public/leaderboard", async (_req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=30");
+  try {
+    res.json(await leaderboardPayload());
+  } catch (error) {
+    sendError(res, 502, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/api/public/leaderboard/challenge", (req, res) => {
+  const address = String(req.query.address || "").trim();
+  const handle = String(req.query.handle || "").trim();
+  const issuedAt = new Date().toISOString();
+  const message = buildHandleLinkMessage({ address, handle, issuedAt });
+  if (!message) {
+    sendError(res, 400, "Provide a wallet address and a valid X handle.");
+    return;
+  }
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ ok: true, address: address.toLowerCase(), handle: handle.replace(/^@+/, ""), issuedAt, message });
+});
+
+app.post("/api/public/leaderboard/link", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    res.json(await linkHandle(req.body || {}));
+  } catch (error) {
+    const status = error?.status === 400 || error?.status === 401 ? error.status : 502;
+    sendError(res, status, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/api/public/progress", async (req, res) => {
+  const address = String(req.query.address || "").trim();
+  res.setHeader("Cache-Control", "public, max-age=15");
+  try {
+    res.json(await progressPayload(address));
+  } catch (error) {
+    const status = error?.status === 400 ? 400 : 502;
+    sendError(res, status, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/api/public/equities", async (_req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=60");
+  try {
+    res.json(await equitiesCatalogPayload());
+  } catch (error) {
+    sendError(res, 502, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/api/og/progress", async (req, res) => {
+  const address = String(req.query.address || "").trim();
+  try {
+    const { svg } = await ogProgressSvg(address);
+    res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=30");
+    res.send(svg);
+  } catch (error) {
+    const status = error?.status === 400 ? 400 : 502;
+    sendError(res, status, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/share/progress", async (req, res) => {
+  const address = String(req.query.address || "").trim();
+  try {
+    const progress = await progressPayload(address);
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=30");
+    res.send(shareProgressHtml({ origin: originFrom(req), address, progress }));
+  } catch (error) {
+    const status = error?.status === 400 ? 400 : 502;
+    sendError(res, status, error instanceof Error ? error.message : String(error));
+  }
+});
+
+app.get("/api/mcp", (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.json(mcpDiscovery());
+});
+
+app.post("/api/mcp", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("MCP-Protocol-Version", "2024-11-05");
+  try {
+    const reply = await handleMcpRpc(req.body || {}, originFrom(req));
+    if (reply == null) {
+      res.status(202).end();
+      return;
+    }
+    res.json(reply);
+  } catch (error) {
+    res.status(400).json({
+      jsonrpc: "2.0",
+      id: req.body?.id ?? null,
+      error: { code: -32700, message: error instanceof Error ? error.message : String(error) },
+    });
   }
 });
 

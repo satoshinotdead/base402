@@ -2517,3 +2517,102 @@ html[data-theme="light"] .ask-ai-panel {
     transform: none;
   }
 }
+
+#board-modal,
+#build-modal {
+  z-index: 26;
+}
+
+.arena-board-link,
+.info-detail-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 0;
+  text-align: left;
+}
+
+.arena-board-link {
+  margin-top: 8px;
+}
+
+.info-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.board-list {
+  display: grid;
+  gap: 8px;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.board-rank {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.board-name {
+  font-weight: 600;
+}
+
+.board-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.board-empty {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 8px 2px 4px;
+}
+
+.board-share-row {
+  margin-top: 8px;
+}
+
+.equities-live {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.build-steps {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.build-endpoint,
+.build-note {
+  margin: 0 0 10px;
+}
+
+.build-endpoint code {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.wallet-option-passkey {
+  color: #0052ff;
+  font-size: 16px;
+}

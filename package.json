@@ -10,7 +10,7 @@
     "verify": "node scripts/verify.mjs",
     "compile:arena": "node scripts/compile-arena.mjs",
     "test:arena": "node scripts/test-sepolia-arena.mjs",
-    "test": "node scripts/verify.mjs && node scripts/test-sepolia-arena.mjs"
+    "test": "node scripts/verify.mjs && node scripts/test-sepolia-arena.mjs && node scripts/test-upgrades.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -25,6 +25,7 @@
   "author": "satoshinotdead",
   "license": "MIT",
   "dependencies": {
+    "@base-org/account": "^2.6.0",
     "@reown/appkit": "^1.8.19",
     "@walletconnect/ethereum-provider": "^2.26.2",
     "@x402/core": "^2.34.0",

@@ -112,7 +112,7 @@ const STRINGS = {
     askAiQuestConnect: "Connect Wallet to Start",
     askAiQuestRun: "Complete Quest #{n} · {fee}",
     askAiQuestDone: "Completed!",
-    askAiQuestAllDone: "All 12 Base Quests are complete.",
+    askAiQuestAllDone: "All 16 Base Quests are complete.",
     modesAria: "Modes",
     networkAria: "Network",
     badge: "BASE BUILD SEASON · ERC-8021",
@@ -230,6 +230,10 @@ const STRINGS = {
     noBrowserWallets: "No browser wallet detected. Install MetaMask, Rabby, Coinbase Wallet, or another Base wallet.",
     browserWalletFallback: "Browser Wallet",
     connectingWallet: "Connecting…",
+    baseAccountSection: "Base Account",
+    baseAccount: "Base Account (Passkey)",
+    baseAccountHint: "Sign in with a browser passkey. No extension required.",
+    baseAccountConnecting: "Opening Base Account…",
     errConnect: "Could not connect that wallet.",
     txShow: "Transactions ({n})",
     txHide: "Hide transactions",
@@ -264,7 +268,7 @@ const STRINGS = {
     aboutHowGuild:
       "Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.",
     aboutHowDocsQuests:
-      "Base Quest — complete 12 onchain quests across docs.base.org with tagged Mainnet transactions.",
+      "Base Quest — complete 16 onchain quests across docs.base.org with tagged Mainnet transactions.",
     guildOpen: "Open guild.xyz/base ↗",
     guildClaim: "Claim on guild.xyz/base ↗",
     guildDisconnected: "Wallet disconnected",
@@ -313,13 +317,13 @@ const STRINGS = {
     docsQuestsAria: "Open Base Quest",
     docsQuestsKicker: "Base Docs",
     docsQuestsTitle: "Base Quest",
-    docsQuestsSubtitle: "Complete 12 onchain quests across docs.base.org.",
+    docsQuestsSubtitle: "Complete 16 onchain quests across docs.base.org.",
     docsQuestsClose: "Close",
     docsQuestsAddressLabel: "Wallet address",
     docsQuestsAddressPlaceholder: "Paste a Base wallet address",
     docsQuestsCheck: "Check",
     docsQuestsRefresh: "Refresh",
-    docsQuestsProgress: "{n} / 12 completed",
+    docsQuestsProgress: "{n} / 16 completed",
     docsQuestsFilterAll: "All",
     docsQuestsFilterGetStarted: "Get Started",
     docsQuestsFilterBuild: "Build on Base",
@@ -327,6 +331,8 @@ const STRINGS = {
     docsQuestsFilterChain: "Base Chain",
     docsQuestsFilterSpecs: "Specifications",
     docsQuestsFilterUpgrades: "Upgrades",
+    docsQuestsFilterEquities: "Equities & x402",
+    equitiesLive: "Live catalog · {n} tokenized stocks",
     docsQuestsNeedWallet: "Connect a wallet or paste an address to track progress.",
     docsQuestsConnected: "Connected {address}",
     docsQuestsChecked: "Checked {address}",
@@ -369,6 +375,46 @@ const STRINGS = {
     questSpecB20Desc: "Check in for the B20 token standard on Base.",
     questUpgradeDenimTitle: "Denim 200ms Flashblock Speed Test",
     questUpgradeDenimDesc: "Send a tagged transaction and measure Base confirmation latency.",
+    questEquitiesCatalogTitle: "Tokenized Stocks Catalog",
+    questEquitiesCatalogDesc: "Check in after reading the public Base tokenized US stocks catalog.",
+    questEquitiesBalanceTitle: "Onchain Equity Read",
+    questEquitiesBalanceDesc: "Check in for reading a Coinbase tokenized stock balance on Base.",
+    questEquitiesAgentTitle: "x402 Agent Payment Ping",
+    questEquitiesAgentDesc: "Check in for the x402 agent economy and pay-per-request flow.",
+    questEquitiesNavTitle: "Equity NAV Feed Check-In",
+    questEquitiesNavDesc: "Check in for tokenized stock NAV reference data on Base.",
+    boardOpen: "Leaderboard",
+    boardAria: "Open leaderboard",
+    boardKicker: "Public progress",
+    boardTitle: "Leaderboard",
+    boardSubtitle: "Live Arena and Quest completions. Empty boards stay empty.",
+    boardClose: "Close",
+    boardRefresh: "Refresh",
+    boardHandleLabel: "X handle",
+    boardHandlePlaceholder: "@handle (optional)",
+    boardLink: "Link",
+    boardShare: "Share progress",
+    boardEmpty: "No completions yet.",
+    boardFirst: "Be the first on the board",
+    boardNeedWallet: "Connect a wallet to link a handle or share progress.",
+    boardLinked: "Linked @{handle}",
+    boardScore: "{arena} Arena · {quests} Quests",
+    boardLinking: "Confirm the signature in your wallet…",
+    boardLinkOk: "Handle linked.",
+    boardShareCopied: "Share link copied.",
+    errBoard: "Could not load the leaderboard.",
+    errBoardLink: "Could not link that handle.",
+    buildOpen: "Build on Base402",
+    buildKicker: "Developers",
+    buildTitle: "Build on Base402",
+    buildSubtitle: "Connect an x402 endpoint or AI agent in five minutes.",
+    buildClose: "Close",
+    buildStep1: "Point your agent at this app’s free MCP endpoint.",
+    buildStep2: "Read quests, Guild Roles, Arena status, and the leaderboard.",
+    buildStep3: "Prepare unsigned transactions and sign them in the user’s wallet.",
+    buildMcpLabel: "MCP",
+    buildNote: "Non-custodial only. Base402 never holds keys or signs user funds.",
+    buildQuickstart: "Open the 5-minute quickstart ↗",
     arenaBtn: "Sepolia Arena",
     arenaAria: "Open Sepolia Arena",
     arenaKicker: "Base Sepolia · 84532",
@@ -462,7 +508,7 @@ const STRINGS = {
     askAiQuestConnect: "Conectar wallet para empezar",
     askAiQuestRun: "Completar misión #{n} · {fee}",
     askAiQuestDone: "¡Completada!",
-    askAiQuestAllDone: "Las 12 misiones de Misión Base están completas.",
+    askAiQuestAllDone: "Las 16 misiones de Misión Base están completas.",
     modesAria: "Modos",
     networkAria: "Red",
     badge: "TEMPORADA BASE BUILD · ERC-8021",
@@ -580,6 +626,10 @@ const STRINGS = {
     noBrowserWallets: "No se detectó una wallet del navegador. Instala MetaMask, Rabby, Coinbase Wallet u otra wallet de Base.",
     browserWalletFallback: "Wallet del navegador",
     connectingWallet: "Conectando…",
+    baseAccountSection: "Base Account",
+    baseAccount: "Base Account (Passkey)",
+    baseAccountHint: "Entra con una passkey del navegador. No hace falta extensión.",
+    baseAccountConnecting: "Abriendo Base Account…",
     errConnect: "No se pudo conectar esa wallet.",
     txShow: "Transacciones ({n})",
     txHide: "Ocultar transacciones",
@@ -614,7 +664,7 @@ const STRINGS = {
     aboutHowGuild:
       "Roles de Guild — revisa requisitos de Guild en Base Mainnet y envía una transacción con tarifa o un deploy inerte, siempre con consentimiento.",
     aboutHowDocsQuests:
-      "Misión Base — completa 12 misiones onchain en docs.base.org con transacciones etiquetadas en Mainnet.",
+      "Misión Base — completa 16 misiones onchain en docs.base.org con transacciones etiquetadas en Mainnet.",
     guildOpen: "Abrir guild.xyz/base ↗",
     guildClaim: "Reclamar en guild.xyz/base ↗",
     guildDisconnected: "Wallet desconectada",
@@ -663,13 +713,13 @@ const STRINGS = {
     docsQuestsAria: "Abrir Misión Base",
     docsQuestsKicker: "Docs de Base",
     docsQuestsTitle: "Misión Base",
-    docsQuestsSubtitle: "Completa 12 misiones onchain en docs.base.org.",
+    docsQuestsSubtitle: "Completa 16 misiones onchain en docs.base.org.",
     docsQuestsClose: "Cerrar",
     docsQuestsAddressLabel: "Dirección de wallet",
     docsQuestsAddressPlaceholder: "Pega una dirección de wallet de Base",
     docsQuestsCheck: "Revisar",
     docsQuestsRefresh: "Actualizar",
-    docsQuestsProgress: "{n} / 12 completadas",
+    docsQuestsProgress: "{n} / 16 completadas",
     docsQuestsFilterAll: "Todas",
     docsQuestsFilterGetStarted: "Primeros pasos",
     docsQuestsFilterBuild: "Construir en Base",
@@ -677,6 +727,8 @@ const STRINGS = {
     docsQuestsFilterChain: "Cadena Base",
     docsQuestsFilterSpecs: "Especificaciones",
     docsQuestsFilterUpgrades: "Actualizaciones",
+    docsQuestsFilterEquities: "Acciones y x402",
+    equitiesLive: "Catálogo en vivo · {n} acciones tokenizadas",
     docsQuestsNeedWallet: "Conecta una wallet o pega una dirección para seguir el progreso.",
     docsQuestsConnected: "Conectada {address}",
     docsQuestsChecked: "Revisada {address}",
@@ -719,6 +771,46 @@ const STRINGS = {
     questSpecB20Desc: "Haz check-in del estándar de token B20 en Base.",
     questUpgradeDenimTitle: "Prueba de velocidad Flashblock Denim 200 ms",
     questUpgradeDenimDesc: "Envía una transacción etiquetada y mide la latencia de confirmación en Base.",
+    questEquitiesCatalogTitle: "Catálogo de acciones tokenizadas",
+    questEquitiesCatalogDesc: "Haz check-in después de leer el catálogo público de acciones tokenizadas en Base.",
+    questEquitiesBalanceTitle: "Lectura de acción onchain",
+    questEquitiesBalanceDesc: "Haz check-in para leer el saldo de una acción tokenizada de Coinbase en Base.",
+    questEquitiesAgentTitle: "Ping de pago de agente x402",
+    questEquitiesAgentDesc: "Haz check-in para la economía de agentes x402 y el flujo de pago por solicitud.",
+    questEquitiesNavTitle: "Check-in del feed NAV",
+    questEquitiesNavDesc: "Haz check-in para los datos de referencia NAV de acciones tokenizadas en Base.",
+    boardOpen: "Clasificación",
+    boardAria: "Abrir clasificación",
+    boardKicker: "Progreso público",
+    boardTitle: "Clasificación",
+    boardSubtitle: "Completados reales de Arena y misiones. Si está vacía, se muestra vacía.",
+    boardClose: "Cerrar",
+    boardRefresh: "Actualizar",
+    boardHandleLabel: "Usuario de X",
+    boardHandlePlaceholder: "@usuario (opcional)",
+    boardLink: "Vincular",
+    boardShare: "Compartir progreso",
+    boardEmpty: "Aún no hay completados.",
+    boardFirst: "Sé el primero en la clasificación",
+    boardNeedWallet: "Conecta una wallet para vincular un usuario o compartir progreso.",
+    boardLinked: "Vinculado @{handle}",
+    boardScore: "{arena} Arena · {quests} misiones",
+    boardLinking: "Confirma la firma en tu wallet…",
+    boardLinkOk: "Usuario vinculado.",
+    boardShareCopied: "Enlace copiado.",
+    errBoard: "No se pudo cargar la clasificación.",
+    errBoardLink: "No se pudo vincular ese usuario.",
+    buildOpen: "Construir en Base402",
+    buildKicker: "Desarrolladores",
+    buildTitle: "Construir en Base402",
+    buildSubtitle: "Conecta un endpoint x402 o un agente de IA en cinco minutos.",
+    buildClose: "Cerrar",
+    buildStep1: "Apunta tu agente al endpoint MCP gratuito de esta app.",
+    buildStep2: "Lee misiones, Roles de Guild, estado de Arena y la clasificación.",
+    buildStep3: "Prepara transacciones sin firmar y fírmalas en la wallet del usuario.",
+    buildMcpLabel: "MCP",
+    buildNote: "Solo no custodial. Base402 nunca guarda claves ni firma fondos del usuario.",
+    buildQuickstart: "Abrir la guía de 5 minutos ↗",
     arenaBtn: "Arena Sepolia",
     arenaAria: "Abrir Arena Sepolia",
     arenaKicker: "Base Sepolia · 84532",
@@ -812,7 +904,7 @@ const STRINGS = {
     askAiQuestConnect: "连接钱包以开始",
     askAiQuestRun: "完成任务 #{n} · {fee}",
     askAiQuestDone: "已完成！",
-    askAiQuestAllDone: "12 项 Base 任务已全部完成。",
+    askAiQuestAllDone: "16 项 Base 任务已全部完成。",
     modesAria: "模式",
     networkAria: "网络",
     badge: "BASE 构建季 · ERC-8021",
@@ -926,6 +1018,10 @@ const STRINGS = {
     noBrowserWallets: "未检测到浏览器钱包。请安装 MetaMask、Rabby、Coinbase Wallet 或其他 Base 钱包。",
     browserWalletFallback: "浏览器钱包",
     connectingWallet: "连接中…",
+    baseAccountSection: "Base Account",
+    baseAccount: "Base Account（通行密钥）",
+    baseAccountHint: "使用浏览器通行密钥登录，无需安装扩展。",
+    baseAccountConnecting: "正在打开 Base Account…",
     errConnect: "无法连接该钱包。",
     txShow: "交易 ({n})",
     txHide: "隐藏交易",
@@ -957,7 +1053,7 @@ const STRINGS = {
     aboutHowTagged: "标记交易 — 发送一笔可选的 Base 主网标记转账。",
     aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，扫描自己的钱包或发送标记交易。",
     aboutHowGuild: "Guild 角色 — 检查 Base 主网 Guild 条件，并在确认后发送手续费交易或部署惰性合约。",
-    aboutHowDocsQuests: "Base 任务 — 通过 Base 主网标记交易完成 docs.base.org 上的 12 个链上任务。",
+    aboutHowDocsQuests: "Base 任务 — 通过 Base 主网标记交易完成 docs.base.org 上的 16 个链上任务。",
     guildOpen: "打开 guild.xyz/base ↗",
     guildClaim: "在 guild.xyz/base 领取 ↗",
     guildDisconnected: "钱包未连接",
@@ -1006,13 +1102,13 @@ const STRINGS = {
     docsQuestsAria: "打开 Base 任务",
     docsQuestsKicker: "Base 文档",
     docsQuestsTitle: "Base 任务",
-    docsQuestsSubtitle: "在 docs.base.org 完成 12 个链上任务。",
+    docsQuestsSubtitle: "在 docs.base.org 完成 16 个链上任务。",
     docsQuestsClose: "关闭",
     docsQuestsAddressLabel: "钱包地址",
     docsQuestsAddressPlaceholder: "粘贴 Base 钱包地址",
     docsQuestsCheck: "检查",
     docsQuestsRefresh: "刷新",
-    docsQuestsProgress: "已完成 {n} / 12",
+    docsQuestsProgress: "已完成 {n} / 16",
     docsQuestsFilterAll: "全部",
     docsQuestsFilterGetStarted: "开始使用",
     docsQuestsFilterBuild: "在 Base 上构建",
@@ -1020,6 +1116,8 @@ const STRINGS = {
     docsQuestsFilterChain: "Base 链",
     docsQuestsFilterSpecs: "规范",
     docsQuestsFilterUpgrades: "升级",
+    docsQuestsFilterEquities: "股票与 x402",
+    equitiesLive: "实时目录 · {n} 只代币化股票",
     docsQuestsNeedWallet: "连接钱包或粘贴地址以跟踪进度。",
     docsQuestsConnected: "已连接 {address}",
     docsQuestsChecked: "已检查 {address}",
@@ -1061,7 +1159,47 @@ const STRINGS = {
     questSpecB20Title: "B20 标准签到",
     questSpecB20Desc: "为 Base 上的 B20 代币标准签到。",
     questUpgradeDenimTitle: "Denim 200ms Flashblock 速度测试",
-    questUpgradeDenimDesc: "发送标记交易并测量 Base 确认延迟。",
+    questUpgradeDenimDesc: "发送一笔标记交易并测量 Base 确认延迟。",
+    questEquitiesCatalogTitle: "代币化股票目录",
+    questEquitiesCatalogDesc: "阅读 Base 公开代币化美股目录后完成签到。",
+    questEquitiesBalanceTitle: "链上股票读取",
+    questEquitiesBalanceDesc: "为读取 Coinbase 代币化股票在 Base 上的余额完成签到。",
+    questEquitiesAgentTitle: "x402 代理支付探测",
+    questEquitiesAgentDesc: "为 x402 代理经济和按请求付费流程完成签到。",
+    questEquitiesNavTitle: "股票净值数据签到",
+    questEquitiesNavDesc: "为 Base 上代币化股票的净值参考数据完成签到。",
+    boardOpen: "排行榜",
+    boardAria: "打开排行榜",
+    boardKicker: "公开进度",
+    boardTitle: "排行榜",
+    boardSubtitle: "来自真实 Arena 与任务完成记录。没有数据时保持空白。",
+    boardClose: "关闭",
+    boardRefresh: "刷新",
+    boardHandleLabel: "X 用户名",
+    boardHandlePlaceholder: "@用户名（可选）",
+    boardLink: "绑定",
+    boardShare: "分享进度",
+    boardEmpty: "还没有完成记录。",
+    boardFirst: "成为榜上第一人",
+    boardNeedWallet: "连接钱包后即可绑定用户名或分享进度。",
+    boardLinked: "已绑定 @{handle}",
+    boardScore: "{arena} 竞技场 · {quests} 任务",
+    boardLinking: "请在钱包中确认签名…",
+    boardLinkOk: "用户名已绑定。",
+    boardShareCopied: "分享链接已复制。",
+    errBoard: "无法加载排行榜。",
+    errBoardLink: "无法绑定该用户名。",
+    buildOpen: "在 Base402 上构建",
+    buildKicker: "开发者",
+    buildTitle: "在 Base402 上构建",
+    buildSubtitle: "五分钟内接入 x402 端点或 AI 代理。",
+    buildClose: "关闭",
+    buildStep1: "将你的代理指向本应用的免费 MCP 端点。",
+    buildStep2: "读取任务、Guild 角色、Arena 状态和排行榜。",
+    buildStep3: "准备未签名交易，并由用户在自己的钱包中签名。",
+    buildMcpLabel: "MCP",
+    buildNote: "仅非托管。Base402 从不保存密钥，也不代签用户资金。",
+    buildQuickstart: "打开 5 分钟快速入门 ↗",
     arenaBtn: "Sepolia竞技场",
     arenaAria: "打开 Sepolia 竞技场",
     arenaKicker: "Base Sepolia · 84532",
@@ -1152,7 +1290,7 @@ const STRINGS = {
     askAiQuestConnect: "ウォレットを接続して開始",
     askAiQuestRun: "クエスト #{n} を完了 · {fee}",
     askAiQuestDone: "完了しました！",
-    askAiQuestAllDone: "12 件の Baseクエストはすべて完了しています。",
+    askAiQuestAllDone: "16 件の Baseクエストはすべて完了しています。",
     modesAria: "モード",
     networkAria: "ネットワーク",
     badge: "BASE BUILD シーズン · ERC-8021",
@@ -1270,6 +1408,10 @@ const STRINGS = {
     noBrowserWallets: "ブラウザウォレットが見つかりません。MetaMask、Rabby、Coinbase Wallet など Base 対応ウォレットを入れてください。",
     browserWalletFallback: "ブラウザウォレット",
     connectingWallet: "接続中…",
+    baseAccountSection: "Base Account",
+    baseAccount: "Base Account（パスキー）",
+    baseAccountHint: "ブラウザのパスキーでサインイン。拡張機能は不要です。",
+    baseAccountConnecting: "Base Account を開いています…",
     errConnect: "そのウォレットに接続できませんでした。",
     txShow: "取引 ({n})",
     txHide: "取引を隠す",
@@ -1304,7 +1446,7 @@ const STRINGS = {
     aboutHowGuild:
       "Guildロール — Base メインネットの Guild 条件を確認し、同意のうえで手数料取引または不活性コントラクトのデプロイを送れます。",
     aboutHowDocsQuests:
-      "Baseクエスト — タグ付きメインネット取引で docs.base.org の 12 件のオンチェーンクエストを完了します。",
+      "Baseクエスト — タグ付きメインネット取引で docs.base.org の 16 件のオンチェーンクエストを完了します。",
     guildOpen: "guild.xyz/base を開く ↗",
     guildClaim: "guild.xyz/base で受け取る ↗",
     guildDisconnected: "ウォレット未接続",
@@ -1353,13 +1495,13 @@ const STRINGS = {
     docsQuestsAria: "Baseクエストを開く",
     docsQuestsKicker: "Base Docs",
     docsQuestsTitle: "Baseクエスト",
-    docsQuestsSubtitle: "docs.base.org の 12 件のオンチェーンクエストを完了します。",
+    docsQuestsSubtitle: "docs.base.org の 16 件のオンチェーンクエストを完了します。",
     docsQuestsClose: "閉じる",
     docsQuestsAddressLabel: "ウォレットアドレス",
     docsQuestsAddressPlaceholder: "Base のウォレットアドレスを貼り付け",
     docsQuestsCheck: "確認",
     docsQuestsRefresh: "更新",
-    docsQuestsProgress: "{n} / 12 完了",
+    docsQuestsProgress: "{n} / 16 完了",
     docsQuestsFilterAll: "すべて",
     docsQuestsFilterGetStarted: "はじめに",
     docsQuestsFilterBuild: "Base でビルド",
@@ -1367,6 +1509,8 @@ const STRINGS = {
     docsQuestsFilterChain: "Base チェーン",
     docsQuestsFilterSpecs: "仕様",
     docsQuestsFilterUpgrades: "アップグレード",
+    docsQuestsFilterEquities: "株式と x402",
+    equitiesLive: "ライブカタログ · トークン化株式 {n} 件",
     docsQuestsNeedWallet: "進捗を確認するにはウォレットを接続するかアドレスを貼り付けてください。",
     docsQuestsConnected: "接続中 {address}",
     docsQuestsChecked: "確認済み {address}",
@@ -1409,6 +1553,46 @@ const STRINGS = {
     questSpecB20Desc: "Base 上の B20 トークン標準をチェックインします。",
     questUpgradeDenimTitle: "Denim 200ms Flashblock 速度テスト",
     questUpgradeDenimDesc: "タグ付き取引を送り、Base の確認レイテンシを測定します。",
+    questEquitiesCatalogTitle: "トークン化株式カタログ",
+    questEquitiesCatalogDesc: "Base の公開トークン化米国株カタログを読んだあとチェックインします。",
+    questEquitiesBalanceTitle: "オンチェーン株式の読み取り",
+    questEquitiesBalanceDesc: "Base 上の Coinbase トークン化株式残高の読み取りでチェックインします。",
+    questEquitiesAgentTitle: "x402 エージェント支払いピング",
+    questEquitiesAgentDesc: "x402 エージェント経済とリクエスト単位の支払いフローでチェックインします。",
+    questEquitiesNavTitle: "株式 NAV フィードのチェックイン",
+    questEquitiesNavDesc: "Base 上のトークン化株式 NAV 参照データでチェックインします。",
+    boardOpen: "リーダーボード",
+    boardAria: "リーダーボードを開く",
+    boardKicker: "公開進捗",
+    boardTitle: "リーダーボード",
+    boardSubtitle: "実際の Arena とクエスト完了だけを表示します。空なら空のままです。",
+    boardClose: "閉じる",
+    boardRefresh: "更新",
+    boardHandleLabel: "X ハンドル",
+    boardHandlePlaceholder: "@handle（任意）",
+    boardLink: "連携",
+    boardShare: "進捗を共有",
+    boardEmpty: "まだ完了はありません。",
+    boardFirst: "最初の掲載者になる",
+    boardNeedWallet: "ハンドル連携や進捗共有にはウォレット接続が必要です。",
+    boardLinked: "@{handle} を連携済み",
+    boardScore: "Arena {arena} · クエスト {quests}",
+    boardLinking: "ウォレットで署名を確認してください…",
+    boardLinkOk: "ハンドルを連携しました。",
+    boardShareCopied: "共有リンクをコピーしました。",
+    errBoard: "リーダーボードを読み込めませんでした。",
+    errBoardLink: "そのハンドルを連携できませんでした。",
+    buildOpen: "Base402 でビルド",
+    buildKicker: "開発者",
+    buildTitle: "Base402 でビルド",
+    buildSubtitle: "5 分で x402 エンドポイントや AI エージェントを接続します。",
+    buildClose: "閉じる",
+    buildStep1: "エージェントをこのアプリの無料 MCP エンドポイントに向けます。",
+    buildStep2: "クエスト、Guild ロール、Arena 状態、リーダーボードを読み取ります。",
+    buildStep3: "未署名トランザクションを用意し、ユーザーのウォレットで署名します。",
+    buildMcpLabel: "MCP",
+    buildNote: "ノンカストディアルのみ。Base402 は鍵を保持せず、ユーザー資金にも署名しません。",
+    buildQuickstart: "5 分クイックスタートを開く ↗",
     arenaBtn: "Sepoliaアリーナ",
     arenaAria: "Sepoliaアリーナを開く",
     arenaKicker: "Base Sepolia · 84532",
@@ -1501,7 +1685,7 @@ const STRINGS = {
     askAiQuestConnect: "Подключить кошелёк, чтобы начать",
     askAiQuestRun: "Выполнить квест #{n} · {fee}",
     askAiQuestDone: "Выполнено!",
-    askAiQuestAllDone: "Все 12 заданий квеста Base выполнены.",
+    askAiQuestAllDone: "Все 16 заданий квеста Base выполнены.",
     modesAria: "Режимы",
     networkAria: "Сеть",
     badge: "СЕЗОН BASE BUILD · ERC-8021",
@@ -1619,6 +1803,10 @@ const STRINGS = {
     noBrowserWallets: "Кошелёк браузера не найден. Установите MetaMask, Rabby, Coinbase Wallet или другой кошелёк Base.",
     browserWalletFallback: "Кошелёк браузера",
     connectingWallet: "Подключение…",
+    baseAccountSection: "Base Account",
+    baseAccount: "Base Account (Passkey)",
+    baseAccountHint: "Войдите с passkey браузера. Расширение не нужно.",
+    baseAccountConnecting: "Открываем Base Account…",
     errConnect: "Не удалось подключить этот кошелёк.",
     txShow: "Транзакции ({n})",
     txHide: "Скрыть транзакции",
@@ -1653,7 +1841,7 @@ const STRINGS = {
     aboutHowGuild:
       "Роли Guild — проверьте требования Guild в Base Mainnet и после согласия отправьте транзакцию с комиссией или разверните инертный контракт.",
     aboutHowDocsQuests:
-      "Квест Base — выполните 12 ончейн-квестов на docs.base.org с tagged-транзакциями Mainnet.",
+      "Квест Base — выполните 16 ончейн-квестов на docs.base.org с tagged-транзакциями Mainnet.",
     guildOpen: "Открыть guild.xyz/base ↗",
     guildClaim: "Получить на guild.xyz/base ↗",
     guildDisconnected: "Кошелёк не подключён",
@@ -1702,13 +1890,13 @@ const STRINGS = {
     docsQuestsAria: "Открыть квест Base",
     docsQuestsKicker: "Документация Base",
     docsQuestsTitle: "Квест Base",
-    docsQuestsSubtitle: "Выполните 12 ончейн-квестов на docs.base.org.",
+    docsQuestsSubtitle: "Выполните 16 ончейн-квестов на docs.base.org.",
     docsQuestsClose: "Закрыть",
     docsQuestsAddressLabel: "Адрес кошелька",
     docsQuestsAddressPlaceholder: "Вставьте адрес кошелька Base",
     docsQuestsCheck: "Проверить",
     docsQuestsRefresh: "Обновить",
-    docsQuestsProgress: "{n} / 12 выполнено",
+    docsQuestsProgress: "{n} / 16 выполнено",
     docsQuestsFilterAll: "Все",
     docsQuestsFilterGetStarted: "Начало работы",
     docsQuestsFilterBuild: "Сборка на Base",
@@ -1716,6 +1904,8 @@ const STRINGS = {
     docsQuestsFilterChain: "Сеть Base",
     docsQuestsFilterSpecs: "Спецификации",
     docsQuestsFilterUpgrades: "Обновления",
+    docsQuestsFilterEquities: "Акции и x402",
+    equitiesLive: "Живой каталог · {n} токенизированных акций",
     docsQuestsNeedWallet: "Подключите кошелёк или вставьте адрес, чтобы отслеживать прогресс.",
     docsQuestsConnected: "Подключён {address}",
     docsQuestsChecked: "Проверен {address}",
@@ -1758,6 +1948,46 @@ const STRINGS = {
     questSpecB20Desc: "Отметьтесь по стандарту токена B20 в Base.",
     questUpgradeDenimTitle: "Тест скорости Denim 200 мс Flashblock",
     questUpgradeDenimDesc: "Отправьте tagged-транзакцию и измерьте задержку подтверждения Base.",
+    questEquitiesCatalogTitle: "Каталог токенизированных акций",
+    questEquitiesCatalogDesc: "Отметьтесь после чтения публичного каталога токенизированных акций США на Base.",
+    questEquitiesBalanceTitle: "Ончейн-чтение акции",
+    questEquitiesBalanceDesc: "Отметьтесь за чтение баланса токенизированной акции Coinbase на Base.",
+    questEquitiesAgentTitle: "Пинг агентного платежа x402",
+    questEquitiesAgentDesc: "Отметьтесь за экономику агентов x402 и оплату за запрос.",
+    questEquitiesNavTitle: "Чекин NAV-фида акций",
+    questEquitiesNavDesc: "Отметьтесь за справочные NAV-данные токенизированных акций на Base.",
+    boardOpen: "Таблица лидеров",
+    boardAria: "Открыть таблицу лидеров",
+    boardKicker: "Публичный прогресс",
+    boardTitle: "Таблица лидеров",
+    boardSubtitle: "Только реальные завершения Arena и квестов. Пустая таблица остаётся пустой.",
+    boardClose: "Закрыть",
+    boardRefresh: "Обновить",
+    boardHandleLabel: "Ник в X",
+    boardHandlePlaceholder: "@ник (необязательно)",
+    boardLink: "Привязать",
+    boardShare: "Поделиться прогрессом",
+    boardEmpty: "Пока нет завершений.",
+    boardFirst: "Станьте первым в таблице",
+    boardNeedWallet: "Подключите кошелёк, чтобы привязать ник или поделиться прогрессом.",
+    boardLinked: "Привязан @{handle}",
+    boardScore: "{arena} Arena · {quests} квестов",
+    boardLinking: "Подтвердите подпись в кошельке…",
+    boardLinkOk: "Ник привязан.",
+    boardShareCopied: "Ссылка скопирована.",
+    errBoard: "Не удалось загрузить таблицу лидеров.",
+    errBoardLink: "Не удалось привязать этот ник.",
+    buildOpen: "Собрать на Base402",
+    buildKicker: "Разработчикам",
+    buildTitle: "Собрать на Base402",
+    buildSubtitle: "Подключите x402-эндпоинт или ИИ-агента за пять минут.",
+    buildClose: "Закрыть",
+    buildStep1: "Направьте агента на бесплатный MCP-эндпоинт этого приложения.",
+    buildStep2: "Читайте квесты, роли Guild, статус Arena и таблицу лидеров.",
+    buildStep3: "Готовьте неподписанные транзакции и подписывайте их в кошельке пользователя.",
+    buildMcpLabel: "MCP",
+    buildNote: "Только без кастодиана. Base402 не хранит ключи и не подписывает средства пользователя.",
+    buildQuickstart: "Открыть 5-минутный quickstart ↗",
     arenaBtn: "Арена Sepolia",
     arenaAria: "Открыть арену Sepolia",
     arenaKicker: "Base Sepolia · 84532",
@@ -1916,7 +2146,11 @@ let lastQuestErrorKey = "";
 let lastConnectErrorKey = "";
 let taggedConfig = { enabled: false };
 let guildConfig = { enabled: false };
-let docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: 12 };
+const QUEST_TOTAL = 16;
+let docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: QUEST_TOTAL };
+let boardConfig = { rows: [], total: 0, deployed: false };
+let lastBoardErrorKey = "";
+let equitiesLiveCount = null;
 let arenaConfig = { contract: { status: "not_deployed" }, tracks: { track1: { quests: [] }, track2: { challenges: [] } } };
 let arenaStatus = null;
 let arenaActions = null;
@@ -1943,6 +2177,7 @@ const QUEST_SECTIONS = [
   { id: "base-chain", label: "docsQuestsFilterChain" },
   { id: "specifications", label: "docsQuestsFilterSpecs" },
   { id: "upgrades", label: "docsQuestsFilterUpgrades" },
+  { id: "equities-x402", label: "docsQuestsFilterEquities" },
 ];
 let docsQuestLatencyMs = null;
 const ERC8021_MARKER = "80218021802180218021802180218021";
@@ -2313,6 +2548,7 @@ function applyI18n() {
   renderGuildPanel();
   renderDocsQuestsPanel();
   renderArenaPanel();
+  renderBoardPanel();
   renderTxModal();
   renderWalletButton();
   renderConnectModal();
@@ -2382,6 +2618,14 @@ document.addEventListener("keydown", (event) => {
     closeDocsQuestsModal();
     return;
   }
+  if ($("board-modal") && !$("board-modal").hidden) {
+    closeBoardModal();
+    return;
+  }
+  if ($("build-modal") && !$("build-modal").hidden) {
+    closeBuildModal();
+    return;
+  }
   if (!$("arena-modal").hidden) {
     closeArenaModal();
     return;
@@ -2405,16 +2649,16 @@ function questAssistantState() {
   const quests = Array.isArray(docsQuestsConfig?.quests) ? docsQuestsConfig.quests : [];
   const completed = quests.filter((quest) => quest.completed);
   const next = nextOpenQuest();
-  const nextIndex = next ? quests.findIndex((quest) => quest.id === next.id) + 1 : 12;
+  const nextIndex = next ? quests.findIndex((quest) => quest.id === next.id) + 1 : QUEST_TOTAL;
   const copy = next ? QUEST_COPY[next.id] || {} : {};
   return {
     completedCount: Number(docsQuestsConfig?.completedCount) || completed.length,
-    total: 12,
+    total: QUEST_TOTAL,
     completedIds: completed.map((quest) => quest.id),
     nextQuestId: next?.id || null,
     nextQuestTitle: next ? (copy.title ? t(copy.title) : next.title) : "",
     nextQuestDocs: next?.docsUrl || "https://docs.base.org",
-    nextQuestNumber: next ? nextIndex : 12,
+    nextQuestNumber: next ? nextIndex : QUEST_TOTAL,
     feeEth: docsQuestsConfig?.feeEth || "0.0001",
     feeUsd: liveFeeUsd(
       docsQuestsConfig?.feeEth || "0.0001",
@@ -3041,6 +3285,8 @@ function syncModalOpen() {
     !$("guild-modal").hidden ||
     !$("docs-quests-modal").hidden ||
     !$("arena-modal").hidden ||
+    !$("board-modal")?.hidden ||
+    !$("build-modal")?.hidden ||
     !$("tx-modal").hidden ||
     !$("connect-modal").hidden;
   document.body.classList.toggle("modal-open", open);
@@ -3114,6 +3360,28 @@ function renderInfoDetail(cardId) {
       list.append(item);
     }
     body.append(list);
+  }
+  if (cardId === "how") {
+    const links = document.createElement("div");
+    links.className = "info-detail-links";
+    const board = document.createElement("button");
+    board.className = "info-detail-link";
+    board.type = "button";
+    board.textContent = t("boardOpen");
+    board.addEventListener("click", () => {
+      closeInfoDetail();
+      setBoardModalOpen(true);
+    });
+    const build = document.createElement("button");
+    build.className = "info-detail-link";
+    build.type = "button";
+    build.textContent = t("buildOpen");
+    build.addEventListener("click", () => {
+      closeInfoDetail();
+      setBuildModalOpen(true);
+    });
+    links.append(board, build);
+    body.append(links);
   }
 }
 
@@ -3406,6 +3674,10 @@ const QUEST_COPY = {
   "spec-erc8021": { title: "questSpecErc8021Title", desc: "questSpecErc8021Desc" },
   "spec-b20": { title: "questSpecB20Title", desc: "questSpecB20Desc" },
   "upgrade-denim": { title: "questUpgradeDenimTitle", desc: "questUpgradeDenimDesc" },
+  "equities-catalog": { title: "questEquitiesCatalogTitle", desc: "questEquitiesCatalogDesc" },
+  "equities-balance": { title: "questEquitiesBalanceTitle", desc: "questEquitiesBalanceDesc" },
+  "equities-agent": { title: "questEquitiesAgentTitle", desc: "questEquitiesAgentDesc" },
+  "equities-nav": { title: "questEquitiesNavTitle", desc: "questEquitiesNavDesc" },
 };
 
 function activeQuest() {
@@ -3524,7 +3796,7 @@ function renderDocsQuestsPanel() {
 
   const quests = Array.isArray(docsQuestsConfig?.quests) ? docsQuestsConfig.quests : [];
   const completedCount = Number(docsQuestsConfig?.completedCount) || quests.filter((quest) => quest.completed).length;
-  const total = Number(docsQuestsConfig?.total) || 12;
+  const total = Number(docsQuestsConfig?.total) || QUEST_TOTAL;
   if (progress) {
     progress.textContent = t("docsQuestsProgress").replace("{n}", String(completedCount));
   }
@@ -3602,6 +3874,17 @@ function renderDocsQuestsPanel() {
   if (scrollBody) scrollBody.scrollTop = savedScroll;
   if (docsQuestsSpyLock) setDocsQuestsSpy(docsQuestsSpy);
   else updateDocsQuestsSpy();
+
+  const live = $("equities-live");
+  if (live) {
+    if (Number.isFinite(equitiesLiveCount) && equitiesLiveCount > 0) {
+      live.hidden = false;
+      live.textContent = t("equitiesLive").replace("{n}", String(equitiesLiveCount));
+    } else {
+      live.hidden = true;
+      live.textContent = "";
+    }
+  }
 
   if (lastQuestErrorKey) showError("docs-quests-error", t(lastQuestErrorKey));
   else showError("docs-quests-error", "");
@@ -3689,14 +3972,26 @@ async function loadDocsQuests() {
     const response = await fetch(`/api/public/docs-quests${query}`);
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "docs-quests-status");
-    docsQuestsConfig = data || { enabled: false, quests: [], completedCount: 0, total: 12 };
+    docsQuestsConfig = data || { enabled: false, quests: [], completedCount: 0, total: QUEST_TOTAL };
     lastQuestErrorKey = data?.progressError ? "errDocsQuestsStatus" : "";
   } catch {
-    docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: 12 };
+    docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: QUEST_TOTAL };
     lastQuestErrorKey = "errDocsQuestsStatus";
   }
   renderDocsQuestsPanel();
   renderTxModal();
+}
+
+async function loadEquitiesLive() {
+  try {
+    const response = await fetch("/api/public/equities");
+    const data = await response.json();
+    equitiesLiveCount = Number(data?.count);
+    if (!Number.isFinite(equitiesLiveCount)) equitiesLiveCount = null;
+  } catch {
+    equitiesLiveCount = null;
+  }
+  if (docsQuestsOpen()) renderDocsQuestsPanel();
 }
 
 function arenaLookupAddress() {
@@ -4324,6 +4619,7 @@ function setDocsQuestsModalOpen(open) {
     docsQuestsFilter = "all";
     setDocsQuestsSpy("all");
     loadDocsQuests();
+    loadEquitiesLive();
     $("docs-quests-close").focus();
   } else {
     button.focus();
@@ -4897,6 +5193,7 @@ function handleAccountsChanged(accounts) {
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
   refreshArenaIfOpen();
+  if ($("board-modal") && !$("board-modal").hidden) renderBoardPanel();
   resumeAskAiQuestAfterConnect();
 }
 
@@ -4915,6 +5212,7 @@ function clearActiveWallet() {
   if (guildRolesOpen()) renderGuildPanel();
   if (docsQuestsOpen()) renderDocsQuestsPanel();
   if (arenaModalOpen()) renderArenaPanel();
+  if ($("board-modal") && !$("board-modal").hidden) renderBoardPanel();
 }
 
 function setActiveWallet(provider, address, kind) {
@@ -4937,6 +5235,7 @@ function setActiveWallet(provider, address, kind) {
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
   refreshArenaIfOpen();
+  if ($("board-modal") && !$("board-modal").hidden) renderBoardPanel();
   resumeAskAiQuestAfterConnect();
 }
 
@@ -4957,6 +5256,43 @@ async function connectBrowserWallet(choice) {
 
 async function loadWalletConnectModule() {
   return import("/vendor/walletconnect.js");
+}
+
+async function connectBaseAccount() {
+  lastConnectErrorKey = "";
+  const button = $("base-account-btn");
+  if (button) button.disabled = true;
+  try {
+    const mod = await import("/vendor/base-account.js");
+    const createBaseAccountSDK = mod.createBaseAccountSDK || mod.default;
+    if (!createBaseAccountSDK) throw new Error("missing-base-account");
+    const sdk = createBaseAccountSDK({
+      appName: "Base402",
+      appChainIds: [8453, 84532],
+    });
+    const provider = sdk.getProvider();
+    let accounts = [];
+    try {
+      const connected = await provider.request({
+        method: "wallet_connect",
+        params: [{ version: "1" }],
+      });
+      accounts = Array.isArray(connected?.accounts)
+        ? connected.accounts.map((entry) => (typeof entry === "string" ? entry : entry?.address))
+        : [];
+    } catch {
+      accounts = await provider.request({ method: "eth_requestAccounts" });
+    }
+    const address = Array.isArray(accounts) ? String(accounts[0] || "") : "";
+    if (!ADDRESS_PATTERN.test(address)) throw new Error("missing-account");
+    setActiveWallet(provider, address, "baseaccount");
+    setConnectModalOpen(false);
+  } catch (error) {
+    lastConnectErrorKey = walletErrorCode(error) === 4001 ? "errRejected" : "errConnect";
+    renderConnectModal();
+  } finally {
+    if (button) button.disabled = false;
+  }
 }
 
 async function connectWalletConnect() {
@@ -5136,6 +5472,9 @@ $("connect-backdrop").addEventListener("click", () => closeConnectModal(true));
 $("walletconnect-btn").addEventListener("click", () => {
   connectWalletConnect();
 });
+$("base-account-btn")?.addEventListener("click", () => {
+  connectBaseAccount();
+});
 
 $("wallet-tx-toggle").addEventListener("click", () => {
   walletTxOpen = !walletTxOpen;
@@ -5272,6 +5611,192 @@ $("tx-submit").addEventListener("click", () => {
   if (txModalOwner === "quest") sendDocsQuest();
   else sendGuildAction();
 });
+
+function utf8ToHex(text) {
+  return `0x${Array.from(new TextEncoder().encode(String(text || "")))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+function boardModalOpen() {
+  return Boolean($("board-modal") && !$("board-modal").hidden);
+}
+
+function renderBoardPanel() {
+  const list = $("board-list");
+  const empty = $("board-empty");
+  const status = $("board-wallet-status");
+  const connect = $("board-connect-btn");
+  if (!list || !empty || !status || !connect) return;
+
+  if (activeAddress) {
+    status.textContent = t("docsQuestsConnected").replace("{address}", shortenHex(activeAddress));
+    connect.hidden = true;
+  } else {
+    status.textContent = t("boardNeedWallet");
+    connect.hidden = false;
+    connect.textContent = t("connectWallet");
+  }
+
+  const rows = Array.isArray(boardConfig?.rows) ? boardConfig.rows : [];
+  list.replaceChildren();
+  empty.hidden = rows.length > 0;
+  for (const row of rows) {
+    const article = document.createElement("article");
+    article.className = "board-row";
+    const rank = document.createElement("span");
+    rank.className = "board-rank";
+    rank.textContent = String(row.rank || "");
+    const copy = document.createElement("div");
+    const name = document.createElement("div");
+    name.className = "board-name";
+    name.textContent = row.display || shortenHex(row.address || "");
+    const meta = document.createElement("div");
+    meta.className = "board-meta";
+    meta.textContent = t("boardScore")
+      .replace("{arena}", String(row.arenaCompleted || 0))
+      .replace("{quests}", String(row.questsCompleted || 0));
+    copy.append(name, meta);
+    article.append(rank, copy);
+    list.append(article);
+  }
+
+  if (lastBoardErrorKey) showError("board-error", t(lastBoardErrorKey));
+  else showError("board-error", "");
+}
+
+async function loadLeaderboard() {
+  try {
+    const response = await fetch("/api/public/leaderboard");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "board");
+    boardConfig = data || { rows: [], total: 0 };
+    lastBoardErrorKey = "";
+  } catch {
+    boardConfig = { rows: [], total: 0 };
+    lastBoardErrorKey = "errBoard";
+  }
+  renderBoardPanel();
+}
+
+function setBoardModalOpen(open) {
+  const modal = $("board-modal");
+  if (!modal) return;
+  modal.hidden = !open;
+  syncModalOpen();
+  if (open) {
+    closeInfoDetail();
+    closeGuildRolesModal();
+    closeDocsQuestsModal();
+    setWalletMenuOpen(false);
+    setLangMenuOpen(false);
+    loadLeaderboard();
+    $("board-close")?.focus();
+  }
+}
+
+function closeBoardModal() {
+  if (!boardModalOpen()) return;
+  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  setBoardModalOpen(false);
+}
+
+function setBuildModalOpen(open) {
+  const modal = $("build-modal");
+  if (!modal) return;
+  modal.hidden = !open;
+  syncModalOpen();
+  if (open) {
+    closeInfoDetail();
+    closeBoardModal();
+    $("build-close")?.focus();
+  }
+}
+
+function closeBuildModal() {
+  if (!$("build-modal") || $("build-modal").hidden) return;
+  setBuildModalOpen(false);
+}
+
+async function linkBoardHandle(event) {
+  event.preventDefault();
+  lastBoardErrorKey = "";
+  if (!ADDRESS_PATTERN.test(activeAddress) || !activeProvider?.request) {
+    lastBoardErrorKey = "boardNeedWallet";
+    renderBoardPanel();
+    setConnectModalOpen(true);
+    return;
+  }
+  const handle = String($("board-handle-input")?.value || "").trim();
+  const button = $("board-link-btn");
+  if (button) {
+    button.disabled = true;
+    button.textContent = t("boardLinking");
+  }
+  try {
+    const challenge = await fetch(
+      `/api/public/leaderboard/challenge?address=${encodeURIComponent(activeAddress)}&handle=${encodeURIComponent(handle)}`,
+    ).then((res) => res.json());
+    if (!challenge?.message) throw new Error("challenge");
+    const signature = await activeProvider.request({
+      method: "personal_sign",
+      params: [utf8ToHex(challenge.message), activeAddress],
+    });
+    const linked = await fetch("/api/public/leaderboard/link", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        address: activeAddress,
+        handle,
+        message: challenge.message,
+        signature,
+      }),
+    }).then((res) => res.json());
+    if (!linked?.ok) throw new Error(linked?.error || "link");
+    lastBoardErrorKey = "";
+    await loadLeaderboard();
+    showError("board-error", t("boardLinkOk"));
+  } catch (error) {
+    lastBoardErrorKey = walletErrorCode(error) === 4001 ? "errRejected" : "errBoardLink";
+    renderBoardPanel();
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = t("boardLink");
+    }
+  }
+}
+
+async function shareBoardProgress() {
+  const address = ADDRESS_PATTERN.test(activeAddress) ? activeAddress : "";
+  if (!address) {
+    lastBoardErrorKey = "boardNeedWallet";
+    renderBoardPanel();
+    setConnectModalOpen(true);
+    return;
+  }
+  const url = `${window.location.origin}/share/progress?address=${encodeURIComponent(address)}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    showError("board-error", t("boardShareCopied"));
+  } catch {
+    window.open(url, "_blank", "noopener");
+  }
+}
+
+$("arena-board-btn")?.addEventListener("click", () => setBoardModalOpen(true));
+$("board-close")?.addEventListener("click", closeBoardModal);
+$("board-backdrop")?.addEventListener("click", closeBoardModal);
+$("board-refresh")?.addEventListener("click", () => loadLeaderboard());
+$("board-connect-btn")?.addEventListener("click", () => setConnectModalOpen(true));
+$("board-handle-form")?.addEventListener("submit", linkBoardHandle);
+$("board-share-btn")?.addEventListener("click", () => shareBoardProgress());
+$("board-first-btn")?.addEventListener("click", () => {
+  closeBoardModal();
+  setArenaModalOpen(true);
+});
+$("build-close")?.addEventListener("click", closeBuildModal);
+$("build-backdrop")?.addEventListener("click", closeBuildModal);
 
 applyI18n();
 startGrid();

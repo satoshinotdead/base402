@@ -68,3 +68,33 @@ if (x402Result.errors.length) {
 }
 
 console.log(`[base402] bundled x402 arena client -> ${path.relative(projectRoot, x402Out)}`);
+
+const baseAccountOut = path.join(projectRoot, "public", "vendor", "base-account.js");
+const baseAccountResult = await esbuild.build({
+  absWorkingDir: projectRoot,
+  entryPoints: [path.join(root, "base-account-entry.mjs")],
+  outfile: baseAccountOut,
+  bundle: true,
+  format: "esm",
+  platform: "browser",
+  target: ["es2020"],
+  minify: true,
+  sourcemap: false,
+  legalComments: "none",
+  logLevel: "info",
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    global: "globalThis",
+  },
+  banner: {
+    js: "var process=globalThis.process||{env:{NODE_ENV:'production'}};globalThis.process=process;",
+  },
+  mainFields: ["browser", "module", "main"],
+  conditions: ["browser", "import", "module", "default"],
+});
+
+if (baseAccountResult.errors.length) {
+  process.exit(1);
+}
+
+console.log(`[base402] bundled Base Account client -> ${path.relative(projectRoot, baseAccountOut)}`);
