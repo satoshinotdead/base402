@@ -576,45 +576,49 @@
         >
           ×
         </button>
-        <div class="guild-modal-head">
-          <p class="modal-kicker" data-i18n="guildKicker">Guild</p>
-          <h2 id="guild-title" data-i18n="guildTitle">Guild Roles</h2>
-          <p class="guild-sub" data-i18n="guildSubtitle">
-            Check Base Mainnet Guild requirements and complete 1-click role actions.
-          </p>
+        <div class="guild-modal-chrome">
+          <div class="guild-modal-head">
+            <p class="modal-kicker" data-i18n="guildKicker">Guild</p>
+            <h2 id="guild-title" data-i18n="guildTitle">Guild Roles</h2>
+            <p class="guild-sub" data-i18n="guildSubtitle">
+              Check Base Mainnet Guild requirements and complete 1-click role actions.
+            </p>
+          </div>
+          <div class="guild-modal-pin">
+            <div class="guild-head">
+              <p class="guild-wallet" id="guild-wallet-status">Connect Wallet</p>
+              <button class="guild-connect" type="button" id="guild-connect-btn" data-i18n="connectWallet">
+                Connect Wallet
+              </button>
+              <a
+                class="guild-open"
+                id="guild-open-link"
+                href="https://guild.xyz/base"
+                target="_blank"
+                rel="noreferrer"
+                data-i18n="guildOpen"
+              >
+                Open guild.xyz/base ↗
+              </a>
+            </div>
+            <form id="guild-address-form" class="guild-address-form">
+              <label class="sr-only" for="guild-address-input" data-i18n="guildAddressLabel">Wallet address</label>
+              <input
+                id="guild-address-input"
+                type="text"
+                inputmode="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                data-i18n-placeholder="guildAddressPlaceholder"
+                placeholder="Paste a Base wallet address"
+              />
+              <button class="btn" type="submit" id="guild-check-btn" data-i18n="guildCheck">Check</button>
+            </form>
+            <p class="error" id="guild-error" hidden></p>
+          </div>
         </div>
         <div class="guild-modal-body">
-          <div class="guild-head">
-            <p class="guild-wallet" id="guild-wallet-status">Connect Wallet</p>
-            <button class="guild-connect" type="button" id="guild-connect-btn" data-i18n="connectWallet">
-              Connect Wallet
-            </button>
-            <a
-              class="guild-open"
-              id="guild-open-link"
-              href="https://guild.xyz/base"
-              target="_blank"
-              rel="noreferrer"
-              data-i18n="guildOpen"
-            >
-              Open guild.xyz/base ↗
-            </a>
-          </div>
-          <form id="guild-address-form" class="guild-address-form">
-            <label class="sr-only" for="guild-address-input" data-i18n="guildAddressLabel">Wallet address</label>
-            <input
-              id="guild-address-input"
-              type="text"
-              inputmode="text"
-              spellcheck="false"
-              autocomplete="off"
-              autocapitalize="off"
-              data-i18n-placeholder="guildAddressPlaceholder"
-              placeholder="Paste a Base wallet address"
-            />
-            <button class="btn" type="submit" id="guild-check-btn" data-i18n="guildCheck">Check</button>
-          </form>
-          <p class="error" id="guild-error" hidden></p>
           <div class="guild-list" id="guild-list"></div>
           <p class="guild-claim-wrap" id="guild-claim-wrap">
             <a
@@ -651,53 +655,57 @@
         >
           ×
         </button>
-        <div class="guild-modal-head">
-          <p class="modal-kicker" data-i18n="docsQuestsKicker">Base Docs</p>
-          <h2 id="docs-quests-title" data-i18n="docsQuestsTitle">Base Quest</h2>
-          <p class="guild-sub" data-i18n="docsQuestsSubtitle">
-            Complete 12 onchain quests across docs.base.org.
-          </p>
+        <div class="guild-modal-chrome">
+          <div class="guild-modal-head">
+            <p class="modal-kicker" data-i18n="docsQuestsKicker">Base Docs</p>
+            <h2 id="docs-quests-title" data-i18n="docsQuestsTitle">Base Quest</h2>
+            <p class="guild-sub" data-i18n="docsQuestsSubtitle">
+              Complete 12 onchain quests across docs.base.org.
+            </p>
+          </div>
+          <div class="guild-modal-pin">
+            <div class="docs-quests-progress-wrap">
+              <p class="docs-quests-progress" id="docs-quests-progress">0 / 12 completed</p>
+              <div class="docs-quests-bar" aria-hidden="true">
+                <span class="docs-quests-bar-fill" id="docs-quests-bar-fill"></span>
+              </div>
+            </div>
+            <div class="guild-head">
+              <p class="guild-wallet" id="docs-quests-wallet-status">Connect Wallet</p>
+              <button class="guild-connect" type="button" id="docs-quests-connect-btn" data-i18n="connectWallet">
+                Connect Wallet
+              </button>
+              <button class="guild-connect" type="button" id="docs-quests-refresh" data-i18n="docsQuestsRefresh">
+                Refresh
+              </button>
+            </div>
+            <form id="docs-quests-address-form" class="guild-address-form">
+              <label class="sr-only" for="docs-quests-address-input" data-i18n="docsQuestsAddressLabel">Wallet address</label>
+              <input
+                id="docs-quests-address-input"
+                type="text"
+                inputmode="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                data-i18n-placeholder="docsQuestsAddressPlaceholder"
+                placeholder="Paste a Base wallet address"
+              />
+              <button class="btn" type="submit" id="docs-quests-check-btn" data-i18n="docsQuestsCheck">Check</button>
+            </form>
+            <div class="docs-quests-filters" role="group" id="docs-quests-filters">
+              <button class="tx-filter is-active" type="button" data-section="all" data-i18n="docsQuestsFilterAll">All</button>
+              <button class="tx-filter" type="button" data-section="get-started" data-i18n="docsQuestsFilterGetStarted">Get Started</button>
+              <button class="tx-filter" type="button" data-section="build-on-base" data-i18n="docsQuestsFilterBuild">Build on Base</button>
+              <button class="tx-filter" type="button" data-section="sdks" data-i18n="docsQuestsFilterSdks">SDKs &amp; APIs</button>
+              <button class="tx-filter" type="button" data-section="base-chain" data-i18n="docsQuestsFilterChain">Base Chain</button>
+              <button class="tx-filter" type="button" data-section="specifications" data-i18n="docsQuestsFilterSpecs">Specifications</button>
+              <button class="tx-filter" type="button" data-section="upgrades" data-i18n="docsQuestsFilterUpgrades">Upgrades</button>
+            </div>
+            <p class="error" id="docs-quests-error" hidden></p>
+          </div>
         </div>
         <div class="guild-modal-body">
-          <div class="docs-quests-progress-wrap">
-            <p class="docs-quests-progress" id="docs-quests-progress">0 / 12 completed</p>
-            <div class="docs-quests-bar" aria-hidden="true">
-              <span class="docs-quests-bar-fill" id="docs-quests-bar-fill"></span>
-            </div>
-          </div>
-          <div class="guild-head">
-            <p class="guild-wallet" id="docs-quests-wallet-status">Connect Wallet</p>
-            <button class="guild-connect" type="button" id="docs-quests-connect-btn" data-i18n="connectWallet">
-              Connect Wallet
-            </button>
-            <button class="guild-connect" type="button" id="docs-quests-refresh" data-i18n="docsQuestsRefresh">
-              Refresh
-            </button>
-          </div>
-          <form id="docs-quests-address-form" class="guild-address-form">
-            <label class="sr-only" for="docs-quests-address-input" data-i18n="docsQuestsAddressLabel">Wallet address</label>
-            <input
-              id="docs-quests-address-input"
-              type="text"
-              inputmode="text"
-              spellcheck="false"
-              autocomplete="off"
-              autocapitalize="off"
-              data-i18n-placeholder="docsQuestsAddressPlaceholder"
-              placeholder="Paste a Base wallet address"
-            />
-            <button class="btn" type="submit" id="docs-quests-check-btn" data-i18n="docsQuestsCheck">Check</button>
-          </form>
-          <div class="docs-quests-filters" role="group" id="docs-quests-filters">
-            <button class="tx-filter is-active" type="button" data-section="all" data-i18n="docsQuestsFilterAll">All</button>
-            <button class="tx-filter" type="button" data-section="get-started" data-i18n="docsQuestsFilterGetStarted">Get Started</button>
-            <button class="tx-filter" type="button" data-section="build-on-base" data-i18n="docsQuestsFilterBuild">Build on Base</button>
-            <button class="tx-filter" type="button" data-section="sdks" data-i18n="docsQuestsFilterSdks">SDKs &amp; APIs</button>
-            <button class="tx-filter" type="button" data-section="base-chain" data-i18n="docsQuestsFilterChain">Base Chain</button>
-            <button class="tx-filter" type="button" data-section="specifications" data-i18n="docsQuestsFilterSpecs">Specifications</button>
-            <button class="tx-filter" type="button" data-section="upgrades" data-i18n="docsQuestsFilterUpgrades">Upgrades</button>
-          </div>
-          <p class="error" id="docs-quests-error" hidden></p>
           <div class="guild-list" id="docs-quests-list"></div>
           <p class="tagged-status" id="docs-quests-status" hidden></p>
         </div>

@@ -68,6 +68,8 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="guild-btn"'), "landing page missing Guild Roles header button");
   assert(text.includes('id="guild-list"'), "landing page missing Guild Roles list");
   assert(text.includes('id="guild-modal"'), "landing page missing Guild Roles modal");
+  assert(text.includes('class="guild-modal-chrome"'), "landing page missing pinned modal header");
+  assert(text.includes('class="guild-modal-pin"'), "landing page missing pinned wallet controls");
   assert(text.includes('id="guild-address-input"'), "landing page missing Guild Roles address check");
   assert(text.includes('id="tx-modal"'), "landing page missing Guild Roles consent modal");
   assert(text.includes('id="tx-consent"'), "landing page missing Guild Roles consent checkbox");
@@ -136,6 +138,12 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("grid-template-columns: 1fr 1fr 1fr;"), "styles missing 3-tab checker layout");
   assert(text.includes(".modal-guild"), "styles missing Guild Roles modal");
   assert(text.includes(".modal-docs-quests") || text.includes("#docs-quests-modal"), "styles missing Docs Quests modal");
+  assert(text.includes(".guild-modal-chrome"), "styles missing pinned guild modal header");
+  assert(text.includes(".guild-modal-pin"), "styles missing pinned guild wallet controls");
+  assert(text.includes("flex-shrink: 0"), "styles missing pinned modal header shrink lock");
+  assert(text.includes("overscroll-behavior: contain"), "styles missing contained modal list scrolling");
+  assert(text.includes(".docs-quests-filters .tx-filter.is-active"), "styles missing Base Quest tab outline");
+  assert(text.includes(".quest-section-title"), "styles missing Base Quest section headings");
   assert(text.includes("#tx-modal"), "styles missing tx-modal stacking");
   assert(text.includes("#docs-quests-modal"), "styles missing Docs Quests stacking");
   assert(text.includes("max-width: 760px") || text.includes("min(760px, 100%)"), "styles missing Guild Roles modal width");
@@ -169,6 +177,9 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
     assert(text.includes(label), `app.js missing localized About aria/tooltip: ${label}`);
   }
   assert(text.includes("toggleInfoCard"), "app.js missing focused info card toggle");
+  assert(text.includes("updateDocsQuestsSpy"), "app.js missing Base Quest scrollspy");
+  assert(text.includes("scrollDocsQuestsTo"), "app.js missing Base Quest section jump");
+  assert(text.includes("data-quest-section") || text.includes("questSection"), "app.js missing Base Quest section anchors");
   assert(text.includes("askAiShowCode"), "app.js missing collapsible code toggle");
   assert(text.includes("Показать код"), "app.js missing Russian show-code label");
   assert(text.includes("🇺🇸") && text.includes("🇪🇸") && text.includes("🇨🇳") && text.includes("🇯🇵") && text.includes("🇷🇺"), "app.js missing language flags");

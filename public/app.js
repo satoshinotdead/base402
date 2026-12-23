@@ -1633,6 +1633,18 @@ let guildClaimHot = false;
 let txModalOwner = "guild";
 let activeQuestId = "";
 let docsQuestsFilter = "all";
+let docsQuestsSpy = "all";
+let docsQuestsSpyLock = false;
+let docsQuestsSpyTimer = 0;
+let docsQuestsSpyRaf = 0;
+const QUEST_SECTIONS = [
+  { id: "get-started", label: "docsQuestsFilterGetStarted" },
+  { id: "build-on-base", label: "docsQuestsFilterBuild" },
+  { id: "sdks", label: "docsQuestsFilterSdks" },
+  { id: "base-chain", label: "docsQuestsFilterChain" },
+  { id: "specifications", label: "docsQuestsFilterSpecs" },
+  { id: "upgrades", label: "docsQuestsFilterUpgrades" },
+];
 let docsQuestLatencyMs = null;
 const ERC8021_MARKER = "80218021802180218021802180218021";
 let walletConnectProjectId = null;
@@ -3079,6 +3091,93 @@ function activeQuest() {
   return quests.find((quest) => quest.id === activeQuestId) || null;
 }
 
+function docsQuestsScrollBody() {
+  return document.querySelector("#docs-quests-dialog .guild-modal-body");
+}
+
+function setDocsQuestsSpy(section) {
+  docsQuestsSpy = section || "all";
+  document.querySelectorAll("#docs-quests-filters [data-section]").forEach((button) => {
+    const active = button.dataset.section === docsQuestsSpy;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function updateDocsQuestsSpy() {
+  if (docsQuestsSpyLock || $("docs-quests-modal")?.hidden) return;
+  const body = docsQuestsScrollBody();
+  if (!body) return;
+  if (body.scrollTop <= 8) {
+    setDocsQuestsSpy("all");
+    return;
+  }
+  const sections = [...body.querySelectorAll("[data-quest-section]")];
+  if (!sections.length) {
+    setDocsQuestsSpy("all");
+    return;
+  }
+  const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 4;
+  if (atBottom) {
+    setDocsQuestsSpy(sections[sections.length - 1].dataset.questSection || "all");
+    return;
+  }
+  const marker = body.getBoundingClientRect().top + 16;
+  let current = sections[0].dataset.questSection || "get-started";
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= marker) current = section.dataset.questSection;
+  }
+  setDocsQuestsSpy(current);
+}
+
+function scrollDocsQuestsTo(section) {
+  const body = docsQuestsScrollBody();
+  docsQuestsFilter = section || "all";
+  setDocsQuestsSpy(docsQuestsFilter);
+  if (!body) return;
+  docsQuestsSpyLock = true;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior = reduceMotion ? "auto" : "smooth";
+  if (docsQuestsFilter === "all") {
+    body.scrollTo({ top: 0, behavior });
+  } else {
+    const target = body.querySelector(`[data-quest-section="${docsQuestsFilter}"]`);
+    if (target) {
+      const delta = target.getBoundingClientRect().top - body.getBoundingClientRect().top;
+      body.scrollTo({ top: Math.max(0, body.scrollTop + delta - 4), behavior });
+    }
+  }
+  window.clearTimeout(docsQuestsSpyTimer);
+  const unlock = () => {
+    docsQuestsSpyLock = false;
+    updateDocsQuestsSpy();
+  };
+  docsQuestsSpyTimer = window.setTimeout(unlock, reduceMotion ? 40 : 720);
+}
+
+function bindDocsQuestsSpy() {
+  const body = docsQuestsScrollBody();
+  if (!body || body.dataset.spyBound === "1") return;
+  body.dataset.spyBound = "1";
+  body.addEventListener(
+    "scroll",
+    () => {
+      if (docsQuestsSpyRaf) return;
+      docsQuestsSpyRaf = window.requestAnimationFrame(() => {
+        docsQuestsSpyRaf = 0;
+        updateDocsQuestsSpy();
+      });
+    },
+    { passive: true },
+  );
+  body.addEventListener("scrollend", () => {
+    if (!docsQuestsSpyLock) return;
+    window.clearTimeout(docsQuestsSpyTimer);
+    docsQuestsSpyLock = false;
+    updateDocsQuestsSpy();
+  });
+}
+
 function renderDocsQuestsPanel() {
   const status = $("docs-quests-wallet-status");
   const connect = $("docs-quests-connect-btn");
@@ -3111,66 +3210,79 @@ function renderDocsQuestsPanel() {
     fill.style.width = `${Math.max(0, Math.min(100, (completedCount / total) * 100))}%`;
   }
 
-  document.querySelectorAll("#docs-quests-filters [data-section]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.section === docsQuestsFilter);
-  });
-
   const fee = docsQuestFeeLabel();
   const canAct = Boolean(docsQuestsConfig?.enabled);
-  const visible =
-    docsQuestsFilter === "all" ? quests : quests.filter((quest) => quest.section === docsQuestsFilter);
+  const scrollBody = docsQuestsScrollBody();
+  const savedScroll = scrollBody ? scrollBody.scrollTop : 0;
 
   list.replaceChildren();
-  for (const quest of visible) {
-    const copy = QUEST_COPY[quest.id] || {};
-    const article = document.createElement("article");
-    article.className = "role-card";
+  for (const section of QUEST_SECTIONS) {
+    const sectionQuests = quests.filter((quest) => quest.section === section.id);
+    if (!sectionQuests.length) continue;
+    const group = document.createElement("section");
+    group.className = "quest-section";
+    group.dataset.questSection = section.id;
+    const heading = document.createElement("h3");
+    heading.className = "quest-section-title";
+    heading.textContent = t(section.label);
+    group.append(heading);
 
-    const head = document.createElement("div");
-    head.className = "role-card-head";
-    const title = document.createElement("h3");
-    title.textContent = copy.title ? t(copy.title) : quest.title;
-    const badge = document.createElement("span");
-    badge.className = `role-badge${quest.completed ? " is-ready" : ""}`;
-    badge.textContent = quest.completed ? t("docsQuestsDone") : t("docsQuestsReady");
-    head.append(title, badge);
+    for (const quest of sectionQuests) {
+      const copy = QUEST_COPY[quest.id] || {};
+      const article = document.createElement("article");
+      article.className = "role-card";
 
-    const desc = document.createElement("p");
-    desc.textContent = copy.desc ? t(copy.desc) : quest.description;
-    article.append(head, desc);
+      const head = document.createElement("div");
+      head.className = "role-card-head";
+      const title = document.createElement("h3");
+      title.textContent = copy.title ? t(copy.title) : quest.title;
+      const badge = document.createElement("span");
+      badge.className = `role-badge${quest.completed ? " is-ready" : ""}`;
+      badge.textContent = quest.completed ? t("docsQuestsDone") : t("docsQuestsReady");
+      head.append(title, badge);
 
-    const actions = document.createElement("div");
-    actions.className = "role-actions";
-    const docs = document.createElement("a");
-    docs.className = "role-link";
-    docs.href = quest.docsUrl || "https://docs.base.org/get-started";
-    docs.target = "_blank";
-    docs.rel = "noreferrer";
-    docs.textContent = t("docsQuestsDocs");
-    actions.append(docs);
+      const desc = document.createElement("p");
+      desc.textContent = copy.desc ? t(copy.desc) : quest.description;
+      article.append(head, desc);
 
-    if (quest.completed && quest.basescanUrl) {
-      const txLink = document.createElement("a");
-      txLink.className = "quest-done-link";
-      txLink.href = quest.basescanUrl;
-      txLink.target = "_blank";
-      txLink.rel = "noreferrer";
-      txLink.textContent = t("basescan");
-      actions.append(txLink);
-    } else {
-      const button = document.createElement("button");
-      button.className = "role-action";
-      button.type = "button";
-      button.dataset.questId = quest.id;
-      button.textContent = t("docsQuestsRun").replace("{fee}", fee);
-      button.disabled = !canAct;
-      button.addEventListener("click", () => openDocsQuestAction(quest.id));
-      actions.append(button);
+      const actions = document.createElement("div");
+      actions.className = "role-actions";
+      const docs = document.createElement("a");
+      docs.className = "role-link";
+      docs.href = quest.docsUrl || "https://docs.base.org/get-started";
+      docs.target = "_blank";
+      docs.rel = "noreferrer";
+      docs.textContent = t("docsQuestsDocs");
+      actions.append(docs);
+
+      if (quest.completed && quest.basescanUrl) {
+        const txLink = document.createElement("a");
+        txLink.className = "quest-done-link";
+        txLink.href = quest.basescanUrl;
+        txLink.target = "_blank";
+        txLink.rel = "noreferrer";
+        txLink.textContent = t("basescan");
+        actions.append(txLink);
+      } else {
+        const button = document.createElement("button");
+        button.className = "role-action";
+        button.type = "button";
+        button.dataset.questId = quest.id;
+        button.textContent = t("docsQuestsRun").replace("{fee}", fee);
+        button.disabled = !canAct;
+        button.addEventListener("click", () => openDocsQuestAction(quest.id));
+        actions.append(button);
+      }
+
+      article.append(actions);
+      group.append(article);
     }
-
-    article.append(actions);
-    list.append(article);
+    list.append(group);
   }
+
+  if (scrollBody) scrollBody.scrollTop = savedScroll;
+  if (docsQuestsSpyLock) setDocsQuestsSpy(docsQuestsSpy);
+  else updateDocsQuestsSpy();
 
   if (lastQuestErrorKey) showError("docs-quests-error", t(lastQuestErrorKey));
   else showError("docs-quests-error", "");
@@ -3282,6 +3394,11 @@ function setDocsQuestsModalOpen(open) {
     if (ADDRESS_PATTERN.test(activeAddress) && !$("docs-quests-address-input").value.trim()) {
       $("docs-quests-address-input").value = activeAddress;
     }
+    bindDocsQuestsSpy();
+    const body = docsQuestsScrollBody();
+    if (body) body.scrollTop = 0;
+    docsQuestsFilter = "all";
+    setDocsQuestsSpy("all");
     loadDocsQuests();
     $("docs-quests-close").focus();
   } else {
@@ -4133,10 +4250,10 @@ $("docs-quests-address-form").addEventListener("submit", async (event) => {
 });
 document.querySelectorAll("#docs-quests-filters [data-section]").forEach((button) => {
   button.addEventListener("click", () => {
-    docsQuestsFilter = button.dataset.section || "all";
-    renderDocsQuestsPanel();
+    scrollDocsQuestsTo(button.dataset.section || "all");
   });
 });
+bindDocsQuestsSpy();
 $("guild-close").addEventListener("click", closeGuildRolesModal);
 $("guild-backdrop").addEventListener("click", closeGuildRolesModal);
 $("guild-address-form").addEventListener("submit", async (event) => {
