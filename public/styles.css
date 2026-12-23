@@ -1509,11 +1509,11 @@ html[data-theme="light"] .modal-guild .guild-modal-body {
 }
 
 .modal-guild .role-card.is-complete {
-  border-color: rgba(167, 214, 186, 0.28);
-  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(52, 211, 153, 0.36);
+  background: rgba(52, 211, 153, 0.16);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 16px rgba(52, 211, 153, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(52, 211, 153, 0.14);
 }
 
 html[data-theme="light"] .modal-guild .role-card {
@@ -1525,11 +1525,11 @@ html[data-theme="light"] .modal-guild .role-card {
 }
 
 html[data-theme="light"] .modal-guild .role-card.is-complete {
-  border-color: rgba(122, 168, 142, 0.28);
-  background: rgba(34, 197, 94, 0.07);
+  border-color: rgba(22, 163, 74, 0.34);
+  background: rgba(34, 197, 94, 0.15);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 0 14px rgba(34, 197, 94, 0.06);
+    0 0 16px rgba(34, 197, 94, 0.12);
 }
 
 .role-card-head {

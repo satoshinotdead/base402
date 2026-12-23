@@ -145,8 +145,10 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes(".docs-quests-filters .tx-filter.is-active"), "styles missing Base Quest tab outline");
   assert(text.includes(".quest-section-title"), "styles missing Base Quest section headings");
   assert(text.includes(".role-card.is-complete"), "styles missing completed card tint");
-  assert(text.includes("rgba(34, 197, 94, 0.07)"), "styles missing pale light completed card tint");
-  assert(text.includes("rgba(52, 211, 153, 0.08)"), "styles missing pale dark completed card tint");
+  assert(text.includes("rgba(34, 197, 94, 0.15)"), "styles missing light completed card tint");
+  assert(text.includes("rgba(52, 211, 153, 0.16)"), "styles missing dark completed card tint");
+  assert(text.includes("rgba(22, 163, 74, 0.34)"), "styles missing light completed card border");
+  assert(text.includes("rgba(52, 211, 153, 0.36)"), "styles missing dark completed card border");
   assert(!text.includes(".role-badge"), "styles still include Ready/Open status badges");
   assert(text.includes("#tx-modal"), "styles missing tx-modal stacking");
   assert(text.includes("#docs-quests-modal"), "styles missing Docs Quests stacking");
