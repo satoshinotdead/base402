@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
@@ -42,6 +43,8 @@ import {
   verifyCalldataChallenge,
 } from "./lib/sepolia-challenges.mjs";
 import { answerAssistant, clientIp, takeRateLimit } from "./lib/assistant.mjs";
+import { renderArenaSkill, renderLlmsTxt } from "./lib/agent-docs.mjs";
+import { getProofSnapshot, peekProofSnapshot, proofSnapshotJson } from "./lib/proof.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -245,11 +248,14 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/public/docs-quests" },
       { method: "GET", path: "/api/public/wallet-config" },
       { method: "GET", path: "/api/public/pulse" },
+      { method: "GET", path: "/api/public/proof" },
       { method: "GET", path: "/api/sepolia/arena" },
       { method: "GET", path: "/api/sepolia/quests/status" },
       { method: "GET", path: "/api/sepolia/quests/actions" },
       { method: "POST", path: "/api/v1/assistant" },
       { method: "GET", path: "/.well-known/x402.json" },
+      { method: "GET", path: "/llms.txt" },
+      { method: "GET", path: "/skills/arena.md" },
     ],
     updated: "2026-12-23T00:00:00Z",
   };
@@ -297,6 +303,33 @@ app.get("/api/v1/health", (_req, res) => {
 app.get(["/.well-known/x402.json", "/.well-known/x402"], (req, res) => {
   res.setHeader("Cache-Control", "public, max-age=60");
   res.json(discoveryManifest(req));
+});
+
+app.get("/llms.txt", (req, res) => {
+  const body = renderLlmsTxt(originFrom(req));
+  res.setHeader("Cache-Control", "public, max-age=60");
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Link", '</llms.txt>; rel="describedby"');
+  res.send(body);
+});
+
+app.get("/skills/arena.md", (req, res) => {
+  const body = renderArenaSkill(originFrom(req));
+  res.setHeader("Cache-Control", "public, max-age=60");
+  res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+  res.setHeader("Link", '</llms.txt>; rel="describedby"');
+  res.send(body);
+});
+
+app.get("/api/public/proof", async (_req, res) => {
+  try {
+    const snapshot = await getProofSnapshot();
+    res.setHeader("Cache-Control", "public, max-age=8");
+    res.json(snapshot);
+  } catch (error) {
+    res.setHeader("Cache-Control", "public, max-age=4");
+    res.json(peekProofSnapshot());
+  }
 });
 
 app.get("/api/public/encode", (req, res) => {
@@ -643,14 +676,44 @@ app.post("/api/sepolia/challenges/boss-voucher", async (req, res) => {
   }
 });
 
-app.use(express.static(PUBLIC_DIR, { extensions: ["html"], index: "index.html" }));
+async function sendIndexHtml(_req, res) {
+  try {
+    const html = await readFile(path.join(PUBLIC_DIR, "index.html"), "utf8");
+    let snapshot = peekProofSnapshot();
+    try {
+      snapshot = await getProofSnapshot();
+    } catch {
+      snapshot = peekProofSnapshot();
+    }
+    const injected = html.replace(
+      "<!--PROOF_SNAPSHOT-->",
+      `<script type="application/json" id="proof-snapshot">${proofSnapshotJson(snapshot)}</script>`,
+    );
+    res.setHeader("Cache-Control", "public, max-age=8");
+    res.setHeader("Link", '</llms.txt>; rel="describedby"');
+    res.type("html").send(injected);
+  } catch (error) {
+    sendError(res, 500, error instanceof Error ? error.message : String(error));
+  }
+}
+
+app.get(["/", "/index.html"], (req, res) => {
+  sendIndexHtml(req, res);
+});
+
+app.use(express.static(PUBLIC_DIR, { extensions: ["html"], index: false }));
 
 app.use((req, res) => {
-  if (req.path.startsWith("/api/") || req.path.startsWith("/.well-known/")) {
+  if (
+    req.path.startsWith("/api/") ||
+    req.path.startsWith("/.well-known/") ||
+    req.path === "/llms.txt" ||
+    req.path.startsWith("/skills/")
+  ) {
     sendError(res, 404, "Not found");
     return;
   }
-  res.sendFile(path.join(PUBLIC_DIR, "index.html"));
+  sendIndexHtml(req, res);
 });
 
 const isServerless = Boolean(process.env.VERCEL);

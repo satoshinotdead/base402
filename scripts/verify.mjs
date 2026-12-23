@@ -101,6 +101,21 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('class="info-grid"'), "landing page missing What is this grid");
   assert(text.includes('class="logo-mark"'), "landing page missing hollow logo mark");
   assert(text.includes('id="fx"'), "landing page missing liquid canvas");
+  assert(text.includes('id="proof-strip"'), "landing page missing verifiable proof strip");
+  assert(text.includes('id="trace-preview"'), "landing page missing x402 trace preview");
+  assert(text.includes('id="proof-snapshot"'), "landing page missing injected proof snapshot");
+  assert(text.includes("Live, not a slide"), "landing page missing proof kicker");
+  assert(text.includes("Interactive protocol preview"), "landing page missing simulation label");
+  assert(text.includes("https://www.x402scan.com"), "landing page missing x402scan link");
+  assert(text.includes("/llms.txt"), "landing page missing llms.txt link");
+  assert(text.includes("/skills/arena.md"), "landing page missing arena skill link");
+  assert(text.includes("/.well-known/x402.json"), "landing page missing discovery link");
+  assert(text.includes("Vercel Firewall WAF"), "landing page missing WAF badge");
+  assert(!text.includes("connecting..."), "landing page flashed a connecting placeholder");
+  assert(
+    !(text.split('id="proof-strip"')[1] || "").split('class="about-home"')[0].includes(">—<"),
+    "proof strip flashed an em dash placeholder",
+  );
   const headerHtml = text.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
   assert(headerHtml.includes('id="guild-btn"'), "header missing Guild Roles button");
   assert(headerHtml.includes('id="docs-quests-btn"'), "header missing Docs Quests button");
@@ -190,6 +205,9 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes(".ask-ai-btn"), "styles missing Ask AI button");
   assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
   assert(text.includes("background: transparent"), "styles missing hollow logo interior");
+  assert(text.includes(".proof-strip"), "styles missing proof strip");
+  assert(text.includes(".trace-preview"), "styles missing trace preview");
+  assert(text.includes(".trace-wallet-toggle .tx-filter.is-active"), "styles missing trace wallet toggle");
 });
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {
@@ -297,6 +315,27 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   }
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
+  }
+  assert(text.includes("loadProofSnapshot"), "app.js missing proof snapshot loader");
+  assert(text.includes("renderTracePreview"), "app.js missing trace preview renderer");
+  assert(text.includes("wallet_sendCalls"), "app.js missing smart wallet trace path");
+  for (const label of [
+    "Live, not a slide",
+    "En vivo, no es una diapositiva",
+    "实时可验证，不是幻灯片",
+    "スライドではなくライブ",
+    "Живые данные, не слайд",
+  ]) {
+    assert(text.includes(label), `app.js missing localized proof kicker: ${label}`);
+  }
+  for (const label of [
+    "Interactive protocol preview",
+    "Vista previa interactiva del protocolo",
+    "交互式协议预览",
+    "インタラクティブなプロトコルプレビュー",
+    "Интерактивный предпросмотр протокола",
+  ]) {
+    assert(text.includes(label), `app.js missing localized trace kicker: ${label}`);
   }
   assertNoOwnerSecrets("app.js", text);
 });
@@ -495,6 +534,18 @@ await check("GET /.well-known/x402.json", "/.well-known/x402.json", async ({ res
   assert(
     Array.isArray(json.free) && json.free.some((entry) => entry.path === "/api/public/docs-quests"),
     "manifest missing free /api/public/docs-quests",
+  );
+  assert(
+    Array.isArray(json.free) && json.free.some((entry) => entry.path === "/llms.txt"),
+    "manifest missing free /llms.txt",
+  );
+  assert(
+    Array.isArray(json.free) && json.free.some((entry) => entry.path === "/skills/arena.md"),
+    "manifest missing free /skills/arena.md",
+  );
+  assert(
+    Array.isArray(json.free) && json.free.some((entry) => entry.path === "/api/public/proof"),
+    "manifest missing free /api/public/proof",
   );
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "manifest leaked BUILDER_CODE");
@@ -794,6 +845,87 @@ await check("GET /api/public/pulse", "/api/public/pulse", async ({ response, jso
   assert(response.ok, `expected 200, got ${response.status}`);
   assert(json.networks?.sepolia?.ok, `sepolia pulse failed: ${json.networks?.sepolia?.error}`);
   assert(typeof json.networks.sepolia.latestBlock === "number", "sepolia block");
+});
+
+await check("GET /llms.txt", "/llms.txt", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(
+    String(response.headers.get("content-type") || "").includes("text/plain"),
+    "llms.txt content-type",
+  );
+  assert(text.startsWith("# Base402"), "llms.txt missing H1");
+  assert(text.includes("/skills/arena.md"), "llms.txt missing arena skill link");
+  assert(text.includes("Base Mainnet Quests") || text.includes("Docs Quests"), "llms.txt missing quests");
+  assert(text.includes("Guild Roles"), "llms.txt missing Guild Roles");
+  assert(text.includes("EIP-5792"), "llms.txt missing EIP-5792");
+  assert(text.includes("0x036CbD53842c5426634e7929541eC2318f3dCF7e"), "llms.txt missing public test USDC");
+  assert(!text.includes("PAY_TO"), "llms.txt exposed PAY_TO");
+  if (EXPECTED_BUILDER_CODE) {
+    assert(!text.includes(EXPECTED_BUILDER_CODE), "llms.txt leaked BUILDER_CODE");
+  }
+  const walletConnect = String(process.env.WALLETCONNECT_PROJECT_ID || "").trim();
+  if (walletConnect) {
+    assert(!text.includes(walletConnect), "llms.txt leaked WALLETCONNECT_PROJECT_ID");
+  }
+  assertNoOwnerSecrets("llms.txt", text);
+});
+
+await check("GET /skills/arena.md", "/skills/arena.md", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(
+    String(response.headers.get("content-type") || "").includes("text/markdown"),
+    "arena skill content-type",
+  );
+  assert(text.includes("# Base402 Sepolia Arena skill"), "arena skill missing title");
+  assert(text.includes("POST"), "arena skill missing POST challenges");
+  assert(text.includes("/api/sepolia/challenges/verify-calldata"), "arena skill missing verify-calldata");
+  assert(text.includes("/api/sepolia/challenges/chain/start"), "arena skill missing chain start");
+  assert(text.includes("/api/sepolia/challenges/boss-voucher"), "arena skill missing boss voucher");
+  assert(text.includes("wallet_sendCalls"), "arena skill missing EIP-5792 path");
+  assert(text.includes("eth_sendTransaction"), "arena skill missing EOA fallback");
+  assert(text.includes("HTTP 402") || text.includes("402 Payment Required"), "arena skill missing 402 cycle");
+  assert(text.includes("0x036CbD53842c5426634e7929541eC2318f3dCF7e"), "arena skill missing public test USDC");
+  assert(text.includes("bc_yourcode"), "arena skill missing placeholder Builder Code");
+  assert(!text.includes("PAY_TO"), "arena skill exposed PAY_TO");
+  if (EXPECTED_BUILDER_CODE) {
+    assert(!text.includes(EXPECTED_BUILDER_CODE), "arena skill leaked BUILDER_CODE");
+  }
+  assertNoOwnerSecrets("arena skill", text);
+});
+
+await check("GET /api/public/proof", "/api/public/proof", async ({ response, json, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(json.ok === true, "proof.ok");
+  assert(json.metrics?.docsQuests === 12, "proof docs quest catalog");
+  assert(json.metrics?.guildRoles === 6, "proof guild role catalog");
+  assert(json.metrics?.arenaQuests === 5, "proof arena quest catalog");
+  assert(json.modules?.quests?.ready === true, "proof quests ready");
+  assert(json.modules?.guild?.ready === true, "proof guild ready");
+  assert(json.modules?.arena?.protocol === "x402 v2", "proof arena protocol");
+  assert(json.modules?.waf?.ready === true, "proof waf ready");
+  assert(json.links?.x402scan === "https://www.x402scan.com", "proof x402scan");
+  assert(json.links?.llms === "/llms.txt", "proof llms link");
+  assert(json.links?.skill === "/skills/arena.md", "proof skill link");
+  const arena = String(process.env.SEPOLIA_ARENA_ADDRESS || "").trim();
+  if (/^0x[0-9a-fA-F]{40}$/.test(arena) && arena.toLowerCase() !== "0x0000000000000000000000000000000000000000") {
+    assert(String(json.modules?.arena?.contract).toLowerCase() === arena.toLowerCase(), "proof arena contract");
+    assert(String(json.links?.arenaBasescan || "").includes(arena), "proof arena basescan");
+  } else {
+    assert(json.modules?.arena?.contract == null, "proof must not invent an arena contract");
+    assert(json.links?.arenaBasescan == null, "proof must not invent a BaseScan contract link");
+  }
+  if (json.metrics.mainnetBlock != null) {
+    assert(json.metrics.mainnetBlock > 0, "proof mainnet block must be live when present");
+  }
+  if (json.metrics.sepoliaBlock != null) {
+    assert(json.metrics.sepoliaBlock > 0, "proof sepolia block must be live when present");
+  }
+  assert(!/"payTo"\s*:/.test(text), "proof exposed payTo");
+  assert(!text.includes("PAY_TO"), "proof exposed PAY_TO");
+  if (EXPECTED_BUILDER_CODE) {
+    assert(!text.includes(EXPECTED_BUILDER_CODE), "proof leaked BUILDER_CODE");
+  }
+  assertNoOwnerSecrets("proof", text);
 });
 
 async function assertUnpaid(path) {
