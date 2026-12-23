@@ -4045,6 +4045,8 @@ async function sendArenaQuest(questId) {
       }
     }
 
+    await payArenaQuestIfNeeded(questId);
+
     let hash = "";
     let sequentialFallback = false;
     if (quest.action === "batch") {
@@ -4057,7 +4059,11 @@ async function sendArenaQuest(questId) {
               from,
               chainId: BASE_SEPOLIA_CHAIN_ID,
               atomicRequired: true,
-              calls: action.calls.map((call) => ({ to: call.to, data: call.data, value: "0x0" })),
+              calls: action.calls.map((call) => ({
+                to: call.to,
+                data: call.data,
+                value: call.value || "0x0",
+              })),
               capabilities: { dataSuffix: { value: action.dataSuffix } },
             },
           ],
@@ -4072,7 +4078,7 @@ async function sendArenaQuest(questId) {
     } else {
       hash = await ethereum.request({
         method: "eth_sendTransaction",
-        params: [{ from, to: action.to, data: action.data, value: "0x0" }],
+        params: [{ from, to: action.to, data: action.data, value: action.value || "0x0" }],
       });
     }
 
@@ -4159,6 +4165,27 @@ async function arenaChallengeBody(challenge) {
     return { builderAddress: address, builderCode: code };
   }
   return {};
+}
+
+async function payArenaQuestIfNeeded(questId) {
+  if (!arenaActions?.usdcQuestPayment) return;
+  if (!Array.isArray(arenaActions.usdcPaidQuests) || !arenaActions.usdcPaidQuests.includes(questId)) {
+    return;
+  }
+  const path = `/api/sepolia/quests/${questId}`;
+  const body = { code: arenaBuilderCode() || DEFAULT_ARENA_CODE };
+  let response = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (response.status === 402) {
+    const header = response.headers.get("payment-required") || response.headers.get("PAYMENT-REQUIRED");
+    if (!header) throw new Error("missing-payment");
+    response = await payArenaChallenge(path, body, header);
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || t("errArenaAction"));
 }
 
 async function payArenaChallenge(url, body, paymentRequiredHeader) {
