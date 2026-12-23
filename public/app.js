@@ -2800,7 +2800,20 @@ function setInfoCard(cardId) {
   }
   renderInfoDetail(activeInfoCard);
   panel.hidden = false;
-  requestAnimationFrame(() => panel.classList.add("is-open"));
+  requestAnimationFrame(() => {
+    panel.classList.add("is-open");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => {
+      if (!activeInfoCard) return;
+      const rect = panel.getBoundingClientRect();
+      const ask = $("ask-ai-btn")?.getBoundingClientRect();
+      const limit = Math.min(window.innerHeight, ask?.top || window.innerHeight) - 8;
+      const overflow = rect.bottom - limit;
+      if (rect.top < 0 || overflow > 0) {
+        window.scrollBy({ top: Math.max(overflow, rect.top < 0 ? rect.top - 12 : 0), behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    }, reduceMotion ? 0 : 280);
+  });
 }
 
 function toggleInfoCard(cardId) {

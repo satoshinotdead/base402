@@ -690,6 +690,7 @@ input:focus {
 .about-home {
   width: 100%;
   margin-top: 36px;
+  padding-bottom: 72px;
   text-align: left;
 }
 
