@@ -3010,16 +3010,13 @@ function renderGuildPanel() {
   list.replaceChildren();
   for (const card of cards) {
     const article = document.createElement("article");
-    article.className = "role-card";
+    article.className = card.badge.ready ? "role-card is-complete" : "role-card";
 
     const head = document.createElement("div");
     head.className = "role-card-head";
     const title = document.createElement("h3");
     title.textContent = card.title;
-    const badge = document.createElement("span");
-    badge.className = `role-badge${card.badge.ready ? " is-ready" : ""}`;
-    badge.textContent = t(card.badge.key);
-    head.append(title, badge);
+    head.append(title);
 
     const desc = document.createElement("p");
     desc.textContent = card.desc;
@@ -3230,16 +3227,13 @@ function renderDocsQuestsPanel() {
     for (const quest of sectionQuests) {
       const copy = QUEST_COPY[quest.id] || {};
       const article = document.createElement("article");
-      article.className = "role-card";
+      article.className = quest.completed ? "role-card is-complete" : "role-card";
 
       const head = document.createElement("div");
       head.className = "role-card-head";
       const title = document.createElement("h3");
       title.textContent = copy.title ? t(copy.title) : quest.title;
-      const badge = document.createElement("span");
-      badge.className = `role-badge${quest.completed ? " is-ready" : ""}`;
-      badge.textContent = quest.completed ? t("docsQuestsDone") : t("docsQuestsReady");
-      head.append(title, badge);
+      head.append(title);
 
       const desc = document.createElement("p");
       desc.textContent = copy.desc ? t(copy.desc) : quest.description;
