@@ -5,6 +5,16 @@ const LANGS = ["en", "es", "zh", "ja", "ru"];
 const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
 const ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
 const BASE_MAINNET_CHAIN_ID = "0x2105";
+const BASE_SEPOLIA_CHAIN_ID = "0x14a34";
+const BASE_SEPOLIA_PARAMS = {
+  chainId: BASE_SEPOLIA_CHAIN_ID,
+  chainName: "Base Sepolia",
+  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: ["https://sepolia.base.org"],
+  blockExplorerUrls: ["https://sepolia.basescan.org"],
+};
+const ARENA_CODE_PATTERN = /^[a-z0-9_]{1,32}$/;
+const DEFAULT_ARENA_CODE = "bc_base402";
 const BASE_MAINNET_PARAMS = {
   chainId: BASE_MAINNET_CHAIN_ID,
   chainName: "Base",
@@ -280,18 +290,42 @@ const STRINGS = {
     arenaCheck: "Check",
     arenaTrack1: "Track 1 — On-chain ERC-8021 quests",
     arenaTrack2: "Track 2 — x402 v2 challenges",
-    arenaSnippets: "Copyable snippets",
-    arenaCopy: "Copy",
-    arenaCopied: "Copied",
+    arenaRefresh: "Refresh",
+    arenaFaucetCdp: "CDP Faucet · Base Sepolia ETH ↗",
+    arenaFaucetCircle: "Circle Faucet · Base Sepolia USDC ↗",
+    arenaCodeLabel: "Builder Code (optional)",
+    arenaCodePlaceholder: "bc_base402",
     arenaPreview: "Arena contract is in preview until SEPOLIA_ARENA_ADDRESS is configured.",
     arenaDeployed: "Arena contract {address}",
     arenaProgressIdle: "Progress unavailable until an address is checked.",
-    arenaProgress: "{n} / 4 quests · Builder Pass {pass} · Boss {boss}",
+    arenaProgress: "{n} / 5 quests · {eth} ETH · {usdc} USDC",
+    arenaNeedAddress: "Paste a 0x wallet address or connect your wallet",
+    arenaChecking: "Checking Base Sepolia…",
+    arenaDone: "Done",
+    arenaNotDone: "Not done",
+    arenaCompleteQuest: "Complete Quest",
+    arenaRunBatch: "Run Batch",
+    arenaRunSponsored: "Run Sponsored Call",
+    arenaMintPass: "Mint Pass",
+    arenaNeedTwoQuests: "Complete 2 quests first",
+    arenaNeedWallet: "Connect Wallet",
+    arenaConnected: "Connected {address}",
+    arenaChecked: "Checked {address}",
+    arenaBatchUnsupported: "This wallet does not support EIP-5792 batching. Use a batch-capable Base wallet.",
+    arenaEoaSponsored: "This connected account is an EOA. Quest 4 needs a Smart Account / Paymaster so msg.sender is not tx.origin.",
+    arenaPreviewAction: "Quest actions unlock after the Base Sepolia arena contract is configured.",
+    arenaTxPending: "Transaction submitted. Waiting for confirmation…",
+    arenaTxConfirmed: "Transaction confirmed.",
+    arenaRunChallenge: "Run Challenge",
+    arenaPayChallenge: "Pay test USDC and retry",
+    arenaPaymentRequired: "402 Payment Required · {price} test USDC on Base Sepolia",
+    arenaChallengeOk: "Challenge completed.",
     arenaPreviewStatus: "preview / not_deployed",
     arenaOwned: "owned",
     arenaMissing: "not minted",
     errArena: "Could not load Sepolia Arena.",
     errArenaStatus: "Could not read arena progress.",
+    errArenaAction: "Could not complete that Arena action.",
     aboutHowArena:
       "Sepolia Arena — free activity on Base Sepolia testnet with faucet ETH and USDC. No real funds required.",
   },
@@ -1331,6 +1365,10 @@ let guildConfig = { enabled: false };
 let docsQuestsConfig = { enabled: false, quests: [], completedCount: 0, total: 12 };
 let arenaConfig = { contract: { status: "not_deployed" }, tracks: { track1: { quests: [] }, track2: { challenges: [] } } };
 let arenaStatus = null;
+let arenaActions = null;
+let arenaBusy = false;
+let arenaTxStatus = null;
+const arenaChallengeState = {};
 let taggedStatus = null;
 let guildStatus = null;
 let docsQuestsStatus = null;
@@ -1999,6 +2037,16 @@ function refreshDocsQuestsIfOpen() {
   if (docsQuestsOpen()) loadDocsQuests();
 }
 
+function arenaModalOpen() {
+  return !$("arena-modal").hidden;
+}
+
+function refreshArenaIfOpen() {
+  if (!arenaModalOpen()) return;
+  renderArenaPanel();
+  if (arenaLookupAddress()) loadArenaStatus();
+}
+
 function setAboutModalOpen(open) {
   const modal = $("about-modal");
   const button = $("about-btn");
@@ -2465,6 +2513,50 @@ function arenaLookupAddress() {
   return ADDRESS_PATTERN.test(activeAddress) ? activeAddress : "";
 }
 
+function arenaBuilderCode() {
+  const typed = String($("arena-code-input")?.value || "").trim();
+  if (!typed) return DEFAULT_ARENA_CODE;
+  return ARENA_CODE_PATTERN.test(typed) ? typed : "";
+}
+
+function arenaQuestDone(quest) {
+  const flags = arenaStatus?.quests || {};
+  if (quest.bit === 0) return Boolean(flags.attributionCheckIn);
+  if (quest.bit === 1) return Boolean(flags.coBuild);
+  if (quest.bit === 2) return Boolean(flags.atomicBatch);
+  if (quest.bit === 3) return Boolean(flags.sponsoredCall);
+  return Boolean(arenaStatus?.builderPass?.owned);
+}
+
+function arenaQuestActionLabel(quest) {
+  if (quest.action === "batch") return t("arenaRunBatch");
+  if (quest.action === "sponsored") return t("arenaRunSponsored");
+  if (quest.action === "mint") return t("arenaMintPass");
+  return t("arenaCompleteQuest");
+}
+
+function renderArenaTxStatus() {
+  const node = $("arena-tx-status");
+  if (!node) return;
+  if (!arenaTxStatus) {
+    node.hidden = true;
+    node.replaceChildren();
+    return;
+  }
+  node.hidden = false;
+  node.replaceChildren();
+  node.append(document.createTextNode(arenaTxStatus.text));
+  if (arenaTxStatus.href) {
+    node.append(document.createTextNode(" "));
+    const link = document.createElement("a");
+    link.href = arenaTxStatus.href;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = t("basescan");
+    node.append(link);
+  }
+}
+
 function renderArenaPanel() {
   const contract = arenaConfig.contract || {};
   const address = contract.address;
@@ -2473,42 +2565,56 @@ function renderArenaPanel() {
     address ? t("arenaDeployed").replace("{address}", address) : t("arenaPreview"),
   );
 
+  const walletStatus = $("arena-wallet-status");
+  const connect = $("arena-connect-btn");
+  const lookup = arenaLookupAddress();
+  if (walletStatus && connect) {
+    if (activeAddress) {
+      walletStatus.textContent = t("arenaConnected").replace("{address}", shortenHex(activeAddress));
+      connect.hidden = true;
+    } else if (lookup) {
+      walletStatus.textContent = t("arenaChecked").replace("{address}", shortenHex(lookup));
+      connect.hidden = false;
+      connect.textContent = t("connectWallet");
+    } else {
+      walletStatus.textContent = t("arenaNeedWallet");
+      connect.hidden = false;
+      connect.textContent = t("connectWallet");
+    }
+  }
+
+  const deployed = Boolean(address);
+  const completedBits = Number(arenaStatus?.quests?.mask) || 0;
+  const completedQuestBits = [1, 2, 4, 8].filter((bit) => completedBits & bit).length;
   const quests = arenaConfig.tracks?.track1?.quests || [];
-  const flags = arenaStatus?.quests || {};
   const questRoot = $("arena-quest-list");
   if (questRoot) {
     questRoot.replaceChildren();
     for (const quest of quests) {
+      const done = arenaQuestDone(quest);
       const card = document.createElement("article");
-      card.className = "role-card";
-      const done =
-        quest.bit === 0
-          ? flags.attributionCheckIn
-          : quest.bit === 1
-            ? flags.coBuild
-            : quest.bit === 2
-              ? flags.atomicBatch
-              : quest.bit === 3
-                ? flags.sponsoredCall
-                : arenaStatus?.builderPass?.owned;
-      if (done) card.classList.add("is-complete");
+      card.className = `role-card${done ? " is-complete" : ""}`;
+      const head = document.createElement("div");
+      head.className = "role-card-head";
       const title = document.createElement("h3");
       title.textContent = quest.title;
+      const badge = document.createElement("span");
+      badge.className = `role-badge${done ? " is-ready" : ""}`;
+      badge.textContent = done ? t("arenaDone") : t("arenaNotDone");
+      head.append(title, badge);
       const desc = document.createElement("p");
-      desc.textContent = `${quest.method} — ${quest.summary}`;
-      card.append(title, desc);
-      questRoot.append(card);
-    }
-    const boss = arenaConfig.tracks?.track1?.boss;
-    if (boss) {
-      const card = document.createElement("article");
-      card.className = "role-card";
-      if (arenaStatus?.bossBadge?.owned) card.classList.add("is-complete");
-      const title = document.createElement("h3");
-      title.textContent = "Boss Badge";
-      const desc = document.createElement("p");
-      desc.textContent = `${boss.method} — ${boss.summary}`;
-      card.append(title, desc);
+      desc.textContent = quest.summary;
+      const actions = document.createElement("div");
+      actions.className = "role-actions";
+      const button = document.createElement("button");
+      button.className = "role-action";
+      button.type = "button";
+      button.dataset.arenaQuest = quest.id;
+      const mintLocked = quest.action === "mint" && completedQuestBits < 2;
+      button.textContent = mintLocked ? t("arenaNeedTwoQuests") : arenaQuestActionLabel(quest);
+      button.disabled = arenaBusy || done || !deployed || mintLocked;
+      actions.append(button);
+      card.append(head, desc, actions);
       questRoot.append(card);
     }
   }
@@ -2517,13 +2623,35 @@ function renderArenaPanel() {
   if (challengeRoot) {
     challengeRoot.replaceChildren();
     for (const challenge of arenaConfig.tracks?.track2?.challenges || []) {
+      const state = arenaChallengeState[challenge.id] || {};
       const card = document.createElement("article");
-      card.className = "role-card";
+      card.className = `role-card${state.ok ? " is-complete" : ""}`;
+      const head = document.createElement("div");
+      head.className = "role-card-head";
       const title = document.createElement("h3");
       title.textContent = `${challenge.title} · ${challenge.price}${challenge.deepPrice ? ` / ${challenge.deepPrice}` : ""}`;
+      const badge = document.createElement("span");
+      badge.className = `role-badge${state.ok ? " is-ready" : ""}`;
+      badge.textContent = state.ok ? t("arenaDone") : t("arenaNotDone");
+      head.append(title, badge);
       const desc = document.createElement("p");
-      desc.textContent = `${challenge.method} ${challenge.path} — ${challenge.summary}`;
-      card.append(title, desc);
+      desc.textContent = challenge.summary;
+      const actions = document.createElement("div");
+      actions.className = "role-actions";
+      const button = document.createElement("button");
+      button.className = "role-action";
+      button.type = "button";
+      button.dataset.arenaChallenge = challenge.id;
+      button.textContent = state.needsPayment ? t("arenaPayChallenge") : t("arenaRunChallenge");
+      button.disabled = arenaBusy;
+      actions.append(button);
+      card.append(head, desc, actions);
+      if (state.message) {
+        const result = document.createElement("p");
+        result.className = "arena-card-result";
+        result.textContent = state.message;
+        card.append(result);
+      }
       challengeRoot.append(card);
     }
   }
@@ -2531,20 +2659,15 @@ function renderArenaPanel() {
   if (arenaStatus) {
     const progress = t("arenaProgress")
       .replace("{n}", String(arenaStatus.quests?.completedCount || 0))
-      .replace("{pass}", arenaStatus.builderPass?.owned ? t("arenaOwned") : t("arenaMissing"))
-      .replace("{boss}", arenaStatus.bossBadge?.owned ? t("arenaOwned") : t("arenaMissing"));
+      .replace("{eth}", arenaStatus.ethBalance == null ? "—" : String(arenaStatus.ethBalance))
+      .replace("{usdc}", arenaStatus.usdcBalance == null ? "—" : String(arenaStatus.usdcBalance));
     const preview =
       arenaStatus.preview || arenaStatus.status === "not_deployed" ? ` · ${t("arenaPreviewStatus")}` : "";
     setText("arena-progress", `${progress}${preview}`);
   } else {
     setText("arena-progress", t("arenaProgressIdle"));
   }
-
-  const snippets = arenaConfig.snippets || {};
-  if ($("arena-snippet-ts")) $("arena-snippet-ts").textContent = snippets.typescript || "";
-  if ($("arena-snippet-cli")) {
-    $("arena-snippet-cli").textContent = String(snippets.cli || "").replaceAll("$ORIGIN", window.location.origin);
-  }
+  renderArenaTxStatus();
 }
 
 async function loadArena() {
@@ -2560,22 +2683,43 @@ async function loadArena() {
   renderArenaPanel();
 }
 
+async function loadArenaActions() {
+  const code = arenaBuilderCode() || DEFAULT_ARENA_CODE;
+  try {
+    const response = await fetch(`/api/sepolia/quests/actions?code=${encodeURIComponent(code)}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "arena-actions");
+    arenaActions = data;
+  } catch {
+    arenaActions = null;
+  }
+}
+
 async function loadArenaStatus() {
+  const typed = String($("arena-address-input")?.value || "").trim();
+  if (!typed && ADDRESS_PATTERN.test(activeAddress)) {
+    $("arena-address-input").value = activeAddress;
+  }
   const address = arenaLookupAddress();
   if (!address) {
     arenaStatus = null;
+    showError("arena-error", typed ? t("errAddress") : t("arenaNeedAddress"));
+    setText("arena-progress", t("arenaNeedAddress"));
     renderArenaPanel();
     return;
   }
+  showError("arena-error", "");
+  setText("arena-progress", t("arenaChecking"));
   try {
     const response = await fetch(`/api/sepolia/quests/status?address=${encodeURIComponent(address)}`);
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "arena-status");
     arenaStatus = data;
     showError("arena-error", "");
-  } catch {
+  } catch (error) {
     arenaStatus = null;
-    showError("arena-error", t("errArenaStatus"));
+    showError("arena-error", error instanceof Error && error.message ? error.message : t("errArenaStatus"));
+    setText("arena-progress", t("errArenaStatus"));
   }
   renderArenaPanel();
 }
@@ -2595,7 +2739,12 @@ function setArenaModalOpen(open) {
     if (ADDRESS_PATTERN.test(activeAddress) && !$("arena-address-input").value.trim()) {
       $("arena-address-input").value = activeAddress;
     }
-    loadArena().then(() => loadArenaStatus());
+    loadArena()
+      .then(() => loadArenaActions())
+      .then(() => {
+        if (arenaLookupAddress()) return loadArenaStatus();
+        renderArenaPanel();
+      });
     $("arena-close").focus();
   } else {
     button.focus();
@@ -2912,6 +3061,297 @@ async function sendGuildAction() {
   }
 }
 
+async function ensureBaseSepolia(ethereum) {
+  const current = String((await ethereum.request({ method: "eth_chainId" })) || "").toLowerCase();
+  if (current === BASE_SEPOLIA_CHAIN_ID) return;
+  try {
+    await ethereum.request({
+      method: "wallet_switchEthereumChain",
+      params: [{ chainId: BASE_SEPOLIA_CHAIN_ID }],
+    });
+  } catch (error) {
+    if (walletErrorCode(error) === 4001) throw error;
+    try {
+      await ethereum.request({
+        method: "wallet_addEthereumChain",
+        params: [BASE_SEPOLIA_PARAMS],
+      });
+    } catch (addError) {
+      if (walletErrorCode(addError) === 4001) throw addError;
+      const next = new Error("wrong-network");
+      next.code = "wrong-network";
+      throw next;
+    }
+  }
+  const switched = String((await ethereum.request({ method: "eth_chainId" })) || "").toLowerCase();
+  if (switched !== BASE_SEPOLIA_CHAIN_ID) {
+    const next = new Error("wrong-network");
+    next.code = "wrong-network";
+    throw next;
+  }
+}
+
+async function waitForArenaReceipt(hash) {
+  for (let i = 0; i < 20; i++) {
+    const response = await fetch("https://sepolia.base.org", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_getTransactionReceipt",
+        params: [hash],
+      }),
+    });
+    const json = await response.json();
+    if (json.result) return json.result;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+  }
+  return null;
+}
+
+async function sendArenaQuest(questId) {
+  const quest = (arenaConfig.tracks?.track1?.quests || []).find((entry) => entry.id === questId);
+  if (!quest) return;
+  if (!arenaConfig.contract?.address) {
+    showError("arena-error", t("arenaPreviewAction"));
+    return;
+  }
+  if (!arenaBuilderCode()) {
+    showError("arena-error", t("errArenaAction"));
+    return;
+  }
+
+  arenaBusy = true;
+  showError("arena-error", "");
+  renderArenaPanel();
+  try {
+    const connected = await ensureConnectedProvider();
+    const ethereum = connected.provider;
+    const from = connected.from;
+    if ($("arena-address-input")) $("arena-address-input").value = from;
+    await ensureBaseSepolia(ethereum);
+    await loadArenaActions();
+    const action = arenaActions?.actions?.[questId];
+    if (!action?.to) throw new Error("missing-action");
+
+    if (quest.action === "sponsored" && !arenaStatus?.smartAccount) {
+      await loadArenaStatus();
+      if (!arenaStatus?.smartAccount) {
+        showError("arena-error", t("arenaEoaSponsored"));
+        return;
+      }
+    }
+
+    let hash = "";
+    if (quest.action === "batch") {
+      try {
+        const result = await ethereum.request({
+          method: "wallet_sendCalls",
+          params: [
+            {
+              version: "2.0.0",
+              from,
+              chainId: BASE_SEPOLIA_CHAIN_ID,
+              atomicRequired: true,
+              calls: action.calls.map((call) => ({ to: call.to, data: call.data, value: "0x0" })),
+              capabilities: { dataSuffix: { value: action.dataSuffix } },
+            },
+          ],
+        });
+        hash = typeof result === "string" ? result : result?.id || "";
+      } catch (error) {
+        if (walletErrorCode(error) === 4001) throw error;
+        showError("arena-error", t("arenaBatchUnsupported"));
+        return;
+      }
+    } else {
+      hash = await ethereum.request({
+        method: "eth_sendTransaction",
+        params: [{ from, to: action.to, data: action.data, value: "0x0" }],
+      });
+    }
+
+    if (TX_HASH_PATTERN.test(String(hash || ""))) {
+      arenaTxStatus = {
+        text: t("arenaTxPending"),
+        href: `https://sepolia.basescan.org/tx/${hash}`,
+      };
+      renderArenaTxStatus();
+      await waitForArenaReceipt(hash);
+      arenaTxStatus = {
+        text: t("arenaTxConfirmed"),
+        href: `https://sepolia.basescan.org/tx/${hash}`,
+      };
+    } else {
+      arenaTxStatus = { text: t("arenaTxPending") };
+    }
+    await loadArenaStatus();
+  } catch (error) {
+    const code = walletErrorCode(error);
+    showError(
+      "arena-error",
+      code === 4001 ? t("errRejected") : error?.message === "wrong-network" ? t("errWrongNetwork") : t("errArenaAction"),
+    );
+  } finally {
+    arenaBusy = false;
+    renderArenaPanel();
+  }
+}
+
+async function arenaChallengeBody(challenge) {
+  const address = arenaLookupAddress() || activeAddress;
+  const code = arenaBuilderCode() || DEFAULT_ARENA_CODE;
+  if (challenge.id === "verify-calldata") {
+    const encoded = await fetch(`/api/public/encode?code=${encodeURIComponent(code)}`).then((res) => res.json());
+    return { calldata: encoded.suffix };
+  }
+  if (challenge.id === "batch-audit") {
+    const encoded = await fetch(`/api/public/encode?code=${encodeURIComponent(`${code},bc_partner`)}`).then((res) =>
+      res.json(),
+    );
+    return { items: [{ calldata: encoded.suffix }] };
+  }
+  if (challenge.id === "boss-voucher") {
+    return { builderAddress: address, builderCode: code };
+  }
+  return {};
+}
+
+async function payArenaChallenge(url, body, paymentRequiredHeader) {
+  const connected = await ensureConnectedProvider();
+  await ensureBaseSepolia(connected.provider);
+  const x402 = await import("/vendor/x402-arena.js");
+  const paymentRequired = x402.decodePaymentRequiredHeader(paymentRequiredHeader);
+  const client = new x402.x402Client();
+  x402.registerExactEvmScheme(client, {
+    signer: {
+      address: connected.from,
+      signTypedData: ({ domain, types, primaryType, message }) =>
+        connected.provider.request({
+          method: "eth_signTypedData_v4",
+          params: [
+            connected.from,
+            JSON.stringify({
+              domain,
+              types: { EIP712Domain: [{ name: "name", type: "string" }, { name: "version", type: "string" }, { name: "chainId", type: "uint256" }, { name: "verifyingContract", type: "address" }], ...types },
+              primaryType,
+              message,
+            }),
+          ],
+        }),
+    },
+    networks: ["eip155:84532"],
+  });
+  const payload = await client.createPaymentPayload(paymentRequired);
+  const headers = {
+    "content-type": "application/json",
+    ...x402.encodePaymentSignatureHeader(payload),
+  };
+  return fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
+}
+
+async function runArenaChallenge(challengeId, pay = false) {
+  const challenge = (arenaConfig.tracks?.track2?.challenges || []).find((entry) => entry.id === challengeId);
+  if (!challenge) return;
+  if (challenge.id === "boss-voucher" && !ADDRESS_PATTERN.test(arenaLookupAddress() || activeAddress || "")) {
+    showError("arena-error", t("arenaNeedAddress"));
+    return;
+  }
+
+  arenaBusy = true;
+  arenaChallengeState[challengeId] = { message: t("checking") };
+  renderArenaPanel();
+  try {
+    const path = challenge.id === "batch-audit" ? challenge.path : challenge.path;
+    const body = await arenaChallengeBody(challenge);
+    let response;
+    if (challenge.id === "hmac-chain") {
+      const start = await fetch(challenge.path, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: "{}",
+      });
+      if (start.status === 402) {
+        response = start;
+      } else {
+        const started = await start.json();
+        response = await fetch(challenge.submitPath, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ challengeToken: started.challengeToken, suffix: started.encodeHint }),
+        });
+      }
+    } else {
+      response = await fetch(path, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    }
+
+    if (response.status === 402) {
+      const header = response.headers.get("payment-required") || response.headers.get("PAYMENT-REQUIRED");
+      arenaChallengeState[challengeId] = {
+        needsPayment: true,
+        message: t("arenaPaymentRequired").replace("{price}", challenge.price),
+        header,
+        path: challenge.id === "hmac-chain" ? challenge.path : path,
+        body,
+      };
+      if (pay && header) {
+        if (challenge.id === "hmac-chain") {
+          const paidStart = await payArenaChallenge(challenge.path, {}, header);
+          const started = await paidStart.json().catch(() => ({}));
+          if (!paidStart.ok) throw new Error(started.error || t("errArenaAction"));
+          let submit = await fetch(challenge.submitPath, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ challengeToken: started.challengeToken, suffix: started.encodeHint }),
+          });
+          if (submit.status === 402) {
+            const submitHeader = submit.headers.get("payment-required") || submit.headers.get("PAYMENT-REQUIRED");
+            submit = await payArenaChallenge(
+              challenge.submitPath,
+              { challengeToken: started.challengeToken, suffix: started.encodeHint },
+              submitHeader,
+            );
+          }
+          const submitJson = await submit.json().catch(() => ({}));
+          if (!submit.ok) throw new Error(submitJson.error || t("errArenaAction"));
+          arenaChallengeState[challengeId] = {
+            ok: true,
+            message: `${t("arenaChallengeOk")} ${JSON.stringify(submitJson).slice(0, 280)}`,
+          };
+        } else {
+          const paid = await payArenaChallenge(path, body, header);
+          const paidJson = await paid.json().catch(() => ({}));
+          if (!paid.ok) throw new Error(paidJson.error || t("errArenaAction"));
+          arenaChallengeState[challengeId] = {
+            ok: true,
+            message: `${t("arenaChallengeOk")} ${JSON.stringify(paidJson).slice(0, 280)}`,
+          };
+        }
+      }
+      return;
+    }
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || t("errArenaAction"));
+    arenaChallengeState[challengeId] = {
+      ok: true,
+      message: `${t("arenaChallengeOk")} ${JSON.stringify(data).slice(0, 280)}`,
+    };
+  } catch (error) {
+    arenaChallengeState[challengeId] = {
+      message: error instanceof Error ? error.message : t("errArenaAction"),
+    };
+  } finally {
+    arenaBusy = false;
+    renderArenaPanel();
+  }
+}
+
 async function ensureBaseMainnet(ethereum) {
   const current = String(await ethereum.request({ method: "eth_chainId" }) || "").toLowerCase();
   if (current === BASE_MAINNET_CHAIN_ID) return;
@@ -3185,8 +3625,12 @@ function handleAccountsChanged(accounts) {
   if ($("docs-quests-address-input") && ADDRESS_PATTERN.test(next)) {
     $("docs-quests-address-input").value = next;
   }
+  if ($("arena-address-input") && ADDRESS_PATTERN.test(next)) {
+    $("arena-address-input").value = next;
+  }
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
+  refreshArenaIfOpen();
 }
 
 function handleProviderDisconnect() {
@@ -3219,8 +3663,12 @@ function setActiveWallet(provider, address, kind) {
   if ($("docs-quests-address-input") && ADDRESS_PATTERN.test(address)) {
     $("docs-quests-address-input").value = address;
   }
+  if ($("arena-address-input") && ADDRESS_PATTERN.test(address)) {
+    $("arena-address-input").value = address;
+  }
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
+  refreshArenaIfOpen();
 }
 
 async function connectBrowserWallet(choice) {
@@ -3461,14 +3909,10 @@ $("arena-close").addEventListener("click", closeArenaModal);
 $("arena-backdrop").addEventListener("click", closeArenaModal);
 $("arena-address-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const address = $("arena-address-input").value.trim();
-  if (address && !ADDRESS_PATTERN.test(address)) {
-    showError("arena-error", t("errAddress"));
-    return;
-  }
   const button = $("arena-check-btn");
   button.disabled = true;
   button.textContent = t("checking");
+  setText("arena-progress", t("arenaChecking"));
   try {
     await loadArenaStatus();
   } finally {
@@ -3476,20 +3920,26 @@ $("arena-address-form").addEventListener("submit", async (event) => {
     button.textContent = t("arenaCheck");
   }
 });
-async function copyArenaSnippet(id, buttonId) {
-  const button = $(buttonId);
-  try {
-    await navigator.clipboard.writeText($(id).textContent || "");
-    button.textContent = t("arenaCopied");
-  } catch {
-    button.textContent = t("errGeneric");
-  }
-  setTimeout(() => {
-    button.textContent = t("arenaCopy");
-  }, 1200);
-}
-$("arena-copy-ts").addEventListener("click", () => copyArenaSnippet("arena-snippet-ts", "arena-copy-ts"));
-$("arena-copy-cli").addEventListener("click", () => copyArenaSnippet("arena-snippet-cli", "arena-copy-cli"));
+$("arena-connect-btn").addEventListener("click", () => setConnectModalOpen(true));
+$("arena-refresh").addEventListener("click", () => {
+  loadArena()
+    .then(() => loadArenaActions())
+    .then(() => loadArenaStatus());
+});
+$("arena-code-input").addEventListener("change", () => {
+  loadArenaActions();
+});
+$("arena-quest-list").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-arena-quest]");
+  if (!button || button.disabled) return;
+  sendArenaQuest(button.dataset.arenaQuest);
+});
+$("arena-challenge-list").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-arena-challenge]");
+  if (!button || button.disabled) return;
+  const id = button.dataset.arenaChallenge;
+  runArenaChallenge(id, Boolean(arenaChallengeState[id]?.needsPayment));
+});
 $("docs-quests-close").addEventListener("click", closeDocsQuestsModal);
 $("docs-quests-backdrop").addEventListener("click", closeDocsQuestsModal);
 $("docs-quests-refresh").addEventListener("click", () => {

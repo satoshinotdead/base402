@@ -59,6 +59,10 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Sepolia Arena"), "landing page missing Sepolia Arena button");
   assert(text.includes('id="arena-btn"'), "landing page missing Sepolia Arena header button");
   assert(text.includes('id="arena-modal"'), "landing page missing Sepolia Arena modal");
+  assert(text.includes('id="arena-connect-btn"'), "landing page missing Sepolia Arena Connect Wallet");
+  assert(text.includes('id="arena-check-btn"'), "landing page missing Sepolia Arena Check button");
+  assert(!text.includes('id="arena-snippet-ts"'), "landing page still shows Arena code snippets");
+  assert(!text.includes("Copyable snippets"), "landing page still shows Copyable snippets");
   assert(text.includes('id="arena-free-pill"'), "landing page missing free testnet badge");
   assert(text.includes("Free Testnet Activity"), "landing page missing Free Testnet Activity badge");
   assert(
@@ -189,6 +193,10 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes('$("tx-modal")'), "app.js missing tx-modal stacking");
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
   assert(text.includes("docs-quests-modal"), "app.js missing Docs Quests modal handler");
+  assert(text.includes("sendArenaQuest"), "app.js missing Sepolia Arena 1-click quest handler");
+  assert(text.includes("runArenaChallenge"), "app.js missing Sepolia Arena 1-click challenge handler");
+  assert(text.includes("arenaNeedAddress"), "app.js missing empty Arena address validation");
+  assert(!text.includes("arena-snippet-ts"), "app.js still wires Arena snippet copy buttons");
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
   }
@@ -312,6 +320,11 @@ await check("GET /api/public/wallet-config", "/api/public/wallet-config", async 
   }
   assert(!/"builderCode"\s*:/.test(text), "wallet-config exposed builderCode");
   assertNoOwnerSecrets("wallet-config", text);
+});
+
+await check("GET /vendor/x402-arena.js", "/vendor/x402-arena.js", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(text.includes("x402Client") || text.includes("registerExactEvmScheme"), "x402 arena bundle missing client exports");
 });
 
 await check("GET /vendor/walletconnect.js", "/vendor/walletconnect.js", async ({ response, text }) => {

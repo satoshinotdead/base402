@@ -32,7 +32,7 @@ import { pickAutoWalletReport, scanWallet } from "./lib/wallet.mjs";
 import { taggedTxPayload } from "./lib/tagged.mjs";
 import { guildRolesPayload } from "./lib/guild.mjs";
 import { docsQuestsPayload } from "./lib/docs-quests.mjs";
-import { arenaMetadata, arenaSnippets, readArenaAddress, readArenaStatus } from "./lib/sepolia-arena.mjs";
+import { arenaMetadata, arenaQuestActions, readArenaStatus } from "./lib/sepolia-arena.mjs";
 import {
   batchAuditChallenge,
   challengeErrorStatus,
@@ -246,6 +246,7 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/public/pulse" },
       { method: "GET", path: "/api/sepolia/arena" },
       { method: "GET", path: "/api/sepolia/quests/status" },
+      { method: "GET", path: "/api/sepolia/quests/actions" },
       { method: "GET", path: "/.well-known/x402.json" },
     ],
     updated: "2026-12-23T00:00:00Z",
@@ -446,12 +447,18 @@ app.get("/api/public/pulse", async (_req, res) => {
 
 app.get("/api/sepolia/arena", (req, res) => {
   const origin = originFrom(req);
-  const payload = arenaMetadata(origin);
   res.setHeader("Cache-Control", "no-store");
-  res.json({
-    ...payload,
-    snippets: arenaSnippets(readArenaAddress()),
-  });
+  res.json(arenaMetadata(origin));
+});
+
+app.get("/api/sepolia/quests/actions", (req, res) => {
+  const actions = arenaQuestActions(req.query.code);
+  if (!actions) {
+    sendError(res, 400, "Builder Code must match ^[a-z0-9_]{1,32}$.");
+    return;
+  }
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ ok: true, ...actions });
 });
 
 app.get("/api/sepolia/quests/status", async (req, res) => {

@@ -407,12 +407,21 @@ try {
   assert(arenaMeta.tracks.track2.challenges.length === 4, "four track 2 challenges");
   console.log("ok  GET /api/sepolia/arena");
 
+  const actions = await fetch(`${base}/api/sepolia/quests/actions?code=bc_base402`).then((res) => res.json());
+  assert(actions.ok === true, "arena actions");
+  assert(actions.builderCode === "bc_base402", "arena default code");
+  assert(typeof actions.actions?.["attribution-check-in"]?.data === "string", "quest 1 action data");
+  assert(actions.actions["attribution-check-in"].data.toLowerCase().endsWith("80218021802180218021802180218021"), "quest 1 suffix");
+  console.log("ok  GET /api/sepolia/quests/actions");
+
   const missing = await fetch(`${base}/api/sepolia/quests/status`);
   assert(missing.status === 400, "status requires address");
   const preview = await fetch(
     `${base}/api/sepolia/quests/status?address=0x0000000000000000000000000000000000000001`,
   ).then((res) => res.json());
   assert(preview.status === "not_deployed", "status preview");
+  assert(preview.ethBalance === null || typeof preview.ethBalance === "string", "status ethBalance");
+  assert(preview.usdcBalance === null || typeof preview.usdcBalance === "string", "status usdcBalance");
   console.log("ok  GET /api/sepolia/quests/status preview");
 
   const manifest = await fetch(`${base}/.well-known/x402.json`).then((res) => res.json());
@@ -457,6 +466,9 @@ try {
   const page = await fetch(`${base}/`).then((res) => res.text());
   assert(page.includes('id="arena-btn"'), "landing missing Sepolia Arena button");
   assert(page.includes('id="arena-modal"'), "landing missing Sepolia Arena modal");
+  assert(page.includes('id="arena-connect-btn"'), "landing missing Arena Connect Wallet");
+  assert(!page.includes('id="arena-snippet-ts"'), "landing still shows Arena snippets");
+  assert(!page.includes("<pre id=\"arena-snippet"), "landing still shows Arena code blocks");
   assert(page.includes("Free Testnet Activity"), "landing missing free testnet badge");
   assert(
     page.includes("Free activity — runs on Base Sepolia testnet with free faucet ETH"),

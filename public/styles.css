@@ -650,6 +650,30 @@ h1 {
   padding: 8px 8px 8px;
 }
 
+.role-card.is-complete {
+  border-color: rgba(200, 255, 61, 0.45);
+  background: rgba(200, 255, 61, 0.08);
+}
+
+.arena-code-label {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#arena-code-input {
+  width: 100%;
+  margin: 0 0 8px;
+}
+
+.arena-card-result {
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+
 .role-card-head {
   display: flex;
   align-items: flex-start;

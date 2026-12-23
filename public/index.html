@@ -608,9 +608,18 @@
         </div>
         <div class="guild-modal-body">
           <p class="arena-status" id="arena-contract-status">Arena contract preview</p>
+          <div class="guild-head">
+            <p class="guild-wallet" id="arena-wallet-status">Connect Wallet</p>
+            <button class="guild-connect" type="button" id="arena-connect-btn" data-i18n="connectWallet">
+              Connect Wallet
+            </button>
+            <button class="guild-connect" type="button" id="arena-refresh" data-i18n="arenaRefresh">
+              Refresh
+            </button>
+          </div>
           <div class="arena-faucets" id="arena-faucets">
-            <a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noreferrer">CDP Faucet ↗</a>
-            <a href="https://faucet.circle.com" target="_blank" rel="noreferrer">Circle Testnet Faucet ↗</a>
+            <a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noreferrer" data-i18n="arenaFaucetCdp">CDP Faucet · Base Sepolia ETH ↗</a>
+            <a href="https://faucet.circle.com" target="_blank" rel="noreferrer" data-i18n="arenaFaucetCircle">Circle Faucet · Base Sepolia USDC ↗</a>
           </div>
           <form id="arena-address-form" class="guild-address-form">
             <label class="sr-only" for="arena-address-input" data-i18n="arenaAddressLabel">Wallet address</label>
@@ -626,29 +635,24 @@
             />
             <button class="btn" type="submit" id="arena-check-btn" data-i18n="arenaCheck">Check</button>
           </form>
+          <label class="arena-code-label" for="arena-code-input" data-i18n="arenaCodeLabel">Builder Code (optional)</label>
+          <input
+            id="arena-code-input"
+            type="text"
+            inputmode="text"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            data-i18n-placeholder="arenaCodePlaceholder"
+            placeholder="bc_base402"
+          />
           <p class="error" id="arena-error" hidden></p>
           <p class="arena-progress" id="arena-progress">Progress unavailable until an address is checked.</p>
+          <p class="tagged-status" id="arena-tx-status" hidden></p>
           <h3 class="arena-section" data-i18n="arenaTrack1">Track 1 — On-chain ERC-8021 quests</h3>
           <div class="guild-list" id="arena-quest-list"></div>
           <h3 class="arena-section" data-i18n="arenaTrack2">Track 2 — x402 v2 challenges</h3>
           <div class="guild-list" id="arena-challenge-list"></div>
-          <h3 class="arena-section" data-i18n="arenaSnippets">Copyable snippets</h3>
-          <div class="arena-snippets">
-            <div class="arena-snippet">
-              <div class="arena-snippet-head">
-                <span>TypeScript</span>
-                <button class="guild-connect" type="button" id="arena-copy-ts" data-i18n="arenaCopy">Copy</button>
-              </div>
-              <pre id="arena-snippet-ts"></pre>
-            </div>
-            <div class="arena-snippet">
-              <div class="arena-snippet-head">
-                <span>CLI</span>
-                <button class="guild-connect" type="button" id="arena-copy-cli" data-i18n="arenaCopy">Copy</button>
-              </div>
-              <pre id="arena-snippet-cli"></pre>
-            </div>
-          </div>
         </div>
       </div>
     </div>
