@@ -32,6 +32,7 @@ import { pickAutoWalletReport, scanWallet } from "./lib/wallet.mjs";
 import { taggedTxPayload } from "./lib/tagged.mjs";
 import { guildRolesPayload } from "./lib/guild.mjs";
 import { docsQuestsPayload } from "./lib/docs-quests.mjs";
+import { answerAssistant, clientIp, takeRateLimit } from "./lib/assistant.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -77,7 +78,7 @@ app.use((req, res, next) => {
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
     "Content-Type, PAYMENT-SIGNATURE, Payment-Signature, Authorization",
@@ -92,6 +93,8 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+app.use(express.json({ limit: "8kb" }));
 
 function sendError(res, status, error) {
   res.status(status).json({ ok: false, error });
@@ -159,11 +162,39 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/public/docs-quests" },
       { method: "GET", path: "/api/public/wallet-config" },
       { method: "GET", path: "/api/public/pulse" },
+      { method: "POST", path: "/api/v1/assistant" },
       { method: "GET", path: "/.well-known/x402.json" },
     ],
     updated: "2026-12-20T00:00:00Z",
   };
 }
+
+app.post("/api/v1/assistant", async (req, res) => {
+  if (!takeRateLimit(clientIp(req))) {
+    sendError(res, 429, "Too many assistant requests. Try again in a minute.");
+    return;
+  }
+  try {
+    const result = await answerAssistant({
+      message: req.body?.message,
+      lang: req.body?.lang,
+      context: req.body?.context,
+    });
+    if (!result.ok) {
+      sendError(res, result.status || 400, result.error);
+      return;
+    }
+    res.json({
+      ok: true,
+      mode: result.mode,
+      provider: result.provider,
+      reply: result.reply,
+      action: result.action || null,
+    });
+  } catch (error) {
+    sendError(res, 502, error instanceof Error ? error.message : String(error));
+  }
+});
 
 app.get("/api/v1/health", (_req, res) => {
   res.json({

@@ -43,6 +43,34 @@ const STRINGS = {
     langAria: "Language",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
+    askAi: "Ask AI",
+    askAiAria: "Open Ask AI",
+    askAiKicker: "Base402",
+    askAiTitle: "Ask AI",
+    askAiClose: "Close",
+    askAiGuide: "Built-in Base402 Guide",
+    askAiLive: "Live Free AI",
+    askAiChipLast: "Explain my last check",
+    askAiChipViem: "ERC-8021 in viem",
+    askAiChipQuest: "How Base Quest works",
+    askAiChipNextQuest: "Complete next Base Quest",
+    askAiChipGuild: "How Guild Roles work",
+    askAiThinking: "Thinking…",
+    askAiInput: "Ask a question",
+    askAiPlaceholder: "Ask about a check, ERC-8021, or Base Quest",
+    askAiSend: "Send",
+    askAiCopy: "Copy",
+    askAiCopied: "Copied",
+    askAiError: "Could not reach Ask AI. Try again.",
+    askAiPromptLast: "Explain my last check",
+    askAiPromptViem: "Show ERC-8021 integration snippets for viem, wagmi, and ethers.",
+    askAiPromptQuest: "How does Base Quest work?",
+    askAiPromptNextQuest: "Complete next Base Quest",
+    askAiPromptGuild: "How do Guild Roles work?",
+    askAiQuestConnect: "Connect Wallet to Start",
+    askAiQuestRun: "Complete Quest #{n} · {fee}",
+    askAiQuestDone: "Completed!",
+    askAiQuestAllDone: "All 12 Base Quests are complete.",
     modesAria: "Modes",
     networkAria: "Network",
     badge: "BASE BUILD SEASON · ERC-8021",
@@ -69,9 +97,10 @@ const STRINGS = {
     attributionActive: "Active",
     attributionInactive: "Inactive",
     bytesUnit: "bytes",
-    infoWhatBody: "Instant ERC-8021 builder attribution checks on Base.",
-    infoWhyBody: "Verifiable onchain impact for Base Build Season.",
-    infoTaggedBody: "Optional tagged Mainnet transfer with a Builder Code suffix.",
+    infoWhatBody: "Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia.",
+    infoWhyBody: "Verifiable onchain impact for Base Build Season, analytics, and ecosystem grants.",
+    infoTaggedBody:
+      "Optional 0.0001 ETH Base Mainnet transfer with an ERC-8021 Builder Code suffix (no token approvals, no eth_sign).",
     infoHowBody: "Verify a tx, scan a wallet, or send a tagged transaction.",
     sendTaggedTx: "Send Tagged Tx",
     errHome: "Paste a Base wallet address or transaction hash.",
@@ -173,10 +202,10 @@ const STRINGS = {
     aboutGotIt: "Got it",
     aboutWhatTitle: "What is Base402?",
     aboutWhatBody:
-      "An instant verifier for Base onchain builder attribution (ERC-8021), built for Base Build Season. It checks whether a Base transaction or wallet carries a Builder Code suffix appended to transaction calldata.",
+      "Base402 is an instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia. It checks whether a transaction or wallet carries a Builder Code suffix appended to calldata.",
     aboutWhyTitle: "Why does it matter?",
     aboutWhyBody:
-      "Base uses ERC-8021 Builder Codes to attribute real onchain activity back to the apps and builders behind it — making onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants.",
+      "ERC-8021 Builder Codes make onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants by attributing real activity to the apps and builders behind it.",
     aboutTaggedTitle: "What is Tagged Transaction for?",
     aboutTaggedBody:
       "A Tagged Transaction is an optional, simple 0.0001 ETH transfer on Base Mainnet with an ERC-8021 Builder Code suffix attached to calldata. It lets anyone:",
@@ -187,8 +216,9 @@ const STRINGS = {
     aboutHowTitle: "How to use Base402",
     aboutHowVerify: "Verify Tx — paste any Base Mainnet or Sepolia tx hash.",
     aboutHowWallet: "Check Wallet — scan up to 100 recent transactions and inspect the full list.",
+    aboutHowTagged: "Tagged Transaction — send an optional tagged Base Mainnet transfer.",
     aboutHowConnect:
-      "Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.",
+      "Connect Wallet — connect via browser wallets or WalletConnect QR to scan your own wallet or send a tagged transaction.",
     aboutHowGuild:
       "Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.",
     aboutHowDocsQuests:
@@ -305,6 +335,34 @@ const STRINGS = {
     langAria: "Idioma",
     themeToLight: "Cambiar a tema claro",
     themeToDark: "Cambiar a tema oscuro",
+    askAi: "Preguntar a la IA",
+    askAiAria: "Abrir Preguntar a la IA",
+    askAiKicker: "Base402",
+    askAiTitle: "Preguntar a la IA",
+    askAiClose: "Cerrar",
+    askAiGuide: "Guía integrada de Base402",
+    askAiLive: "IA gratuita en vivo",
+    askAiChipLast: "Explicar mi última comprobación",
+    askAiChipViem: "ERC-8021 en viem",
+    askAiChipQuest: "Cómo funciona Misión Base",
+    askAiChipNextQuest: "Completar la siguiente Misión Base",
+    askAiChipGuild: "Cómo funcionan los Roles de Guild",
+    askAiThinking: "Pensando…",
+    askAiInput: "Haz una pregunta",
+    askAiPlaceholder: "Pregunta por una comprobación, ERC-8021 o Misión Base",
+    askAiSend: "Enviar",
+    askAiCopy: "Copiar",
+    askAiCopied: "Copiado",
+    askAiError: "No se pudo contactar con Preguntar a la IA. Inténtalo de nuevo.",
+    askAiPromptLast: "Explica mi última comprobación",
+    askAiPromptViem: "Muestra snippets de integración ERC-8021 para viem, wagmi y ethers.",
+    askAiPromptQuest: "¿Cómo funciona Misión Base?",
+    askAiPromptNextQuest: "Completa la siguiente Misión Base",
+    askAiPromptGuild: "¿Cómo funcionan los Roles de Guild?",
+    askAiQuestConnect: "Conectar wallet para empezar",
+    askAiQuestRun: "Completar misión #{n} · {fee}",
+    askAiQuestDone: "¡Completada!",
+    askAiQuestAllDone: "Las 12 misiones de Misión Base están completas.",
     modesAria: "Modos",
     networkAria: "Red",
     badge: "TEMPORADA BASE BUILD · ERC-8021",
@@ -331,10 +389,11 @@ const STRINGS = {
     attributionActive: "Activa",
     attributionInactive: "Inactiva",
     bytesUnit: "bytes",
-    infoWhatBody: "Comprobaciones instantáneas de atribución ERC-8021 en Base.",
-    infoWhyBody: "Impacto onchain verificable para Base Build Season.",
-    infoTaggedBody: "Transferencia opcional en Mainnet con sufijo de Builder Code.",
-    infoHowBody: "Verifica una tx, revisa una wallet o envía una tx etiquetada.",
+    infoWhatBody: "Verificador instantáneo de atribución ERC-8021 para Base Mainnet y Sepolia.",
+    infoWhyBody: "Impacto onchain verificable para Base Build Season, analítica y grants del ecosistema.",
+    infoTaggedBody:
+      "Transferencia opcional de 0.0001 ETH en Base Mainnet con sufijo de Builder Code ERC-8021 (sin aprobaciones de tokens ni eth_sign).",
+    infoHowBody: "Verifica una tx, revisa una wallet o envía una transacción etiquetada.",
     sendTaggedTx: "Enviar tx etiquetada",
     errHome: "Pega una wallet o un hash de transacción de Base.",
     tabGuild: "Roles de Guild",
@@ -435,10 +494,10 @@ const STRINGS = {
     aboutGotIt: "Entendido",
     aboutWhatTitle: "¿Qué es Base402?",
     aboutWhatBody:
-      "Un verificador instantáneo de la atribución onchain de builders en Base (ERC-8021), creado para Base Build Season. Comprueba si una transacción o wallet de Base lleva un sufijo de Builder Code añadido a los datos de la transacción.",
+      "Base402 es un verificador instantáneo de atribución de builders ERC-8021 para Base Mainnet y Sepolia. Comprueba si una transacción o wallet lleva un sufijo de Builder Code en los datos de la transacción.",
     aboutWhyTitle: "¿Por qué importa?",
     aboutWhyBody:
-      "Base usa los Builder Codes de ERC-8021 para atribuir la actividad onchain real a las apps y builders que hay detrás. Así el impacto onchain se puede verificar para Base Build Season, la analítica del ecosistema, los rankings y los grants.",
+      "Los Builder Codes de ERC-8021 hacen verificable el impacto onchain para Base Build Season, la analítica del ecosistema, los rankings y los grants, al atribuir la actividad real a las apps y builders que hay detrás.",
     aboutTaggedTitle: "¿Para qué sirve Transacción etiquetada?",
     aboutTaggedBody:
       "Una Transacción etiquetada es una transferencia opcional y sencilla de 0.0001 ETH en Base Mainnet con un sufijo de Builder Code ERC-8021 en los datos de la transacción. Permite a cualquiera:",
@@ -449,6 +508,7 @@ const STRINGS = {
     aboutHowTitle: "Cómo usar Base402",
     aboutHowVerify: "Verificar tx — pega cualquier hash de Base Mainnet o Sepolia.",
     aboutHowWallet: "Revisar wallet — escanea hasta 100 transacciones recientes y revisa la lista completa.",
+    aboutHowTagged: "Transacción etiquetada — envía una transferencia opcional etiquetada en Base Mainnet.",
     aboutHowConnect:
       "Conectar wallet — conéctate con wallets del navegador o un QR de WalletConnect para revisar tu wallet o enviar una transacción etiquetada.",
     aboutHowGuild:
@@ -567,6 +627,34 @@ const STRINGS = {
     langAria: "语言",
     themeToLight: "切换到浅色主题",
     themeToDark: "切换到深色主题",
+    askAi: "询问 AI",
+    askAiAria: "打开询问 AI",
+    askAiKicker: "Base402",
+    askAiTitle: "询问 AI",
+    askAiClose: "关闭",
+    askAiGuide: "内置 Base402 指南",
+    askAiLive: "免费在线 AI",
+    askAiChipLast: "解释我最近的检查",
+    askAiChipViem: "在 viem 中使用 ERC-8021",
+    askAiChipQuest: "Base 任务如何运作",
+    askAiChipNextQuest: "完成下一项 Base 任务",
+    askAiChipGuild: "Guild 角色如何运作",
+    askAiThinking: "思考中…",
+    askAiInput: "提出问题",
+    askAiPlaceholder: "询问检查结果、ERC-8021 或 Base 任务",
+    askAiSend: "发送",
+    askAiCopy: "复制",
+    askAiCopied: "已复制",
+    askAiError: "无法连接询问 AI，请重试。",
+    askAiPromptLast: "解释我最近的检查",
+    askAiPromptViem: "给出 viem、wagmi 和 ethers 的 ERC-8021 集成片段。",
+    askAiPromptQuest: "Base 任务如何运作？",
+    askAiPromptNextQuest: "完成下一项 Base 任务",
+    askAiPromptGuild: "Guild 角色如何运作？",
+    askAiQuestConnect: "连接钱包以开始",
+    askAiQuestRun: "完成任务 #{n} · {fee}",
+    askAiQuestDone: "已完成！",
+    askAiQuestAllDone: "12 项 Base 任务已全部完成。",
     modesAria: "模式",
     networkAria: "网络",
     badge: "BASE 构建季 · ERC-8021",
@@ -591,9 +679,9 @@ const STRINGS = {
     attributionActive: "有效",
     attributionInactive: "无效",
     bytesUnit: "字节",
-    infoWhatBody: "即时检查 Base 上的 ERC-8021 构建者归属。",
-    infoWhyBody: "为 Base Build Season 提供可验证的链上影响。",
-    infoTaggedBody: "可选的 Mainnet 标记转账，附带 Builder Code 后缀。",
+    infoWhatBody: "面向 Base 主网和 Sepolia 的即时 ERC-8021 构建者归属验证工具。",
+    infoWhyBody: "为 Base Build Season、分析和生态资助提供可验证的链上影响。",
+    infoTaggedBody: "可选的 Base 主网 0.0001 ETH 转账，附带 ERC-8021 Builder Code 后缀（无需代币授权，无需 eth_sign）。",
     infoHowBody: "验证交易、扫描钱包，或发送标记交易。",
     sendTaggedTx: "发送标记交易",
     errHome: "请粘贴 Base 钱包地址或交易哈希。",
@@ -694,10 +782,10 @@ const STRINGS = {
     aboutGotIt: "知道了",
     aboutWhatTitle: "Base402 是什么？",
     aboutWhatBody:
-      "面向 Base Build Season 的即时验证工具，用于检查 Base 链上 Builder 归属（ERC-8021）。它会查看 Base 交易或钱包的 calldata 是否带有 Builder Code 后缀。",
+      "Base402 是面向 Base 主网和 Sepolia 的即时 ERC-8021 构建者归属验证工具。它会检查交易或钱包的 calldata 是否带有 Builder Code 后缀。",
     aboutWhyTitle: "为什么重要？",
     aboutWhyBody:
-      "Base 使用 ERC-8021 Builder Code，把真实的链上活动归属到背后的应用和 Builder。这样就能为 Base Build Season、生态分析、排行榜和资助核验链上影响。",
+      "ERC-8021 Builder Code 把真实链上活动归属到背后的应用和 Builder，从而为 Base Build Season、生态分析、排行榜和资助提供可验证的链上影响。",
     aboutTaggedTitle: "标记交易有什么用？",
     aboutTaggedBody:
       "标记交易是一笔可选、简单的 Base 主网 0.0001 ETH 转账，并在 calldata 中附带 ERC-8021 Builder Code 后缀。任何人都可以：",
@@ -708,7 +796,8 @@ const STRINGS = {
     aboutHowTitle: "如何使用 Base402",
     aboutHowVerify: "验证交易 — 粘贴任意 Base 主网或 Sepolia 交易哈希。",
     aboutHowWallet: "检查钱包 — 扫描最多 100 笔最近交易，并查看完整列表。",
-    aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，检查自己的钱包或发送标记交易。",
+    aboutHowTagged: "标记交易 — 发送一笔可选的 Base 主网标记转账。",
+    aboutHowConnect: "连接钱包 — 通过浏览器钱包或 WalletConnect 二维码连接，扫描自己的钱包或发送标记交易。",
     aboutHowGuild: "Guild 角色 — 检查 Base 主网 Guild 条件，并在确认后发送手续费交易或部署惰性合约。",
     aboutHowDocsQuests: "Base 任务 — 通过 Base 主网标记交易完成 docs.base.org 上的 12 个链上任务。",
     guildOpen: "打开 guild.xyz/base ↗",
@@ -823,6 +912,34 @@ const STRINGS = {
     langAria: "言語",
     themeToLight: "ライトテーマに切り替え",
     themeToDark: "ダークテーマに切り替え",
+    askAi: "AIに質問",
+    askAiAria: "AIに質問を開く",
+    askAiKicker: "Base402",
+    askAiTitle: "AIに質問",
+    askAiClose: "閉じる",
+    askAiGuide: "内蔵 Base402 ガイド",
+    askAiLive: "無料ライブ AI",
+    askAiChipLast: "直前の確認を説明",
+    askAiChipViem: "viem で ERC-8021",
+    askAiChipQuest: "Baseクエストの仕組み",
+    askAiChipNextQuest: "次の Baseクエストを完了",
+    askAiChipGuild: "Guildロールの仕組み",
+    askAiThinking: "考え中…",
+    askAiInput: "質問する",
+    askAiPlaceholder: "確認結果、ERC-8021、Baseクエストについて質問",
+    askAiSend: "送信",
+    askAiCopy: "コピー",
+    askAiCopied: "コピーしました",
+    askAiError: "AIに質問へ接続できませんでした。もう一度お試しください。",
+    askAiPromptLast: "直前の確認を説明して",
+    askAiPromptViem: "viem、wagmi、ethers 向けの ERC-8021 連携スニペットを見せて。",
+    askAiPromptQuest: "Baseクエストの仕組みは？",
+    askAiPromptNextQuest: "次の Baseクエストを完了して",
+    askAiPromptGuild: "Guildロールの仕組みは？",
+    askAiQuestConnect: "ウォレットを接続して開始",
+    askAiQuestRun: "クエスト #{n} を完了 · {fee}",
+    askAiQuestDone: "完了しました！",
+    askAiQuestAllDone: "12 件の Baseクエストはすべて完了しています。",
     modesAria: "モード",
     networkAria: "ネットワーク",
     badge: "BASE BUILD シーズン · ERC-8021",
@@ -849,10 +966,11 @@ const STRINGS = {
     attributionActive: "有効",
     attributionInactive: "無効",
     bytesUnit: "バイト",
-    infoWhatBody: "Base 上の ERC-8021 ビルダー帰属をすぐに確認します。",
-    infoWhyBody: "Base Build Season 向けの検証可能なオンチェーン実績です。",
-    infoTaggedBody: "Builder Code サフィックス付きの任意のメインネット送金です。",
-    infoHowBody: "Tx を検証し、ウォレットを確認するか、タグ付き取引を送ります。",
+    infoWhatBody: "Base メインネットと Sepolia 向けの即時 ERC-8021 ビルダー帰属検証ツールです。",
+    infoWhyBody: "Base Build Season、分析、エコシステムグラント向けの検証可能なオンチェーン実績です。",
+    infoTaggedBody:
+      "ERC-8021 Builder Code サフィックス付きの任意の Base メインネット 0.0001 ETH 送金です（トークン承認なし、eth_sign なし）。",
+    infoHowBody: "Tx を検証し、ウォレットをスキャンするか、タグ付き取引を送ります。",
     sendTaggedTx: "タグ付きTxを送信",
     errHome: "Base のウォレットアドレスかトランザクションハッシュを貼り付けてください。",
     tabGuild: "Guildロール",
@@ -953,10 +1071,10 @@ const STRINGS = {
     aboutGotIt: "了解",
     aboutWhatTitle: "Base402とは？",
     aboutWhatBody:
-      "Base Build Season 向けに作られた、Base のオンチェーン Builder 帰属（ERC-8021）の即時検証ツールです。Base のトランザクションやウォレットの calldata に Builder Code のサフィックスが付いているかを確認します。",
+      "Base402 は Base メインネットと Sepolia 向けの即時 ERC-8021 ビルダー帰属検証ツールです。トランザクションやウォレットの calldata に Builder Code のサフィックスが付いているかを確認します。",
     aboutWhyTitle: "なぜ重要？",
     aboutWhyBody:
-      "Base は ERC-8021 Builder Code を使い、実際のオンチェーン活動を背後のアプリと Builder に帰属させます。これにより Base Build Season、エコシステム分析、リーダーボード、グラント向けにオンチェーンの影響を検証できます。",
+      "ERC-8021 Builder Code は実際のオンチェーン活動を背後のアプリと Builder に帰属させ、Base Build Season、エコシステム分析、リーダーボード、グラント向けにオンチェーンの影響を検証できるようにします。",
     aboutTaggedTitle: "タグ付き取引は何のため？",
     aboutTaggedBody:
       "タグ付き取引は、calldata に ERC-8021 Builder Code サフィックスを付けた、任意のシンプルな Base メインネット 0.0001 ETH 送金です。誰でも次のことができます。",
@@ -967,8 +1085,9 @@ const STRINGS = {
     aboutHowTitle: "Base402 の使い方",
     aboutHowVerify: "Txを検証 — Base メインネットまたは Sepolia の tx ハッシュを貼り付けます。",
     aboutHowWallet: "ウォレット確認 — 直近最大100件の取引をスキャンし、一覧を確認します。",
+    aboutHowTagged: "タグ付き取引 — 任意のタグ付き Base メインネット送金を送ります。",
     aboutHowConnect:
-      "ウォレット接続 — ブラウザウォレットまたは WalletConnect の QR で接続し、自分のウォレット確認やタグ付き取引の送信ができます。",
+      "ウォレット接続 — ブラウザウォレットまたは WalletConnect の QR で接続し、自分のウォレットをスキャンするかタグ付き取引を送ります。",
     aboutHowGuild:
       "Guildロール — Base メインネットの Guild 条件を確認し、同意のうえで手数料取引または不活性コントラクトのデプロイを送れます。",
     aboutHowDocsQuests:
@@ -1085,6 +1204,34 @@ const STRINGS = {
     langAria: "Язык",
     themeToLight: "Переключить на светлую тему",
     themeToDark: "Переключить на тёмную тему",
+    askAi: "Спросить ИИ",
+    askAiAria: "Открыть Спросить ИИ",
+    askAiKicker: "Base402",
+    askAiTitle: "Спросить ИИ",
+    askAiClose: "Закрыть",
+    askAiGuide: "Встроенный гид Base402",
+    askAiLive: "Живой бесплатный ИИ",
+    askAiChipLast: "Объяснить последнюю проверку",
+    askAiChipViem: "ERC-8021 в viem",
+    askAiChipQuest: "Как работает квест Base",
+    askAiChipNextQuest: "Выполнить следующий квест Base",
+    askAiChipGuild: "Как работают роли Guild",
+    askAiThinking: "Думаю…",
+    askAiInput: "Задать вопрос",
+    askAiPlaceholder: "Спросите о проверке, ERC-8021 или квесте Base",
+    askAiSend: "Отправить",
+    askAiCopy: "Копировать",
+    askAiCopied: "Скопировано",
+    askAiError: "Не удалось связаться со Спросить ИИ. Попробуйте ещё раз.",
+    askAiPromptLast: "Объясни мою последнюю проверку",
+    askAiPromptViem: "Покажи сниппеты интеграции ERC-8021 для viem, wagmi и ethers.",
+    askAiPromptQuest: "Как работает квест Base?",
+    askAiPromptNextQuest: "Выполни следующий квест Base",
+    askAiPromptGuild: "Как работают роли Guild?",
+    askAiQuestConnect: "Подключить кошелёк, чтобы начать",
+    askAiQuestRun: "Выполнить квест #{n} · {fee}",
+    askAiQuestDone: "Выполнено!",
+    askAiQuestAllDone: "Все 12 заданий квеста Base выполнены.",
     modesAria: "Режимы",
     networkAria: "Сеть",
     badge: "СЕЗОН BASE BUILD · ERC-8021",
@@ -1111,10 +1258,11 @@ const STRINGS = {
     attributionActive: "Активна",
     attributionInactive: "Неактивна",
     bytesUnit: "байт",
-    infoWhatBody: "Мгновенная проверка атрибуции ERC-8021 в Base.",
-    infoWhyBody: "Проверяемый ончейн-вклад для Base Build Season.",
-    infoTaggedBody: "Необязательный перевод в Mainnet с суффиксом Builder Code.",
-    infoHowBody: "Проверьте tx, просканируйте кошелёк или отправьте tx с тегом.",
+    infoWhatBody: "Мгновенная проверка атрибуции билдеров ERC-8021 для Base Mainnet и Sepolia.",
+    infoWhyBody: "Проверяемый ончейн-вклад для Base Build Season, аналитики и грантов экосистемы.",
+    infoTaggedBody:
+      "Необязательный перевод 0.0001 ETH в Base Mainnet с суффиксом Builder Code ERC-8021 (без разрешений на токены и без eth_sign).",
+    infoHowBody: "Проверьте tx, просканируйте кошелёк или отправьте транзакцию с тегом.",
     sendTaggedTx: "Отправить tx с тегом",
     errHome: "Вставьте адрес кошелька или хеш транзакции Base.",
     tabGuild: "Роли Guild",
@@ -1215,10 +1363,10 @@ const STRINGS = {
     aboutGotIt: "Понятно",
     aboutWhatTitle: "Что такое Base402?",
     aboutWhatBody:
-      "Мгновенная проверка ончейн-атрибуции билдеров Base (ERC-8021), созданная для Base Build Season. Она смотрит, есть ли у транзакции или кошелька Base суффикс Builder Code в calldata.",
+      "Base402 — мгновенная проверка атрибуции билдеров ERC-8021 для Base Mainnet и Sepolia. Она смотрит, есть ли у транзакции или кошелька суффикс Builder Code в calldata.",
     aboutWhyTitle: "Почему это важно?",
     aboutWhyBody:
-      "Base использует Builder Code стандарта ERC-8021, чтобы привязать реальную ончейн-активность к приложениям и билдерам. Так ончейн-влияние можно проверить для Base Build Season, аналитики экосистемы, таблиц лидеров и грантов.",
+      "Builder Code стандарта ERC-8021 привязывает реальную ончейн-активность к приложениям и билдерам, чтобы ончейн-влияние можно было проверить для Base Build Season, аналитики экосистемы, таблиц лидеров и грантов.",
     aboutTaggedTitle: "Зачем нужна транзакция с тегом?",
     aboutTaggedBody:
       "Транзакция с тегом — это необязательный простой перевод 0.0001 ETH в Base Mainnet с суффиксом Builder Code ERC-8021 в calldata. Она позволяет любому:",
@@ -1229,8 +1377,9 @@ const STRINGS = {
     aboutHowTitle: "Как пользоваться Base402",
     aboutHowVerify: "Проверить tx — вставьте любой хеш Base Mainnet или Sepolia.",
     aboutHowWallet: "Проверить кошелёк — просканируйте до 100 недавних транзакций и откройте полный список.",
+    aboutHowTagged: "Транзакция с тегом — отправьте необязательный tagged-перевод в Base Mainnet.",
     aboutHowConnect:
-      "Подключить кошелёк — подключитесь через кошелёк браузера или QR WalletConnect, чтобы проверить свой кошелёк или отправить транзакцию с тегом.",
+      "Подключить кошелёк — подключитесь через кошелёк браузера или QR WalletConnect, чтобы просканировать свой кошелёк или отправить транзакцию с тегом.",
     aboutHowGuild:
       "Роли Guild — проверьте требования Guild в Base Mainnet и после согласия отправьте транзакцию с комиссией или разверните инертный контракт.",
     aboutHowDocsQuests:
@@ -1774,7 +1923,8 @@ function renderDocsQuestsStatus() {
 }
 
 function docsQuestFeeLabel() {
-  return formatFeeWithUsd(docsQuestsConfig?.feeEth || "0.0001", docsQuestsConfig?.feeUsd);
+  const fee = docsQuestsConfig?.feeEth || "0.0001";
+  return formatFeeWithUsd(fee, liveFeeUsd(fee, docsQuestsConfig?.feeUsd, docsQuestsConfig?.ethUsdPrice));
 }
 
 function renderTaggedModal() {
@@ -1817,6 +1967,7 @@ function applyI18n() {
   renderTxModal();
   renderWalletButton();
   renderConnectModal();
+  renderAskAiChrome();
 }
 
 function setLang(lang) {
@@ -1882,6 +2033,248 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (!$("about-modal").hidden) closeAboutModal();
+  if ($("ask-ai-drawer") && !$("ask-ai-drawer").hidden) setAskAiOpen(false);
+});
+
+let askAiBusy = false;
+let askAiMode = "guide";
+let askAiQuestWatch = false;
+let askAiPendingQuestId = "";
+
+function nextOpenQuest() {
+  const quests = Array.isArray(docsQuestsConfig?.quests) ? docsQuestsConfig.quests : [];
+  return quests.find((quest) => !quest.completed) || null;
+}
+
+function questAssistantState() {
+  const quests = Array.isArray(docsQuestsConfig?.quests) ? docsQuestsConfig.quests : [];
+  const completed = quests.filter((quest) => quest.completed);
+  const next = nextOpenQuest();
+  const nextIndex = next ? quests.findIndex((quest) => quest.id === next.id) + 1 : 12;
+  const copy = next ? QUEST_COPY[next.id] || {} : {};
+  return {
+    completedCount: Number(docsQuestsConfig?.completedCount) || completed.length,
+    total: 12,
+    completedIds: completed.map((quest) => quest.id),
+    nextQuestId: next?.id || null,
+    nextQuestTitle: next ? (copy.title ? t(copy.title) : next.title) : "",
+    nextQuestDocs: next?.docsUrl || "https://docs.base.org",
+    nextQuestNumber: next ? nextIndex : 12,
+    feeEth: docsQuestsConfig?.feeEth || "0.0001",
+    feeUsd: liveFeeUsd(
+      docsQuestsConfig?.feeEth || "0.0001",
+      docsQuestsConfig?.feeUsd,
+      docsQuestsConfig?.ethUsdPrice,
+    ),
+    connected: ADDRESS_PATTERN.test(activeAddress),
+    enabled: Boolean(docsQuestsConfig?.enabled),
+  };
+}
+
+function assistantContext() {
+  const context = { quests: questAssistantState() };
+  if (lastVerify) {
+    context.kind = "verify";
+    context.attributed = Boolean(lastVerify.attributed);
+    context.network = lastVerify.network;
+    context.result = lastVerify.status || "";
+    context.schemaId = lastVerify.schemaId;
+  } else if (lastWallet) {
+    context.kind = "wallet";
+    context.attributed = Boolean(lastWallet.hasTagged);
+    context.network = lastWallet.network;
+    context.taggedCount = lastWallet.taggedCount;
+    context.checkedCount = lastWallet.checkedCount;
+  }
+  return context;
+}
+
+function renderAskAiChrome() {
+  const mode = $("ask-ai-mode");
+  if (mode) mode.textContent = askAiMode === "live" ? t("askAiLive") : t("askAiGuide");
+}
+
+function setAskAiOpen(open) {
+  const drawer = $("ask-ai-drawer");
+  const button = $("ask-ai-btn");
+  if (!drawer || !button) return;
+  drawer.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+  if (open) {
+    loadDocsQuests();
+    $("ask-ai-input")?.focus();
+  }
+}
+
+function localQuestAction() {
+  const state = questAssistantState();
+  if (!state.nextQuestId || state.completedCount >= 12) return { type: "quests-complete" };
+  return {
+    type: state.connected ? "complete-quest" : "connect-wallet",
+    questId: state.nextQuestId,
+    questNumber: state.nextQuestNumber,
+  };
+}
+
+function appendAskAiQuestAction(bubble, action) {
+  if (!bubble || !action) return;
+  if (action.type === "quests-complete") {
+    const done = document.createElement("p");
+    done.className = "ask-ai-quest-status";
+    done.textContent = t("askAiQuestAllDone");
+    bubble.append(done);
+    return;
+  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn ask-ai-quest-btn";
+  button.dataset.questAction = action.type;
+  button.dataset.questId = action.questId || "";
+  if (action.type === "connect-wallet" || !ADDRESS_PATTERN.test(activeAddress)) {
+    button.textContent = t("askAiQuestConnect");
+  } else {
+    button.textContent = t("askAiQuestRun")
+      .replace("{n}", String(action.questNumber || questAssistantState().nextQuestNumber || 1))
+      .replace("{fee}", docsQuestFeeLabel());
+  }
+  button.addEventListener("click", () => startAskAiQuest(button.dataset.questId));
+  bubble.append(button);
+}
+
+async function startAskAiQuest(questId) {
+  if (!ADDRESS_PATTERN.test(activeAddress)) {
+    askAiPendingQuestId = questId || nextOpenQuest()?.id || "";
+    setConnectModalOpen(true);
+    return;
+  }
+  await loadDocsQuests();
+  const next = questId
+    ? (docsQuestsConfig.quests || []).find((quest) => quest.id === questId)
+    : nextOpenQuest();
+  if (!next || next.completed) {
+    appendAskAiMessage("assistant", t("askAiQuestAllDone"), localQuestAction());
+    return;
+  }
+  askAiQuestWatch = true;
+  openDocsQuestAction(next.id);
+}
+
+function reportAskAiQuestResult(hash, report) {
+  if (!askAiQuestWatch) return;
+  askAiQuestWatch = false;
+  const bubble = appendAskAiMessage("assistant", report ? t("askAiQuestDone") : t("taggedPending"));
+  if (bubble && TX_HASH_PATTERN.test(String(hash || ""))) {
+    const link = document.createElement("a");
+    link.className = "ask-ai-quest-link";
+    link.href = `https://basescan.org/tx/${hash}`;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = t("basescan");
+    bubble.append(link);
+  }
+  if (report) appendAskAiQuestAction(bubble, localQuestAction());
+}
+
+function resumeAskAiQuestAfterConnect() {
+  if (!askAiPendingQuestId || !ADDRESS_PATTERN.test(activeAddress)) return;
+  const questId = askAiPendingQuestId;
+  askAiPendingQuestId = "";
+  startAskAiQuest(questId);
+}
+
+function appendAskAiMessage(role, text, action) {
+  const log = $("ask-ai-log");
+  if (!log) return null;
+  const bubble = document.createElement("article");
+  bubble.className = `ask-ai-msg is-${role}`;
+  const parts = String(text || "").split(/```(?:js)?\n?/);
+  parts.forEach((part, index) => {
+    if (!part) return;
+    if (index % 2 === 1) {
+      const wrap = document.createElement("div");
+      wrap.className = "ask-ai-code";
+      const pre = document.createElement("pre");
+      pre.textContent = part.replace(/```$/, "").trim();
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "ask-ai-copy";
+      copy.textContent = t("askAiCopy");
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent || "");
+          copy.textContent = t("askAiCopied");
+        } catch {
+          copy.textContent = t("askAiError");
+        }
+      });
+      wrap.append(pre, copy);
+      bubble.append(wrap);
+      return;
+    }
+    const p = document.createElement("p");
+    p.textContent = part.trim();
+    bubble.append(p);
+  });
+  if (role === "assistant") appendAskAiQuestAction(bubble, action);
+  log.append(bubble);
+  log.scrollTop = log.scrollHeight;
+  return bubble;
+}
+
+async function sendAskAi(message) {
+  const text = String(message || "").trim();
+  if (!text || askAiBusy) return;
+  askAiBusy = true;
+  appendAskAiMessage("user", text);
+  const loading = $("ask-ai-loading");
+  if (loading) loading.hidden = false;
+  try {
+    await loadDocsQuests();
+    const response = await fetch("/api/v1/assistant", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        message: text,
+        lang: currentLang,
+        context: assistantContext(),
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+      throw new Error(data.error || "assistant");
+    }
+    askAiMode = data.mode === "live" ? "live" : "guide";
+    renderAskAiChrome();
+    const action = data.action || (/(quest|misión base|任务|クエスト|квест)/i.test(text) ? localQuestAction() : null);
+    appendAskAiMessage("assistant", data.reply || "", action);
+  } catch {
+    appendAskAiMessage("assistant", t("askAiError"));
+  } finally {
+    askAiBusy = false;
+    if (loading) loading.hidden = true;
+  }
+}
+
+$("ask-ai-btn")?.addEventListener("click", () => setAskAiOpen($("ask-ai-drawer").hidden));
+$("ask-ai-close")?.addEventListener("click", () => setAskAiOpen(false));
+$("ask-ai-form")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = $("ask-ai-input");
+  const value = input?.value || "";
+  if (input) input.value = "";
+  sendAskAi(value);
+});
+document.querySelectorAll("#ask-ai-chips [data-prompt]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const key = {
+      last: "askAiPromptLast",
+      viem: "askAiPromptViem",
+      quest: "askAiPromptQuest",
+      "next-quest": "askAiPromptNextQuest",
+      guild: "askAiPromptGuild",
+    }[button.dataset.prompt];
+    sendAskAi(t(key || "askAiPromptLast"));
+  });
 });
 
 function setView(view) {
@@ -2932,10 +3325,15 @@ async function sendDocsQuest() {
     }
     await loadDocsQuests();
     renderDocsQuestsStatus();
+    reportAskAiQuestResult(hash, report);
   } catch (error) {
     lastQuestErrorKey = docsQuestErrorKey(error);
     questBusy = false;
     renderTxModal();
+    if (askAiQuestWatch) {
+      askAiQuestWatch = false;
+      appendAskAiMessage("assistant", t(docsQuestErrorKey(error)));
+    }
   } finally {
     questBusy = false;
     delete $("tx-submit").dataset.busyKey;
@@ -3298,6 +3696,7 @@ function handleAccountsChanged(accounts) {
   }
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
+  resumeAskAiQuestAfterConnect();
 }
 
 function handleProviderDisconnect() {
@@ -3332,6 +3731,7 @@ function setActiveWallet(provider, address, kind) {
   }
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
+  resumeAskAiQuestAfterConnect();
 }
 
 async function connectBrowserWallet(choice) {

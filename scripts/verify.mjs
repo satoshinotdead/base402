@@ -103,6 +103,14 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="wallet-tx-toggle"'), "landing page missing wallet transactions toggle");
   assert(text.includes('id="lang-switch"'), "landing page missing language switcher");
   assert(text.includes('id="theme-btn"'), "landing page missing theme switcher");
+  assert(text.includes('id="ask-ai-btn"'), "landing page missing Ask AI button");
+  assert(text.includes('id="ask-ai-drawer"'), "landing page missing Ask AI drawer");
+  assert(text.includes('data-prompt="next-quest"'), "landing page missing Complete next Base Quest chip");
+  assert(text.includes("Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia."), "landing page missing distinct What is Base402 card");
+  assert(text.includes("Verifiable onchain impact for Base Build Season, analytics, and ecosystem grants."), "landing page missing distinct Why it matters card");
+  assert(text.includes("Optional 0.0001 ETH Base Mainnet transfer with an ERC-8021 Builder Code suffix"), "landing page missing distinct Tagged Transaction card");
+  assert(text.includes("Verify a tx, scan a wallet, or send a tagged transaction."), "landing page missing distinct How to use card");
+  assert(!/infoHowBody[\s\S]{0,180}(Base Quest|Docs Quest)/.test(text), "How to use card mentions quests");
   assert(text.includes("base402-theme"), "landing page missing theme persistence boot");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
@@ -135,6 +143,7 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("--nav-control: 38px"), "styles missing uniform navbar control height");
   assert(text.includes("--nav-radius: 12px"), "styles missing uniform navbar control radius");
   assert(text.includes(".about-btn"), "styles missing About button");
+  assert(text.includes(".ask-ai-btn"), "styles missing Ask AI button");
   assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
   assert(text.includes("background: transparent"), "styles missing hollow logo interior");
 });
@@ -170,6 +179,33 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
   assert(text.includes("docs-quests-modal"), "app.js missing Docs Quests modal handler");
   assert(text.includes("base402-theme"), "app.js missing theme persistence");
+  assert(text.includes("/api/v1/assistant"), "app.js missing Ask AI endpoint");
+  for (const label of ["Ask AI", "Preguntar a la IA", "询问 AI", "AIに質問", "Спросить ИИ"]) {
+    assert(text.includes(label), `app.js missing localized Ask AI label: ${label}`);
+  }
+  for (const label of [
+    "Complete next Base Quest",
+    "Completar la siguiente Misión Base",
+    "完成下一项 Base 任务",
+    "次の Baseクエストを完了",
+    "Выполнить следующий квест Base",
+  ]) {
+    assert(text.includes(label), `app.js missing localized next-quest chip: ${label}`);
+  }
+  for (const label of [
+    "Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia.",
+    "Verificador instantáneo de atribución ERC-8021 para Base Mainnet y Sepolia.",
+    "面向 Base 主网和 Sepolia 的即时 ERC-8021 构建者归属验证工具。",
+    "Base メインネットと Sepolia 向けの即時 ERC-8021 ビルダー帰属検証ツールです。",
+    "Мгновенная проверка атрибуции билдеров ERC-8021 для Base Mainnet и Sepolia.",
+  ]) {
+    assert(text.includes(label), `app.js missing distinct What is Base402 summary: ${label}`);
+  }
+  const howBodies = [...text.matchAll(/infoHowBody:\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert(howBodies.length === 5, `expected 5 How to use summaries, got ${howBodies.length}`);
+  for (const body of howBodies) {
+    assert(!/(Base Quest|Docs Quest|Misión Base|Base 任务|Baseクエスト|Квест Base)/.test(body), `How to use card mentions quests: ${body}`);
+  }
   for (const label of [
     "Switch to light theme",
     "Cambiar a tema claro",
@@ -184,6 +220,90 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   }
   assertNoOwnerSecrets("app.js", text);
 });
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "How does Base Quest work?", lang: "en" }),
+  });
+  const text = await response.text();
+  const json = JSON.parse(text);
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(json.ok === true, "assistant.ok");
+  assert(json.mode === "guide" || json.mode === "live", "assistant.mode");
+  assert(typeof json.reply === "string" && json.reply.length > 0, "assistant.reply");
+  assert(!/"builderCode"\s*:/.test(text), "assistant exposed builderCode");
+  assertNoOwnerSecrets("assistant", text);
+  console.log("ok  POST /api/v1/assistant fallback");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "Explain my last check",
+      lang: "en",
+      context: {
+        kind: "verify",
+        attributed: true,
+        network: "mainnet",
+        result: "success",
+        schemaId: 0,
+      },
+    }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant context request failed");
+  assert(/Schema 0|schema 0|Schema \{schema\}/i.test(json.reply) || /Schema 0/.test(json.reply) || json.mode === "live", "assistant context reply missing schema explanation");
+  console.log("ok  POST /api/v1/assistant context");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "Complete next Base Quest",
+      lang: "en",
+      context: {
+        quests: {
+          completedCount: 1,
+          total: 12,
+          completedIds: ["get-started-tx"],
+          nextQuestId: "get-started-verify",
+          nextQuestTitle: "Builder Attribution Check-In",
+          nextQuestDocs: "https://docs.base.org/get-started",
+          nextQuestNumber: 2,
+          feeEth: "0.0001",
+          feeUsd: "~$0.15",
+          connected: false,
+          enabled: true,
+        },
+      },
+    }),
+  });
+  const text = await response.text();
+  const json = JSON.parse(text);
+  assert(response.ok, "assistant quest context request failed");
+  assert(json.action?.type === "connect-wallet", "assistant quest action should ask to connect");
+  assert(json.action?.questId === "get-started-verify", "assistant quest action missing next quest");
+  assert(/0\.0001 ETH/.test(json.reply) || json.mode === "live", "assistant quest reply missing fee");
+  assert(!/"builderCode"\s*:/.test(text), "assistant quest context exposed builderCode");
+  assertNoOwnerSecrets("assistant quest", text);
+  console.log("ok  POST /api/v1/assistant quest context");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "x".repeat(1001), lang: "en" }),
+  });
+  assert(response.status === 400, `assistant length cap expected 400, got ${response.status}`);
+  console.log("ok  POST /api/v1/assistant length cap");
+}
 
 await check("GET /api/v1/health", "/api/v1/health", async ({ response, json, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);

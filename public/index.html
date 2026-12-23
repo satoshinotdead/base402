@@ -249,7 +249,7 @@
                 </span>
                 <span class="info-copy">
                   <strong data-i18n="aboutWhatTitle">What is Base402?</strong>
-                  <span data-i18n="infoWhatBody">Instant ERC-8021 builder attribution checks on Base.</span>
+                  <span data-i18n="infoWhatBody">Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia.</span>
                 </span>
               </button>
               <button class="info-card" type="button" data-about-open>
@@ -261,7 +261,7 @@
                 </span>
                 <span class="info-copy">
                   <strong data-i18n="aboutWhyTitle">Why does it matter?</strong>
-                  <span data-i18n="infoWhyBody">Verifiable onchain impact for Base Build Season.</span>
+                  <span data-i18n="infoWhyBody">Verifiable onchain impact for Base Build Season, analytics, and ecosystem grants.</span>
                 </span>
               </button>
               <button class="info-card" type="button" data-about-open>
@@ -275,7 +275,7 @@
                 </span>
                 <span class="info-copy">
                   <strong data-i18n="aboutTaggedTitle">What is Tagged Transaction for?</strong>
-                  <span data-i18n="infoTaggedBody">Optional tagged Mainnet transfer with a Builder Code suffix.</span>
+                  <span data-i18n="infoTaggedBody">Optional 0.0001 ETH Base Mainnet transfer with an ERC-8021 Builder Code suffix (no token approvals, no eth_sign).</span>
                 </span>
               </button>
               <button class="info-card" type="button" data-about-open>
@@ -515,14 +515,14 @@
           <section class="about-section">
             <h3 data-i18n="aboutWhatTitle">What is Base402?</h3>
             <p data-i18n="aboutWhatBody">
-              An instant verifier for Base onchain builder attribution (ERC-8021), built for Base Build Season. It checks whether a Base transaction or wallet carries a Builder Code suffix appended to transaction calldata.
+              Base402 is an instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia. It checks whether a transaction or wallet carries a Builder Code suffix appended to calldata.
             </p>
           </section>
 
           <section class="about-section">
             <h3 data-i18n="aboutWhyTitle">Why does it matter?</h3>
             <p data-i18n="aboutWhyBody">
-              Base uses ERC-8021 Builder Codes to attribute real onchain activity back to the apps and builders behind it — making onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants.
+              ERC-8021 Builder Codes make onchain impact verifiable for Base Build Season, ecosystem analytics, leaderboards, and grants by attributing real activity to the apps and builders behind it.
             </p>
           </section>
 
@@ -546,9 +546,8 @@
             <ul class="about-list">
               <li data-i18n="aboutHowVerify">Verify Tx — paste any Base Mainnet or Sepolia tx hash.</li>
               <li data-i18n="aboutHowWallet">Check Wallet — scan up to 100 recent transactions and inspect the full list.</li>
-              <li data-i18n="aboutHowConnect">Connect Wallet — connect via browser wallets or WalletConnect QR to check your own wallet or send a tagged transaction.</li>
-              <li data-i18n="aboutHowGuild">Guild Roles — check Base Mainnet Guild requirements and send a consented fee transaction or inert contract deploy.</li>
-              <li data-i18n="aboutHowDocsQuests">Base Quest — complete 12 onchain quests across docs.base.org with tagged Mainnet transactions.</li>
+              <li data-i18n="aboutHowTagged">Tagged Transaction — send an optional tagged Base Mainnet transfer.</li>
+              <li data-i18n="aboutHowConnect">Connect Wallet — connect via browser wallets or WalletConnect QR to scan your own wallet or send a tagged transaction.</li>
             </ul>
           </section>
         </div>
@@ -861,6 +860,50 @@
         <p class="error" id="connect-error" hidden></p>
       </div>
     </div>
+
+    <button class="ask-ai-btn" type="button" id="ask-ai-btn" data-i18n-aria="askAiAria" aria-label="Ask AI">
+      <span class="ask-ai-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v3" />
+          <path d="M12 18v3" />
+          <path d="M3 12h3" />
+          <path d="M18 12h3" />
+          <path d="m5.6 5.6 2.1 2.1" />
+          <path d="m16.3 16.3 2.1 2.1" />
+          <path d="m16.3 7.7 2.1-2.1" />
+          <path d="m5.6 18.4 2.1-2.1" />
+          <circle cx="12" cy="12" r="3.2" />
+        </svg>
+      </span>
+      <span data-i18n="askAi">Ask AI</span>
+    </button>
+
+    <aside class="ask-ai-drawer" id="ask-ai-drawer" hidden>
+      <div class="ask-ai-panel" role="dialog" aria-modal="true" aria-labelledby="ask-ai-title">
+        <div class="ask-ai-head">
+          <div>
+            <p class="modal-kicker" data-i18n="askAiKicker">Base402</p>
+            <h2 id="ask-ai-title" data-i18n="askAiTitle">Ask AI</h2>
+          </div>
+          <span class="ask-ai-mode" id="ask-ai-mode" data-i18n="askAiGuide">Built-in Base402 Guide</span>
+          <button class="modal-close" type="button" id="ask-ai-close" data-i18n-aria="askAiClose" aria-label="Close">×</button>
+        </div>
+        <div class="ask-ai-chips" id="ask-ai-chips">
+          <button class="ask-ai-chip" type="button" data-prompt="last" data-i18n="askAiChipLast">Explain my last check</button>
+          <button class="ask-ai-chip" type="button" data-prompt="viem" data-i18n="askAiChipViem">ERC-8021 in viem</button>
+          <button class="ask-ai-chip" type="button" data-prompt="quest" data-i18n="askAiChipQuest">How Base Quest works</button>
+          <button class="ask-ai-chip" type="button" data-prompt="next-quest" data-i18n="askAiChipNextQuest">Complete next Base Quest</button>
+          <button class="ask-ai-chip" type="button" data-prompt="guild" data-i18n="askAiChipGuild">How Guild Roles work</button>
+        </div>
+        <div class="ask-ai-log" id="ask-ai-log"></div>
+        <p class="ask-ai-loading" id="ask-ai-loading" hidden data-i18n="askAiThinking">Thinking…</p>
+        <form class="ask-ai-form" id="ask-ai-form">
+          <label class="sr-only" for="ask-ai-input" data-i18n="askAiInput">Ask a question</label>
+          <input id="ask-ai-input" type="text" maxlength="1000" data-i18n-placeholder="askAiPlaceholder" placeholder="Ask about a check, ERC-8021, or Base Quest" />
+          <button class="btn" type="submit" id="ask-ai-send" data-i18n="askAiSend">Send</button>
+        </form>
+      </div>
+    </aside>
 
     <script src="/app.js" type="module"></script>
   </body>

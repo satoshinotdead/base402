@@ -69,6 +69,7 @@ The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbas
 | `GET` | `/api/public/docs-quests` | Docs Quests catalog and optional Base Mainnet progress via `?address=0x…`. Quest actions stay disabled unless `PAY_TO` and `BUILDER_CODE` are safely configured |
 | `GET` | `/api/public/wallet-config` | Public wallet UI config. Returns `{ walletConnectProjectId: string \| null }` |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
+| `POST` | `/api/v1/assistant` | Free Ask AI helper. Uses `GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENROUTER_API_KEY` when set, otherwise the built-in guide. Quest questions can return a next-quest action that the drawer runs through the official Base Quest transaction flow |
 
 ## Paid x402 v2 endpoints
 
@@ -111,6 +112,7 @@ Set environment variables in Vercel under **Project Settings → Environment Var
 - `DOCS_QUEST_FEE_ETH` — optional Docs Quests fee, default `0.0001`
 - `BASESCAN_API_KEY` — optional Etherscan v2 key for 100-tx wallet history
 - `WALLETCONNECT_PROJECT_ID` — optional Reown / WalletConnect project ID for mobile QR connect
+- `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` — optional free-tier keys for Ask AI; the built-in guide works with none of them set
 - `BASE_SEPOLIA_RPC`, `BASE_MAINNET_RPC` — optional RPC overrides
 
 Do not put a real Builder Code in the repository or the public UI.
