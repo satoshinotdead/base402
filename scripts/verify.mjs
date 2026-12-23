@@ -81,6 +81,7 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="tab-tagged"'), "landing page missing Tagged Tx tab");
   assert(text.includes('class="info-grid"'), "landing page missing What is this grid");
   assert(text.includes('class="logo-mark"'), "landing page missing hollow logo mark");
+  assert(text.includes('id="fx"'), "landing page missing liquid canvas");
   const headerHtml = text.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
   assert(headerHtml.includes('id="guild-btn"'), "header missing Guild Roles button");
   assert(headerHtml.includes('id="docs-quests-btn"'), "header missing Docs Quests button");
@@ -124,8 +125,9 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("#docs-quests-modal"), "styles missing Docs Quests stacking");
   assert(text.includes("max-width: 760px") || text.includes("min(760px, 100%)"), "styles missing Guild Roles modal width");
   assert(text.includes("--header-max: 1120px"), "styles missing wider header for feature pills");
-  assert(text.includes("--bg: #0b0d11"), "styles missing charcoal background");
+  assert(text.includes("--bg: #06080e"), "styles missing midnight liquid background");
   assert(text.includes("--blue: #0052ff"), "styles missing Base Blue accent");
+  assert(text.includes("backdrop-filter:"), "styles missing liquid glass blur");
   assert(text.includes(".about-btn"), "styles missing About button");
   assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
   assert(text.includes("background: transparent"), "styles missing hollow logo interior");

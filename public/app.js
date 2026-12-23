@@ -2096,15 +2096,18 @@ $("wallet-form").addEventListener("submit", async (event) => {
 
 function startGrid() {
   const canvas = $("fx");
-  if (!canvas || reduceMotion) {
-    if (canvas) canvas.hidden = true;
-    return;
-  }
+  if (!canvas) return;
 
   const ctx = canvas.getContext("2d");
   let width = 0;
   let height = 0;
   let frame = 0;
+  const blobs = [
+    { x: 0.18, y: 0.22, r: 0.34, color: "0, 82, 255", speed: 0.00018, phase: 0.2 },
+    { x: 0.78, y: 0.18, r: 0.28, color: "37, 99, 235", speed: 0.00014, phase: 1.4 },
+    { x: 0.62, y: 0.74, r: 0.32, color: "56, 189, 248", speed: 0.00016, phase: 2.6 },
+    { x: 0.28, y: 0.78, r: 0.26, color: "99, 102, 241", speed: 0.00012, phase: 3.8 },
+  ];
 
   function resize() {
     width = canvas.width = window.innerWidth * devicePixelRatio;
@@ -2113,44 +2116,37 @@ function startGrid() {
     canvas.style.height = `${window.innerHeight}px`;
   }
 
-  function draw() {
-    frame += 1;
+  function draw(now = 0) {
+    frame = now;
     ctx.clearRect(0, 0, width, height);
     ctx.save();
     ctx.scale(devicePixelRatio, devicePixelRatio);
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const step = 42;
-    const drift = (frame * 0.15) % step;
-
-    ctx.strokeStyle = "rgba(43, 127, 255, 0.08)";
-    ctx.lineWidth = 1;
-    for (let x = -step + drift; x < w + step; x += step) {
+    ctx.globalCompositeOperation = "lighter";
+    for (const blob of blobs) {
+      const t = reduceMotion ? blob.phase : blob.phase + frame * blob.speed;
+      const x = (blob.x + Math.sin(t) * 0.08) * w;
+      const y = (blob.y + Math.cos(t * 0.85) * 0.07) * h;
+      const radius = blob.r * Math.max(w, h);
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, `rgba(${blob.color}, 0.28)`);
+      gradient.addColorStop(0.45, `rgba(${blob.color}, 0.1)`);
+      gradient.addColorStop(1, `rgba(${blob.color}, 0)`);
+      ctx.fillStyle = gradient;
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
     }
-    for (let y = -step + drift * 0.6; y < h + step; y += step) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-
-    const scanY = ((frame * 0.7) % (h + 80)) - 40;
-    const gradient = ctx.createLinearGradient(0, scanY - 30, 0, scanY + 30);
-    gradient.addColorStop(0, "rgba(61, 255, 243, 0)");
-    gradient.addColorStop(0.5, "rgba(61, 255, 243, 0.08)");
-    gradient.addColorStop(1, "rgba(61, 255, 243, 0)");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, scanY - 30, w, 60);
     ctx.restore();
-    requestAnimationFrame(draw);
+    if (!reduceMotion) requestAnimationFrame(draw);
   }
 
   resize();
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", () => {
+    resize();
+    if (reduceMotion) draw(0);
+  });
   requestAnimationFrame(draw);
 }
 
