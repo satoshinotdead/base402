@@ -1,6 +1,6 @@
 # Base402 — Base tag check & x402 v2 Agent API
 
-Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The single-screen UI ships in English, Spanish, Chinese, Japanese, and Russian. The **?** button beside **Tagged Transaction** opens a short explainer for ERC-8021 attribution, Tagged Transaction, and how to use Verify Tx, Check Wallet, Guild Roles, and Connect Wallet. The header **Guild Roles** button opens a dedicated modal for Base Mainnet Guild checks and 1-click role actions. The header **Docs Quests** button opens a standalone modal for 12 onchain quests across the Base docs.
+Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The UI ships in English, Spanish, Chinese, Japanese, and Russian. The home page verifier accepts a Base wallet or tx hash, with **Check Wallet** and **Send Tagged Tx** shortcuts plus a **What is this?** explainer. The checker uses **Verify Tx**, **Check Wallet**, and **Tagged Tx** tabs. The header **Docs Quests** button opens a standalone modal for 12 onchain quests across the Base docs. The header **Guild Roles** button opens a dedicated modal for Base Mainnet Guild checks and 1-click role actions.
 
 Built by [`satoshinotdead`](https://github.com/satoshinotdead)
 

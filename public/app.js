@@ -27,11 +27,11 @@ const HTML_LANG = {
   ru: "ru",
 };
 const LANG_META = {
-  en: { flag: "🇺🇸", name: "English" },
-  es: { flag: "🇪🇸", name: "Español" },
-  zh: { flag: "🇨🇳", name: "中文" },
-  ja: { flag: "🇯🇵", name: "日本語" },
-  ru: { flag: "🇷🇺", name: "Русский" },
+  en: { code: "EN", name: "English" },
+  es: { code: "ES", name: "Español" },
+  zh: { code: "ZH", name: "中文" },
+  ja: { code: "JA", name: "日本語" },
+  ru: { code: "RU", name: "Русский" },
 };
 
 const STRINGS = {
@@ -45,8 +45,33 @@ const STRINGS = {
     badge: "BASE BUILD SEASON · ERC-8021",
     headline: "Verify Base Builder attribution.",
     subtitle: "Paste a Base wallet or tx hash to check Base Build Season.",
+    homeInputLabel: "Wallet or transaction hash",
+    homePlaceholder: "Paste Base wallet 0x… or tx hash…",
     tabVerify: "Verify Tx",
     tabWallet: "Check Wallet",
+    tabTagged: "Tagged Tx",
+    checkerTitle: "ERC-8021 suffix Checker",
+    walletCheckerTitle: "Wallet attribution Checker",
+    taggedCheckerTitle: "Tagged Transaction",
+    taggedCheckerBody:
+      "Send an optional Base Mainnet transfer with an ERC-8021 Builder Code suffix. Review the fee in your wallet before confirming.",
+    decodedResult: "Decoded Result",
+    passVerified: "Pass · Verified",
+    failUnverified: "Fail · Unverified",
+    validSuffix: "Valid ERC-8021 suffix",
+    invalidSuffix: "No ERC-8021 suffix",
+    schemaLabel: "Schema",
+    lengthLabel: "Length",
+    attributionLabel: "Attribution",
+    attributionActive: "Active",
+    attributionInactive: "Inactive",
+    bytesUnit: "bytes",
+    infoWhatBody: "Instant ERC-8021 builder attribution checks on Base.",
+    infoWhyBody: "Verifiable onchain impact for Base Build Season.",
+    infoTaggedBody: "Optional tagged Mainnet transfer with a Builder Code suffix.",
+    infoHowBody: "Verify a tx, scan a wallet, or send a tagged transaction.",
+    sendTaggedTx: "Send Tagged Tx",
+    errHome: "Paste a Base wallet address or transaction hash.",
     tabGuild: "Guild Roles",
     guildBtn: "Guild Roles",
     guildAria: "Open Guild Roles",
@@ -64,6 +89,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Verify",
+    verifyTx: "Verify Tx",
     checkWallet: "Check Wallet",
     checking: "Checking…",
     pass: "Pass",
@@ -74,6 +100,9 @@ const STRINGS = {
     network: "Network",
     result: "Result",
     time: "Time",
+    timeJustNow: "Just now",
+    timeMinutes: "{n}m ago",
+    timeHours: "{n}h ago",
     taggedTxs: "Tagged txs",
     lastActivity: "Last activity",
     basescan: "View on Basescan",
@@ -276,8 +305,33 @@ const STRINGS = {
     badge: "TEMPORADA BASE BUILD · ERC-8021",
     headline: "Verifica la atribución Base Builder.",
     subtitle: "Pega una wallet o un hash de Base para revisar Base Build Season.",
+    homeInputLabel: "Wallet o hash de transacción",
+    homePlaceholder: "Pega una wallet Base 0x… o un hash…",
     tabVerify: "Verificar tx",
     tabWallet: "Revisar wallet",
+    tabTagged: "Tx etiquetada",
+    checkerTitle: "Comprobador de sufijo ERC-8021",
+    walletCheckerTitle: "Comprobador de atribución de wallet",
+    taggedCheckerTitle: "Transacción etiquetada",
+    taggedCheckerBody:
+      "Envía una transferencia opcional en Base Mainnet con un sufijo ERC-8021. Revisa la tarifa en tu wallet antes de confirmar.",
+    decodedResult: "Resultado decodificado",
+    passVerified: "Aprobado · Verificado",
+    failUnverified: "Fallo · No verificado",
+    validSuffix: "Sufijo ERC-8021 válido",
+    invalidSuffix: "Sin sufijo ERC-8021",
+    schemaLabel: "Esquema",
+    lengthLabel: "Longitud",
+    attributionLabel: "Atribución",
+    attributionActive: "Activa",
+    attributionInactive: "Inactiva",
+    bytesUnit: "bytes",
+    infoWhatBody: "Comprobaciones instantáneas de atribución ERC-8021 en Base.",
+    infoWhyBody: "Impacto onchain verificable para Base Build Season.",
+    infoTaggedBody: "Transferencia opcional en Mainnet con sufijo de Builder Code.",
+    infoHowBody: "Verifica una tx, revisa una wallet o envía una tx etiquetada.",
+    sendTaggedTx: "Enviar tx etiquetada",
+    errHome: "Pega una wallet o un hash de transacción de Base.",
     tabGuild: "Roles de Guild",
     guildBtn: "Roles de Guild",
     guildAria: "Abrir Roles de Guild",
@@ -295,6 +349,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Verificar",
+    verifyTx: "Verificar tx",
     checkWallet: "Revisar wallet",
     checking: "Comprobando…",
     pass: "Aprobado",
@@ -305,6 +360,9 @@ const STRINGS = {
     network: "Red",
     result: "Resultado",
     time: "Hora",
+    timeJustNow: "Ahora",
+    timeMinutes: "hace {n} min",
+    timeHours: "hace {n} h",
     taggedTxs: "Txs etiquetadas",
     lastActivity: "Última actividad",
     basescan: "Ver en Basescan",
@@ -507,7 +565,31 @@ const STRINGS = {
     badge: "BASE 构建季 · ERC-8021",
     headline: "验证 Base Builder 归属。",
     subtitle: "粘贴 Base 钱包或交易哈希，检查 Base Build Season 归属。",
+    homeInputLabel: "钱包或交易哈希",
+    homePlaceholder: "粘贴 Base 钱包 0x… 或交易哈希…",
     tabVerify: "验证交易",
+    tabTagged: "标记交易",
+    checkerTitle: "ERC-8021 后缀检查器",
+    walletCheckerTitle: "钱包归属检查器",
+    taggedCheckerTitle: "标记交易",
+    taggedCheckerBody: "发送一笔可选的 Base Mainnet 转账，并附带 ERC-8021 Builder Code 后缀。确认前请在钱包中核对费用。",
+    decodedResult: "解码结果",
+    passVerified: "通过 · 已验证",
+    failUnverified: "失败 · 未验证",
+    validSuffix: "有效的 ERC-8021 后缀",
+    invalidSuffix: "未发现 ERC-8021 后缀",
+    schemaLabel: "方案",
+    lengthLabel: "长度",
+    attributionLabel: "归属",
+    attributionActive: "有效",
+    attributionInactive: "无效",
+    bytesUnit: "字节",
+    infoWhatBody: "即时检查 Base 上的 ERC-8021 构建者归属。",
+    infoWhyBody: "为 Base Build Season 提供可验证的链上影响。",
+    infoTaggedBody: "可选的 Mainnet 标记转账，附带 Builder Code 后缀。",
+    infoHowBody: "验证交易、扫描钱包，或发送标记交易。",
+    sendTaggedTx: "发送标记交易",
+    errHome: "请粘贴 Base 钱包地址或交易哈希。",
     tabWallet: "检查钱包",
     tabGuild: "Guild 角色",
     guildBtn: "Guild 角色",
@@ -526,6 +608,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "主网",
     verify: "验证",
+    verifyTx: "验证交易",
     checkWallet: "检查钱包",
     checking: "检查中…",
     pass: "通过",
@@ -536,6 +619,9 @@ const STRINGS = {
     network: "网络",
     result: "结果",
     time: "时间",
+    timeJustNow: "刚刚",
+    timeMinutes: "{n} 分钟前",
+    timeHours: "{n} 小时前",
     taggedTxs: "已标记交易",
     lastActivity: "最近活动",
     basescan: "在 Basescan 查看",
@@ -733,8 +819,33 @@ const STRINGS = {
     badge: "BASE BUILD シーズン · ERC-8021",
     headline: "Base Builder の帰属を確認。",
     subtitle: "Base のウォレットか tx ハッシュを貼り、Base Build Season を確認。",
+    homeInputLabel: "ウォレットまたはトランザクションハッシュ",
+    homePlaceholder: "Base ウォレット 0x… または tx ハッシュを貼り付け…",
     tabVerify: "Txを検証",
     tabWallet: "ウォレット確認",
+    tabTagged: "タグ付きTx",
+    checkerTitle: "ERC-8021 サフィックスチェッカー",
+    walletCheckerTitle: "ウォレット帰属チェッカー",
+    taggedCheckerTitle: "タグ付き取引",
+    taggedCheckerBody:
+      "ERC-8021 Builder Code サフィックス付きの任意の Base メインネット送金を送ります。確認前にウォレットで手数料を確認してください。",
+    decodedResult: "デコード結果",
+    passVerified: "合格 · 検証済み",
+    failUnverified: "不合格 · 未検証",
+    validSuffix: "有効な ERC-8021 サフィックス",
+    invalidSuffix: "ERC-8021 サフィックスなし",
+    schemaLabel: "スキーマ",
+    lengthLabel: "長さ",
+    attributionLabel: "帰属",
+    attributionActive: "有効",
+    attributionInactive: "無効",
+    bytesUnit: "バイト",
+    infoWhatBody: "Base 上の ERC-8021 ビルダー帰属をすぐに確認します。",
+    infoWhyBody: "Base Build Season 向けの検証可能なオンチェーン実績です。",
+    infoTaggedBody: "Builder Code サフィックス付きの任意のメインネット送金です。",
+    infoHowBody: "Tx を検証し、ウォレットを確認するか、タグ付き取引を送ります。",
+    sendTaggedTx: "タグ付きTxを送信",
+    errHome: "Base のウォレットアドレスかトランザクションハッシュを貼り付けてください。",
     tabGuild: "Guildロール",
     guildBtn: "Guildロール",
     guildAria: "Guildロールを開く",
@@ -752,6 +863,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "メインネット",
     verify: "検証",
+    verifyTx: "Txを検証",
     checkWallet: "ウォレット確認",
     checking: "確認中…",
     pass: "合格",
@@ -762,6 +874,9 @@ const STRINGS = {
     network: "ネットワーク",
     result: "結果",
     time: "時刻",
+    timeJustNow: "たった今",
+    timeMinutes: "{n}分前",
+    timeHours: "{n}時間前",
     taggedTxs: "タグ付きTx",
     lastActivity: "最終アクティビティ",
     basescan: "Basescan で見る",
@@ -964,8 +1079,33 @@ const STRINGS = {
     badge: "СЕЗОН BASE BUILD · ERC-8021",
     headline: "Проверьте атрибуцию Base Builder.",
     subtitle: "Вставьте кошелёк или хеш Base, чтобы проверить Base Build Season.",
+    homeInputLabel: "Кошелёк или хеш транзакции",
+    homePlaceholder: "Вставьте кошелёк Base 0x… или хеш tx…",
     tabVerify: "Проверить tx",
     tabWallet: "Проверить кошелёк",
+    tabTagged: "Tx с тегом",
+    checkerTitle: "Проверка суффикса ERC-8021",
+    walletCheckerTitle: "Проверка атрибуции кошелька",
+    taggedCheckerTitle: "Транзакция с тегом",
+    taggedCheckerBody:
+      "Отправьте необязательный перевод в Base Mainnet с суффиксом ERC-8021. Перед подтверждением проверьте комиссию в кошельке.",
+    decodedResult: "Результат декодирования",
+    passVerified: "Успех · Проверено",
+    failUnverified: "Ошибка · Не проверено",
+    validSuffix: "Действительный суффикс ERC-8021",
+    invalidSuffix: "Суффикс ERC-8021 не найден",
+    schemaLabel: "Схема",
+    lengthLabel: "Длина",
+    attributionLabel: "Атрибуция",
+    attributionActive: "Активна",
+    attributionInactive: "Неактивна",
+    bytesUnit: "байт",
+    infoWhatBody: "Мгновенная проверка атрибуции ERC-8021 в Base.",
+    infoWhyBody: "Проверяемый ончейн-вклад для Base Build Season.",
+    infoTaggedBody: "Необязательный перевод в Mainnet с суффиксом Builder Code.",
+    infoHowBody: "Проверьте tx, просканируйте кошелёк или отправьте tx с тегом.",
+    sendTaggedTx: "Отправить tx с тегом",
+    errHome: "Вставьте адрес кошелька или хеш транзакции Base.",
     tabGuild: "Роли Guild",
     guildBtn: "Роли Guild",
     guildAria: "Открыть роли Guild",
@@ -983,6 +1123,7 @@ const STRINGS = {
     sepolia: "Sepolia",
     mainnet: "Mainnet",
     verify: "Проверить",
+    verifyTx: "Проверить tx",
     checkWallet: "Проверить кошелёк",
     checking: "Проверка…",
     pass: "Успех",
@@ -993,6 +1134,9 @@ const STRINGS = {
     network: "Сеть",
     result: "Результат",
     time: "Время",
+    timeJustNow: "Только что",
+    timeMinutes: "{n} мин назад",
+    timeHours: "{n} ч назад",
     taggedTxs: "Tx с тегом",
     lastActivity: "Активность",
     basescan: "Открыть в Basescan",
@@ -1232,7 +1376,9 @@ function persistLang(lang) {
 }
 
 let currentLang = readStoredLang();
+let currentView = "home";
 let currentMode = "verify";
+let lastHomeError = "";
 let verifyBusy = false;
 let walletBusy = false;
 let taggedBusy = false;
@@ -1291,6 +1437,19 @@ function formatTime(iso) {
   });
 }
 
+function formatRelative(iso) {
+  if (!iso) return "—";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  const delta = Date.now() - date.getTime();
+  const minutes = Math.round(delta / 60000);
+  if (Math.abs(minutes) < 1) return t("timeJustNow");
+  if (Math.abs(minutes) < 60) return t("timeMinutes").replace("{n}", String(Math.abs(minutes)));
+  const hours = Math.round(minutes / 60);
+  if (Math.abs(hours) < 48) return t("timeHours").replace("{n}", String(Math.abs(hours)));
+  return formatTime(iso);
+}
+
 function networkName(key) {
   return key === "mainnet" ? t("networkMainnet") : t("networkSepolia");
 }
@@ -1337,8 +1496,8 @@ function applyStaticI18n() {
   });
 
   const meta = LANG_META[currentLang] || LANG_META.en;
-  setText("lang-flag", meta.flag);
-  setText("lang-name", meta.name);
+  setText("lang-flag", meta.code);
+  setText("lang-name", meta.code);
 
   document.querySelectorAll(".lang-option").forEach((button) => {
     const active = button.dataset.lang === currentLang;
@@ -1347,17 +1506,41 @@ function applyStaticI18n() {
   });
 }
 
+function suffixLengthBytes(report) {
+  if (report?.codesLength != null && Number.isFinite(Number(report.codesLength))) {
+    return Number(report.codesLength) + 18;
+  }
+  if (report?.calldataBytes != null && Number.isFinite(Number(report.calldataBytes))) {
+    return Number(report.calldataBytes);
+  }
+  return null;
+}
+
 function renderVerifyCard() {
   if (!lastVerify) return;
   const attributed = Boolean(lastVerify.attributed);
   const card = $("verify-card");
   card.classList.toggle("is-pass", attributed);
   card.classList.toggle("is-fail", !attributed);
-  setText("card-kicker", attributed ? t("pass") : t("fail"));
-  setText("card-title", attributed ? t("tagged") : t("notTagged"));
+  setText("card-kicker", attributed ? t("passVerified") : t("failUnverified"));
+  setText("card-title", t("decodedResult"));
   setText("card-network", networkName(lastVerify.network));
-  setText("card-result", resultLabel(lastVerify.status));
-  setText("card-time", formatTime(lastVerify.timestamp));
+  setText("card-result", attributed ? t("validSuffix") : t("invalidSuffix"));
+  setText("card-time", formatRelative(lastVerify.timestamp));
+  const schema = lastVerify.schemaId == null ? "—" : String(lastVerify.schemaId);
+  const length = suffixLengthBytes(lastVerify);
+  const lengthLabel = length == null ? "—" : `${length} ${t("bytesUnit")}`;
+  const attribution = attributed ? t("attributionActive") : t("attributionInactive");
+  setText(
+    "card-breakdown",
+    `${t("schemaLabel")}: ${schema} · ${t("lengthLabel")}: ${lengthLabel} · ${t("attributionLabel")}: ${attribution}`,
+  );
+  const icon = card.querySelector(".card-status-icon");
+  if (icon) {
+    icon.innerHTML = attributed
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>';
+  }
   $("card-link").href = lastVerify.basescanUrl || "#";
   card.hidden = false;
 }
@@ -1430,11 +1613,17 @@ function renderWalletCard() {
   const card = $("wallet-card");
   card.classList.toggle("is-pass", attributed);
   card.classList.toggle("is-fail", !attributed);
-  setText("wallet-kicker", attributed ? t("pass") : t("fail"));
+  setText("wallet-kicker", attributed ? t("passVerified") : t("failUnverified"));
   setText("wallet-title", empty ? t("noTxs") : attributed ? t("tagged") : t("notTagged"));
   setText("wallet-network", networkName(lastWallet.network));
   setText("wallet-tagged", `${lastWallet.taggedCount} / ${lastWallet.checkedCount}`);
   setText("wallet-activity", formatTime(lastWallet.latestTaggedAt || lastWallet.latestActivityAt));
+  const walletIcon = card.querySelector(".card-status-icon");
+  if (walletIcon) {
+    walletIcon.innerHTML = attributed
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>';
+  }
   $("wallet-link").href = lastWallet.explorerUrl || "#";
   card.hidden = false;
   renderWalletTransactions();
@@ -1445,9 +1634,32 @@ function formatFeeWithUsd(feeEth, feeUsd) {
   return feeUsd ? `${eth} ETH (${feeUsd})` : `${eth} ETH`;
 }
 
-function feeLabel() {
+function liveFeeUsd(feeEth, feeUsd, ethUsdPrice) {
+  if (feeUsd) return feeUsd;
+  const eth = Number(feeEth);
+  if (typeof ethUsdPrice !== "number" || !Number.isFinite(ethUsdPrice) || !Number.isFinite(eth) || eth <= 0) {
+    return null;
+  }
+  const usd = eth * ethUsdPrice;
+  if (usd >= 0.01) return `~$${usd.toFixed(2)}`;
+  if (usd >= 0.0001) return `~$${usd.toFixed(4)}`;
+  return `~$${usd.toFixed(6)}`;
+}
+
+function taggedFeeSummary() {
   const fee = taggedConfig?.feeEth || "0.0001";
-  return t("taggedFeeValue").replace("{fee}", formatFeeWithUsd(fee, taggedConfig?.feeUsd));
+  return formatFeeWithUsd(fee, liveFeeUsd(fee, taggedConfig?.feeUsd, taggedConfig?.ethUsdPrice));
+}
+
+function feeLabel() {
+  return t("taggedFeeValue").replace("{fee}", taggedFeeSummary());
+}
+
+function renderTaggedFeeButtons() {
+  const label = `${t("sendTaggedTx")} · ${taggedFeeSummary()}`;
+  document.querySelectorAll(".tagged-fee-btn").forEach((button) => {
+    button.textContent = label;
+  });
 }
 
 function guildTxFeeLabel() {
@@ -1533,8 +1745,13 @@ function renderTaggedModal() {
 
 function applyI18n() {
   applyStaticI18n();
-  $("verify-btn").textContent = verifyBusy ? t("checking") : t("verify");
+  if ($("home-verify-btn")) {
+    $("home-verify-btn").textContent = verifyBusy || walletBusy ? t("checking") : t("verify");
+  }
+  $("verify-btn").textContent = verifyBusy ? t("checking") : t("verifyTx");
   $("wallet-btn").textContent = walletBusy ? t("checking") : t("checkWallet");
+  renderTaggedFeeButtons();
+  if (lastHomeError) showError("home-error", t(lastHomeError));
   if ($("guild-check-btn") && !$("guild-check-btn").disabled) {
     $("guild-check-btn").textContent = t("guildCheck");
   }
@@ -1614,18 +1831,32 @@ document.addEventListener("keydown", (event) => {
   if (!$("about-modal").hidden) closeAboutModal();
 });
 
+function setView(view) {
+  currentView = view === "checker" ? "checker" : "home";
+  const home = $("home-view");
+  const checker = $("checker-view");
+  if (home) home.hidden = currentView !== "home";
+  if (checker) checker.hidden = currentView !== "checker";
+  document.querySelector(".shell").dataset.view = currentView;
+}
+
 function setMode(mode) {
-  currentMode = mode === "wallet" ? "wallet" : "verify";
+  currentMode = mode === "wallet" || mode === "tagged" ? mode : "verify";
   const verify = currentMode === "verify";
   const wallet = currentMode === "wallet";
+  const tagged = currentMode === "tagged";
   $("tab-verify").classList.toggle("is-active", verify);
   $("tab-wallet").classList.toggle("is-active", wallet);
+  $("tab-tagged").classList.toggle("is-active", tagged);
   $("tab-verify").setAttribute("aria-selected", String(verify));
   $("tab-wallet").setAttribute("aria-selected", String(wallet));
+  $("tab-tagged").setAttribute("aria-selected", String(tagged));
   $("panel-verify").classList.toggle("is-active", verify);
   $("panel-wallet").classList.toggle("is-active", wallet);
+  $("panel-tagged").classList.toggle("is-active", tagged);
   $("panel-verify").hidden = !verify;
   $("panel-wallet").hidden = !wallet;
+  $("panel-tagged").hidden = !tagged;
   document.querySelector(".tabs").dataset.mode = currentMode;
   document.querySelector(".shell").dataset.mode = currentMode;
 }
@@ -1649,6 +1880,55 @@ function maybeSwitchMode(value, fromMode) {
 
 $("tab-verify").addEventListener("click", () => setMode("verify"));
 $("tab-wallet").addEventListener("click", () => setMode("wallet"));
+$("tab-tagged").addEventListener("click", () => setMode("tagged"));
+
+document.querySelector(".logo")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  setView("home");
+});
+
+$("home-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const value = $("home-input").value.trim();
+  const kind = detectInput(value);
+  lastHomeError = "";
+  showError("home-error", "");
+  if (!kind) {
+    lastHomeError = "errHome";
+    showError("home-error", t("errHome"));
+    return;
+  }
+  setView("checker");
+  if (kind === "wallet") {
+    $("wallet-input").value = value;
+    setMode("wallet");
+    $("wallet-form").requestSubmit();
+    return;
+  }
+  $("tx-input").value = value;
+  setMode("verify");
+  $("verify-form").requestSubmit();
+});
+
+$("home-check-wallet")?.addEventListener("click", () => {
+  const value = $("home-input").value.trim();
+  setView("checker");
+  setMode("wallet");
+  if (ADDRESS_PATTERN.test(value)) {
+    $("wallet-input").value = value;
+    $("wallet-form").requestSubmit();
+    return;
+  }
+  $("wallet-input").focus();
+});
+
+document.querySelectorAll("[data-about-open]").forEach((button) => {
+  button.addEventListener("click", () => setAboutModalOpen(true));
+});
+
+document.querySelectorAll("[data-tagged-open]").forEach((button) => {
+  button.addEventListener("click", () => setTaggedModalOpen(true));
+});
 
 $("tx-input").addEventListener("input", () => {
   maybeSwitchMode($("tx-input").value, "verify");
@@ -1695,6 +1975,9 @@ function applyVerifyReport(data) {
     status: data.status,
     timestamp: data.timestamp,
     basescanUrl: data.basescanUrl,
+    schemaId: data.erc8021?.schemaId ?? null,
+    codesLength: data.erc8021?.codesLength ?? null,
+    calldataBytes: data.calldataBytes ?? null,
   };
   renderVerifyCard();
 }
@@ -1740,12 +2023,13 @@ async function runVerify(tx, { poll = false } = {}) {
   } finally {
     verifyBusy = false;
     button.disabled = false;
-    button.textContent = t("verify");
+    button.textContent = t("verifyTx");
   }
 }
 
 $("verify-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  setView("checker");
   const tx = $("tx-input").value.trim();
   if (maybeSwitchMode(tx, "verify")) {
     $("wallet-form").requestSubmit();
@@ -1756,6 +2040,7 @@ $("verify-form").addEventListener("submit", async (event) => {
 
 $("wallet-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  setView("checker");
   const address = $("wallet-input").value.trim();
   if (maybeSwitchMode(address, "wallet")) {
     $("verify-form").requestSubmit();
@@ -1954,14 +2239,17 @@ async function loadTaggedConfig() {
   try {
     const response = await fetch("/api/public/tagged-tx");
     const data = await response.json();
-    taggedConfig = data && data.enabled ? data : { enabled: false, feeUsd: data?.feeUsd || null };
+    taggedConfig = data && data.enabled
+      ? data
+      : { enabled: false, feeEth: data?.feeEth || "0.0001", feeUsd: data?.feeUsd || null };
     if (!taggedConfig.enabled) {
       taggedConfig.ethUsdPrice = data?.ethUsdPrice ?? null;
     }
   } catch {
-    taggedConfig = { enabled: false };
+    taggedConfig = { enabled: false, feeEth: "0.0001" };
   }
   renderTaggedModal();
+  renderTaggedFeeButtons();
 }
 
 function nextBasedMilestone(txCount) {
@@ -2764,6 +3052,7 @@ async function sendTaggedTransaction() {
       href: `https://basescan.org/tx/${hash}`,
     };
     renderTaggedStatus();
+    setView("checker");
     setMode("verify");
     $("tx-input").value = hash;
     const report = await runVerify(hash, { poll: true });
@@ -3150,6 +3439,7 @@ $("wallet-connect-btn").addEventListener("click", (event) => {
 $("wallet-check-btn").addEventListener("click", async () => {
   if (!ADDRESS_PATTERN.test(activeAddress)) return;
   setWalletMenuOpen(false);
+  setView("checker");
   setMode("wallet");
   $("wallet-input").value = activeAddress;
   $("wallet-form").requestSubmit();
@@ -3290,4 +3580,6 @@ loadTaggedConfig();
 loadWalletConfig();
 loadGuildRoles();
 loadDocsQuests();
+setView("home");
+setMode(currentMode);
 document.querySelector(".shell").dataset.mode = currentMode;

@@ -72,26 +72,25 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="tx-modal"'), "landing page missing Guild Roles consent modal");
   assert(text.includes('id="tx-consent"'), "landing page missing Guild Roles consent checkbox");
   assert(text.includes("https://guild.xyz/base"), "landing page missing guild.xyz/base link");
-  assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
+  assert(text.includes("Tagged Tx") || text.includes("Tagged Transaction"), "landing page missing Tagged Transaction control");
   assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
   assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet header button");
   assert(text.includes('id="about-btn"'), "landing page missing About button");
-  assert(text.includes('class="tagged-row"'), "landing page missing Tagged Transaction row");
+  assert(text.includes('id="home-view"'), "landing page missing home view");
+  assert(text.includes('id="checker-view"'), "landing page missing checker view");
+  assert(text.includes('id="tab-tagged"'), "landing page missing Tagged Tx tab");
+  assert(text.includes('class="info-grid"'), "landing page missing What is this grid");
+  assert(text.includes('class="logo-mark"'), "landing page missing hollow logo mark");
   const headerHtml = text.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
   assert(headerHtml.includes('id="guild-btn"'), "header missing Guild Roles button");
   assert(headerHtml.includes('id="docs-quests-btn"'), "header missing Docs Quests button");
   assert(
-    headerHtml.indexOf('id="guild-btn"') < headerHtml.indexOf('id="docs-quests-btn"'),
-    "Docs Quests button should sit beside Guild Roles",
+    headerHtml.indexOf('id="docs-quests-btn"') < headerHtml.indexOf('id="guild-btn"'),
+    "Docs Quests button should sit before Guild Roles",
   );
   assert(!headerHtml.includes('id="about-btn"'), "About button is still in the header");
-  const taggedRowHtml = text.match(/<div class="tagged-row">[\s\S]*?<\/div>/)?.[0] || "";
-  assert(taggedRowHtml.includes('id="tagged-btn"'), "Tagged Transaction row missing Tagged Transaction button");
-  assert(taggedRowHtml.includes('id="about-btn"'), "Tagged Transaction row missing About button");
-  assert(
-    taggedRowHtml.indexOf('id="tagged-btn"') < taggedRowHtml.indexOf('id="about-btn"'),
-    "About button should sit beside Tagged Transaction",
-  );
+  assert(text.includes('id="tagged-btn"'), "landing page missing Tagged Transaction button");
+  assert(text.includes('id="about-btn"'), "landing page missing About button");
   assert(text.includes('data-i18n-title="aboutAria"'), "About button missing localized tooltip");
   assert(text.includes('id="about-modal"'), "landing page missing About modal");
   assert(text.includes('id="about-dialog"'), "landing page missing About dialog");
@@ -118,18 +117,18 @@ await check("GET /", "/", async ({ response, text }) => {
 
 await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
-  assert(text.includes("grid-template-columns: 1fr 1fr;"), "styles missing 2-tab layout");
-  assert(!text.includes("grid-template-columns: 1fr 1fr 1fr;"), "styles still use 3-tab layout");
+  assert(text.includes("grid-template-columns: 1fr 1fr 1fr;"), "styles missing 3-tab checker layout");
   assert(text.includes(".modal-guild"), "styles missing Guild Roles modal");
   assert(text.includes(".modal-docs-quests") || text.includes("#docs-quests-modal"), "styles missing Docs Quests modal");
   assert(text.includes("#tx-modal"), "styles missing tx-modal stacking");
   assert(text.includes("#docs-quests-modal"), "styles missing Docs Quests stacking");
   assert(text.includes("max-width: 760px") || text.includes("min(760px, 100%)"), "styles missing Guild Roles modal width");
-  assert(text.includes("--header-max: 860px") || text.includes("--header-max: 840px"), "styles missing wider header for Docs Quests button");
-  assert(text.includes(".tagged-row"), "styles missing Tagged Transaction row");
+  assert(text.includes("--header-max: 1120px"), "styles missing wider header for feature pills");
+  assert(text.includes("--bg: #0b0d11"), "styles missing charcoal background");
+  assert(text.includes("--blue: #0052ff"), "styles missing Base Blue accent");
   assert(text.includes(".about-btn"), "styles missing About button");
-  assert(text.includes("width: 28px"), "styles missing compact About button");
-  assert(text.includes("border-radius: 4px"), "styles missing matched Tagged Transaction and About radius");
+  assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
+  assert(text.includes("background: transparent"), "styles missing hollow logo interior");
 });
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {
