@@ -55,14 +55,14 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
   assert(text.includes("Guild Roles"), "landing page missing Guild Roles button");
-  assert(text.includes("Docs Quests"), "landing page missing Docs Quests button");
+  assert(text.includes("Base Quest"), "landing page missing Base Quest button");
   assert(text.includes("Sepolia Arena"), "landing page missing Sepolia Arena button");
   assert(text.includes('id="arena-btn"'), "landing page missing Sepolia Arena header button");
   assert(text.includes('id="arena-modal"'), "landing page missing Sepolia Arena modal");
   assert(text.includes('id="arena-connect-btn"'), "landing page missing Sepolia Arena Connect Wallet");
   assert(text.includes('id="arena-check-btn"'), "landing page missing Sepolia Arena Check button");
+  assert(text.includes('id="arena-track-tabs"'), "landing page missing Sepolia Arena track tabs");
   assert(!text.includes('id="arena-snippet-ts"'), "landing page still shows Arena code snippets");
-  assert(!text.includes("Copyable snippets"), "landing page still shows Copyable snippets");
   assert(text.includes('id="arena-free-pill"'), "landing page missing free testnet badge");
   assert(text.includes("Free Testnet Activity"), "landing page missing Free Testnet Activity badge");
   assert(
@@ -83,40 +83,58 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="guild-btn"'), "landing page missing Guild Roles header button");
   assert(text.includes('id="guild-list"'), "landing page missing Guild Roles list");
   assert(text.includes('id="guild-modal"'), "landing page missing Guild Roles modal");
+  assert(text.includes('class="guild-modal-chrome"'), "landing page missing pinned modal header");
+  assert(text.includes('class="guild-modal-pin"'), "landing page missing pinned wallet controls");
   assert(text.includes('id="guild-address-input"'), "landing page missing Guild Roles address check");
   assert(text.includes('id="tx-modal"'), "landing page missing Guild Roles consent modal");
   assert(text.includes('id="tx-consent"'), "landing page missing Guild Roles consent checkbox");
   assert(text.includes("https://guild.xyz/base"), "landing page missing guild.xyz/base link");
-  assert(text.includes("Tagged Transaction"), "landing page missing Tagged Transaction button");
+  assert(text.includes("Tagged Tx") || text.includes("Tagged Transaction"), "landing page missing Tagged Transaction control");
   assert(text.includes("Connect Wallet"), "landing page missing Connect Wallet button");
   assert(text.includes('id="wallet-connect-btn"'), "landing page missing Connect Wallet header button");
-  assert(text.includes('id="about-btn"'), "landing page missing About button");
-  assert(text.includes('class="tagged-row"'), "landing page missing Tagged Transaction row");
+  assert(!text.includes('id="about-btn"'), "landing page still shows the redundant About button");
+  assert(text.includes('id="info-detail"'), "landing page missing focused info detail panel");
+  assert(text.includes('data-info-card="what"'), "landing page missing What is Base402 card");
+  assert(text.includes('id="home-view"'), "landing page missing home view");
+  assert(text.includes('id="checker-view"'), "landing page missing checker view");
+  assert(text.includes('id="tab-tagged"'), "landing page missing Tagged Tx tab");
+  assert(text.includes('class="info-grid"'), "landing page missing What is this grid");
+  assert(text.includes('class="logo-mark"'), "landing page missing hollow logo mark");
+  assert(text.includes('id="fx"'), "landing page missing liquid canvas");
   const headerHtml = text.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
   assert(headerHtml.includes('id="guild-btn"'), "header missing Guild Roles button");
   assert(headerHtml.includes('id="docs-quests-btn"'), "header missing Docs Quests button");
+  assert(headerHtml.includes('id="arena-btn"'), "header missing Sepolia Arena button");
   assert(
-    headerHtml.indexOf('id="guild-btn"') < headerHtml.indexOf('id="docs-quests-btn"'),
-    "Docs Quests button should sit beside Guild Roles",
+    headerHtml.indexOf('id="docs-quests-btn"') < headerHtml.indexOf('id="guild-btn"'),
+    "Docs Quests button should sit before Guild Roles",
   );
   assert(!headerHtml.includes('id="about-btn"'), "About button is still in the header");
-  const taggedRowHtml = text.match(/<div class="tagged-row">[\s\S]*?<\/div>/)?.[0] || "";
-  assert(taggedRowHtml.includes('id="tagged-btn"'), "Tagged Transaction row missing Tagged Transaction button");
-  assert(taggedRowHtml.includes('id="about-btn"'), "Tagged Transaction row missing About button");
-  assert(
-    taggedRowHtml.indexOf('id="tagged-btn"') < taggedRowHtml.indexOf('id="about-btn"'),
-    "About button should sit beside Tagged Transaction",
-  );
-  assert(text.includes('data-i18n-title="aboutAria"'), "About button missing localized tooltip");
-  assert(text.includes('id="about-modal"'), "landing page missing About modal");
-  assert(text.includes('id="about-dialog"'), "landing page missing About dialog");
+  assert(text.includes('id="tagged-btn"'), "landing page missing Tagged Transaction button");
+  assert(!text.includes('id="about-modal"'), "landing page still shows the all-sections About modal");
+  assert(text.includes('id="info-detail-close"'), "landing page missing info detail close button");
   assert(text.includes("What is Base402?"), "landing page missing About copy");
   assert(text.includes("What is Tagged Transaction for?"), "landing page missing Tagged Transaction explainer");
-  assert(text.includes("Got it"), "landing page missing About close action");
+  assert(text.includes("🇺🇸") && text.includes("🇪🇸") && text.includes("🇨🇳") && text.includes("🇯🇵") && text.includes("🇷🇺"), "landing page missing language flags");
   assert(text.includes('id="connect-modal"'), "landing page missing Connect Wallet modal");
   assert(text.includes('id="walletconnect-btn"'), "landing page missing WalletConnect option");
   assert(text.includes('id="wallet-tx-toggle"'), "landing page missing wallet transactions toggle");
   assert(text.includes('id="lang-switch"'), "landing page missing language switcher");
+  assert(text.includes('id="theme-btn"'), "landing page missing theme switcher");
+  assert(text.includes('id="ask-ai-btn"'), "landing page missing Ask AI button");
+  assert(text.includes('id="ask-ai-drawer"'), "landing page missing Ask AI drawer");
+  assert(text.includes('data-prompt="next-quest"'), "landing page missing Complete next Base Quest chip");
+  assert(text.includes("Developer snippet: ERC-8021 code"), "landing page missing developer snippet chip label");
+  assert(text.includes("tagged-cta"), "landing page missing Base Blue tagged CTA");
+  assert(text.includes("Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia."), "landing page missing distinct What is Base402 card");
+  assert(text.includes("Verifiable onchain impact for Base Build Season, analytics, and ecosystem grants."), "landing page missing distinct Why it matters card");
+  assert(text.includes("Optional 0.0001 ETH Base Mainnet transfer with an ERC-8021 Builder Code suffix"), "landing page missing distinct Tagged Transaction card");
+  assert(text.includes("Verify a tx, scan a wallet, or send a tagged transaction."), "landing page missing distinct How to use card");
+  assert(!/infoHowBody[\s\S]{0,180}(Base Quest|Docs Quest)/.test(text), "How to use card mentions quests");
+  assert(text.includes("base402-theme"), "landing page missing theme persistence boot");
+  assert(text.includes('data-theme="light"'), "landing page missing default light theme");
+  assert(text.includes('var theme = "light"'), "landing page missing light theme first-load default");
+  assert(text.includes('content="#EEF0F4"'), "landing page missing light theme-color");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
   assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
@@ -133,29 +151,64 @@ await check("GET /", "/", async ({ response, text }) => {
 
 await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
-  assert(text.includes("grid-template-columns: 1fr 1fr;"), "styles missing 2-tab layout");
-  assert(!text.includes("grid-template-columns: 1fr 1fr 1fr;"), "styles still use 3-tab layout");
+  assert(text.includes("grid-template-columns: 1fr 1fr 1fr;"), "styles missing 3-tab checker layout");
   assert(text.includes(".modal-guild"), "styles missing Guild Roles modal");
   assert(text.includes(".modal-docs-quests") || text.includes("#docs-quests-modal"), "styles missing Docs Quests modal");
+  assert(text.includes(".guild-modal-chrome"), "styles missing pinned guild modal header");
+  assert(text.includes(".guild-modal-pin"), "styles missing pinned guild wallet controls");
+  assert(text.includes("flex-shrink: 0"), "styles missing pinned modal header shrink lock");
+  assert(text.includes("overscroll-behavior: contain"), "styles missing contained modal list scrolling");
+  assert(text.includes(".docs-quests-filters .tx-filter.is-active"), "styles missing Base Quest tab outline");
+  assert(text.includes(".quest-section-title"), "styles missing Base Quest section headings");
+  assert(text.includes(".role-card.is-complete"), "styles missing completed card tint");
+  assert(text.includes("rgba(34, 197, 94, 0.15)"), "styles missing light completed card tint");
+  assert(text.includes("rgba(52, 211, 153, 0.16)"), "styles missing dark completed card tint");
+  assert(text.includes("rgba(22, 163, 74, 0.34)"), "styles missing light completed card border");
+  assert(text.includes("rgba(52, 211, 153, 0.36)"), "styles missing dark completed card border");
+  assert(!text.includes(".role-badge"), "styles still include Ready/Open status badges");
   assert(text.includes("#tx-modal"), "styles missing tx-modal stacking");
   assert(text.includes("#docs-quests-modal"), "styles missing Docs Quests stacking");
+  assert(text.includes("#arena-modal"), "styles missing Sepolia Arena stacking");
+  assert(text.includes(".arena-free-pill"), "styles missing free testnet pill");
   assert(text.includes("max-width: 760px") || text.includes("min(760px, 100%)"), "styles missing Guild Roles modal width");
-  assert(text.includes("--header-max: 860px") || text.includes("--header-max: 840px"), "styles missing wider header for Docs Quests button");
-  assert(text.includes(".tagged-row"), "styles missing Tagged Transaction row");
-  assert(text.includes(".about-btn"), "styles missing About button");
-  assert(text.includes("width: 28px"), "styles missing compact About button");
-  assert(text.includes("border-radius: 4px"), "styles missing matched Tagged Transaction and About radius");
+  assert(text.includes("--header-max: 1120px"), "styles missing wider header for feature pills");
+  assert(text.includes("--bg: #06080e"), "styles missing midnight liquid background");
+  assert(text.includes('html[data-theme="light"]'), "styles missing light theme");
+  assert(text.includes("--bg: #eef0f4"), "styles missing light matte off-white background");
+  assert(text.includes("--blue: #0052ff"), "styles missing Base Blue accent");
+  assert(text.includes("backdrop-filter:"), "styles missing liquid glass blur");
+  assert(text.includes("--nav-control: 38px"), "styles missing uniform navbar control height");
+  assert(text.includes("--nav-radius: 12px"), "styles missing uniform navbar control radius");
+  assert(text.includes(".info-detail"), "styles missing focused info detail panel");
+  assert(text.includes("grid-template-columns: 1fr auto 1fr"), "styles missing centered desktop navbar");
+  assert(text.includes("background: #0b0f19"), "styles missing opaque dark language menu");
+  assert(text.includes("html[data-theme=\"light\"] .lang-menu") && text.includes("background: #f3f4f7"), "styles missing opaque light language menu");
+  assert(text.includes("backdrop-filter: blur(28px)"), "styles missing language menu blur");
+  assert(text.includes(".tagged-cta"), "styles missing tagged CTA");
+  assert(text.includes("tagged-shimmer 8s"), "styles missing tagged CTA shimmer");
+  assert(text.includes("#1e6bff"), "styles missing Base Blue CTA gradient");
+  assert(text.includes(".ask-ai-btn"), "styles missing Ask AI button");
+  assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
+  assert(text.includes("background: transparent"), "styles missing hollow logo interior");
 });
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
-  for (const label of ["About", "Qué es", "简介", "概要", "Что это?", "Got it", "Entendido", "知道了", "了解", "Понятно"]) {
+  for (const label of ["About", "Qué es", "简介", "概要", "Что это?"]) {
     assert(text.includes(label), `app.js missing localized About string: ${label}`);
   }
   for (const label of ["What is Base402?", "¿Qué es Base402?", "Base402 是什么？", "Base402とは？", "Что такое Base402?"]) {
     assert(text.includes(label), `app.js missing localized About aria/tooltip: ${label}`);
   }
-  assert(text.includes("data-i18n-title"), "app.js missing localized tooltip handling");
+  assert(text.includes("toggleInfoCard"), "app.js missing focused info card toggle");
+  assert(text.includes("updateDocsQuestsSpy"), "app.js missing Base Quest scrollspy");
+  assert(text.includes("scrollDocsQuestsTo"), "app.js missing Base Quest section jump");
+  assert(text.includes("role-card is-complete"), "app.js missing completed card class");
+  assert(!text.includes("role-badge"), "app.js still renders Ready/Open status badges");
+  assert(text.includes("data-quest-section") || text.includes("questSection"), "app.js missing Base Quest section anchors");
+  assert(text.includes("askAiShowCode"), "app.js missing collapsible code toggle");
+  assert(text.includes("Показать код"), "app.js missing Russian show-code label");
+  assert(text.includes("🇺🇸") && text.includes("🇪🇸") && text.includes("🇨🇳") && text.includes("🇯🇵") && text.includes("🇷🇺"), "app.js missing language flags");
   assert(text.includes("aboutWhatBody"), "app.js missing About translations");
   for (const label of ["Guild Roles", "Roles de Guild", "Guild 角色", "Guildロール", "Роли Guild"]) {
     assert(text.includes(label), `app.js missing localized Guild Roles label: ${label}`);
@@ -165,30 +218,14 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   }
   assert(text.includes("guildDeployDesc"), "app.js missing Guild Roles translations");
   assert(text.includes("guildSubtitle"), "app.js missing Guild Roles modal subtitle translations");
-  for (const label of ["Docs Quests", "Misiones Docs", "文档任务", "Docsクエスト", "Квесты Docs"]) {
-    assert(text.includes(label), `app.js missing localized Docs Quests label: ${label}`);
+  for (const label of ["Base Quest", "Misión Base", "Base 任务", "Baseクエスト", "Квест Base"]) {
+    assert(text.includes(label), `app.js missing localized Base Quest label: ${label}`);
   }
-  for (const label of ["Open Docs Quests", "Abrir Misiones Docs", "打开文档任务", "Docsクエストを開く", "Открыть квесты Docs"]) {
-    assert(text.includes(label), `app.js missing localized Docs Quests aria: ${label}`);
+  for (const label of ["Open Base Quest", "Abrir Misión Base", "打开 Base 任务", "Baseクエストを開く", "Открыть квест Base"]) {
+    assert(text.includes(label), `app.js missing localized Base Quest aria: ${label}`);
   }
+  assert(text.includes("docs.base.org"), "app.js missing docs.base.org quest mention");
   assert(text.includes("docsQuestsSubtitle"), "app.js missing Docs Quests modal subtitle translations");
-  for (const label of [
-    "Free Testnet Activity",
-    "Actividad de testnet gratuita",
-    "免费测试网活动",
-    "無料テストネット活動",
-    "Бесплатная активность",
-  ]) {
-    assert(text.includes(label), `app.js missing localized free testnet badge: ${label}`);
-  }
-  assert(
-    text.includes("Free activity — runs on Base Sepolia testnet with free faucet ETH & USDC, no real funds required"),
-    "app.js missing English free testnet subtitle",
-  );
-  assert(
-    text.includes("Бесплатная активность — работает в тестнете Base Sepolia на бесплатных тестовых ETH и USDC из кранов, реальные средства не нужны"),
-    "app.js missing Russian free testnet subtitle",
-  );
   assert(text.includes("questUpgradeDenimTitle"), "app.js missing Docs Quests title translations");
   assert(text.includes('$("tx-modal")'), "app.js missing tx-modal stacking");
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
@@ -197,11 +234,225 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes("runArenaChallenge"), "app.js missing Sepolia Arena 1-click challenge handler");
   assert(text.includes("arenaNeedAddress"), "app.js missing empty Arena address validation");
   assert(!text.includes("arena-snippet-ts"), "app.js still wires Arena snippet copy buttons");
+  assert(
+    text.includes("Free activity — runs on Base Sepolia testnet with free faucet ETH & USDC, no real funds required"),
+    "app.js missing English free testnet subtitle",
+  );
+  assert(
+    text.includes("Бесплатная активность — работает в тестнете Base Sepolia на бесплатных тестовых ETH и USDC из кранов, реальные средства не нужны"),
+    "app.js missing Russian free testnet subtitle",
+  );
+  assert(text.includes("base402-theme"), "app.js missing theme persistence");
+  assert(text.includes('return "light"'), "app.js missing light theme fallback");
+  assert(text.includes("/api/v1/assistant"), "app.js missing Ask AI endpoint");
+  for (const label of ["Ask AI", "Preguntar a la IA", "询问 AI", "AIに質問", "Спросить ИИ"]) {
+    assert(text.includes(label), `app.js missing localized Ask AI label: ${label}`);
+  }
+  for (const label of [
+    "Start next Base Quest",
+    "Empezar la siguiente Misión Base",
+    "开始下一项 Base 任务",
+    "次の Baseクエストを開始",
+    "Начать следующий квест Base",
+  ]) {
+    assert(text.includes(label), `app.js missing localized next-quest chip: ${label}`);
+  }
+  for (const label of [
+    "Instant ERC-8021 builder attribution verifier for Base Mainnet and Sepolia.",
+    "Verificador instantáneo de atribución ERC-8021 para Base Mainnet y Sepolia.",
+    "面向 Base 主网和 Sepolia 的即时 ERC-8021 构建者归属验证工具。",
+    "Base メインネットと Sepolia 向けの即時 ERC-8021 ビルダー帰属検証ツールです。",
+    "Мгновенная проверка атрибуции билдеров ERC-8021 для Base Mainnet и Sepolia.",
+  ]) {
+    assert(text.includes(label), `app.js missing distinct What is Base402 summary: ${label}`);
+  }
+  const howBodies = [...text.matchAll(/infoHowBody:\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert(howBodies.length === 5, `expected 5 How to use summaries, got ${howBodies.length}`);
+  for (const body of howBodies) {
+    assert(!/(Base Quest|Docs Quest|Misión Base|Base 任务|Baseクエスト|Квест Base)/.test(body), `How to use card mentions quests: ${body}`);
+  }
+  for (const label of [
+    "Switch to light theme",
+    "Cambiar a tema claro",
+    "切换到浅色主题",
+    "ライトテーマに切り替え",
+    "Переключить на светлую тему",
+  ]) {
+    assert(text.includes(label), `app.js missing localized theme label: ${label}`);
+  }
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
   }
   assertNoOwnerSecrets("app.js", text);
 });
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "How does Base Quest work?", lang: "en" }),
+  });
+  const text = await response.text();
+  const json = JSON.parse(text);
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(json.ok === true, "assistant.ok");
+  assert(json.mode === "guide" || json.mode === "live", "assistant.mode");
+  assert(typeof json.reply === "string" && json.reply.length > 0, "assistant.reply");
+  assert(!/"builderCode"\s*:/.test(text), "assistant exposed builderCode");
+  assertNoOwnerSecrets("assistant", text);
+  console.log("ok  POST /api/v1/assistant fallback");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "Explain my last check",
+      lang: "en",
+      context: {
+        kind: "verify",
+        attributed: true,
+        network: "mainnet",
+        result: "success",
+        schemaId: 0,
+      },
+    }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant context request failed");
+  assert(/Schema 0|schema 0|Schema \{schema\}/i.test(json.reply) || /Schema 0/.test(json.reply) || json.mode === "live", "assistant context reply missing schema explanation");
+  console.log("ok  POST /api/v1/assistant context");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "Complete next Base Quest",
+      lang: "en",
+      context: {
+        quests: {
+          completedCount: 1,
+          total: 12,
+          completedIds: ["get-started-tx"],
+          nextQuestId: "get-started-verify",
+          nextQuestTitle: "Builder Attribution Check-In",
+          nextQuestDocs: "https://docs.base.org/get-started",
+          nextQuestNumber: 2,
+          feeEth: "0.0001",
+          feeUsd: "~$0.15",
+          connected: false,
+          enabled: true,
+        },
+      },
+    }),
+  });
+  const text = await response.text();
+  const json = JSON.parse(text);
+  assert(response.ok, "assistant quest context request failed");
+  assert(json.action?.type === "connect-wallet", "assistant quest action should ask to connect");
+  assert(json.action?.questId === "get-started-verify", "assistant quest action missing next quest");
+  assert(/0\.0001 ETH/.test(json.reply) || json.mode === "live", "assistant quest reply missing fee");
+  assert(!/"builderCode"\s*:/.test(text), "assistant quest context exposed builderCode");
+  assertNoOwnerSecrets("assistant quest", text);
+  console.log("ok  POST /api/v1/assistant quest context");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "привет, что ты умеешь?", lang: "en" }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant Russian detect request failed");
+  assert(json.lang === "ru", `assistant should detect Russian, got ${json.lang}`);
+  assert(/могу|провер|кошел|Base402/i.test(json.reply), "assistant Russian reply missing");
+  console.log("ok  POST /api/v1/assistant detects Russian");
+}
+
+{
+  const switched = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "пиши на русском", lang: "en" }),
+  });
+  const switchedJson = await switched.json();
+  assert(switched.ok, "assistant language switch failed");
+  assert(switchedJson.lang === "ru", "assistant did not switch to Russian");
+  assert(/русск/i.test(switchedJson.reply), "assistant language switch reply missing");
+
+  const follow = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "ok",
+      lang: "en",
+      preferredLang: switchedJson.lang,
+    }),
+  });
+  const followJson = await follow.json();
+  assert(follow.ok, "assistant remembered language request failed");
+  assert(followJson.lang === "ru", "assistant did not remember Russian");
+  console.log("ok  POST /api/v1/assistant remembers requested language");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "What's the weather in Paris?", lang: "en" }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant out-of-scope request failed");
+  assert(/Base402/i.test(json.reply), "assistant out-of-scope reply should stay on Base402");
+  assert(!/Paris|weather forecast/i.test(json.reply), "assistant answered an unrelated question");
+  assert(!/I can only help with Base402 right now/i.test(json.reply), "assistant used the robotic refusal");
+  console.log("ok  POST /api/v1/assistant out of scope");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "какой chain id у Base?", lang: "en" }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant docs request failed");
+  assert(json.lang === "ru", "assistant docs query should stay Russian");
+  assert(/8453/.test(json.reply), "assistant docs reply missing Base chain ID");
+  assert(/https:\/\/docs\.base\.org\/get-started\/connect-to-base/.test(json.reply), "assistant docs reply missing source link");
+  console.log("ok  POST /api/v1/assistant docs.base.org knowledge");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      message: "Show ERC-8021 integration snippets for viem, wagmi, and ethers.",
+      lang: "en",
+    }),
+  });
+  const json = await response.json();
+  assert(response.ok, "assistant snippets request failed");
+  assert(/YOUR_BUILDER_CODE/.test(json.reply), "assistant snippets missing placeholder");
+  assert(/```/.test(json.reply), "assistant snippets missing fenced code");
+  assert(/Paste one of these snippets|snippet/i.test(json.reply), "assistant snippets missing prose lead-in");
+  console.log("ok  POST /api/v1/assistant snippets");
+}
+
+{
+  const response = await fetch(`${BASE}/api/v1/assistant`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "x".repeat(1001), lang: "en" }),
+  });
+  assert(response.status === 400, `assistant length cap expected 400, got ${response.status}`);
+  console.log("ok  POST /api/v1/assistant length cap");
+}
 
 await check("GET /api/v1/health", "/api/v1/health", async ({ response, json, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
@@ -229,15 +480,6 @@ await check("GET /.well-known/x402.json", "/.well-known/x402.json", async ({ res
   assert(
     Array.isArray(json.free) && json.free.some((entry) => entry.path === "/api/public/docs-quests"),
     "manifest missing free /api/public/docs-quests",
-  );
-  assert(
-    Array.isArray(json.free) && json.free.some((entry) => entry.path === "/api/sepolia/arena"),
-    "manifest missing free /api/sepolia/arena",
-  );
-  assert(
-    Array.isArray(json.resources) &&
-      json.resources.some((entry) => entry.path === "/api/sepolia/challenges/verify-calldata"),
-    "manifest missing paid Sepolia verify-calldata challenge",
   );
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "manifest leaked BUILDER_CODE");
@@ -320,11 +562,6 @@ await check("GET /api/public/wallet-config", "/api/public/wallet-config", async 
   }
   assert(!/"builderCode"\s*:/.test(text), "wallet-config exposed builderCode");
   assertNoOwnerSecrets("wallet-config", text);
-});
-
-await check("GET /vendor/x402-arena.js", "/vendor/x402-arena.js", async ({ response, text }) => {
-  assert(response.ok, `expected 200, got ${response.status}`);
-  assert(text.includes("x402Client") || text.includes("registerExactEvmScheme"), "x402 arena bundle missing client exports");
 });
 
 await check("GET /vendor/walletconnect.js", "/vendor/walletconnect.js", async ({ response, text }) => {

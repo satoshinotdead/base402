@@ -1,0 +1,162 @@
+{
+  "source": "https://docs.base.org/llms.txt",
+  "updated": "2026-12-23",
+  "entries": [
+    {
+      "id": "base",
+      "section": "Get Started",
+      "url": "https://docs.base.org/get-started/base",
+      "keywords": ["base", "what is base", "coinbase", "qué es base", "что такое base", "base 是什么", "baseとは"],
+      "summary": {
+        "en": "Base is an Ethereum L2 built by Coinbase. It is EVM-compatible, transactions settle in under a second, and typical fees are a fraction of a cent.",
+        "es": "Base es una L2 de Ethereum creada por Coinbase. Es compatible con EVM, las transacciones se confirman en menos de un segundo y las tarifas suelen ser una fracción de centavo.",
+        "zh": "Base 是 Coinbase 构建的以太坊 L2。它兼容 EVM，交易通常在一秒内确认，费用通常不到一美分。",
+        "ja": "Base は Coinbase が構築した Ethereum L2 です。EVM 互換で、取引は1秒未満で確定し、手数料は通常1セント未満です。",
+        "ru": "Base — это L2 Ethereum от Coinbase. Сеть совместима с EVM, транзакции подтверждаются меньше чем за секунду, а комиссия обычно составляет доли цента."
+      }
+    },
+    {
+      "id": "connect",
+      "section": "Network/Chain info & RPCs",
+      "url": "https://docs.base.org/get-started/connect-to-base",
+      "keywords": ["chain id", "rpc", "metamask", "connect to base", "8453", "84532", "sepolia", "какой chain id", "подключить base", "conectar base", "chain id base", "ベース 接続", "链 id"],
+      "summary": {
+        "en": "Base Mainnet uses chain ID 8453 and RPC https://mainnet.base.org. Base Sepolia uses chain ID 84532 and RPC https://sepolia.base.org. Add those values in MetaMask or any EVM wallet. Public RPCs are free and rate-limited.",
+        "es": "Base Mainnet usa chain ID 8453 y RPC https://mainnet.base.org. Base Sepolia usa chain ID 84532 y RPC https://sepolia.base.org. Añade esos valores en MetaMask o cualquier wallet EVM. Los RPC públicos son gratuitos y tienen límite de uso.",
+        "zh": "Base 主网的 chain ID 是 8453，RPC 为 https://mainnet.base.org。Base Sepolia 的 chain ID 是 84532，RPC 为 https://sepolia.base.org。可在 MetaMask 或任意 EVM 钱包中添加这些值。公共 RPC 免费但有速率限制。",
+        "ja": "Base メインネットの chain ID は 8453、RPC は https://mainnet.base.org です。Base Sepolia の chain ID は 84532、RPC は https://sepolia.base.org です。MetaMask など EVM ウォレットに追加できます。公開 RPC は無料ですがレート制限があります。",
+        "ru": "У Base Mainnet chain ID 8453 и RPC https://mainnet.base.org. У Base Sepolia chain ID 84532 и RPC https://sepolia.base.org. Эти значения можно добавить в MetaMask или любой EVM-кошелёк. Публичные RPC бесплатны, но с лимитом запросов."
+      }
+    },
+    {
+      "id": "funds",
+      "section": "Get Started",
+      "url": "https://docs.base.org/get-started/get-funds",
+      "keywords": ["get funds", "faucet", "fund", "пополнить", "faucet sepolia", "obtener fondos", "领取测试币", "資金"],
+      "summary": {
+        "en": "Fund a Base address by withdrawing from Coinbase, bridging from another chain, or using a Base Sepolia faucet for test ETH.",
+        "es": "Puedes fondear una dirección de Base retirando desde Coinbase, usando un puente desde otra red o un faucet de Base Sepolia para ETH de prueba.",
+        "zh": "可以通过从 Coinbase 提现、从其他链跨链，或使用 Base Sepolia 水龙头领取测试 ETH 来为地址充值。",
+        "ja": "Coinbase からの出金、他チェーンからのブリッジ、または Base Sepolia のフォーセットでテスト ETH を受け取れます。",
+        "ru": "Пополнить адрес в Base можно выводом с Coinbase, мостом с другой сети или краном Base Sepolia для тестового ETH."
+      }
+    },
+    {
+      "id": "transaction",
+      "section": "Get Started",
+      "url": "https://docs.base.org/get-started/make-a-transaction",
+      "keywords": ["make a transaction", "send transaction", "viem", "первая транзакция", "enviar transacción", "发送交易", "トランザクション"],
+      "summary": {
+        "en": "Base uses the Ethereum transaction model. A wallet or library such as viem can send ETH on Base Mainnet; confirmation is typically under a second. Never expose a private key.",
+        "es": "Base usa el modelo de transacciones de Ethereum. Una wallet o una librería como viem puede enviar ETH en Base Mainnet; la confirmación suele tardar menos de un segundo. Nunca expongas una clave privada.",
+        "zh": "Base 使用与以太坊相同的交易模型。钱包或 viem 等库可以在 Base 主网发送 ETH，确认通常不到一秒。不要暴露私钥。",
+        "ja": "Base は Ethereum と同じ取引モデルです。ウォレットや viem で Base メインネットに ETH を送れます。確定は通常1秒未満です。秘密鍵は公開しないでください。",
+        "ru": "Base использует модель транзакций Ethereum. Кошелёк или библиотека вроде viem может отправить ETH в Base Mainnet; подтверждение обычно занимает меньше секунды. Никогда не раскрывайте приватный ключ."
+      }
+    },
+    {
+      "id": "bridge",
+      "section": "Bridging",
+      "url": "https://docs.base.org/base-chain/network-information/ecosystem-bridges",
+      "keywords": ["bridge", "bridging", "superbridge", "мост", "как работает мост", "puente", "跨链", "ブリッジ"],
+      "summary": {
+        "en": "Move assets to Base with a Coinbase withdrawal, the standard Ethereum bridge, a fast bridge, or a bridge aggregator. Standard withdrawals from Base back to Ethereum wait for the finalization window.",
+        "es": "Puedes mover activos a Base con un retiro de Coinbase, el puente estándar de Ethereum, un puente rápido o un agregador. Los retiros estándar de Base a Ethereum esperan la ventana de finalización.",
+        "zh": "可以通过 Coinbase 提现、以太坊标准桥、快速桥或桥聚合器把资产转到 Base。从 Base 经标准桥提回以太坊需要等待最终确认窗口。",
+        "ja": "Coinbase 出金、Ethereum の標準ブリッジ、高速ブリッジ、ブリッジアグリゲーターで資産を Base に移せます。Base から Ethereum への標準出金はファイナライズ待ちがあります。",
+        "ru": "Перевести активы в Base можно выводом с Coinbase, стандартным мостом Ethereum, быстрым мостом или агрегатором. Стандартный вывод из Base обратно в Ethereum ждёт окно финализации."
+      }
+    },
+    {
+      "id": "deploy",
+      "section": "Smart Contracts / Deploying",
+      "url": "https://docs.base.org/build-on-base/deploy-a-smart-contract",
+      "keywords": ["deploy", "smart contract", "foundry", "задеплоить", "контракт", "desplegar contrato", "部署合约", "デプロイ"],
+      "summary": {
+        "en": "Base is EVM-equivalent, so standard Solidity contracts deploy with the usual Ethereum workflow. The docs walk through deploying to Base Sepolia with Foundry. Use Foundry v1.8.4 or later if the contract calls Base native precompiles.",
+        "es": "Base es equivalente a EVM, así que los contratos Solidity estándar se despliegan con el flujo habitual de Ethereum. La documentación explica el despliegue en Base Sepolia con Foundry. Usa Foundry v1.8.4 o posterior si el contrato llama precompiles nativos de Base.",
+        "zh": "Base 与 EVM 等价，标准 Solidity 合约可用常规以太坊流程部署。文档介绍了用 Foundry 部署到 Base Sepolia。若合约调用 Base 原生预编译，请使用 Foundry v1.8.4 或更高版本。",
+        "ja": "Base は EVM 同等なので、標準的な Solidity コントラクトは通常の Ethereum 手順でデプロイできます。ドキュメントは Foundry で Base Sepolia にデプロイする手順を説明しています。Base のネイティブプリコンパイルを呼ぶ場合は Foundry v1.8.4 以降を使います。",
+        "ru": "Base эквивалентна EVM, поэтому обычные Solidity-контракты деплоятся стандартным процессом Ethereum. В документации есть деплой на Base Sepolia через Foundry. Если контракт вызывает нативные прекомпили Base, нужен Foundry v1.8.4 или новее."
+      }
+    },
+    {
+      "id": "learn",
+      "section": "Base Learn",
+      "url": "https://docs.base.org/get-started/builders",
+      "keywords": ["base learn", "learn", "tutorial", "что такое base learn", "qué es base learn", "base learn 是什么", "base learnとは"],
+      "summary": {
+        "en": "Base Learn-style tutorials and builder support now live in the Get Started docs, including guides for connecting, funding, transacting, and finding grants or accelerators.",
+        "es": "Los tutoriales al estilo Base Learn y el apoyo para builders están en Get Started: conectar, fondear, transaccionar y encontrar grants o aceleradoras.",
+        "zh": "类似 Base Learn 的教程和构建者支持现在位于 Get Started 文档，包括连接、充值、交易以及资助或加速器信息。",
+        "ja": "Base Learn 形式のチュートリアルとビルダー支援は Get Started ドキュメントにまとまっています。接続、資金、取引、グラントやアクセラレーターの案内があります。",
+        "ru": "Обучающие материалы в духе Base Learn и поддержка билдеров сейчас собраны в разделе Get Started: подключение, пополнение, транзакции, гранты и акселераторы."
+      }
+    },
+    {
+      "id": "builder-codes",
+      "section": "Builder Codes / ERC-8021",
+      "url": "https://docs.base.org/specifications/builder-codes/overview",
+      "keywords": ["builder code", "builder codes", "erc-8021", "erc8021", "attribution", "билдер код", "código de builder", "构建者代码", "ビルダーコード"],
+      "summary": {
+        "en": "Builder Codes attribute onchain activity to an app, wallet, or agent. Apps append the code as an ERC-8021 suffix on transaction calldata. Register a project on Base Dashboard to get a code. Use YOUR_BUILDER_CODE in your own integration; Base402 never invents one.",
+        "es": "Los Builder Codes atribuyen actividad onchain a una app, wallet o agente. Se añade el código como sufijo ERC-8021 en el calldata. Registra un proyecto en Base Dashboard para obtenerlo. Usa YOUR_BUILDER_CODE en tu integración; Base402 nunca inventa un código.",
+        "zh": "Builder Code 用于把链上活动归属到应用、钱包或代理。应用会把代码作为 ERC-8021 后缀附加到交易 calldata。在 Base Dashboard 注册项目即可获得代码。集成时请使用 YOUR_BUILDER_CODE；Base402 不会编造代码。",
+        "ja": "Builder Code はオンチェーン活動をアプリ、ウォレット、エージェントに帰属させます。取引 calldata に ERC-8021 サフィックスとして付けます。Base Dashboard でプロジェクトを登録するとコードを取得できます。連携では YOUR_BUILDER_CODE を使い、Base402 がコードを作ることはありません。",
+        "ru": "Builder Code привязывает ончейн-активность к приложению, кошельку или агенту. Код добавляется как суффикс ERC-8021 в calldata транзакции. Чтобы получить код, зарегистрируйте проект в Base Dashboard. В своей интеграции используйте YOUR_BUILDER_CODE; Base402 не выдумывает код."
+      }
+    },
+    {
+      "id": "x402",
+      "section": "x402",
+      "url": "https://docs.base.org/build-on-base/accept-payments/how-micropayments-work",
+      "keywords": ["x402", "micropayment", "pay per request", "что такое x402", "qué es x402", "x402 是什么", "x402とは"],
+      "summary": {
+        "en": "x402 lets an API charge per request. On Base, micropayments can settle sub-cent USDC calls, with the facilitator submitting the settlement transaction. Base402 uses a testnet-only x402 flow on Base Sepolia.",
+        "es": "x402 permite cobrar una API por solicitud. En Base, los micropagos pueden liquidar llamadas USDC de menos de un centavo, y el facilitador envía la transacción de liquidación. Base402 usa un flujo x402 solo de testnet en Base Sepolia.",
+        "zh": "x402 让 API 按请求收费。在 Base 上，微支付可以结算低于一美分的 USDC 调用，并由 facilitator 提交结算交易。Base402 在 Base Sepolia 上使用仅限测试网的 x402 流程。",
+        "ja": "x402 は API をリクエスト単位で課金できます。Base では 1 セント未満の USDC 呼び出しを決済でき、facilitator が決済取引を送ります。Base402 は Base Sepolia のテストネット専用 x402 フローを使います。",
+        "ru": "x402 позволяет API брать оплату за каждый запрос. В Base микроплатежи могут рассчитываться в USDC меньше цента, а facilitator отправляет транзакцию расчёта. Base402 использует x402 только в тестнете Base Sepolia."
+      }
+    },
+    {
+      "id": "fees",
+      "section": "Fees / Gas",
+      "url": "https://docs.base.org/specifications/transactions/network-fees",
+      "keywords": ["gas", "fees", "network fee", "l1 fee", "комиссия", "газ", "tarifas", "手续费", "ガス", "手数料"],
+      "summary": {
+        "en": "A Base transaction can pay an L2 execution fee, an L1 data fee, and sometimes an operator fee, all in ETH. Base402 quest and tagged transfers also charge the app fee of 0.0001 ETH plus Base gas.",
+        "es": "Una transacción en Base puede pagar tarifa de ejecución L2, tarifa de datos L1 y a veces una tarifa de operador, todo en ETH. Las misiones y transferencias etiquetadas de Base402 también cobran la tarifa de la app de 0.0001 ETH más el gas de Base.",
+        "zh": "Base 交易可能支付 L2 执行费、L1 数据费，有时还有运营费，均以 ETH 计价。Base402 的任务和标记转账还会收取 0.0001 ETH 应用费用加 Base gas。",
+        "ja": "Base の取引は L2 実行手数料、L1 データ手数料、場合によりオペレーター手数料を ETH で支払います。Base402 のクエストとタグ付き送金は、アプリ手数料 0.0001 ETH と Base ガスもかかります。",
+        "ru": "Транзакция в Base может включать комиссию исполнения L2, комиссию данных L1 и иногда operator fee, всё в ETH. Квесты и tagged-переводы Base402 также берут комиссию приложения 0.0001 ETH плюс газ Base."
+      }
+    },
+    {
+      "id": "wallet",
+      "section": "Smart Wallet / OnchainKit",
+      "url": "https://docs.base.org/sdks/migrated-products",
+      "keywords": ["smart wallet", "onchainkit", "coinbase wallet", "base account", "умный кошелёк", "smart wallet", "オンチェーンキット", "智能钱包"],
+      "summary": {
+        "en": "OnchainKit is retired. Base Account SDK and Smart Wallet docs moved to Coinbase Developer Platform. New apps should connect wallets and send transactions with wagmi and viem. Any EVM wallet can add Base with chain ID 8453.",
+        "es": "OnchainKit está retirado. La documentación de Base Account SDK y Smart Wallet se movió a Coinbase Developer Platform. Las apps nuevas deben conectar wallets y enviar transacciones con wagmi y viem. Cualquier wallet EVM puede añadir Base con chain ID 8453.",
+        "zh": "OnchainKit 已停用。Base Account SDK 和 Smart Wallet 文档已迁至 Coinbase Developer Platform。新应用应使用 wagmi 和 viem 连接钱包并发送交易。任意 EVM 钱包都可用 chain ID 8453 添加 Base。",
+        "ja": "OnchainKit は終了しました。Base Account SDK と Smart Wallet のドキュメントは Coinbase Developer Platform に移っています。新しいアプリは wagmi と viem でウォレット接続と取引送信を行います。任意の EVM ウォレットに chain ID 8453 で Base を追加できます。",
+        "ru": "OnchainKit снят с поддержки. Документация Base Account SDK и Smart Wallet переехала на Coinbase Developer Platform. Новым приложениям стоит подключать кошельки и отправлять транзакции через wagmi и viem. Любой EVM-кошелёк может добавить Base с chain ID 8453."
+      }
+    },
+    {
+      "id": "build",
+      "section": "Build on Base",
+      "url": "https://docs.base.org/build-on-base/overview",
+      "keywords": ["build on base", "deploy", "payments", "строить на base", "construir en base", "在 base 上构建", "base で構築"],
+      "summary": {
+        "en": "Build on Base covers deploying contracts, accepting payments, integrating DeFi, and using Base-native primitives. Start from the Build on Base overview, then open the guide that matches the product you are shipping.",
+        "es": "Build on Base cubre desplegar contratos, aceptar pagos, integrar DeFi y usar primitivas nativas de Base. Empieza por la vista general y abre la guía del producto que vas a lanzar.",
+        "zh": "Build on Base 涵盖部署合约、接受付款、集成 DeFi 以及使用 Base 原生能力。先看总览，再打开与你要发布的产品对应的指南。",
+        "ja": "Build on Base ではコントラクトのデプロイ、決済、DeFi 連携、Base ネイティブ機能を扱います。まず概要を読み、作るプロダクトに合うガイドを開いてください。",
+        "ru": "Раздел Build on Base описывает деплой контрактов, приём платежей, интеграцию DeFi и нативные примитивы Base. Начните с обзора и откройте гайд под продукт, который запускаете."
+      }
+    }
+  ]
+}

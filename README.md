@@ -1,6 +1,6 @@
 # Base402 — Base tag check & x402 v2 Agent API
 
-Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The single-screen UI ships in English, Spanish, Chinese, Japanese, and Russian. The **?** button beside **Tagged Transaction** opens a short explainer for ERC-8021 attribution, Tagged Transaction, and how to use Verify Tx, Check Wallet, Guild Roles, and Connect Wallet. The header **Guild Roles** button opens a dedicated modal for Base Mainnet Guild checks and 1-click role actions. The header **Docs Quests** button opens a standalone modal for 12 onchain quests across the Base docs.
+Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The UI ships in English, Spanish, Chinese, Japanese, and Russian. The home page verifier accepts a Base wallet or tx hash, with **Check Wallet** and **Send Tagged Tx** shortcuts plus a **What is this?** explainer. The checker uses **Verify Tx**, **Check Wallet**, and **Tagged Tx** tabs. The header **Base Quest** button opens a standalone modal for 12 onchain quests across docs.base.org. The header **Guild Roles** button opens a dedicated modal for Base Mainnet Guild checks and 1-click role actions.
 
 Built by [`satoshinotdead`](https://github.com/satoshinotdead)
 
@@ -74,6 +74,7 @@ The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbas
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 | `GET` | `/api/sepolia/arena` | Sepolia Arena metadata for Track 1 quests, Track 2 challenges, faucets, and optional contract address |
 | `GET` | `/api/sepolia/quests/status?address=0x…` | On-chain Sepolia Arena quest mask and soulbound token ownership, or a `not_deployed` preview |
+| `POST` | `/api/v1/assistant` | Free Ask AI helper. Detects the message language, remembers an explicit language switch, and answers Base402 intents from the built-in guide when no free-tier key is set. Quest questions can return a next-quest action that the drawer runs through the official Base Quest transaction flow |
 
 ## Paid x402 v2 endpoints
 
@@ -137,6 +138,7 @@ Set environment variables in Vercel under **Project Settings → Environment Var
 - `DOCS_QUEST_FEE_ETH` — optional Docs Quests fee, default `0.0001`
 - `BASESCAN_API_KEY` — optional Etherscan v2 key for 100-tx wallet history
 - `WALLETCONNECT_PROJECT_ID` — optional Reown / WalletConnect project ID for mobile QR connect
+- `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` — optional free-tier keys for Ask AI; the built-in guide works with none of them set
 - `BASE_SEPOLIA_RPC`, `BASE_MAINNET_RPC` — optional RPC overrides
 
 Do not put a real Builder Code in the repository or the public UI.

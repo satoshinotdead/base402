@@ -41,6 +41,7 @@ import {
   submitChainChallenge,
   verifyCalldataChallenge,
 } from "./lib/sepolia-challenges.mjs";
+import { answerAssistant, clientIp, takeRateLimit } from "./lib/assistant.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -247,11 +248,41 @@ function discoveryManifest(req) {
       { method: "GET", path: "/api/sepolia/arena" },
       { method: "GET", path: "/api/sepolia/quests/status" },
       { method: "GET", path: "/api/sepolia/quests/actions" },
+      { method: "POST", path: "/api/v1/assistant" },
       { method: "GET", path: "/.well-known/x402.json" },
     ],
     updated: "2026-12-23T00:00:00Z",
   };
 }
+
+app.post("/api/v1/assistant", async (req, res) => {
+  if (!takeRateLimit(clientIp(req))) {
+    sendError(res, 429, "Too many assistant requests. Try again in a minute.");
+    return;
+  }
+  try {
+    const result = await answerAssistant({
+      message: req.body?.message,
+      lang: req.body?.lang,
+      preferredLang: req.body?.preferredLang,
+      context: req.body?.context,
+    });
+    if (!result.ok) {
+      sendError(res, result.status || 400, result.error);
+      return;
+    }
+    res.json({
+      ok: true,
+      mode: result.mode,
+      provider: result.provider,
+      reply: result.reply,
+      action: result.action || null,
+      lang: result.lang || null,
+    });
+  } catch (error) {
+    sendError(res, 502, error instanceof Error ? error.message : String(error));
+  }
+});
 
 app.get("/api/v1/health", (_req, res) => {
   res.json({
