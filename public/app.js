@@ -1,3 +1,10 @@
+import {
+  arenaReceiptSucceeded,
+  isEip5792UnsupportedError,
+  isUserRejectedWalletError,
+  sequentialBatchCalls,
+} from "./arena-batch.js";
+
 const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LANG_KEY = "base402-lang";
@@ -400,6 +407,11 @@ const STRINGS = {
     arenaConnected: "Connected {address}",
     arenaChecked: "Checked {address}",
     arenaBatchUnsupported: "This wallet does not support EIP-5792 batching. Use a batch-capable Base wallet.",
+    arenaBatchFallbackStep:
+      "This wallet does not support EIP-5792 batching. Sequential fallback step {step}/{total}…",
+    arenaBatchFallbackPending:
+      "Sequential fallback step {step}/{total} submitted. Waiting for confirmation…",
+    arenaBatchFallbackSuccess: "Batch quest completed via sequential fallback.",
     arenaEoaSponsored: "This connected account is an EOA. Quest 4 needs a Smart Account / Paymaster so msg.sender is not tx.origin.",
     arenaPreviewAction: "Quest actions unlock after the Base Sepolia arena contract is configured.",
     arenaTxPending: "Transaction submitted. Waiting for confirmation…",
@@ -745,6 +757,11 @@ const STRINGS = {
     arenaConnected: "Conectada {address}",
     arenaChecked: "Revisada {address}",
     arenaBatchUnsupported: "Esta wallet no admite lotes EIP-5792. Usa una wallet Base compatible con lotes.",
+    arenaBatchFallbackStep:
+      "Esta wallet no admite lotes EIP-5792. Paso de respaldo secuencial {step}/{total}…",
+    arenaBatchFallbackPending:
+      "Paso de respaldo secuencial {step}/{total} enviado. Esperando confirmación…",
+    arenaBatchFallbackSuccess: "Misión de lote completada con respaldo secuencial.",
     arenaEoaSponsored: "Esta cuenta es una EOA. La misión 4 necesita una Smart Account / Paymaster para que msg.sender no sea tx.origin.",
     arenaPreviewAction: "Las acciones se desbloquean cuando el contrato de la Arena en Base Sepolia está configurado.",
     arenaTxPending: "Transacción enviada. Esperando confirmación…",
@@ -1082,6 +1099,9 @@ const STRINGS = {
     arenaConnected: "已连接 {address}",
     arenaChecked: "已检查 {address}",
     arenaBatchUnsupported: "此钱包不支持 EIP-5792 批量交易。请使用支持批量的 Base 钱包。",
+    arenaBatchFallbackStep: "此钱包不支持 EIP-5792 批量交易。正在按顺序回退执行第 {step}/{total} 步…",
+    arenaBatchFallbackPending: "顺序回退第 {step}/{total} 步已提交，正在等待确认…",
+    arenaBatchFallbackSuccess: "批量任务已通过顺序回退完成。",
     arenaEoaSponsored: "当前账户是 EOA。任务 4 需要智能账户 / Paymaster，使 msg.sender 不等于 tx.origin。",
     arenaPreviewAction: "配置 Base Sepolia 竞技场合约后即可执行任务。",
     arenaTxPending: "交易已提交，正在等待确认…",
@@ -1427,6 +1447,10 @@ const STRINGS = {
     arenaConnected: "接続中 {address}",
     arenaChecked: "確認済み {address}",
     arenaBatchUnsupported: "このウォレットは EIP-5792 バッチに対応していません。バッチ対応の Base ウォレットを使ってください。",
+    arenaBatchFallbackStep:
+      "このウォレットは EIP-5792 バッチに対応していません。順次フォールバック {step}/{total}…",
+    arenaBatchFallbackPending: "順次フォールバック {step}/{total} を送信しました。確認を待っています…",
+    arenaBatchFallbackSuccess: "バッチクエストを順次フォールバックで完了しました。",
     arenaEoaSponsored: "接続中のアカウントは EOA です。クエスト 4 では msg.sender が tx.origin と異なるよう、スマートアカウント / Paymaster が必要です。",
     arenaPreviewAction: "Base Sepolia のアリーナ契約が設定されるとクエスト操作が使えます。",
     arenaTxPending: "取引を送信しました。確認を待っています…",
@@ -1772,6 +1796,10 @@ const STRINGS = {
     arenaConnected: "Подключён {address}",
     arenaChecked: "Проверен {address}",
     arenaBatchUnsupported: "Этот кошелёк не поддерживает пакеты EIP-5792. Используйте кошелёк Base с поддержкой пакетов.",
+    arenaBatchFallbackStep:
+      "Этот кошелёк не поддерживает пакеты EIP-5792. Последовательный запасной шаг {step}/{total}…",
+    arenaBatchFallbackPending: "Последовательный шаг {step}/{total} отправлен. Ждём подтверждения…",
+    arenaBatchFallbackSuccess: "Пакетный квест выполнен через последовательный запасной путь.",
     arenaEoaSponsored: "Подключённый аккаунт — EOA. Для квеста 4 нужен Smart Account / Paymaster, чтобы msg.sender не совпадал с tx.origin.",
     arenaPreviewAction: "Действия квестов откроются после настройки контракта арены в Base Sepolia.",
     arenaTxPending: "Транзакция отправлена. Ждём подтверждения…",
@@ -4018,6 +4046,7 @@ async function sendArenaQuest(questId) {
     }
 
     let hash = "";
+    let sequentialFallback = false;
     if (quest.action === "batch") {
       try {
         const result = await ethereum.request({
@@ -4035,9 +4064,10 @@ async function sendArenaQuest(questId) {
         });
         hash = typeof result === "string" ? result : result?.id || "";
       } catch (error) {
-        if (walletErrorCode(error) === 4001) throw error;
-        showError("arena-error", t("arenaBatchUnsupported"));
-        return;
+        if (isUserRejectedWalletError(error) || walletErrorCode(error) === 4001) throw error;
+        if (!isEip5792UnsupportedError(error)) throw error;
+        sequentialFallback = true;
+        hash = await sendArenaSequentialBatch({ ethereum, from, action });
       }
     } else {
       hash = await ethereum.request({
@@ -4046,7 +4076,13 @@ async function sendArenaQuest(questId) {
       });
     }
 
-    if (TX_HASH_PATTERN.test(String(hash || ""))) {
+    if (sequentialFallback) {
+      arenaTxStatus = {
+        text: t("arenaBatchFallbackSuccess"),
+        href: TX_HASH_PATTERN.test(String(hash || "")) ? `https://sepolia.basescan.org/tx/${hash}` : "",
+      };
+      renderArenaTxStatus();
+    } else if (TX_HASH_PATTERN.test(String(hash || ""))) {
       arenaTxStatus = {
         text: t("arenaTxPending"),
         href: `https://sepolia.basescan.org/tx/${hash}`,
@@ -4062,15 +4098,48 @@ async function sendArenaQuest(questId) {
     }
     await loadArenaStatus();
   } catch (error) {
-    const code = walletErrorCode(error);
+    const rejected = isUserRejectedWalletError(error) || walletErrorCode(error) === 4001;
     showError(
       "arena-error",
-      code === 4001 ? t("errRejected") : error?.message === "wrong-network" ? t("arenaWrongNetwork") : t("errArenaAction"),
+      rejected ? t("errRejected") : error?.message === "wrong-network" ? t("arenaWrongNetwork") : t("errArenaAction"),
     );
   } finally {
     arenaBusy = false;
     renderArenaPanel();
   }
+}
+
+async function sendArenaSequentialBatch({ ethereum, from, action }) {
+  const calls = sequentialBatchCalls(action);
+  if (!calls.length) throw new Error("missing-batch-calls");
+  let lastHash = "";
+  for (let index = 0; index < calls.length; index++) {
+    const step = index + 1;
+    const total = calls.length;
+    arenaTxStatus = {
+      text: t("arenaBatchFallbackStep").replace("{step}", String(step)).replace("{total}", String(total)),
+    };
+    renderArenaTxStatus();
+    const call = calls[index];
+    const hash = await ethereum.request({
+      method: "eth_sendTransaction",
+      params: [{ from, to: call.to, data: call.data, value: call.value || "0x0" }],
+    });
+    lastHash = hash;
+    if (!TX_HASH_PATTERN.test(String(hash || ""))) {
+      throw new Error("missing-batch-hash");
+    }
+    arenaTxStatus = {
+      text: t("arenaBatchFallbackPending").replace("{step}", String(step)).replace("{total}", String(total)),
+      href: `https://sepolia.basescan.org/tx/${hash}`,
+    };
+    renderArenaTxStatus();
+    const receipt = await waitForArenaReceipt(hash);
+    if (!arenaReceiptSucceeded(receipt)) {
+      throw new Error("batch-step-failed");
+    }
+  }
+  return lastHash;
 }
 
 async function arenaChallengeBody(challenge) {

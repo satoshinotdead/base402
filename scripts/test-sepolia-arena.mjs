@@ -19,6 +19,12 @@ import {
   verifyCalldataChallenge,
 } from "../lib/sepolia-challenges.mjs";
 import { decodeCalldata } from "../lib/erc8021.mjs";
+import {
+  appendArenaDataSuffix,
+  isEip5792UnsupportedError,
+  isUserRejectedWalletError,
+  sequentialBatchCalls,
+} from "../public/arena-batch.js";
 import solc from "solc";
 
 process.env.PATH = `${process.env.HOME}/.foundry/bin:${process.env.PATH || ""}`;
@@ -222,15 +228,29 @@ try {
 
   const stepA = encodeFunctionData({ abi: compiled.abi, functionName: "stepBatchA" });
   const stepB = encodeFunctionData({ abi: compiled.abi, functionName: "stepBatchB" });
-  await send(withSuffix(stepA, [PLACEHOLDER_CODE]));
-  await expectRevert(withSuffix(stepB, [PLACEHOLDER_CODE]), "quest 3 different block");
+  await expectRevert(withSuffix(stepB, [PLACEHOLDER_CODE]), "quest 3 step B without step A");
+  const sequentialA = await send(withSuffix(stepA, [PLACEHOLDER_CODE]));
+  assert(sequentialA.status === "success", "quest 3 sequential step A");
+  const sequentialB = await send(withSuffix(stepB, [PLACEHOLDER_CODE]));
+  assert(sequentialB.status === "success", "quest 3 sequential step B");
+  mask = await publicClient.readContract({
+    address: arena,
+    abi: compiled.abi,
+    functionName: "completedMask",
+    args: [builder.address],
+  });
+  assert(Number(mask) & 4, "quest 3 sequential fallback sets bit 2");
+  console.log("ok  quest 3 sequential EOA fallback");
 
+  const batchBuilder = privateKeyToAccount(generatePrivateKey());
+  await fund(batchBuilder.address);
+  const batchWallet = createWalletClient({ account: batchBuilder, transport: http(RPC) });
   await rpc("evm_setAutomine", [false]);
-  const pendingA = await builderWallet.sendTransaction({
+  const pendingA = await batchWallet.sendTransaction({
     to: arena,
     data: withSuffix(stepA, [PLACEHOLDER_CODE]),
   });
-  const pendingB = await builderWallet.sendTransaction({
+  const pendingB = await batchWallet.sendTransaction({
     to: arena,
     data: withSuffix(stepB, [PLACEHOLDER_CODE]),
   });
@@ -239,13 +259,13 @@ try {
   const receiptA = await publicClient.waitForTransactionReceipt({ hash: pendingA });
   const receiptB = await publicClient.waitForTransactionReceipt({ hash: pendingB });
   assert(receiptA.status === "success" && receiptB.status === "success", "quest 3 same-block EOA batch");
-  mask = await publicClient.readContract({
+  const batchMask = await publicClient.readContract({
     address: arena,
     abi: compiled.abi,
     functionName: "completedMask",
-    args: [builder.address],
+    args: [batchBuilder.address],
   });
-  assert(Number(mask) & 4, "quest 3 sets bit 2");
+  assert(Number(batchMask) & 4, "quest 3 same-block sets bit 2");
   console.log("ok  quest 3 same-block batch");
 
   const sponsored = encodeFunctionData({
@@ -412,6 +432,19 @@ try {
   assert(actions.builderCode === "bc_base402", "arena default code");
   assert(typeof actions.actions?.["attribution-check-in"]?.data === "string", "quest 1 action data");
   assert(actions.actions["attribution-check-in"].data.toLowerCase().endsWith("80218021802180218021802180218021"), "quest 1 suffix");
+  const batchAction = actions.actions?.["atomic-batch"];
+  assert(Array.isArray(batchAction?.calls) && batchAction.calls.length === 2, "quest 3 batch calls");
+  assert(typeof batchAction.dataSuffix === "string" && batchAction.dataSuffix.startsWith("0x"), "quest 3 dataSuffix");
+  const sequentialCalls = sequentialBatchCalls(batchAction);
+  assert(sequentialCalls.length === 2, "quest 3 sequential call count");
+  for (const call of sequentialCalls) {
+    assert(call.data.toLowerCase().endsWith(batchAction.dataSuffix.slice(2).toLowerCase()), "quest 3 sequential suffix");
+    assert(call.data.toLowerCase().endsWith("80218021802180218021802180218021"), "quest 3 sequential marker");
+  }
+  assert(
+    appendArenaDataSuffix("0xabcd", batchAction.dataSuffix).toLowerCase().endsWith(batchAction.dataSuffix.slice(2).toLowerCase()),
+    "append suffix helper",
+  );
   console.log("ok  GET /api/sepolia/quests/actions");
 
   const missing = await fetch(`${base}/api/sepolia/quests/status`);
@@ -480,6 +513,21 @@ try {
 
   const decodedHint = decodeCalldata(started.encodeHint);
   assert(decodedHint.schemaId === 0, "encode hint schema");
+
+  assert(isUserRejectedWalletError({ code: 4001, message: "User rejected the request." }), "reject 4001");
+  assert(!isEip5792UnsupportedError({ code: 4001, message: "User rejected the request." }), "reject is not fallback");
+  assert(isEip5792UnsupportedError({ code: -32601, message: "Method not found" }), "fallback -32601");
+  assert(isEip5792UnsupportedError({ code: -32004, message: "Method not supported" }), "fallback -32004");
+  assert(
+    isEip5792UnsupportedError({ name: "UnsupportedProviderMethodError", message: "wallet_sendCalls" }),
+    "fallback UnsupportedProviderMethodError",
+  );
+  assert(
+    isEip5792UnsupportedError({ message: 'The method "wallet_sendCalls" does not exist / is not available.' }),
+    "fallback provider message",
+  );
+  assert(!isEip5792UnsupportedError({ code: -32000, message: "insufficient funds" }), "no fallback on unrelated errors");
+  console.log("ok  EIP-5792 fallback error classification");
 } finally {
   if (server) server.kill("SIGTERM");
   anvil.kill("SIGTERM");
