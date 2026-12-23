@@ -1,6 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LANG_KEY = "base402-lang";
+const THEME_KEY = "base402-theme";
 const LANGS = ["en", "es", "zh", "ja", "ru"];
 const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
 const ADDRESS_PATTERN = /^0x[0-9a-fA-F]{40}$/;
@@ -40,6 +41,8 @@ const STRINGS = {
     description: "Paste a Base wallet address or transaction hash to check Base Build Season attribution.",
     homeAria: "Base402 home",
     langAria: "Language",
+    themeToLight: "Switch to light theme",
+    themeToDark: "Switch to dark theme",
     modesAria: "Modes",
     networkAria: "Network",
     badge: "BASE BUILD SEASON · ERC-8021",
@@ -300,6 +303,8 @@ const STRINGS = {
     description: "Pega una wallet o un hash de Base para comprobar la atribución de Base Build Season.",
     homeAria: "inicio de Base402",
     langAria: "Idioma",
+    themeToLight: "Cambiar a tema claro",
+    themeToDark: "Cambiar a tema oscuro",
     modesAria: "Modos",
     networkAria: "Red",
     badge: "TEMPORADA BASE BUILD · ERC-8021",
@@ -560,6 +565,8 @@ const STRINGS = {
     description: "粘贴 Base 钱包地址或交易哈希，检查是否计入 Base Build Season。",
     homeAria: "Base402 首页",
     langAria: "语言",
+    themeToLight: "切换到浅色主题",
+    themeToDark: "切换到深色主题",
     modesAria: "模式",
     networkAria: "网络",
     badge: "BASE 构建季 · ERC-8021",
@@ -814,6 +821,8 @@ const STRINGS = {
     description: "Base のウォレットまたは tx ハッシュを貼り付けて Base Build Season の帰属を確認します。",
     homeAria: "Base402 ホーム",
     langAria: "言語",
+    themeToLight: "ライトテーマに切り替え",
+    themeToDark: "ダークテーマに切り替え",
     modesAria: "モード",
     networkAria: "ネットワーク",
     badge: "BASE BUILD シーズン · ERC-8021",
@@ -1074,6 +1083,8 @@ const STRINGS = {
     description: "Вставьте адрес кошелька или хеш Base, чтобы проверить атрибуцию Base Build Season.",
     homeAria: "главная Base402",
     langAria: "Язык",
+    themeToLight: "Переключить на светлую тему",
+    themeToDark: "Переключить на тёмную тему",
     modesAria: "Режимы",
     networkAria: "Сеть",
     badge: "СЕЗОН BASE BUILD · ERC-8021",
@@ -1357,6 +1368,43 @@ function showError(id, message) {
   node.textContent = message;
 }
 
+function readStoredTheme() {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+  } catch {
+    /* ignore quota / private mode */
+  }
+  return "dark";
+}
+
+function persistTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    /* ignore quota / private mode */
+  }
+}
+
+let currentTheme = readStoredTheme();
+
+function applyTheme(theme) {
+  currentTheme = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  document.documentElement.style.colorScheme = currentTheme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", currentTheme === "light" ? "#F4F7FC" : "#06080E");
+  const button = $("theme-btn");
+  if (button) {
+    const nextKey = currentTheme === "light" ? "themeToDark" : "themeToLight";
+    button.setAttribute("aria-label", t(nextKey));
+    button.setAttribute("aria-pressed", String(currentTheme === "light"));
+    button.setAttribute("data-i18n-aria", nextKey);
+  }
+  persistTheme(currentTheme);
+  window.dispatchEvent(new Event("base402-theme"));
+}
+
 function readStoredLang() {
   try {
     const stored = localStorage.getItem(LANG_KEY);
@@ -1504,6 +1552,7 @@ function applyStaticI18n() {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-selected", String(active));
   });
+  applyTheme(currentTheme);
 }
 
 function suffixLengthBytes(report) {
@@ -1784,6 +1833,10 @@ function setLangMenuOpen(open) {
   wrap.classList.toggle("is-open", open);
   trigger.setAttribute("aria-expanded", String(open));
 }
+
+$("theme-btn")?.addEventListener("click", () => {
+  applyTheme(currentTheme === "light" ? "dark" : "light");
+});
 
 $("lang-trigger").addEventListener("click", (event) => {
   event.stopPropagation();
@@ -2123,16 +2176,24 @@ function startGrid() {
     ctx.scale(devicePixelRatio, devicePixelRatio);
     const w = window.innerWidth;
     const h = window.innerHeight;
-    ctx.globalCompositeOperation = "lighter";
+    const light = document.documentElement.getAttribute("data-theme") === "light";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
     for (const blob of blobs) {
       const t = reduceMotion ? blob.phase : blob.phase + frame * blob.speed;
       const x = (blob.x + Math.sin(t) * 0.08) * w;
       const y = (blob.y + Math.cos(t * 0.85) * 0.07) * h;
       const radius = blob.r * Math.max(w, h);
+      const color = light
+        ? blob.color === "56, 189, 248"
+          ? "147, 197, 253"
+          : blob.color === "37, 99, 235"
+            ? "59, 130, 246"
+            : blob.color
+        : blob.color;
       const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      gradient.addColorStop(0, `rgba(${blob.color}, 0.28)`);
-      gradient.addColorStop(0.45, `rgba(${blob.color}, 0.1)`);
-      gradient.addColorStop(1, `rgba(${blob.color}, 0)`);
+      gradient.addColorStop(0, `rgba(${color}, ${light ? 0.22 : 0.28})`);
+      gradient.addColorStop(0.45, `rgba(${color}, ${light ? 0.1 : 0.1})`);
+      gradient.addColorStop(1, `rgba(${color}, 0)`);
       ctx.fillStyle = gradient;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -2145,6 +2206,9 @@ function startGrid() {
   resize();
   window.addEventListener("resize", () => {
     resize();
+    if (reduceMotion) draw(0);
+  });
+  window.addEventListener("base402-theme", () => {
     if (reduceMotion) draw(0);
   });
   requestAnimationFrame(draw);

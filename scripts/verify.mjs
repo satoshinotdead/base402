@@ -102,6 +102,8 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="walletconnect-btn"'), "landing page missing WalletConnect option");
   assert(text.includes('id="wallet-tx-toggle"'), "landing page missing wallet transactions toggle");
   assert(text.includes('id="lang-switch"'), "landing page missing language switcher");
+  assert(text.includes('id="theme-btn"'), "landing page missing theme switcher");
+  assert(text.includes("base402-theme"), "landing page missing theme persistence boot");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
   assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
@@ -126,6 +128,8 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("max-width: 760px") || text.includes("min(760px, 100%)"), "styles missing Guild Roles modal width");
   assert(text.includes("--header-max: 1120px"), "styles missing wider header for feature pills");
   assert(text.includes("--bg: #06080e"), "styles missing midnight liquid background");
+  assert(text.includes('html[data-theme="light"]'), "styles missing light theme");
+  assert(text.includes("--bg: #f4f7fc"), "styles missing light alabaster background");
   assert(text.includes("--blue: #0052ff"), "styles missing Base Blue accent");
   assert(text.includes("backdrop-filter:"), "styles missing liquid glass blur");
   assert(text.includes(".about-btn"), "styles missing About button");
@@ -162,6 +166,16 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes('$("tx-modal")'), "app.js missing tx-modal stacking");
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
   assert(text.includes("docs-quests-modal"), "app.js missing Docs Quests modal handler");
+  assert(text.includes("base402-theme"), "app.js missing theme persistence");
+  for (const label of [
+    "Switch to light theme",
+    "Cambiar a tema claro",
+    "切换到浅色主题",
+    "ライトテーマに切り替え",
+    "Переключить на светлую тему",
+  ]) {
+    assert(text.includes(label), `app.js missing localized theme label: ${label}`);
+  }
   if (EXPECTED_BUILDER_CODE) {
     assert(!text.includes(EXPECTED_BUILDER_CODE), "app.js leaked BUILDER_CODE");
   }

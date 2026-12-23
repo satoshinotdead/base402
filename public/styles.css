@@ -285,7 +285,8 @@ body.modal-open {
 }
 
 .wallet-btn,
-.lang-trigger {
+.lang-trigger,
+.theme-btn {
   min-height: 36px;
   padding: 0 12px;
   border-radius: var(--radius-control);
@@ -296,6 +297,39 @@ body.modal-open {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
+.theme-btn {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--glass-rim);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.theme-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+html[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+html[data-theme="light"] .theme-icon-moon {
+  display: grid;
+  place-items: center;
+}
+
 .wallet-btn {
   gap: 8px;
 }
@@ -303,7 +337,8 @@ body.modal-open {
 .wallet-btn:hover,
 .wallet-connect.is-open .wallet-btn,
 .lang-trigger:hover,
-.lang.is-open .lang-trigger {
+.lang.is-open .lang-trigger,
+.theme-btn:hover {
   border-color: rgba(125, 176, 255, 0.45);
   background: rgba(255, 255, 255, 0.08);
   box-shadow: var(--glass-rim), 0 0 18px rgba(0, 82, 255, 0.18);
@@ -1011,6 +1046,7 @@ input:focus {
 .modal-close:focus-visible,
 .modal-consent input:focus-visible,
 .wallet-btn:focus-visible,
+.theme-btn:focus-visible,
 .about-btn:focus-visible,
 .guild-btn:focus-visible,
 .docs-quests-btn:focus-visible,
@@ -1530,6 +1566,190 @@ input:focus {
   }
 }
 
+html[data-theme="light"] {
+  --bg: #f4f7fc;
+  --bg-2: #eef3fa;
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-2: rgba(255, 255, 255, 0.78);
+  --blue: #0052ff;
+  --blue-2: #3b82f6;
+  --blue-3: #93c5fd;
+  --blue-soft: rgba(0, 82, 255, 0.1);
+  --ink: #0b1220;
+  --muted: #475569;
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.14);
+  --pass: #0f9f6e;
+  --pass-bg: rgba(15, 159, 110, 0.12);
+  --fail: #dc3d4a;
+  --fail-bg: rgba(220, 61, 74, 0.1);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.55);
+  --glass-shadow: 0 16px 40px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(0, 82, 255, 0.12), transparent 55%),
+    radial-gradient(900px 600px at 92% 8%, rgba(147, 197, 253, 0.28), transparent 50%),
+    radial-gradient(800px 700px at 70% 100%, rgba(59, 130, 246, 0.12), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+}
+
+html[data-theme="light"] .liquid-orb {
+  opacity: 0.38;
+}
+
+html[data-theme="light"] .liquid-orb-a {
+  background: #0052ff;
+}
+
+html[data-theme="light"] .liquid-orb-b {
+  background: #93c5fd;
+  opacity: 0.42;
+}
+
+html[data-theme="light"] .liquid-orb-c {
+  background: #3b82f6;
+  opacity: 0.28;
+}
+
+html[data-theme="light"] .logo-mark {
+  box-shadow:
+    0 0 14px rgba(0, 82, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="light"] .docs-quests-btn,
+html[data-theme="light"] .guild-btn {
+  border-color: rgba(0, 82, 255, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    var(--glass-rim),
+    0 0 0 1px rgba(0, 82, 255, 0.08),
+    0 8px 22px rgba(0, 82, 255, 0.1);
+}
+
+html[data-theme="light"] .docs-quests-btn:hover,
+html[data-theme="light"] .docs-quests-btn[aria-expanded="true"],
+html[data-theme="light"] .guild-btn:hover,
+html[data-theme="light"] .guild-btn[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 82, 255, 0.38);
+  box-shadow:
+    var(--glass-rim),
+    0 0 0 1px rgba(0, 82, 255, 0.14),
+    0 10px 26px rgba(0, 82, 255, 0.16);
+}
+
+html[data-theme="light"] .nav-icon,
+html[data-theme="light"] .info-icon,
+html[data-theme="light"] .card-status-icon {
+  color: #0b1220;
+}
+
+html[data-theme="light"] .nav-badge {
+  border-color: rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.8);
+  color: #0b1220;
+}
+
+html[data-theme="light"] .lang-trigger,
+html[data-theme="light"] .theme-btn,
+html[data-theme="light"] .wallet-btn,
+html[data-theme="light"] .pill-btn,
+html[data-theme="light"] .about-btn {
+  color: #0b1220;
+}
+
+html[data-theme="light"] .lang-menu,
+html[data-theme="light"] .wallet-menu,
+html[data-theme="light"] .modal {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme="light"] .lang-option:hover,
+html[data-theme="light"] .lang-option.is-active,
+html[data-theme="light"] .wallet-menu-item:hover,
+html[data-theme="light"] .pill-btn:hover,
+html[data-theme="light"] .about-btn:hover,
+html[data-theme="light"] .info-card:hover,
+html[data-theme="light"] .wallet-btn:hover,
+html[data-theme="light"] .theme-btn:hover,
+html[data-theme="light"] .lang-trigger:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="light"] h1 {
+  text-shadow: none;
+}
+
+html[data-theme="light"] input {
+  background: rgba(255, 255, 255, 0.72);
+  color: #0b1220;
+}
+
+html[data-theme="light"] input::placeholder {
+  color: #64748b;
+}
+
+html[data-theme="light"] .season-badge {
+  color: #334155;
+}
+
+html[data-theme="light"] .tabs,
+html[data-theme="light"] .tab-ink {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="light"] .tab-ink {
+  border-color: rgba(0, 82, 255, 0.16);
+  box-shadow: var(--glass-rim), 0 8px 18px rgba(0, 82, 255, 0.1);
+}
+
+html[data-theme="light"] .card-breakdown,
+html[data-theme="light"] .modal-kicker,
+html[data-theme="light"] .guild-open,
+html[data-theme="light"] .guild-claim {
+  color: #334155;
+}
+
+html[data-theme="light"] .card-link,
+html[data-theme="light"] .role-link,
+html[data-theme="light"] .quest-done-link,
+html[data-theme="light"] .tagged-status a,
+html[data-theme="light"] .tx-hash {
+  color: #0052ff;
+}
+
+html[data-theme="light"] .card-link:hover,
+html[data-theme="light"] .role-link:hover,
+html[data-theme="light"] .quest-done-link:hover,
+html[data-theme="light"] .tagged-status a:hover {
+  color: #1d4ed8;
+}
+
+html[data-theme="light"] .modal-backdrop {
+  background: rgba(244, 247, 252, 0.42);
+}
+
+html[data-theme="light"] .docs-quests-bar {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .wallet-option {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme="light"] .wallet-option-wc {
+  color: #0052ff;
+}
+
+html[data-theme="light"] .btn-ghost {
+  color: #475569;
+}
+
 @media (max-width: 860px) {
   .shell {
     width: min(var(--header-max), calc(100% - 24px));
@@ -1594,6 +1814,11 @@ input:focus {
     text-overflow: ellipsis;
   }
 
+  .theme-btn {
+    width: 34px;
+    min-height: 34px;
+  }
+
   .tx-time {
     display: none;
   }
@@ -1611,7 +1836,8 @@ input:focus {
   .btn::after,
   .tab-ink,
   .pill-btn,
-  .info-card {
+  .info-card,
+  .theme-btn {
     animation: none !important;
     transition: none !important;
   }
