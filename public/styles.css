@@ -1439,12 +1439,12 @@ input:focus {
 }
 
 html[data-theme="light"] .guild-modal-chrome {
-  background: rgba(255, 255, 255, 0.96);
+  background: #f3f4f7;
   border-bottom-color: rgba(15, 23, 42, 0.1);
 }
 
 html[data-theme="light"] .modal-guild .guild-modal-body {
-  background: rgba(244, 247, 252, 0.72);
+  background: rgba(236, 238, 242, 0.88);
 }
 
 .guild-head {
@@ -1517,10 +1517,10 @@ html[data-theme="light"] .modal-guild .guild-modal-body {
 }
 
 html[data-theme="light"] .modal-guild .role-card {
-  border-color: rgba(15, 23, 42, 0.07);
-  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(15, 23, 42, 0.08);
+  background: rgba(243, 244, 247, 0.86);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
     0 4px 12px rgba(15, 23, 42, 0.035);
 }
 
@@ -1528,7 +1528,7 @@ html[data-theme="light"] .modal-guild .role-card.is-complete {
   border-color: rgba(22, 163, 74, 0.34);
   background: rgba(34, 197, 94, 0.15);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
     0 0 16px rgba(34, 197, 94, 0.12);
 }
 
@@ -1794,10 +1794,10 @@ html[data-theme="light"] .modal-guild .role-card.is-complete {
 }
 
 html[data-theme="light"] {
-  --bg: #f4f7fc;
-  --bg-2: #eef3fa;
-  --surface: rgba(255, 255, 255, 0.68);
-  --surface-2: rgba(255, 255, 255, 0.78);
+  --bg: #eef0f4;
+  --bg-2: #e6e8ed;
+  --surface: rgba(244, 245, 248, 0.82);
+  --surface-2: rgba(234, 236, 239, 0.9);
   --blue: #0052ff;
   --blue-2: #3b82f6;
   --blue-3: #93c5fd;
@@ -1810,16 +1810,16 @@ html[data-theme="light"] {
   --pass-bg: rgba(15, 159, 110, 0.12);
   --fail: #dc3d4a;
   --fail-bg: rgba(220, 61, 74, 0.1);
-  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.55);
-  --glass-shadow: 0 16px 40px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.4);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.46), inset 1px 0 0 rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 16px 40px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
 html[data-theme="light"],
 html[data-theme="light"] body {
   background:
-    radial-gradient(1200px 700px at 12% -10%, rgba(0, 82, 255, 0.12), transparent 55%),
-    radial-gradient(900px 600px at 92% 8%, rgba(147, 197, 253, 0.28), transparent 50%),
-    radial-gradient(800px 700px at 70% 100%, rgba(59, 130, 246, 0.12), transparent 55%),
+    radial-gradient(1200px 700px at 12% -10%, rgba(0, 82, 255, 0.08), transparent 55%),
+    radial-gradient(900px 600px at 92% 8%, rgba(147, 197, 253, 0.16), transparent 50%),
+    radial-gradient(800px 700px at 70% 100%, rgba(59, 130, 246, 0.08), transparent 55%),
     var(--bg);
   color: var(--ink);
 }
@@ -1845,13 +1845,13 @@ html[data-theme="light"] .liquid-orb-c {
 html[data-theme="light"] .logo-mark {
   box-shadow:
     0 0 14px rgba(0, 82, 255, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 html[data-theme="light"] .docs-quests-btn,
 html[data-theme="light"] .guild-btn {
   border-color: rgba(0, 82, 255, 0.22);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(243, 244, 247, 0.86);
   box-shadow:
     var(--glass-rim),
     0 0 0 1px rgba(0, 82, 255, 0.08),
@@ -1862,7 +1862,7 @@ html[data-theme="light"] .docs-quests-btn:hover,
 html[data-theme="light"] .docs-quests-btn[aria-expanded="true"],
 html[data-theme="light"] .guild-btn:hover,
 html[data-theme="light"] .guild-btn[aria-expanded="true"] {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(240, 241, 244, 0.94);
   border-color: rgba(0, 82, 255, 0.38);
   box-shadow:
     var(--glass-rim),
@@ -1878,7 +1878,7 @@ html[data-theme="light"] .card-status-icon {
 
 html[data-theme="light"] .nav-badge {
   border-color: rgba(15, 23, 42, 0.08);
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(243, 244, 247, 0.9);
   color: #0b1220;
 }
 
@@ -1892,12 +1892,12 @@ html[data-theme="light"] .about-btn {
 
 html[data-theme="light"] .wallet-menu,
 html[data-theme="light"] .modal {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(244, 245, 248, 0.88);
 }
 
 html[data-theme="light"] .lang-menu {
   border-color: rgba(15, 23, 42, 0.12);
-  background: #ffffff;
+  background: #f3f4f7;
   box-shadow:
     0 18px 40px rgba(15, 23, 42, 0.12),
     0 0 0 1px rgba(15, 23, 42, 0.04);
@@ -1916,7 +1916,7 @@ html[data-theme="light"] .info-card:hover,
 html[data-theme="light"] .wallet-btn:hover,
 html[data-theme="light"] .theme-btn:hover,
 html[data-theme="light"] .lang-trigger:hover {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(234, 236, 239, 0.96);
 }
 
 html[data-theme="light"] h1 {
@@ -1924,7 +1924,7 @@ html[data-theme="light"] h1 {
 }
 
 html[data-theme="light"] input {
-  background: rgba(255, 255, 255, 0.72);
+  background: #eef0f3;
   color: #0b1220;
 }
 
@@ -1938,7 +1938,7 @@ html[data-theme="light"] .season-badge {
 
 html[data-theme="light"] .tabs,
 html[data-theme="light"] .tab-ink {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(234, 236, 239, 0.78);
 }
 
 html[data-theme="light"] .tab-ink {
@@ -1969,7 +1969,7 @@ html[data-theme="light"] .tagged-status a:hover {
 }
 
 html[data-theme="light"] .modal-backdrop {
-  background: rgba(244, 247, 252, 0.42);
+  background: rgba(238, 240, 244, 0.52);
 }
 
 html[data-theme="light"] .docs-quests-bar {
@@ -1986,7 +1986,7 @@ html[data-theme="light"] .docs-quests-filters .tx-filter.is-active {
 }
 
 html[data-theme="light"] .wallet-option {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(243, 244, 247, 0.9);
 }
 
 html[data-theme="light"] .wallet-option-wc {
@@ -2318,7 +2318,7 @@ html[data-theme="light"] .tagged-cta:hover {
 }
 
 html[data-theme="light"] .ask-ai-code pre {
-  background: rgba(255, 255, 255, 0.72);
+  background: #eef0f3;
 }
 
 .ask-ai-loading {
@@ -2335,7 +2335,11 @@ html[data-theme="light"] .ask-ai-code pre {
 }
 
 html[data-theme="light"] .ask-ai-drawer {
-  background: rgba(244, 247, 252, 0.36);
+  background: rgba(238, 240, 244, 0.46);
+}
+
+html[data-theme="light"] .ask-ai-panel {
+  background: rgba(244, 245, 248, 0.9);
 }
 
 @media (max-width: 860px) {

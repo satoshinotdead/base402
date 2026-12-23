@@ -1575,7 +1575,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", currentTheme);
   document.documentElement.style.colorScheme = currentTheme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", currentTheme === "light" ? "#F4F7FC" : "#06080E");
+  if (meta) meta.setAttribute("content", currentTheme === "light" ? "#EEF0F4" : "#06080E");
   const button = $("theme-btn");
   if (button) {
     const nextKey = currentTheme === "light" ? "themeToDark" : "themeToLight";

@@ -118,7 +118,7 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("base402-theme"), "landing page missing theme persistence boot");
   assert(text.includes('data-theme="light"'), "landing page missing default light theme");
   assert(text.includes('var theme = "light"'), "landing page missing light theme first-load default");
-  assert(text.includes('content="#F4F7FC"'), "landing page missing light theme-color");
+  assert(text.includes('content="#EEF0F4"'), "landing page missing light theme-color");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
   assert(!text.includes("Build Tag"), "landing page still shows the Build Tag tab");
@@ -156,7 +156,7 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("--header-max: 1120px"), "styles missing wider header for feature pills");
   assert(text.includes("--bg: #06080e"), "styles missing midnight liquid background");
   assert(text.includes('html[data-theme="light"]'), "styles missing light theme");
-  assert(text.includes("--bg: #f4f7fc"), "styles missing light alabaster background");
+  assert(text.includes("--bg: #eef0f4"), "styles missing light matte off-white background");
   assert(text.includes("--blue: #0052ff"), "styles missing Base Blue accent");
   assert(text.includes("backdrop-filter:"), "styles missing liquid glass blur");
   assert(text.includes("--nav-control: 38px"), "styles missing uniform navbar control height");
@@ -164,7 +164,7 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes(".info-detail"), "styles missing focused info detail panel");
   assert(text.includes("grid-template-columns: 1fr auto 1fr"), "styles missing centered desktop navbar");
   assert(text.includes("background: #0b0f19"), "styles missing opaque dark language menu");
-  assert(text.includes("html[data-theme=\"light\"] .lang-menu") && text.includes("background: #ffffff"), "styles missing opaque light language menu");
+  assert(text.includes("html[data-theme=\"light\"] .lang-menu") && text.includes("background: #f3f4f7"), "styles missing opaque light language menu");
   assert(text.includes("backdrop-filter: blur(28px)"), "styles missing language menu blur");
   assert(text.includes(".tagged-cta"), "styles missing tagged CTA");
   assert(text.includes("tagged-shimmer 8s"), "styles missing tagged CTA shimmer");
