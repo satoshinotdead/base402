@@ -17,6 +17,8 @@
   --fail-bg: rgba(240, 113, 120, 0.14);
   --radius-card: 20px;
   --radius-control: 12px;
+  --nav-control: 38px;
+  --nav-radius: 12px;
   --max: 880px;
   --header-max: 1120px;
   --glass-blur: blur(24px) saturate(180%);
@@ -178,14 +180,19 @@ body.modal-open {
 
 .top-actions {
   justify-content: flex-end;
+  align-items: center;
   gap: 8px;
   min-width: 0;
+  height: var(--nav-control);
 }
 
 .wallet-connect,
 .lang {
   position: relative;
   z-index: 6;
+  display: flex;
+  align-items: center;
+  height: var(--nav-control);
 }
 
 .docs-quests-btn,
@@ -214,13 +221,15 @@ body.modal-open {
   position: relative;
   overflow: hidden;
   gap: 8px;
-  min-height: 38px;
+  height: var(--nav-control);
+  min-height: var(--nav-control);
   padding: 0 12px 0 10px;
   border-radius: 999px;
   font: inherit;
   font-size: 13px;
   font-weight: 550;
   letter-spacing: -0.01em;
+  line-height: 1;
   white-space: nowrap;
   transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, transform 0.22s ease;
 }
@@ -287,13 +296,25 @@ body.modal-open {
 .wallet-btn,
 .lang-trigger,
 .theme-btn {
-  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--nav-control);
+  min-height: var(--nav-control);
   padding: 0 12px;
-  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  border-radius: var(--nav-radius);
+  background: var(--surface-2);
+  color: var(--ink);
   font: inherit;
   font-size: 13px;
   font-weight: 550;
+  line-height: 1;
   white-space: nowrap;
+  box-shadow: var(--glass-rim);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -301,15 +322,18 @@ body.modal-open {
   appearance: none;
   display: grid;
   place-items: center;
-  width: 36px;
+  width: var(--nav-control);
+  min-width: var(--nav-control);
   padding: 0;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--ink);
   cursor: pointer;
-  box-shadow: var(--glass-rim);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.theme-icon,
+.theme-btn svg,
+.lang-caret,
+.lang-caret svg {
+  display: grid;
+  place-items: center;
 }
 
 .theme-btn svg {
@@ -360,17 +384,24 @@ html[data-theme="light"] .theme-icon-moon {
 
 .lang-trigger {
   gap: 6px;
+  min-width: var(--nav-control);
   color: #d5dced;
 }
 
 .lang-name {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
   font-weight: 600;
   letter-spacing: 0.04em;
+  line-height: 1;
 }
 
 .lang-caret {
   display: grid;
   place-items: center;
+  width: 14px;
+  height: 14px;
   color: var(--muted);
 }
 
@@ -1815,8 +1846,10 @@ html[data-theme="light"] .btn-ghost {
   }
 
   .theme-btn {
-    width: 34px;
-    min-height: 34px;
+    width: var(--nav-control);
+    min-width: var(--nav-control);
+    height: var(--nav-control);
+    min-height: var(--nav-control);
   }
 
   .tx-time {

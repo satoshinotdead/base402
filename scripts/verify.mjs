@@ -55,7 +55,7 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("Verify Tx"), "landing page missing Verify Tx tab");
   assert(text.includes("Check Wallet"), "landing page missing Check Wallet tab");
   assert(text.includes("Guild Roles"), "landing page missing Guild Roles button");
-  assert(text.includes("Docs Quests"), "landing page missing Docs Quests button");
+  assert(text.includes("Base Quest"), "landing page missing Base Quest button");
   assert(text.includes('id="docs-quests-btn"'), "landing page missing Docs Quests header button");
   assert(text.includes('id="docs-quests-modal"'), "landing page missing Docs Quests modal");
   assert(text.includes('id="docs-quests-list"'), "landing page missing Docs Quests list");
@@ -132,6 +132,8 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("--bg: #f4f7fc"), "styles missing light alabaster background");
   assert(text.includes("--blue: #0052ff"), "styles missing Base Blue accent");
   assert(text.includes("backdrop-filter:"), "styles missing liquid glass blur");
+  assert(text.includes("--nav-control: 38px"), "styles missing uniform navbar control height");
+  assert(text.includes("--nav-radius: 12px"), "styles missing uniform navbar control radius");
   assert(text.includes(".about-btn"), "styles missing About button");
   assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
   assert(text.includes("background: transparent"), "styles missing hollow logo interior");
@@ -155,12 +157,13 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   }
   assert(text.includes("guildDeployDesc"), "app.js missing Guild Roles translations");
   assert(text.includes("guildSubtitle"), "app.js missing Guild Roles modal subtitle translations");
-  for (const label of ["Docs Quests", "Misiones Docs", "文档任务", "Docsクエスト", "Квесты Docs"]) {
-    assert(text.includes(label), `app.js missing localized Docs Quests label: ${label}`);
+  for (const label of ["Base Quest", "Misión Base", "Base 任务", "Baseクエスト", "Квест Base"]) {
+    assert(text.includes(label), `app.js missing localized Base Quest label: ${label}`);
   }
-  for (const label of ["Open Docs Quests", "Abrir Misiones Docs", "打开文档任务", "Docsクエストを開く", "Открыть квесты Docs"]) {
-    assert(text.includes(label), `app.js missing localized Docs Quests aria: ${label}`);
+  for (const label of ["Open Base Quest", "Abrir Misión Base", "打开 Base 任务", "Baseクエストを開く", "Открыть квест Base"]) {
+    assert(text.includes(label), `app.js missing localized Base Quest aria: ${label}`);
   }
+  assert(text.includes("docs.base.org"), "app.js missing docs.base.org quest mention");
   assert(text.includes("docsQuestsSubtitle"), "app.js missing Docs Quests modal subtitle translations");
   assert(text.includes("questUpgradeDenimTitle"), "app.js missing Docs Quests title translations");
   assert(text.includes('$("tx-modal")'), "app.js missing tx-modal stacking");
