@@ -4,6 +4,7 @@ import {
   isUserRejectedWalletError,
   sequentialBatchCalls,
 } from "./arena-batch.js";
+import { paymentSignatureHeaders, stringifyJsonSafe, stringifyTypedData } from "./arena-x402.js";
 
 const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3706,9 +3707,7 @@ function arenaLookupAddress() {
 }
 
 function arenaBuilderCode() {
-  const typed = String($("arena-code-input")?.value || "").trim();
-  if (!typed) return DEFAULT_ARENA_CODE;
-  return ARENA_CODE_PATTERN.test(typed) ? typed : "";
+  return DEFAULT_ARENA_CODE;
 }
 
 function arenaQuestDone(quest) {
@@ -4202,7 +4201,7 @@ async function payArenaChallenge(url, body, paymentRequiredHeader) {
           method: "eth_signTypedData_v4",
           params: [
             connected.from,
-            JSON.stringify({
+            stringifyTypedData({
               domain,
               types: {
                 EIP712Domain: [
@@ -4224,7 +4223,7 @@ async function payArenaChallenge(url, body, paymentRequiredHeader) {
   const payload = await client.createPaymentPayload(paymentRequired);
   const headers = {
     "content-type": "application/json",
-    ...x402.encodePaymentSignatureHeader(payload),
+    ...paymentSignatureHeaders(x402.encodePaymentSignatureHeader(payload)),
   };
   return fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
 }
@@ -4277,6 +4276,9 @@ async function runArenaChallenge(challengeId, pay = false) {
         path: challenge.id === "hmac-chain" ? challenge.path : path,
         body,
       };
+      if (header) {
+        pay = true;
+      }
       if (pay && header) {
         if (challenge.id === "hmac-chain") {
           const paidStart = await payArenaChallenge(challenge.path, {}, header);
@@ -4299,7 +4301,7 @@ async function runArenaChallenge(challengeId, pay = false) {
           if (!submit.ok) throw new Error(submitJson.error || t("errArenaAction"));
           arenaChallengeState[challengeId] = {
             ok: true,
-            message: `${t("arenaChallengeOk")} ${JSON.stringify(submitJson).slice(0, 280)}`,
+            message: `${t("arenaChallengeOk")} ${stringifyJsonSafe(submitJson).slice(0, 280)}`,
           };
         } else {
           const paid = await payArenaChallenge(path, body, header);
@@ -4307,7 +4309,7 @@ async function runArenaChallenge(challengeId, pay = false) {
           if (!paid.ok) throw new Error(paidJson.error || t("errArenaAction"));
           arenaChallengeState[challengeId] = {
             ok: true,
-            message: `${t("arenaChallengeOk")} ${JSON.stringify(paidJson).slice(0, 280)}`,
+            message: `${t("arenaChallengeOk")} ${stringifyJsonSafe(paidJson).slice(0, 280)}`,
           };
         }
       }
@@ -4318,7 +4320,7 @@ async function runArenaChallenge(challengeId, pay = false) {
     if (!response.ok) throw new Error(data.error || t("errArenaAction"));
     arenaChallengeState[challengeId] = {
       ok: true,
-      message: `${t("arenaChallengeOk")} ${JSON.stringify(data).slice(0, 280)}`,
+      message: `${t("arenaChallengeOk")} ${stringifyJsonSafe(data).slice(0, 280)}`,
     };
   } catch (error) {
     arenaChallengeState[challengeId] = {
@@ -5210,9 +5212,6 @@ $("arena-refresh").addEventListener("click", () => {
     .then(() => loadArenaActions())
     .then(() => loadArenaStatus());
 });
-$("arena-code-input").addEventListener("change", () => {
-  loadArenaActions();
-});
 $("arena-quest-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-arena-quest]");
   if (!button || button.disabled) return;
@@ -5222,7 +5221,7 @@ $("arena-challenge-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-arena-challenge]");
   if (!button || button.disabled) return;
   const id = button.dataset.arenaChallenge;
-  runArenaChallenge(id, Boolean(arenaChallengeState[id]?.needsPayment));
+  runArenaChallenge(id, true);
 });
 document.querySelectorAll("#arena-track-tabs [data-arena-track]").forEach((button) => {
   button.addEventListener("click", () => {

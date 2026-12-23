@@ -26,6 +26,14 @@ import {
   isUserRejectedWalletError,
   sequentialBatchCalls,
 } from "../public/arena-batch.js";
+import {
+  paymentSignatureHeaders,
+  stringifyJsonSafe,
+  stringifyTypedData,
+} from "../public/arena-x402.js";
+import { x402Client } from "@x402/core/client";
+import { decodePaymentRequiredHeader, encodePaymentSignatureHeader } from "@x402/core/http";
+import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import solc from "solc";
 
 process.env.PATH = `${process.env.HOME}/.foundry/bin:${process.env.PATH || ""}`;
@@ -594,6 +602,8 @@ try {
   assert(page.includes('id="arena-modal"'), "landing missing Sepolia Arena modal");
   assert(page.includes('id="arena-connect-btn"'), "landing missing Arena Connect Wallet");
   assert(!page.includes('id="arena-snippet-ts"'), "landing still shows Arena snippets");
+  assert(!page.includes('id="arena-code-input"'), "landing still shows Arena Builder Code input");
+  assert(!page.includes("Builder Code (optional)"), "landing still shows optional Builder Code label");
   assert(!page.includes("<pre id=\"arena-snippet"), "landing still shows Arena code blocks");
   assert(page.includes("Free Testnet Activity"), "landing missing free testnet badge");
   assert(
@@ -621,6 +631,55 @@ try {
   );
   assert(!isEip5792UnsupportedError({ code: -32000, message: "insufficient funds" }), "no fallback on unrelated errors");
   console.log("ok  EIP-5792 fallback error classification");
+
+  const typed = stringifyTypedData({
+    message: { value: 1000n, validAfter: 0n, validBefore: 99n },
+  });
+  assert(typed.includes('"value":"1000"'), "typed data serializes bigint value");
+  assert(stringifyJsonSafe({ n: 1n }) === '{"n":"1"}', "json safe bigint");
+  const unpaid = await fetch(`${base}/api/sepolia/challenges/verify-calldata`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ calldata: "0x" }),
+  });
+  assert(unpaid.status === 402, "verify-calldata unpaid");
+  const paymentRequired = decodePaymentRequiredHeader(
+    unpaid.headers.get("payment-required") || unpaid.headers.get("PAYMENT-REQUIRED"),
+  );
+  let sawBigInt = false;
+  const client = new x402Client();
+  registerExactEvmScheme(client, {
+    signer: {
+      address: "0x0000000000000000000000000000000000000001",
+      signTypedData: async (typedData) => {
+        const encoded = stringifyTypedData(typedData);
+        sawBigInt = /"value":"1000"/.test(encoded);
+        return `0x${"11".repeat(65)}`;
+      },
+    },
+    networks: ["eip155:84532"],
+  });
+  const payload = await client.createPaymentPayload(paymentRequired);
+  assert(sawBigInt, "x402 signer received serializable typed data");
+  const paymentHeaders = paymentSignatureHeaders(encodePaymentSignatureHeader(payload));
+  assert(typeof paymentHeaders["PAYMENT-SIGNATURE"] === "string", "PAYMENT-SIGNATURE header");
+  const retried = await fetch(`${base}/api/sepolia/challenges/verify-calldata`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...paymentHeaders },
+    body: JSON.stringify({ calldata: "0x" }),
+  });
+  const retriedJson = await retried.json().catch(() => ({}));
+  assert(
+    retried.status !== 402 || String(retriedJson.error || "").includes("invalid_exact_evm_signature"),
+    `payment header was not accepted by the server: ${retried.status} ${JSON.stringify(retriedJson)}`,
+  );
+  assert(
+    String(retriedJson.error || "") !== "Payment required" && retriedJson.error !== undefined
+      ? true
+      : retried.status !== 402,
+    "paid retry was treated as unpaid",
+  );
+  console.log("ok  x402 typed-data bigint serialization and payment header");
 
   if (server) {
     server.kill("SIGTERM");
