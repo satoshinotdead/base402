@@ -104,13 +104,25 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="proof-strip"'), "landing page missing verifiable proof strip");
   assert(text.includes('id="trace-preview"'), "landing page missing x402 trace preview");
   assert(text.includes('id="proof-snapshot"'), "landing page missing injected proof snapshot");
-  assert(text.includes("Live, not a slide"), "landing page missing proof kicker");
-  assert(text.includes("Interactive protocol preview"), "landing page missing simulation label");
+  assert(text.includes("Live on Base"), "landing page missing live proof label");
+  assert(text.includes("Agent services on Base"), "landing page missing agent-services framing");
+  assert(text.includes("Request. Pay. Get the result."), "landing page missing 3-step preview title");
+  assert(text.includes("Pay with USDC"), "landing page missing USDC payment step");
+  assert(text.includes("Onchain Result"), "landing page missing onchain result step");
+  assert(text.includes("View technical details"), "landing page missing collapsed technical details");
+  assert(text.includes('id="trace-details"'), "landing page missing technical details disclosure");
   assert(text.includes("https://www.x402scan.com"), "landing page missing x402scan link");
   assert(text.includes("/llms.txt"), "landing page missing llms.txt link");
   assert(text.includes("/skills/arena.md"), "landing page missing arena skill link");
-  assert(text.includes("/.well-known/x402.json"), "landing page missing discovery link");
-  assert(text.includes("Vercel Firewall WAF"), "landing page missing WAF badge");
+  assert(text.includes("WAF Protected"), "landing page missing WAF pill");
+  assert(text.includes(">BaseScan<"), "landing page missing BaseScan link label");
+  assert(text.includes("https://sepolia.basescan.org"), "landing page BaseScan link must open the explorer");
+  assert(text.includes(">Agent Docs<"), "landing page missing Agent Docs link");
+  const homeSurface = (text.split('id="home-view"')[1] || "").split('id="checker-view"')[0] || "";
+  assert(!homeSurface.includes("PAYMENT-REQUIRED"), "homepage default view still shows raw payment headers");
+  assert(!homeSurface.includes("eth_sendTransaction"), "homepage default view still shows raw wallet RPC names");
+  assert(!homeSurface.includes("wallet_sendCalls"), "homepage default view still shows raw batch RPC names");
+  assert(!/proof-metric-mainnet/.test(homeSurface), "homepage still shows raw block metrics");
   assert(!text.includes("connecting..."), "landing page flashed a connecting placeholder");
   assert(
     !(text.split('id="proof-strip"')[1] || "").split('class="about-home"')[0].includes(">—<"),
@@ -208,6 +220,8 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes(".proof-strip"), "styles missing proof strip");
   assert(text.includes(".trace-preview"), "styles missing trace preview");
   assert(text.includes(".trace-wallet-toggle .tx-filter.is-active"), "styles missing trace wallet toggle");
+  assert(text.includes(".proof-bar"), "styles missing compact proof bar");
+  assert(text.includes(".trace-details"), "styles missing technical details disclosure");
 });
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {
@@ -320,22 +334,31 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes("renderTracePreview"), "app.js missing trace preview renderer");
   assert(text.includes("wallet_sendCalls"), "app.js missing smart wallet trace path");
   for (const label of [
-    "Live, not a slide",
-    "En vivo, no es una diapositiva",
-    "实时可验证，不是幻灯片",
-    "スライドではなくライブ",
-    "Живые данные, не слайд",
+    "Live on Base",
+    "En vivo en Base",
+    "Base 实时在线",
+    "Baseでライブ",
+    "В эфире на Base",
   ]) {
-    assert(text.includes(label), `app.js missing localized proof kicker: ${label}`);
+    assert(text.includes(label), `app.js missing localized live proof label: ${label}`);
   }
   for (const label of [
-    "Interactive protocol preview",
-    "Vista previa interactiva del protocolo",
-    "交互式协议预览",
-    "インタラクティブなプロトコルプレビュー",
-    "Интерактивный предпросмотр протокола",
+    "Agent services on Base",
+    "Servicios de agentes en Base",
+    "Base 上的智能体服务",
+    "Base上のエージェントサービス",
+    "Агентские сервисы на Base",
   ]) {
     assert(text.includes(label), `app.js missing localized trace kicker: ${label}`);
+  }
+  for (const label of [
+    "View technical details",
+    "Ver detalles técnicos",
+    "查看技术细节",
+    "技術詳細を見る",
+    "Показать технические детали",
+  ]) {
+    assert(text.includes(label), `app.js missing localized technical details label: ${label}`);
   }
   assertNoOwnerSecrets("app.js", text);
 });

@@ -254,124 +254,57 @@
           <section class="trace-preview" id="trace-preview" aria-labelledby="trace-title">
             <div class="trace-head">
               <div>
-                <p class="trace-kicker" data-i18n="traceKicker">Interactive protocol preview</p>
-                <h2 id="trace-title" data-i18n="traceTitle">x402 cycle in 5 seconds</h2>
+                <p class="trace-kicker" data-i18n="traceKicker">Agent services on Base</p>
+                <h2 id="trace-title" data-i18n="traceTitle">Request. Pay. Get the result.</h2>
                 <p class="trace-note" data-i18n="traceNote">
-                  Simulation only. These payloads are not live transactions and do not move funds.
+                  A short preview of onchain demand for agent services. Nothing is sent.
                 </p>
               </div>
-              <div class="trace-wallet-toggle" role="group" data-i18n-aria="traceWalletAria" aria-label="Wallet execution path">
+              <div class="trace-wallet-toggle" role="group" data-i18n-aria="traceWalletAria" aria-label="Wallet type">
                 <button class="tx-filter is-active" type="button" id="trace-wallet-smart" data-trace-wallet="smart" data-i18n="traceSmartWallet">
                   Smart Wallet
                 </button>
                 <button class="tx-filter" type="button" id="trace-wallet-eoa" data-trace-wallet="eoa" data-i18n="traceEoaWallet">
-                  Standard EOA
+                  Standard Wallet
                 </button>
               </div>
             </div>
             <ol class="trace-steps" id="trace-steps">
               <li class="trace-step is-active" data-trace-step="0">
                 <span class="trace-step-index">1</span>
-                <span class="trace-step-copy">
-                  <strong data-i18n="traceStepRequest">POST challenge</strong>
-                  <span data-i18n="traceStepRequestBody">POST /api/sepolia/challenges/verify-calldata</span>
-                </span>
+                <strong data-i18n="traceStepRequest">Request</strong>
               </li>
               <li class="trace-step" data-trace-step="1">
                 <span class="trace-step-index">2</span>
-                <span class="trace-step-copy">
-                  <strong data-i18n="traceStep402">HTTP 402 Payment Required</strong>
-                  <span data-i18n="traceStep402Body">PAYMENT-REQUIRED · exact USDC on Base Sepolia</span>
-                </span>
+                <strong data-i18n="traceStepPay">Pay with USDC</strong>
               </li>
               <li class="trace-step" data-trace-step="2">
                 <span class="trace-step-index">3</span>
-                <span class="trace-step-copy">
-                  <strong data-i18n="traceStepSign">Wallet Sign &amp; Onchain Execution</strong>
-                  <span id="trace-sign-body" data-i18n="traceStepSignSmart">EIP-5792 wallet_sendCalls batch</span>
-                </span>
-              </li>
-              <li class="trace-step" data-trace-step="3">
-                <span class="trace-step-index">4</span>
-                <span class="trace-step-copy">
-                  <strong data-i18n="traceStepOk">200 OK</strong>
-                  <span data-i18n="traceStepOkBody">Challenge JSON with paidVia x402</span>
-                </span>
+                <strong data-i18n="traceStepResult">Onchain Result</strong>
               </li>
             </ol>
-            <pre class="trace-payload" id="trace-payload" tabindex="0"></pre>
-            <div class="trace-controls">
-              <button class="pill-btn" type="button" id="trace-prev" data-i18n="tracePrev">Previous</button>
-              <button class="pill-btn" type="button" id="trace-play" data-i18n="tracePause">Pause</button>
-              <button class="pill-btn" type="button" id="trace-next" data-i18n="traceNext">Next</button>
-            </div>
+            <p class="trace-wallet-hint" id="trace-wallet-hint" data-i18n="traceHintSmart">
+              Smart Wallet confirms the onchain steps together.
+            </p>
+            <details class="trace-details" id="trace-details">
+              <summary data-i18n="traceDetails">View technical details</summary>
+              <p id="trace-details-body" data-i18n="traceDetailsSmart">
+                The service asks for payment, the wallet signs, then Base confirms the result. Smart Wallet can batch the onchain steps in one confirmation.
+              </p>
+            </details>
           </section>
 
-          <section class="proof-strip" id="proof-strip" aria-labelledby="proof-title">
-            <div class="proof-head">
-              <div>
-                <p class="proof-kicker" data-i18n="proofKicker">Live, not a slide</p>
-                <h2 id="proof-title" data-i18n="proofTitle">Verifiable proof</h2>
-                <p class="proof-note" data-i18n="proofNote">
-                  Links and metrics come from public chain data, app catalogs, and module readiness.
-                </p>
-              </div>
-              <p class="proof-updated" id="proof-updated" data-i18n="proofSnapshotReady">Cached snapshot ready</p>
-            </div>
-            <div class="proof-badges" id="proof-badges">
-              <article class="proof-badge" data-proof-module="quests">
+          <section class="proof-strip" id="proof-strip" aria-label="Live on Base">
+            <div class="proof-bar" id="proof-links">
+              <span class="proof-live">
                 <span class="proof-dot" aria-hidden="true"></span>
-                <div>
-                  <strong data-i18n="proofQuests">Base Mainnet Quests</strong>
-                  <span id="proof-quests-status">12 catalog quests · ready</span>
-                </div>
-              </article>
-              <article class="proof-badge" data-proof-module="guild">
-                <span class="proof-dot" aria-hidden="true"></span>
-                <div>
-                  <strong data-i18n="proofGuild">Guild Roles</strong>
-                  <span id="proof-guild-status">6 catalog roles · ready</span>
-                </div>
-              </article>
-              <article class="proof-badge" data-proof-module="arena">
-                <span class="proof-dot" aria-hidden="true"></span>
-                <div>
-                  <strong data-i18n="proofArena">Base Sepolia Arena (x402 v2)</strong>
-                  <span id="proof-arena-status">x402 v2 · preview ready</span>
-                </div>
-              </article>
-              <article class="proof-badge" data-proof-module="waf">
-                <span class="proof-dot" aria-hidden="true"></span>
-                <div>
-                  <strong data-i18n="proofWaf">Vercel Firewall WAF</strong>
-                  <span id="proof-waf-status">Ready on Vercel deploy</span>
-                </div>
-              </article>
-            </div>
-            <dl class="proof-metrics" id="proof-metrics">
-              <div>
-                <dt data-i18n="proofMetricQuests">Docs Quests</dt>
-                <dd id="proof-metric-quests">12</dd>
-              </div>
-              <div>
-                <dt data-i18n="proofMetricArena">Arena quests</dt>
-                <dd id="proof-metric-arena">5</dd>
-              </div>
-              <div>
-                <dt data-i18n="proofMetricMainnet">Base Mainnet block</dt>
-                <dd id="proof-metric-mainnet">Catalog live</dd>
-              </div>
-              <div>
-                <dt data-i18n="proofMetricSepolia">Base Sepolia block</dt>
-                <dd id="proof-metric-sepolia">Catalog live</dd>
-              </div>
-            </dl>
-            <div class="proof-links" id="proof-links">
-              <a id="proof-link-arena" href="/.well-known/x402.json" data-i18n="proofLinkArenaPending">Arena contract discovery</a>
-              <a href="https://www.x402scan.com" target="_blank" rel="noreferrer">x402scan ↗</a>
-              <a href="/.well-known/x402.json">/.well-known/x402.json</a>
-              <a href="/llms.txt">/llms.txt</a>
-              <a href="/skills/arena.md">/skills/arena.md</a>
+                <span data-i18n="proofLive">Live on Base</span>
+              </span>
+              <a id="proof-link-arena" href="https://sepolia.basescan.org" target="_blank" rel="noreferrer" data-i18n="proofLinkBasescan">BaseScan</a>
+              <a href="https://www.x402scan.com" target="_blank" rel="noreferrer">x402scan</a>
+              <a href="/skills/arena.md" data-i18n="proofLinkDocs">Agent Docs</a>
+              <a href="/llms.txt">llms.txt</a>
+              <span class="proof-waf" data-i18n="proofWaf">WAF Protected</span>
             </div>
           </section>
 

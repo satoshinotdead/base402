@@ -425,47 +425,26 @@ const STRINGS = {
     errArena: "Could not load Sepolia Arena.",
     errArenaStatus: "Could not read arena progress.",
     errArenaAction: "Could not complete that Arena action.",
-    proofKicker: "Live, not a slide",
-    proofTitle: "Verifiable proof",
-    proofNote: "Links and metrics come from public chain data, app catalogs, and module readiness.",
-    proofSnapshotReady: "Cached snapshot ready",
-    proofSnapshotLive: "Live snapshot",
-    proofQuests: "Base Mainnet Quests",
-    proofGuild: "Guild Roles",
-    proofArena: "Base Sepolia Arena (x402 v2)",
-    proofWaf: "Vercel Firewall WAF",
-    proofQuestsReady: "{n} catalog quests · ready",
-    proofGuildReady: "{n} catalog roles · ready",
-    proofArenaDeployed: "x402 v2 · contract live",
-    proofArenaPreview: "x402 v2 · preview ready",
-    proofWafPlatform: "Platform WAF active",
-    proofWafLocal: "Ready on Vercel deploy",
-    proofMetricQuests: "Docs Quests",
-    proofMetricArena: "Arena quests",
-    proofMetricMainnet: "Base Mainnet block",
-    proofMetricSepolia: "Base Sepolia block",
-    proofCatalogLive: "Catalog live",
-    proofLinkArena: "BaseScan · Base402SepoliaArena ↗",
-    proofLinkArenaPending: "Arena contract discovery",
-    traceKicker: "Interactive protocol preview",
-    traceTitle: "x402 cycle in 5 seconds",
-    traceNote: "Simulation only. These payloads are not live transactions and do not move funds.",
-    traceWalletAria: "Wallet execution path",
+    proofLive: "Live on Base",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "Agent Docs",
+    proofWaf: "WAF Protected",
+    traceKicker: "Agent services on Base",
+    traceTitle: "Request. Pay. Get the result.",
+    traceNote: "A short preview of onchain demand for agent services. Nothing is sent.",
+    traceWalletAria: "Wallet type",
     traceSmartWallet: "Smart Wallet",
-    traceEoaWallet: "Standard EOA",
-    traceStepRequest: "POST challenge",
-    traceStepRequestBody: "POST /api/sepolia/challenges/verify-calldata",
-    traceStep402: "HTTP 402 Payment Required",
-    traceStep402Body: "PAYMENT-REQUIRED · exact USDC on Base Sepolia",
-    traceStepSign: "Wallet Sign & Onchain Execution",
-    traceStepSignSmart: "EIP-5792 wallet_sendCalls batch",
-    traceStepSignEoa: "Sequential eth_sendTransaction fallback",
-    traceStepOk: "200 OK",
-    traceStepOkBody: "Challenge JSON with paidVia x402",
-    tracePrev: "Previous",
-    traceNext: "Next",
-    tracePlay: "Auto-play",
-    tracePause: "Pause",
+    traceEoaWallet: "Standard Wallet",
+    traceStepRequest: "Request",
+    traceStepPay: "Pay with USDC",
+    traceStepResult: "Onchain Result",
+    traceHintSmart: "Smart Wallet confirms the onchain steps together.",
+    traceHintEoa: "Standard Wallet confirms each onchain step in order.",
+    traceDetails: "View technical details",
+    traceDetailsSmart:
+      "The service asks for payment, the wallet signs, then Base confirms the result. Smart Wallet can batch the onchain steps in one confirmation.",
+    traceDetailsEoa:
+      "The service asks for payment, the wallet signs, then Base confirms the result. Standard Wallet confirms each onchain step separately.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -816,47 +795,26 @@ const STRINGS = {
     errArena: "No se pudo cargar la Arena Sepolia.",
     errArenaStatus: "No se pudo leer el progreso de la Arena.",
     errArenaAction: "No se pudo completar esa acción de la Arena.",
-    proofKicker: "En vivo, no es una diapositiva",
-    proofTitle: "Prueba verificable",
-    proofNote: "Los enlaces y las métricas salen de datos públicos de la cadena, catálogos de la app y disponibilidad de módulos.",
-    proofSnapshotReady: "Instantánea en caché lista",
-    proofSnapshotLive: "Instantánea en vivo",
-    proofQuests: "Misiones de Base Mainnet",
-    proofGuild: "Roles de Guild",
-    proofArena: "Arena Base Sepolia (x402 v2)",
-    proofWaf: "WAF de Vercel Firewall",
-    proofQuestsReady: "{n} misiones del catálogo · listas",
-    proofGuildReady: "{n} roles del catálogo · listos",
-    proofArenaDeployed: "x402 v2 · contrato en vivo",
-    proofArenaPreview: "x402 v2 · vista previa lista",
-    proofWafPlatform: "WAF de plataforma activo",
-    proofWafLocal: "Listo al desplegar en Vercel",
-    proofMetricQuests: "Misiones Docs",
-    proofMetricArena: "Misiones de la Arena",
-    proofMetricMainnet: "Bloque de Base Mainnet",
-    proofMetricSepolia: "Bloque de Base Sepolia",
-    proofCatalogLive: "Catálogo en vivo",
-    proofLinkArena: "BaseScan · Base402SepoliaArena ↗",
-    proofLinkArenaPending: "Descubrimiento del contrato de la Arena",
-    traceKicker: "Vista previa interactiva del protocolo",
-    traceTitle: "Ciclo x402 en 5 segundos",
-    traceNote: "Solo simulación. Estas cargas no son transacciones en vivo y no mueven fondos.",
-    traceWalletAria: "Ruta de ejecución de la wallet",
+    proofLive: "En vivo en Base",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "Docs para agentes",
+    proofWaf: "WAF protegido",
+    traceKicker: "Servicios de agentes en Base",
+    traceTitle: "Pide. Paga. Recibe el resultado.",
+    traceNote: "Una vista previa breve de la demanda onchain de servicios de agentes. No se envía nada.",
+    traceWalletAria: "Tipo de wallet",
     traceSmartWallet: "Smart Wallet",
-    traceEoaWallet: "EOA estándar",
-    traceStepRequest: "POST del reto",
-    traceStepRequestBody: "POST /api/sepolia/challenges/verify-calldata",
-    traceStep402: "HTTP 402 Pago requerido",
-    traceStep402Body: "PAYMENT-REQUIRED · USDC exacto en Base Sepolia",
-    traceStepSign: "Firma de wallet y ejecución onchain",
-    traceStepSignSmart: "Lote EIP-5792 wallet_sendCalls",
-    traceStepSignEoa: "Respaldo secuencial eth_sendTransaction",
-    traceStepOk: "200 OK",
-    traceStepOkBody: "JSON del reto con paidVia x402",
-    tracePrev: "Anterior",
-    traceNext: "Siguiente",
-    tracePlay: "Reproducir",
-    tracePause: "Pausa",
+    traceEoaWallet: "Wallet estándar",
+    traceStepRequest: "Solicitud",
+    traceStepPay: "Pagar con USDC",
+    traceStepResult: "Resultado onchain",
+    traceHintSmart: "Smart Wallet confirma los pasos onchain juntos.",
+    traceHintEoa: "La wallet estándar confirma cada paso onchain en orden.",
+    traceDetails: "Ver detalles técnicos",
+    traceDetailsSmart:
+      "El servicio pide el pago, la wallet firma y Base confirma el resultado. Smart Wallet puede agrupar los pasos onchain en una sola confirmación.",
+    traceDetailsEoa:
+      "El servicio pide el pago, la wallet firma y Base confirma el resultado. La wallet estándar confirma cada paso onchain por separado.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -1197,47 +1155,24 @@ const STRINGS = {
     errArena: "无法加载 Sepolia 竞技场。",
     errArenaStatus: "无法读取竞技场进度。",
     errArenaAction: "无法完成该竞技场操作。",
-    proofKicker: "实时可验证，不是幻灯片",
-    proofTitle: "可验证证明",
-    proofNote: "链接和指标来自公开链上数据、应用目录和模块就绪状态。",
-    proofSnapshotReady: "缓存快照已就绪",
-    proofSnapshotLive: "实时快照",
-    proofQuests: "Base 主网任务",
-    proofGuild: "Guild 角色",
-    proofArena: "Base Sepolia 竞技场（x402 v2）",
-    proofWaf: "Vercel Firewall WAF",
-    proofQuestsReady: "{n} 项目录任务 · 已就绪",
-    proofGuildReady: "{n} 项目录角色 · 已就绪",
-    proofArenaDeployed: "x402 v2 · 合约已上线",
-    proofArenaPreview: "x402 v2 · 预览已就绪",
-    proofWafPlatform: "平台 WAF 已启用",
-    proofWafLocal: "部署到 Vercel 后就绪",
-    proofMetricQuests: "文档任务",
-    proofMetricArena: "竞技场任务",
-    proofMetricMainnet: "Base 主网区块",
-    proofMetricSepolia: "Base Sepolia 区块",
-    proofCatalogLive: "目录已就绪",
-    proofLinkArena: "BaseScan · Base402SepoliaArena ↗",
-    proofLinkArenaPending: "竞技场合约发现",
-    traceKicker: "交互式协议预览",
-    traceTitle: "5 秒体验 x402 流程",
-    traceNote: "仅为模拟。这些载荷不是实时交易，也不会转移资金。",
-    traceWalletAria: "钱包执行路径",
+    proofLive: "Base 实时在线",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "智能体文档",
+    proofWaf: "WAF 已防护",
+    traceKicker: "Base 上的智能体服务",
+    traceTitle: "请求。支付。获得结果。",
+    traceNote: "简短预览 Base 上智能体服务的链上需求。不会发送任何交易。",
+    traceWalletAria: "钱包类型",
     traceSmartWallet: "智能钱包",
-    traceEoaWallet: "标准 EOA",
-    traceStepRequest: "POST 挑战",
-    traceStepRequestBody: "POST /api/sepolia/challenges/verify-calldata",
-    traceStep402: "HTTP 402 需要付款",
-    traceStep402Body: "PAYMENT-REQUIRED · Base Sepolia 上的精确 USDC",
-    traceStepSign: "钱包签名与链上执行",
-    traceStepSignSmart: "EIP-5792 wallet_sendCalls 批量",
-    traceStepSignEoa: "顺序 eth_sendTransaction 回退",
-    traceStepOk: "200 OK",
-    traceStepOkBody: "带 paidVia x402 的挑战 JSON",
-    tracePrev: "上一步",
-    traceNext: "下一步",
-    tracePlay: "自动播放",
-    tracePause: "暂停",
+    traceEoaWallet: "标准钱包",
+    traceStepRequest: "请求",
+    traceStepPay: "用 USDC 支付",
+    traceStepResult: "链上结果",
+    traceHintSmart: "智能钱包会一并确认链上步骤。",
+    traceHintEoa: "标准钱包会按顺序确认每个链上步骤。",
+    traceDetails: "查看技术细节",
+    traceDetailsSmart: "服务请求付款，钱包签名，然后 Base 确认结果。智能钱包可以把链上步骤合并为一次确认。",
+    traceDetailsEoa: "服务请求付款，钱包签名，然后 Base 确认结果。标准钱包会分别确认每个链上步骤。",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
@@ -1587,47 +1522,26 @@ const STRINGS = {
     errArena: "Sepoliaアリーナを読み込めませんでした。",
     errArenaStatus: "アリーナの進捗を読み取れませんでした。",
     errArenaAction: "そのアリーナ操作を完了できませんでした。",
-    proofKicker: "スライドではなくライブ",
-    proofTitle: "検証可能な証明",
-    proofNote: "リンクと指標は公開チェーンデータ、アプリのカタログ、モジュールの準備状況から取得します。",
-    proofSnapshotReady: "キャッシュ済みスナップショット準備完了",
-    proofSnapshotLive: "ライブスナップショット",
-    proofQuests: "Baseメインネットクエスト",
-    proofGuild: "Guildロール",
-    proofArena: "Base Sepoliaアリーナ（x402 v2）",
-    proofWaf: "Vercel Firewall WAF",
-    proofQuestsReady: "カタログ {n} クエスト · 準備完了",
-    proofGuildReady: "カタログ {n} ロール · 準備完了",
-    proofArenaDeployed: "x402 v2 · コントラクト稼働中",
-    proofArenaPreview: "x402 v2 · プレビュー準備完了",
-    proofWafPlatform: "プラットフォームWAF稼働中",
-    proofWafLocal: "Vercelデプロイ後に準備完了",
-    proofMetricQuests: "Docsクエスト",
-    proofMetricArena: "アリーナクエスト",
-    proofMetricMainnet: "Baseメインネットのブロック",
-    proofMetricSepolia: "Base Sepoliaのブロック",
-    proofCatalogLive: "カタログ準備完了",
-    proofLinkArena: "BaseScan · Base402SepoliaArena ↗",
-    proofLinkArenaPending: "アリーナ契約のディスカバリー",
-    traceKicker: "インタラクティブなプロトコルプレビュー",
-    traceTitle: "5秒でわかるx402サイクル",
-    traceNote: "シミュレーションです。これらのペイロードはライブ取引ではなく、資金も移動しません。",
-    traceWalletAria: "ウォレット実行パス",
+    proofLive: "Baseでライブ",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "エージェント向けドキュメント",
+    proofWaf: "WAF保護済み",
+    traceKicker: "Base上のエージェントサービス",
+    traceTitle: "リクエスト。支払い。結果。",
+    traceNote: "Base上のエージェントサービス需要を短くプレビューします。何も送信しません。",
+    traceWalletAria: "ウォレットの種類",
     traceSmartWallet: "スマートウォレット",
-    traceEoaWallet: "標準EOA",
-    traceStepRequest: "チャレンジをPOST",
-    traceStepRequestBody: "POST /api/sepolia/challenges/verify-calldata",
-    traceStep402: "HTTP 402 支払いが必要",
-    traceStep402Body: "PAYMENT-REQUIRED · Base Sepoliaのexact USDC",
-    traceStepSign: "ウォレット署名とオンチェーン実行",
-    traceStepSignSmart: "EIP-5792 wallet_sendCallsバッチ",
-    traceStepSignEoa: "順次 eth_sendTransaction フォールバック",
-    traceStepOk: "200 OK",
-    traceStepOkBody: "paidVia x402 付きチャレンジJSON",
-    tracePrev: "前へ",
-    traceNext: "次へ",
-    tracePlay: "自動再生",
-    tracePause: "一時停止",
+    traceEoaWallet: "標準ウォレット",
+    traceStepRequest: "リクエスト",
+    traceStepPay: "USDCで支払う",
+    traceStepResult: "オンチェーン結果",
+    traceHintSmart: "スマートウォレットはオンチェーン手順をまとめて確認します。",
+    traceHintEoa: "標準ウォレットはオンチェーン手順を順番に確認します。",
+    traceDetails: "技術詳細を見る",
+    traceDetailsSmart:
+      "サービスが支払いを求め、ウォレットが署名し、Baseが結果を確認します。スマートウォレットはオンチェーン手順を1回の確認にまとめられます。",
+    traceDetailsEoa:
+      "サービスが支払いを求め、ウォレットが署名し、Baseが結果を確認します。標準ウォレットは各オンチェーン手順を個別に確認します。",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
@@ -1977,47 +1891,26 @@ const STRINGS = {
     errArena: "Не удалось загрузить арену Sepolia.",
     errArenaStatus: "Не удалось прочитать прогресс арены.",
     errArenaAction: "Не удалось выполнить это действие арены.",
-    proofKicker: "Живые данные, не слайд",
-    proofTitle: "Проверяемое доказательство",
-    proofNote: "Ссылки и метрики берутся из публичных данных сети, каталогов приложения и готовности модулей.",
-    proofSnapshotReady: "Кэшированный снимок готов",
-    proofSnapshotLive: "Живой снимок",
-    proofQuests: "Квесты Base Mainnet",
-    proofGuild: "Роли Guild",
-    proofArena: "Арена Base Sepolia (x402 v2)",
-    proofWaf: "Vercel Firewall WAF",
-    proofQuestsReady: "{n} квестов каталога · готово",
-    proofGuildReady: "{n} ролей каталога · готово",
-    proofArenaDeployed: "x402 v2 · контракт в сети",
-    proofArenaPreview: "x402 v2 · предпросмотр готов",
-    proofWafPlatform: "Платформенный WAF активен",
-    proofWafLocal: "Готово после деплоя на Vercel",
-    proofMetricQuests: "Квесты Docs",
-    proofMetricArena: "Квесты арены",
-    proofMetricMainnet: "Блок Base Mainnet",
-    proofMetricSepolia: "Блок Base Sepolia",
-    proofCatalogLive: "Каталог готов",
-    proofLinkArena: "BaseScan · Base402SepoliaArena ↗",
-    proofLinkArenaPending: "Обнаружение контракта арены",
-    traceKicker: "Интерактивный предпросмотр протокола",
-    traceTitle: "Цикл x402 за 5 секунд",
-    traceNote: "Только симуляция. Эти данные не являются живыми транзакциями и не перемещают средства.",
-    traceWalletAria: "Путь исполнения кошелька",
+    proofLive: "В эфире на Base",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "Документы для агентов",
+    proofWaf: "Защита WAF",
+    traceKicker: "Агентские сервисы на Base",
+    traceTitle: "Запрос. Оплата. Результат.",
+    traceNote: "Короткий предпросмотр ончейн-спроса на агентские сервисы. Ничего не отправляется.",
+    traceWalletAria: "Тип кошелька",
     traceSmartWallet: "Smart Wallet",
-    traceEoaWallet: "Обычный EOA",
-    traceStepRequest: "POST испытания",
-    traceStepRequestBody: "POST /api/sepolia/challenges/verify-calldata",
-    traceStep402: "HTTP 402 Требуется оплата",
-    traceStep402Body: "PAYMENT-REQUIRED · exact USDC в Base Sepolia",
-    traceStepSign: "Подпись кошелька и исполнение в сети",
-    traceStepSignSmart: "Пакет EIP-5792 wallet_sendCalls",
-    traceStepSignEoa: "Последовательный запасной путь eth_sendTransaction",
-    traceStepOk: "200 OK",
-    traceStepOkBody: "JSON испытания с paidVia x402",
-    tracePrev: "Назад",
-    traceNext: "Далее",
-    tracePlay: "Автовоспроизведение",
-    tracePause: "Пауза",
+    traceEoaWallet: "Обычный кошелёк",
+    traceStepRequest: "Запрос",
+    traceStepPay: "Оплатить USDC",
+    traceStepResult: "Ончейн-результат",
+    traceHintSmart: "Smart Wallet подтверждает ончейн-шаги вместе.",
+    traceHintEoa: "Обычный кошелёк подтверждает каждый ончейн-шаг по порядку.",
+    traceDetails: "Показать технические детали",
+    traceDetailsSmart:
+      "Сервис запрашивает оплату, кошелёк подписывает, затем Base подтверждает результат. Smart Wallet может объединить ончейн-шаги в одно подтверждение.",
+    traceDetailsEoa:
+      "Сервис запрашивает оплату, кошелёк подписывает, затем Base подтверждает результат. Обычный кошелёк подтверждает каждый ончейн-шаг отдельно.",
   },
 };
 
@@ -5497,56 +5390,16 @@ function readEmbeddedProofSnapshot() {
   }
 }
 
-function formatProofBlock(value) {
-  if (typeof value === "number" && Number.isFinite(value) && value > 0) {
-    return value.toLocaleString(locale());
-  }
-  return t("proofCatalogLive");
-}
-
 function renderProofStrip() {
   if (!$("proof-strip")) return;
   const snapshot = proofSnapshot || {};
-  const metrics = snapshot.metrics || {};
-  const modules = snapshot.modules || {};
-  const quests = Number(metrics.docsQuests) > 0 ? Number(metrics.docsQuests) : 12;
-  const guild = Number(metrics.guildRoles) > 0 ? Number(metrics.guildRoles) : 6;
-  const arenaQuests = Number(metrics.arenaQuests) > 0 ? Number(metrics.arenaQuests) : 5;
-
-  setText("proof-quests-status", t("proofQuestsReady").replace("{n}", String(quests)));
-  setText("proof-guild-status", t("proofGuildReady").replace("{n}", String(guild)));
-  setText(
-    "proof-arena-status",
-    modules.arena?.deployed ? t("proofArenaDeployed") : t("proofArenaPreview"),
-  );
-  setText(
-    "proof-waf-status",
-    modules.waf?.status === "platform" ? t("proofWafPlatform") : t("proofWafLocal"),
-  );
-  setText("proof-metric-quests", String(quests));
-  setText("proof-metric-arena", String(arenaQuests));
-  setText("proof-metric-mainnet", formatProofBlock(metrics.mainnetBlock));
-  setText("proof-metric-sepolia", formatProofBlock(metrics.sepoliaBlock));
-  setText(
-    "proof-updated",
-    snapshot.source === "live" ? t("proofSnapshotLive") : t("proofSnapshotReady"),
-  );
-
   const arenaLink = $("proof-link-arena");
   if (arenaLink) {
     const href = snapshot.links?.arenaBasescan;
-    if (href) {
-      arenaLink.href = href;
-      arenaLink.target = "_blank";
-      arenaLink.rel = "noreferrer";
-      arenaLink.removeAttribute("data-i18n");
-      arenaLink.textContent = t("proofLinkArena");
-    } else {
-      arenaLink.href = "/api/sepolia/arena";
-      arenaLink.removeAttribute("target");
-      arenaLink.setAttribute("data-i18n", "proofLinkArenaPending");
-      arenaLink.textContent = t("proofLinkArenaPending");
-    }
+    arenaLink.textContent = t("proofLinkBasescan");
+    arenaLink.href = href || "https://sepolia.basescan.org";
+    arenaLink.target = "_blank";
+    arenaLink.rel = "noreferrer";
   }
 }
 
@@ -5564,42 +5417,6 @@ async function loadProofSnapshot() {
   }
 }
 
-function tracePayload(step) {
-  const walletLine =
-    traceWallet === "smart"
-      ? "wallet_sendCalls · EIP-5792 batch · atomicRequired true"
-      : "eth_sendTransaction · sequential EOA fallback · step 1 then step 2";
-  const frames = [
-    [
-      "SIMULATION · not a live transaction",
-      "POST /api/sepolia/challenges/verify-calldata",
-      "content-type: application/json",
-      '{ "calldata": "0x…erc8021 schema 0 suffix…" }',
-    ],
-    [
-      "SIMULATION · not a live transaction",
-      "HTTP/1.1 402 Payment Required",
-      "PAYMENT-REQUIRED: <base64 payment requirements>",
-      "scheme: exact · asset: Base Sepolia USDC · network: eip155:84532",
-    ],
-    [
-      "SIMULATION · not a live transaction",
-      walletLine,
-      "Wallet signs the x402 payment locally. Base402 never asks for a seed phrase.",
-      traceWallet === "smart"
-        ? "Smart Wallet path: one wallet_sendCalls request with capabilities.dataSuffix"
-        : "Standard EOA path: sequential eth_sendTransaction calls if batching is unsupported",
-    ],
-    [
-      "SIMULATION · not a live transaction",
-      "POST /api/sepolia/challenges/verify-calldata",
-      "PAYMENT-SIGNATURE: <signed-payload>",
-      'HTTP/1.1 200 OK · { "ok": true, "paidVia": "x402" }',
-    ],
-  ];
-  return frames[step].join("\n");
-}
-
 function renderTracePreview() {
   if (!$("trace-preview")) return;
   document.querySelectorAll("[data-trace-step]").forEach((node) => {
@@ -5610,15 +5427,16 @@ function renderTracePreview() {
   document.querySelectorAll("[data-trace-wallet]").forEach((button) => {
     button.classList.toggle("is-active", button.getAttribute("data-trace-wallet") === traceWallet);
   });
-  const signBody = $("trace-sign-body");
-  if (signBody) {
-    signBody.setAttribute("data-i18n", traceWallet === "smart" ? "traceStepSignSmart" : "traceStepSignEoa");
-    signBody.textContent = t(traceWallet === "smart" ? "traceStepSignSmart" : "traceStepSignEoa");
+  const hint = $("trace-wallet-hint");
+  if (hint) {
+    hint.setAttribute("data-i18n", traceWallet === "smart" ? "traceHintSmart" : "traceHintEoa");
+    hint.textContent = t(traceWallet === "smart" ? "traceHintSmart" : "traceHintEoa");
   }
-  const payload = $("trace-payload");
-  if (payload) payload.textContent = tracePayload(traceStep);
-  const play = $("trace-play");
-  if (play) play.textContent = tracePlaying ? t("tracePause") : t("tracePlay");
+  const details = $("trace-details-body");
+  if (details) {
+    details.setAttribute("data-i18n", traceWallet === "smart" ? "traceDetailsSmart" : "traceDetailsEoa");
+    details.textContent = t(traceWallet === "smart" ? "traceDetailsSmart" : "traceDetailsEoa");
+  }
 }
 
 function stopTraceTimer() {
@@ -5632,32 +5450,16 @@ function startTraceTimer() {
   stopTraceTimer();
   if (!tracePlaying || reduceMotion) return;
   traceTimer = window.setInterval(() => {
-    traceStep = (traceStep + 1) % 4;
+    traceStep = (traceStep + 1) % 3;
     renderTracePreview();
   }, TRACE_STEP_MS);
 }
 
 function setTraceStep(next) {
-  traceStep = (next + 4) % 4;
+  traceStep = (next + 3) % 3;
   renderTracePreview();
 }
 
-$("trace-prev")?.addEventListener("click", () => {
-  tracePlaying = false;
-  stopTraceTimer();
-  setTraceStep(traceStep - 1);
-});
-$("trace-next")?.addEventListener("click", () => {
-  tracePlaying = false;
-  stopTraceTimer();
-  setTraceStep(traceStep + 1);
-});
-$("trace-play")?.addEventListener("click", () => {
-  tracePlaying = !tracePlaying;
-  if (tracePlaying) startTraceTimer();
-  else stopTraceTimer();
-  renderTracePreview();
-});
 document.querySelectorAll("[data-trace-wallet]").forEach((button) => {
   button.addEventListener("click", () => {
     traceWallet = button.getAttribute("data-trace-wallet") === "eoa" ? "eoa" : "smart";
