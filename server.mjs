@@ -32,7 +32,16 @@ import { pickAutoWalletReport, scanWallet } from "./lib/wallet.mjs";
 import { taggedTxPayload } from "./lib/tagged.mjs";
 import { guildRolesPayload } from "./lib/guild.mjs";
 import { docsQuestsPayload } from "./lib/docs-quests.mjs";
-import { arenaMetadata, arenaQuestActions, readArenaStatus } from "./lib/sepolia-arena.mjs";
+import {
+  ARENA_QUEST_USDC_PRICE,
+  USDC_PAID_ARENA_QUESTS,
+  arenaMetadata,
+  arenaQuestActions,
+  arenaQuestPaymentPayload,
+  arenaQuestRequiresUsdc,
+  readArenaStatus,
+  usingFeeArena,
+} from "./lib/sepolia-arena.mjs";
 import {
   batchAuditChallenge,
   challengeErrorStatus,
@@ -234,6 +243,18 @@ function discoveryManifest(req) {
         network: NETWORK,
         accepts: [{ scheme: "exact", price: "$0.002", network: NETWORK, payTo: PAY_TO }],
       },
+      ...(usingFeeArena()
+        ? USDC_PAID_ARENA_QUESTS.map((questId) => ({
+            method: "POST",
+            path: `/api/sepolia/quests/${questId}`,
+            url: `${origin}/api/sepolia/quests/${questId}`,
+            description: `Unlock the ${questId} Sepolia Arena action after test USDC payment`,
+            mimeType: "application/json",
+            price: ARENA_QUEST_USDC_PRICE,
+            network: NETWORK,
+            accepts: [{ scheme: "exact", price: ARENA_QUEST_USDC_PRICE, network: NETWORK, payTo: PAY_TO }],
+          }))
+        : []),
     ],
     free: [
       { method: "GET", path: "/api/v1/health" },
@@ -507,39 +528,45 @@ app.get("/api/sepolia/quests/status", async (req, res) => {
   }
 });
 
-app.use(
-  paymentMiddleware(
-    {
-      "GET /api/v1/base-pulse": paidRoute("Live multi-network Base telemetry for agents"),
-      "GET /api/v1/erc8021/audit": paidRoute("ERC-8021 compliance and Builder Grant attribution audit"),
-      "POST /api/sepolia/challenges/verify-calldata": paidRoute(
-        "Decode Base Sepolia calldata or a txHash for ERC-8021 Schema 0",
-        "$0.001",
-      ),
-      "POST /api/sepolia/challenges/chain/start": paidRoute(
-        "Issue a 10-minute HMAC multi-code ERC-8021 challenge",
-        "$0.001",
-      ),
-      "POST /api/sepolia/challenges/chain/submit": paidRoute(
-        "Verify a solved HMAC ERC-8021 chain challenge",
-        "$0.001",
-      ),
-      "POST /api/sepolia/challenges/batch-audit/lite": paidRoute(
-        "Lite batch audit of ERC-8021 Schema 0 suffixes",
-        "$0.001",
-      ),
-      "POST /api/sepolia/challenges/batch-audit/deep": paidRoute(
-        "Deep batch audit of ERC-8021 suffixes and same-block execution",
-        "$0.003",
-      ),
-      "POST /api/sepolia/challenges/boss-voucher": paidRoute(
-        "Sign an EIP-712 BossVoucher for the Base Sepolia arena",
-        "$0.002",
-      ),
-    },
-    resourceServer,
+const paidRoutes = {
+  "GET /api/v1/base-pulse": paidRoute("Live multi-network Base telemetry for agents"),
+  "GET /api/v1/erc8021/audit": paidRoute("ERC-8021 compliance and Builder Grant attribution audit"),
+  "POST /api/sepolia/challenges/verify-calldata": paidRoute(
+    "Decode Base Sepolia calldata or a txHash for ERC-8021 Schema 0",
+    "$0.001",
   ),
-);
+  "POST /api/sepolia/challenges/chain/start": paidRoute(
+    "Issue a 10-minute HMAC multi-code ERC-8021 challenge",
+    "$0.001",
+  ),
+  "POST /api/sepolia/challenges/chain/submit": paidRoute(
+    "Verify a solved HMAC ERC-8021 chain challenge",
+    "$0.001",
+  ),
+  "POST /api/sepolia/challenges/batch-audit/lite": paidRoute(
+    "Lite batch audit of ERC-8021 Schema 0 suffixes",
+    "$0.001",
+  ),
+  "POST /api/sepolia/challenges/batch-audit/deep": paidRoute(
+    "Deep batch audit of ERC-8021 suffixes and same-block execution",
+    "$0.003",
+  ),
+  "POST /api/sepolia/challenges/boss-voucher": paidRoute(
+    "Sign an EIP-712 BossVoucher for the Base Sepolia arena",
+    "$0.002",
+  ),
+};
+
+if (usingFeeArena()) {
+  for (const questId of USDC_PAID_ARENA_QUESTS) {
+    paidRoutes[`POST /api/sepolia/quests/${questId}`] = paidRoute(
+      `Unlock the ${questId} Sepolia Arena action`,
+      ARENA_QUEST_USDC_PRICE,
+    );
+  }
+}
+
+app.use(paymentMiddleware(paidRoutes, resourceServer));
 
 app.get("/api/v1/base-pulse", async (_req, res) => {
   try {
@@ -641,6 +668,21 @@ app.post("/api/sepolia/challenges/boss-voucher", async (req, res) => {
   } catch (error) {
     sendChallengeError(res, error);
   }
+});
+
+app.post("/api/sepolia/quests/:questId", (req, res) => {
+  const questId = String(req.params.questId || "").trim();
+  if (!arenaQuestRequiresUsdc(questId)) {
+    sendError(res, 404, "Not found");
+    return;
+  }
+  const payload = arenaQuestPaymentPayload(questId, req.body?.code || req.query.code);
+  if (!payload) {
+    sendError(res, 400, "Builder Code must match ^[a-z0-9_]{1,32}$.");
+    return;
+  }
+  res.setHeader("Cache-Control", "no-store");
+  res.json(payload);
 });
 
 app.use(express.static(PUBLIC_DIR, { extensions: ["html"], index: "index.html" }));
