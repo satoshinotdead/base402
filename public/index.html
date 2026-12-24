@@ -9,6 +9,8 @@
       content="Paste a Base wallet address or transaction hash to check Base Build Season attribution."
     />
     <meta name="theme-color" content="#EEF0F4" />
+    <link rel="describedby" href="/llms.txt" />
+    <link rel="alternate" type="text/markdown" href="/skills/arena.md" />
     <script>
       (function () {
         var theme = "light";
@@ -363,6 +365,63 @@
               </button>
             </div>
           </div>
+
+          <section class="trace-preview" id="trace-preview" aria-labelledby="trace-title">
+            <div class="trace-head">
+              <div>
+                <p class="trace-kicker" data-i18n="traceKicker">Agent services on Base</p>
+                <h2 id="trace-title" data-i18n="traceTitle">Request. Pay. Get the result.</h2>
+                <p class="trace-note" data-i18n="traceNote">
+                  A short preview of onchain demand for agent services. Nothing is sent.
+                </p>
+              </div>
+              <div class="trace-wallet-toggle" role="group" data-i18n-aria="traceWalletAria" aria-label="Wallet type">
+                <button class="tx-filter is-active" type="button" id="trace-wallet-smart" data-trace-wallet="smart" data-i18n="traceSmartWallet">
+                  Smart Wallet
+                </button>
+                <button class="tx-filter" type="button" id="trace-wallet-eoa" data-trace-wallet="eoa" data-i18n="traceEoaWallet">
+                  Standard Wallet
+                </button>
+              </div>
+            </div>
+            <ol class="trace-steps" id="trace-steps">
+              <li class="trace-step is-active" data-trace-step="0">
+                <span class="trace-step-index">1</span>
+                <strong data-i18n="traceStepRequest">Request</strong>
+              </li>
+              <li class="trace-step" data-trace-step="1">
+                <span class="trace-step-index">2</span>
+                <strong data-i18n="traceStepPay">Pay with USDC</strong>
+              </li>
+              <li class="trace-step" data-trace-step="2">
+                <span class="trace-step-index">3</span>
+                <strong data-i18n="traceStepResult">Onchain Result</strong>
+              </li>
+            </ol>
+            <p class="trace-wallet-hint" id="trace-wallet-hint" data-i18n="traceHintSmart">
+              Smart Wallet confirms the onchain steps together.
+            </p>
+            <details class="trace-details" id="trace-details">
+              <summary data-i18n="traceDetails">View technical details</summary>
+              <p id="trace-details-body" data-i18n="traceDetailsSmart">
+                The service asks for payment, the wallet signs, then Base confirms the result. Smart Wallet can batch the onchain steps in one confirmation.
+              </p>
+            </details>
+          </section>
+
+          <section class="proof-strip" id="proof-strip" aria-label="Live on Base">
+            <div class="proof-bar" id="proof-links">
+              <span class="proof-live">
+                <span class="proof-dot" aria-hidden="true"></span>
+                <span data-i18n="proofLive">Live on Base</span>
+              </span>
+              <a id="proof-link-arena" href="https://sepolia.basescan.org" target="_blank" rel="noreferrer" data-i18n="proofLinkBasescan">BaseScan</a>
+              <a href="https://www.x402scan.com" target="_blank" rel="noreferrer">x402scan</a>
+              <a href="/skills/arena.md" data-i18n="proofLinkDocs">Agent Docs</a>
+              <a href="/llms.txt">llms.txt</a>
+              <span class="proof-waf" data-i18n="proofWaf">WAF Protected</span>
+            </div>
+          </section>
 
           <div class="about-home">
             <div class="about-home-head">
@@ -1070,6 +1129,7 @@
       </div>
     </aside>
 
+    <!--PROOF_SNAPSHOT-->
     <script src="/app.js" type="module"></script>
   </body>
 </html>

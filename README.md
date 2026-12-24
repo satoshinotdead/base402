@@ -70,6 +70,9 @@ The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbas
 | `GET` | `/` | Ultra-minimal Base Builder attribution UI |
 | `GET` | `/api/v1/health` | Service health |
 | `GET` | `/.well-known/x402.json` | Agent discovery manifest |
+| `GET` | `/llms.txt` | LLM-readable Base402 overview and agent links |
+| `GET` | `/skills/arena.md` | Copy-pasteable Sepolia Arena skill for coding agents |
+| `GET` | `/api/public/proof` | Cached proof snapshot: module readiness and live chain metrics |
 | `GET` | `/api/public/encode?code=bc_your_code` | Encode a Builder Code with `ox/erc8021` |
 | `GET` | `/api/public/inspect?tx=0x…&network=auto\|sepolia\|mainnet` | Decode a live Base transaction, auto-detecting the network when omitted |
 | `GET` | `/api/public/wallet?address=0x…&network=auto\|sepolia\|mainnet` | Scan up to 100 recent outgoing transactions for ERC-8021 tags, including a `transactions` list |
@@ -140,7 +143,7 @@ MIT
 
 One click: https://vercel.com/new/clone?repository-url=https://github.com/satoshinotdead/base402
 
-The Express app is exported from `server.mjs` and served as a single serverless function (`api/index.mjs`); `vercel.json` rewrites every path to it, so `/`, `/.well-known/x402.json` and all `/api` routes are handled by Express. `npm run build` bundles the WalletConnect browser client into `public/vendor/walletconnect.js` so the page never loads bare npm specifiers.
+The Express app is exported from `server.mjs` and served as a single serverless function (`api/index.mjs`); `vercel.json` rewrites every path to it, so `/`, `/llms.txt`, `/skills/arena.md`, `/.well-known/x402.json` and all `/api` routes are handled by Express. `npm run build` bundles the WalletConnect browser client into `public/vendor/walletconnect.js` so the page never loads bare npm specifiers.
 
 Set environment variables in Vercel under **Project Settings → Environment Variables**:
 

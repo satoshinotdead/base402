@@ -507,6 +507,26 @@ const STRINGS = {
     errArena: "Could not load Sepolia Arena.",
     errArenaStatus: "Could not read arena progress.",
     errArenaAction: "Could not complete that Arena action.",
+    proofLive: "Live on Base",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "Agent Docs",
+    proofWaf: "WAF Protected",
+    traceKicker: "Agent services on Base",
+    traceTitle: "Request. Pay. Get the result.",
+    traceNote: "A short preview of onchain demand for agent services. Nothing is sent.",
+    traceWalletAria: "Wallet type",
+    traceSmartWallet: "Smart Wallet",
+    traceEoaWallet: "Standard Wallet",
+    traceStepRequest: "Request",
+    traceStepPay: "Pay with USDC",
+    traceStepResult: "Onchain Result",
+    traceHintSmart: "Smart Wallet confirms the onchain steps together.",
+    traceHintEoa: "Standard Wallet confirms each onchain step in order.",
+    traceDetails: "View technical details",
+    traceDetailsSmart:
+      "The service asks for payment, the wallet signs, then Base confirms the result. Smart Wallet can batch the onchain steps in one confirmation.",
+    traceDetailsEoa:
+      "The service asks for payment, the wallet signs, then Base confirms the result. Standard Wallet confirms each onchain step separately.",
   },
   es: {
     title: "Base402 — Atribución Base Builder",
@@ -857,6 +877,26 @@ const STRINGS = {
     errArena: "No se pudo cargar la Arena Sepolia.",
     errArenaStatus: "No se pudo leer el progreso de la Arena.",
     errArenaAction: "No se pudo completar esa acción de la Arena.",
+    proofLive: "En vivo en Base",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "Docs para agentes",
+    proofWaf: "WAF protegido",
+    traceKicker: "Servicios de agentes en Base",
+    traceTitle: "Pide. Paga. Recibe el resultado.",
+    traceNote: "Una vista previa breve de la demanda onchain de servicios de agentes. No se envía nada.",
+    traceWalletAria: "Tipo de wallet",
+    traceSmartWallet: "Smart Wallet",
+    traceEoaWallet: "Wallet estándar",
+    traceStepRequest: "Solicitud",
+    traceStepPay: "Pagar con USDC",
+    traceStepResult: "Resultado onchain",
+    traceHintSmart: "Smart Wallet confirma los pasos onchain juntos.",
+    traceHintEoa: "La wallet estándar confirma cada paso onchain en orden.",
+    traceDetails: "Ver detalles técnicos",
+    traceDetailsSmart:
+      "El servicio pide el pago, la wallet firma y Base confirma el resultado. Smart Wallet puede agrupar los pasos onchain en una sola confirmación.",
+    traceDetailsEoa:
+      "El servicio pide el pago, la wallet firma y Base confirma el resultado. La wallet estándar confirma cada paso onchain por separado.",
   },
   zh: {
     title: "Base402 — Base Builder 归属验证",
@@ -1197,6 +1237,24 @@ const STRINGS = {
     errArena: "无法加载 Sepolia 竞技场。",
     errArenaStatus: "无法读取竞技场进度。",
     errArenaAction: "无法完成该竞技场操作。",
+    proofLive: "Base 实时在线",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "智能体文档",
+    proofWaf: "WAF 已防护",
+    traceKicker: "Base 上的智能体服务",
+    traceTitle: "请求。支付。获得结果。",
+    traceNote: "简短预览 Base 上智能体服务的链上需求。不会发送任何交易。",
+    traceWalletAria: "钱包类型",
+    traceSmartWallet: "智能钱包",
+    traceEoaWallet: "标准钱包",
+    traceStepRequest: "请求",
+    traceStepPay: "用 USDC 支付",
+    traceStepResult: "链上结果",
+    traceHintSmart: "智能钱包会一并确认链上步骤。",
+    traceHintEoa: "标准钱包会按顺序确认每个链上步骤。",
+    traceDetails: "查看技术细节",
+    traceDetailsSmart: "服务请求付款，钱包签名，然后 Base 确认结果。智能钱包可以把链上步骤合并为一次确认。",
+    traceDetailsEoa: "服务请求付款，钱包签名，然后 Base 确认结果。标准钱包会分别确认每个链上步骤。",
   },
   ja: {
     title: "Base402 — Base Builder 帰属確認",
@@ -1546,6 +1604,26 @@ const STRINGS = {
     errArena: "Sepoliaアリーナを読み込めませんでした。",
     errArenaStatus: "アリーナの進捗を読み取れませんでした。",
     errArenaAction: "そのアリーナ操作を完了できませんでした。",
+    proofLive: "Baseでライブ",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "エージェント向けドキュメント",
+    proofWaf: "WAF保護済み",
+    traceKicker: "Base上のエージェントサービス",
+    traceTitle: "リクエスト。支払い。結果。",
+    traceNote: "Base上のエージェントサービス需要を短くプレビューします。何も送信しません。",
+    traceWalletAria: "ウォレットの種類",
+    traceSmartWallet: "スマートウォレット",
+    traceEoaWallet: "標準ウォレット",
+    traceStepRequest: "リクエスト",
+    traceStepPay: "USDCで支払う",
+    traceStepResult: "オンチェーン結果",
+    traceHintSmart: "スマートウォレットはオンチェーン手順をまとめて確認します。",
+    traceHintEoa: "標準ウォレットはオンチェーン手順を順番に確認します。",
+    traceDetails: "技術詳細を見る",
+    traceDetailsSmart:
+      "サービスが支払いを求め、ウォレットが署名し、Baseが結果を確認します。スマートウォレットはオンチェーン手順を1回の確認にまとめられます。",
+    traceDetailsEoa:
+      "サービスが支払いを求め、ウォレットが署名し、Baseが結果を確認します。標準ウォレットは各オンチェーン手順を個別に確認します。",
   },
   ru: {
     title: "Base402 — атрибуция Base Builder",
@@ -1895,6 +1973,26 @@ const STRINGS = {
     errArena: "Не удалось загрузить арену Sepolia.",
     errArenaStatus: "Не удалось прочитать прогресс арены.",
     errArenaAction: "Не удалось выполнить это действие арены.",
+    proofLive: "В эфире на Base",
+    proofLinkBasescan: "BaseScan",
+    proofLinkDocs: "Документы для агентов",
+    proofWaf: "Защита WAF",
+    traceKicker: "Агентские сервисы на Base",
+    traceTitle: "Запрос. Оплата. Результат.",
+    traceNote: "Короткий предпросмотр ончейн-спроса на агентские сервисы. Ничего не отправляется.",
+    traceWalletAria: "Тип кошелька",
+    traceSmartWallet: "Smart Wallet",
+    traceEoaWallet: "Обычный кошелёк",
+    traceStepRequest: "Запрос",
+    traceStepPay: "Оплатить USDC",
+    traceStepResult: "Ончейн-результат",
+    traceHintSmart: "Smart Wallet подтверждает ончейн-шаги вместе.",
+    traceHintEoa: "Обычный кошелёк подтверждает каждый ончейн-шаг по порядку.",
+    traceDetails: "Показать технические детали",
+    traceDetailsSmart:
+      "Сервис запрашивает оплату, кошелёк подписывает, затем Base подтверждает результат. Smart Wallet может объединить ончейн-шаги в одно подтверждение.",
+    traceDetailsEoa:
+      "Сервис запрашивает оплату, кошелёк подписывает, затем Base подтверждает результат. Обычный кошелёк подтверждает каждый ончейн-шаг отдельно.",
   },
 };
 
@@ -2406,6 +2504,8 @@ function applyI18n() {
   renderWalletButton();
   renderConnectModal();
   renderAskAiChrome();
+  renderProofStrip();
+  renderTracePreview();
 }
 
 function setLang(lang) {
@@ -5467,12 +5567,116 @@ $("tx-submit").addEventListener("click", () => {
   else sendGuildAction();
 });
 
+const TRACE_STEP_MS = 1400;
+let proofSnapshot = readEmbeddedProofSnapshot();
+let traceStep = 0;
+let traceWallet = "smart";
+let tracePlaying = !reduceMotion;
+let traceTimer = 0;
+
+function readEmbeddedProofSnapshot() {
+  const node = document.getElementById("proof-snapshot");
+  if (!node?.textContent) return null;
+  try {
+    return JSON.parse(node.textContent);
+  } catch {
+    return null;
+  }
+}
+
+function renderProofStrip() {
+  if (!$("proof-strip")) return;
+  const snapshot = proofSnapshot || {};
+  const arenaLink = $("proof-link-arena");
+  if (arenaLink) {
+    const href = snapshot.links?.arenaBasescan;
+    arenaLink.textContent = t("proofLinkBasescan");
+    arenaLink.href = href || "https://sepolia.basescan.org";
+    arenaLink.target = "_blank";
+    arenaLink.rel = "noreferrer";
+  }
+}
+
+async function loadProofSnapshot() {
+  renderProofStrip();
+  try {
+    const response = await fetch("/api/public/proof");
+    const data = await response.json();
+    if (data?.ok) {
+      proofSnapshot = data;
+      renderProofStrip();
+    }
+  } catch {
+    renderProofStrip();
+  }
+}
+
+function renderTracePreview() {
+  if (!$("trace-preview")) return;
+  document.querySelectorAll("[data-trace-step]").forEach((node) => {
+    const index = Number(node.getAttribute("data-trace-step"));
+    node.classList.toggle("is-active", index === traceStep);
+    node.classList.toggle("is-done", index < traceStep);
+  });
+  document.querySelectorAll("[data-trace-wallet]").forEach((button) => {
+    button.classList.toggle("is-active", button.getAttribute("data-trace-wallet") === traceWallet);
+  });
+  const hint = $("trace-wallet-hint");
+  if (hint) {
+    hint.setAttribute("data-i18n", traceWallet === "smart" ? "traceHintSmart" : "traceHintEoa");
+    hint.textContent = t(traceWallet === "smart" ? "traceHintSmart" : "traceHintEoa");
+  }
+  const details = $("trace-details-body");
+  if (details) {
+    details.setAttribute("data-i18n", traceWallet === "smart" ? "traceDetailsSmart" : "traceDetailsEoa");
+    details.textContent = t(traceWallet === "smart" ? "traceDetailsSmart" : "traceDetailsEoa");
+  }
+}
+
+function stopTraceTimer() {
+  if (traceTimer) {
+    window.clearInterval(traceTimer);
+    traceTimer = 0;
+  }
+}
+
+function startTraceTimer() {
+  stopTraceTimer();
+  if (!tracePlaying || reduceMotion) return;
+  traceTimer = window.setInterval(() => {
+    traceStep = (traceStep + 1) % 3;
+    renderTracePreview();
+  }, TRACE_STEP_MS);
+}
+
+function setTraceStep(next) {
+  traceStep = (next + 3) % 3;
+  renderTracePreview();
+}
+
+document.querySelectorAll("[data-trace-wallet]").forEach((button) => {
+  button.addEventListener("click", () => {
+    traceWallet = button.getAttribute("data-trace-wallet") === "eoa" ? "eoa" : "smart";
+    renderTracePreview();
+  });
+});
+document.querySelectorAll("[data-trace-step]").forEach((node) => {
+  node.addEventListener("click", () => {
+    tracePlaying = false;
+    stopTraceTimer();
+    setTraceStep(Number(node.getAttribute("data-trace-step")));
+  });
+});
+
 applyI18n();
 startGrid();
 loadTaggedConfig();
 loadWalletConfig();
 loadGuildRoles();
 loadDocsQuests();
+loadProofSnapshot();
+renderTracePreview();
+startTraceTimer();
 setView("home");
 setMode(currentMode);
 document.querySelector(".shell").dataset.mode = currentMode;
