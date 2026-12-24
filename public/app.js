@@ -1941,12 +1941,6 @@ function showError(id, message) {
 }
 
 function readStoredTheme() {
-  try {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (stored === "light" || stored === "dark") return stored;
-  } catch {
-    /* ignore quota / private mode */
-  }
   return "light";
 }
 

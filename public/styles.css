@@ -75,7 +75,7 @@ html.splash-lock body {
   background: #ffffff;
   color: #111111;
   transform-origin: 50% 46%;
-  animation: splash-dissolve 2.35s linear forwards;
+  animation: splash-dissolve 2.85s linear forwards;
 }
 
 .splash-inner {
@@ -95,7 +95,7 @@ html.splash-lock body {
   margin-bottom: 22px;
   filter: drop-shadow(0 0 18px rgba(0, 82, 255, 0.28));
   transform-origin: 50% 50%;
-  animation: splash-mark-in 1.025s cubic-bezier(0.33, 0.12, 0.2, 1) both;
+  animation: splash-mark-in 1.22s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 .splash-mark svg {
@@ -112,7 +112,7 @@ html.splash-lock body {
   line-height: 1.05;
   color: #111111;
   opacity: 0;
-  animation: splash-fade-in 0.275s ease 0.91s both;
+  animation: splash-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
 }
 
 .splash-quote {
@@ -124,15 +124,15 @@ html.splash-lock body {
   letter-spacing: -0.01em;
   line-height: 1.4;
   opacity: 0;
-  animation: splash-fade-in 0.3s ease 1.11s both;
+  animation: splash-fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.32s both;
 }
 
 @keyframes splash-mark-in {
   0% {
     opacity: 0;
-    transform: translate3d(0, 16px, 0) rotate(-360deg);
+    transform: translate3d(0, 12px, 0) rotate(-360deg);
   }
-  28% {
+  42% {
     opacity: 1;
   }
   100% {
@@ -144,9 +144,11 @@ html.splash-lock body {
 @keyframes splash-fade-in {
   from {
     opacity: 0;
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -157,15 +159,15 @@ html.splash-lock body {
     visibility: visible;
     animation-timing-function: linear;
   }
-  85.1% {
+  80% {
     opacity: 1;
     transform: scale(1);
     visibility: visible;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
   }
   100% {
     opacity: 0;
-    transform: scale(1.06);
+    transform: scale(1.025);
     visibility: hidden;
   }
 }

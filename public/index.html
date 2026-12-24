@@ -13,13 +13,12 @@
       (function () {
         var theme = "light";
         try {
-          var stored = localStorage.getItem("base402-theme");
-          if (stored === "light" || stored === "dark") theme = stored;
+          localStorage.setItem("base402-theme", theme);
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#EEF0F4" : "#06080E");
+        if (meta) meta.setAttribute("content", "#EEF0F4");
         document.documentElement.classList.add("splash-lock");
       })();
     </script>
@@ -74,7 +73,7 @@
         try {
           reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         } catch (e) {}
-        var doneMs = reduce ? 550 : 2350;
+        var doneMs = reduce ? 550 : 2850;
         var finished = false;
         function finishSplash() {
           if (finished) return;
@@ -82,6 +81,63 @@
           if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
           document.documentElement.classList.remove("splash-lock");
         }
+        function playSplashOpenSound() {
+          try {
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            var ctx = new AudioCtx();
+            var started = false;
+            function startTone() {
+              if (started || ctx.state !== "running") return;
+              started = true;
+              var now = ctx.currentTime;
+              var master = ctx.createGain();
+              master.gain.setValueAtTime(0.0001, now);
+              master.gain.exponentialRampToValueAtTime(0.038, now + 0.018);
+              master.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+              master.connect(ctx.destination);
+
+              var low = ctx.createOscillator();
+              low.type = "sine";
+              low.frequency.setValueAtTime(392, now);
+              low.frequency.exponentialRampToValueAtTime(523.25, now + 0.16);
+              var lowGain = ctx.createGain();
+              lowGain.gain.setValueAtTime(0.9, now);
+              low.connect(lowGain);
+              lowGain.connect(master);
+              low.start(now);
+              low.stop(now + 0.26);
+
+              var high = ctx.createOscillator();
+              high.type = "sine";
+              high.frequency.setValueAtTime(784, now + 0.04);
+              high.frequency.exponentialRampToValueAtTime(987.77, now + 0.18);
+              var highGain = ctx.createGain();
+              highGain.gain.setValueAtTime(0.0001, now);
+              highGain.gain.exponentialRampToValueAtTime(0.28, now + 0.06);
+              highGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+              high.connect(highGain);
+              highGain.connect(master);
+              high.start(now + 0.04);
+              high.stop(now + 0.24);
+
+              window.setTimeout(function () {
+                try {
+                  ctx.close();
+                } catch (e) {}
+              }, 420);
+            }
+            if (ctx.state === "suspended") {
+              var resume = ctx.resume();
+              if (resume && typeof resume.then === "function") {
+                resume.then(startTone).catch(function () {});
+              }
+            } else {
+              startTone();
+            }
+          } catch (e) {}
+        }
+        playSplashOpenSound();
         splash.addEventListener("animationend", function (event) {
           if (event.target !== splash) return;
           if (

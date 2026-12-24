@@ -137,6 +137,9 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("base402-theme"), "landing page missing theme persistence boot");
   assert(text.includes('data-theme="light"'), "landing page missing default light theme");
   assert(text.includes('var theme = "light"'), "landing page missing light theme first-load default");
+  assert(!text.includes('if (stored === "light" || stored === "dark") theme = stored'), "landing page still restores a stored dark theme");
+  assert(text.includes("AudioContext"), "landing page missing generated splash open sound");
+  assert(text.includes("2850"), "landing page missing lengthened splash timeout");
   assert(text.includes('content="#EEF0F4"'), "landing page missing light theme-color");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
@@ -196,7 +199,7 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("#splash.splash"), "styles missing entry splash");
   assert(text.includes("background: #ffffff"), "styles missing white splash background");
   assert(text.includes("color: #111111"), "styles missing readable splash wordmark");
-  assert(text.includes("splash-dissolve 2.35s"), "styles missing halved splash duration");
+  assert(text.includes("splash-dissolve 2.85s"), "styles missing lengthened splash duration");
   assert(text.includes("splash-mark-in"), "styles missing splash logo motion");
   assert(text.includes("splash-dissolve"), "styles missing splash dissolve");
   assert(text.includes("prefers-reduced-motion: reduce"), "styles missing reduced-motion handling");
@@ -277,6 +280,7 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   );
   assert(text.includes("base402-theme"), "app.js missing theme persistence");
   assert(text.includes('return "light"'), "app.js missing light theme fallback");
+  assert(!text.includes('if (stored === "light" || stored === "dark") return stored'), "app.js still restores a stored dark theme");
   assert(text.includes("/api/v1/assistant"), "app.js missing Ask AI endpoint");
   for (const label of ["Ask AI", "Preguntar a la IA", "询问 AI", "AIに質問", "Спросить ИИ"]) {
     assert(text.includes(label), `app.js missing localized Ask AI label: ${label}`);
