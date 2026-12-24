@@ -27,6 +27,11 @@
   --font: Inter, "Segoe UI", "PingFang SC", "Hiragino Sans", "Noto Sans SC", "Noto Sans JP",
     "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 0.08, 0.2, 1);
+  --motion-press: 0.26s;
+  --motion-ui: 0.32s;
+  --motion-overlay: 0.4s;
 }
 
 * {
@@ -56,6 +61,14 @@ body {
   line-height: 1.45;
 }
 
+html.theme-switching,
+html.theme-switching body,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-property: transform, opacity !important;
+}
+
 body.modal-open {
   overflow: hidden;
 }
@@ -75,7 +88,7 @@ html.splash-lock body {
   background: #ffffff;
   color: #111111;
   transform-origin: 50% 46%;
-  animation: splash-dissolve 2.35s linear forwards;
+  animation: splash-dissolve 2.85s linear forwards;
 }
 
 .splash-inner {
@@ -95,7 +108,7 @@ html.splash-lock body {
   margin-bottom: 22px;
   filter: drop-shadow(0 0 18px rgba(0, 82, 255, 0.28));
   transform-origin: 50% 50%;
-  animation: splash-mark-in 1.025s cubic-bezier(0.33, 0.12, 0.2, 1) both;
+  animation: splash-mark-in 1.22s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 .splash-mark svg {
@@ -112,7 +125,7 @@ html.splash-lock body {
   line-height: 1.05;
   color: #111111;
   opacity: 0;
-  animation: splash-fade-in 0.275s ease 0.91s both;
+  animation: splash-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
 }
 
 .splash-quote {
@@ -124,15 +137,15 @@ html.splash-lock body {
   letter-spacing: -0.01em;
   line-height: 1.4;
   opacity: 0;
-  animation: splash-fade-in 0.3s ease 1.11s both;
+  animation: splash-fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.32s both;
 }
 
 @keyframes splash-mark-in {
   0% {
     opacity: 0;
-    transform: translate3d(0, 16px, 0) rotate(-360deg);
+    transform: translate3d(0, 12px, 0) rotate(-360deg);
   }
-  28% {
+  42% {
     opacity: 1;
   }
   100% {
@@ -144,9 +157,11 @@ html.splash-lock body {
 @keyframes splash-fade-in {
   from {
     opacity: 0;
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -157,15 +172,15 @@ html.splash-lock body {
     visibility: visible;
     animation-timing-function: linear;
   }
-  85.1% {
+  80% {
     opacity: 1;
     transform: scale(1);
     visibility: visible;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
   }
   100% {
     opacity: 0;
-    transform: scale(1.06);
+    transform: scale(1.025);
     visibility: hidden;
   }
 }
@@ -370,7 +385,12 @@ html.splash-lock body {
   letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, transform 0.22s ease;
+  transition:
+    border-color var(--motion-ui) var(--ease-out),
+    box-shadow var(--motion-ui) var(--ease-out),
+    background var(--motion-ui) var(--ease-out),
+    transform var(--motion-press) var(--ease-out),
+    color var(--motion-ui) var(--ease-out);
 }
 
 .docs-quests-btn {
@@ -464,7 +484,12 @@ html.splash-lock body {
   box-shadow: var(--glass-rim);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.18s ease;
+  transition:
+    border-color var(--motion-ui) var(--ease-out),
+    box-shadow var(--motion-ui) var(--ease-out),
+    background var(--motion-ui) var(--ease-out),
+    transform var(--motion-press) var(--ease-out),
+    color var(--motion-ui) var(--ease-out);
 }
 
 .theme-btn {
@@ -490,17 +515,38 @@ html.splash-lock body {
   height: 16px;
 }
 
+.theme-btn {
+  position: relative;
+}
+
+.theme-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--motion-ui) var(--ease-out),
+    transform var(--motion-ui) var(--ease-out);
+}
+
+.theme-icon-sun {
+  opacity: 1;
+  transform: none;
+}
+
 .theme-icon-moon {
-  display: none;
+  opacity: 0;
+  transform: rotate(-18deg) scale(0.86);
+  pointer-events: none;
 }
 
 html[data-theme="light"] .theme-icon-sun {
-  display: none;
+  opacity: 0;
+  transform: rotate(18deg) scale(0.86);
+  pointer-events: none;
 }
 
 html[data-theme="light"] .theme-icon-moon {
-  display: grid;
-  place-items: center;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 
 .wallet-btn {
@@ -745,7 +791,10 @@ input {
   box-shadow: var(--glass-rim);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition:
+    border-color var(--motion-ui) var(--ease-out),
+    box-shadow var(--motion-ui) var(--ease-out),
+    background var(--motion-ui) var(--ease-out);
 }
 
 input::placeholder {
@@ -771,7 +820,10 @@ input:focus {
   letter-spacing: -0.01em;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px rgba(0, 82, 255, 0.28);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    box-shadow var(--motion-ui) var(--ease-out),
+    filter var(--motion-ui) var(--ease-out);
 }
 
 .btn::after {
@@ -780,7 +832,7 @@ input:focus {
   inset: 0;
   background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.28) 48%, transparent 72%);
   transform: translateX(-120%);
-  transition: transform 0.55s ease;
+  transition: transform 0.7s var(--ease-out);
 }
 
 .btn:hover:not(:disabled) {
@@ -819,7 +871,12 @@ input:focus {
   font: inherit;
   font-size: 13px;
   color: #e4ebf8;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color var(--motion-ui) var(--ease-out),
+    box-shadow var(--motion-ui) var(--ease-out),
+    background var(--motion-ui) var(--ease-out),
+    transform var(--motion-press) var(--ease-out),
+    color var(--motion-ui) var(--ease-out);
 }
 
 .pill-btn:hover,
@@ -879,7 +936,11 @@ input:focus {
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  transition:
+    border-color var(--motion-ui) var(--ease-out),
+    box-shadow var(--motion-ui) var(--ease-out),
+    transform var(--motion-press) var(--ease-out),
+    background var(--motion-ui) var(--ease-out);
 }
 
 .info-card:hover {
@@ -903,7 +964,10 @@ input:focus {
   grid-template-rows: 0fr;
   margin-top: 0;
   opacity: 0;
-  transition: grid-template-rows 0.28s ease, opacity 0.22s ease, margin-top 0.28s ease;
+  transition:
+    grid-template-rows 0.4s var(--ease-out),
+    opacity 0.34s var(--ease-soft),
+    margin-top 0.4s var(--ease-out);
 }
 
 .info-detail.is-open {
@@ -1025,6 +1089,7 @@ input:focus {
   text-align: center;
   cursor: pointer;
   border-radius: 10px;
+  transition: color var(--motion-ui) var(--ease-out);
 }
 
 .tab.is-active {
@@ -1043,7 +1108,7 @@ input:focus {
   background: rgba(255, 255, 255, 0.08);
   box-shadow: var(--glass-rim), 0 0 18px rgba(0, 82, 255, 0.18);
   transform: translateX(0);
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.4s var(--ease-out);
 }
 
 .tabs[data-mode="wallet"] .tab-ink {
@@ -1867,7 +1932,7 @@ html[data-theme="light"] .arena-faucets a {
   height: 100%;
   width: 0;
   background: linear-gradient(90deg, var(--blue), var(--blue-3));
-  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.42s var(--ease-out);
 }
 
 #tagged-modal {
@@ -1941,6 +2006,7 @@ html[data-theme="light"] .arena-faucets a {
   gap: 8px;
   max-height: min(220px, 32vh);
   overflow-y: auto;
+  scroll-behavior: smooth;
 }
 
 .wallet-option {
@@ -2648,20 +2714,20 @@ html[data-theme="light"] .ask-ai-panel {
 }
 
 .modal-root {
-  transition: opacity 0.22s ease;
+  transition: opacity 0.34s var(--ease-soft);
 }
 
 .modal-root .modal-backdrop {
   opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.34s var(--ease-soft);
 }
 
 .modal-root .modal {
   opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.975);
+  transform: translate3d(0, 10px, 0) scale(0.985);
   transition:
-    opacity 0.22s ease,
-    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s var(--ease-soft),
+    transform var(--motion-overlay) var(--ease-out);
 }
 
 .modal-root.is-open,
@@ -2687,12 +2753,12 @@ html[data-theme="light"] .ask-ai-panel {
 }
 
 .ask-ai-drawer {
-  transition: opacity 0.22s ease;
+  transition: opacity 0.34s var(--ease-soft);
 }
 
 .ask-ai-panel {
-  transform: translate3d(18px, 0, 0);
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(14px, 0, 0);
+  transition: transform var(--motion-overlay) var(--ease-out);
 }
 
 .ask-ai-drawer.is-open .ask-ai-panel {
@@ -2701,11 +2767,11 @@ html[data-theme="light"] .ask-ai-panel {
 
 .lang-menu,
 .wallet-menu {
-  transform: translate3d(0, -6px, 0) scale(0.98);
+  transform: translate3d(0, -4px, 0) scale(0.99);
   transform-origin: top right;
   transition:
-    opacity 0.18s ease,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.28s var(--ease-soft),
+    transform 0.32s var(--ease-out);
 }
 
 .lang-menu.is-open,
@@ -2714,13 +2780,13 @@ html[data-theme="light"] .ask-ai-panel {
 }
 
 .is-entering {
-  animation: surface-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: surface-in 0.34s var(--ease-out);
 }
 
 @keyframes surface-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 6px, 0);
+    transform: translate3d(0, 5px, 0);
   }
   to {
     opacity: 1;
@@ -2747,8 +2813,8 @@ button,
 .guild-connect,
 .ask-ai-chip {
   transition-property: transform, box-shadow, background, border-color, filter, color, opacity;
-  transition-duration: 0.18s;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: var(--motion-press);
+  transition-timing-function: var(--ease-out);
 }
 
 button:active:not(:disabled),
@@ -2763,16 +2829,25 @@ button:active:not(:disabled),
 .ask-ai-btn:active,
 .info-card:active,
 .tab:active {
-  transform: scale(0.975);
+  transform: scale(0.982);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html,
+  body,
   .guild-modal-body,
   .about-body,
   .tx-list,
-  .ask-ai-log {
+  .ask-ai-log,
+  .wallet-options {
     scroll-behavior: auto;
+  }
+
+  html,
+  body,
+  .theme-icon,
+  .tab {
+    transition: none !important;
   }
 
   .liquid-orb,
@@ -2797,6 +2872,8 @@ button:active:not(:disabled),
   .wallet-menu,
   .is-entering,
   button,
+  .theme-icon,
+  .tab,
   .docs-quests-bar-fill {
     animation: none !important;
     transition: none !important;
