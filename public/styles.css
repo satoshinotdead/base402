@@ -1941,6 +1941,7 @@ html[data-theme="light"] .arena-faucets a {
   gap: 8px;
   max-height: min(220px, 32vh);
   overflow-y: auto;
+  scroll-behavior: smooth;
 }
 
 .wallet-option {
@@ -2771,7 +2772,8 @@ button:active:not(:disabled),
   .guild-modal-body,
   .about-body,
   .tx-list,
-  .ask-ai-log {
+  .ask-ai-log,
+  .wallet-options {
     scroll-behavior: auto;
   }
 
