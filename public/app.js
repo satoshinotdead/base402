@@ -315,7 +315,6 @@ const STRINGS = {
     errConnect: "Could not connect that wallet.",
     txShow: "Transactions ({n})",
     txHide: "Hide transactions",
-    txAll: "All ({n})",
     txTaggedFilter: "Tagged ({k})",
     txUntagged: "Untagged",
     aboutBtn: "About",
@@ -464,7 +463,6 @@ const STRINGS = {
     arenaCheck: "Check",
     arenaTrack1: "Track 1 — On-chain ERC-8021 quests",
     arenaTrack2: "Track 2 — x402 v2 challenges",
-    arenaFilterAll: "All",
     arenaFilterTrack1: "Track 1",
     arenaFilterTrack2: "Track 2",
     arenaRefresh: "Refresh",
@@ -485,9 +483,6 @@ const STRINGS = {
     arenaRunSponsored: "Run Sponsored Call",
     arenaMintPass: "Mint Pass",
     arenaNeedTwoQuests: "Complete 2 quests first",
-    arenaNeedWallet: "Connect Wallet",
-    arenaConnected: "Connected {address}",
-    arenaChecked: "Checked {address}",
     arenaBatchUnsupported: "This wallet does not support EIP-5792 batching. Use a batch-capable Base wallet.",
     arenaBatchFallbackStep:
       "This wallet does not support EIP-5792 batching. Sequential fallback step {step}/{total}…",
@@ -668,7 +663,6 @@ const STRINGS = {
     errConnect: "No se pudo conectar esa wallet.",
     txShow: "Transacciones ({n})",
     txHide: "Ocultar transacciones",
-    txAll: "Todas ({n})",
     txTaggedFilter: "Etiquetadas ({k})",
     txUntagged: "Sin etiqueta",
     aboutBtn: "Qué es",
@@ -817,7 +811,6 @@ const STRINGS = {
     arenaCheck: "Revisar",
     arenaTrack1: "Pista 1 — Misiones ERC-8021 on-chain",
     arenaTrack2: "Pista 2 — Retos x402 v2",
-    arenaFilterAll: "Todas",
     arenaFilterTrack1: "Pista 1",
     arenaFilterTrack2: "Pista 2",
     arenaRefresh: "Actualizar",
@@ -838,9 +831,6 @@ const STRINGS = {
     arenaRunSponsored: "Ejecutar llamada patrocinada",
     arenaMintPass: "Acuñar pase",
     arenaNeedTwoQuests: "Completa 2 misiones primero",
-    arenaNeedWallet: "Conectar wallet",
-    arenaConnected: "Conectada {address}",
-    arenaChecked: "Revisada {address}",
     arenaBatchUnsupported: "Esta wallet no admite lotes EIP-5792. Usa una wallet Base compatible con lotes.",
     arenaBatchFallbackStep:
       "Esta wallet no admite lotes EIP-5792. Paso de respaldo secuencial {step}/{total}…",
@@ -1017,7 +1007,6 @@ const STRINGS = {
     errConnect: "无法连接该钱包。",
     txShow: "交易 ({n})",
     txHide: "隐藏交易",
-    txAll: "全部 ({n})",
     txTaggedFilter: "已标记 ({k})",
     txUntagged: "未标记",
     aboutBtn: "简介",
@@ -1162,7 +1151,6 @@ const STRINGS = {
     arenaCheck: "检查",
     arenaTrack1: "赛道 1 — 链上 ERC-8021 任务",
     arenaTrack2: "赛道 2 — x402 v2 挑战",
-    arenaFilterAll: "全部",
     arenaFilterTrack1: "赛道 1",
     arenaFilterTrack2: "赛道 2",
     arenaRefresh: "刷新",
@@ -1183,9 +1171,6 @@ const STRINGS = {
     arenaRunSponsored: "执行赞助调用",
     arenaMintPass: "铸造通行证",
     arenaNeedTwoQuests: "请先完成 2 个任务",
-    arenaNeedWallet: "连接钱包",
-    arenaConnected: "已连接 {address}",
-    arenaChecked: "已检查 {address}",
     arenaBatchUnsupported: "此钱包不支持 EIP-5792 批量交易。请使用支持批量的 Base 钱包。",
     arenaBatchFallbackStep: "此钱包不支持 EIP-5792 批量交易。正在按顺序回退执行第 {step}/{total} 步…",
     arenaBatchFallbackPending: "顺序回退第 {step}/{total} 步已提交，正在等待确认…",
@@ -1364,7 +1349,6 @@ const STRINGS = {
     errConnect: "そのウォレットに接続できませんでした。",
     txShow: "取引 ({n})",
     txHide: "取引を隠す",
-    txAll: "すべて ({n})",
     txTaggedFilter: "タグあり ({k})",
     txUntagged: "タグなし",
     aboutBtn: "概要",
@@ -1513,7 +1497,6 @@ const STRINGS = {
     arenaCheck: "確認",
     arenaTrack1: "トラック 1 — オンチェーン ERC-8021 クエスト",
     arenaTrack2: "トラック 2 — x402 v2 チャレンジ",
-    arenaFilterAll: "すべて",
     arenaFilterTrack1: "トラック 1",
     arenaFilterTrack2: "トラック 2",
     arenaRefresh: "更新",
@@ -1534,9 +1517,6 @@ const STRINGS = {
     arenaRunSponsored: "スポンサー呼び出しを実行",
     arenaMintPass: "パスをミント",
     arenaNeedTwoQuests: "先に 2 つのクエストを完了してください",
-    arenaNeedWallet: "ウォレットを接続",
-    arenaConnected: "接続中 {address}",
-    arenaChecked: "確認済み {address}",
     arenaBatchUnsupported: "このウォレットは EIP-5792 バッチに対応していません。バッチ対応の Base ウォレットを使ってください。",
     arenaBatchFallbackStep:
       "このウォレットは EIP-5792 バッチに対応していません。順次フォールバック {step}/{total}…",
@@ -1716,7 +1696,6 @@ const STRINGS = {
     errConnect: "Не удалось подключить этот кошелёк.",
     txShow: "Транзакции ({n})",
     txHide: "Скрыть транзакции",
-    txAll: "Все ({n})",
     txTaggedFilter: "С тегом ({k})",
     txUntagged: "Без тега",
     aboutBtn: "Что это?",
@@ -1865,7 +1844,6 @@ const STRINGS = {
     arenaCheck: "Проверить",
     arenaTrack1: "Трек 1 — ончейн-квесты ERC-8021",
     arenaTrack2: "Трек 2 — испытания x402 v2",
-    arenaFilterAll: "Все",
     arenaFilterTrack1: "Трек 1",
     arenaFilterTrack2: "Трек 2",
     arenaRefresh: "Обновить",
@@ -1886,9 +1864,6 @@ const STRINGS = {
     arenaRunSponsored: "Выполнить спонсируемый вызов",
     arenaMintPass: "Выпустить пропуск",
     arenaNeedTwoQuests: "Сначала выполните 2 квеста",
-    arenaNeedWallet: "Подключить кошелёк",
-    arenaConnected: "Подключён {address}",
-    arenaChecked: "Проверен {address}",
     arenaBatchUnsupported: "Этот кошелёк не поддерживает пакеты EIP-5792. Используйте кошелёк Base с поддержкой пакетов.",
     arenaBatchFallbackStep:
       "Этот кошелёк не поддерживает пакеты EIP-5792. Последовательный запасной шаг {step}/{total}…",
@@ -2219,9 +2194,7 @@ function renderWalletTransactions() {
   toggle.hidden = false;
   toggle.classList.toggle("is-open", walletTxOpen);
   toggle.textContent = walletTxOpen ? t("txHide") : t("txShow").replace("{n}", String(txs.length));
-  $("wallet-tx-all").textContent = t("txAll").replace("{n}", String(txs.length));
   $("wallet-tx-tagged").textContent = t("txTaggedFilter").replace("{k}", String(taggedCount));
-  $("wallet-tx-all").classList.toggle("is-active", walletTxFilter !== "tagged");
   $("wallet-tx-tagged").classList.toggle("is-active", walletTxFilter === "tagged");
   panel.hidden = !walletTxOpen;
   if (walletTxOpen) revealSurface(panel);
@@ -3863,19 +3836,11 @@ function renderArenaPanel() {
     address ? t("arenaDeployed").replace("{address}", address) : t("arenaPreview"),
   );
 
-  const walletStatus = $("arena-wallet-status");
   const connect = $("arena-connect-btn");
-  const lookup = arenaLookupAddress();
-  if (walletStatus && connect) {
+  if (connect) {
     if (activeAddress) {
-      walletStatus.textContent = t("arenaConnected").replace("{address}", shortenHex(activeAddress));
       connect.hidden = true;
-    } else if (lookup) {
-      walletStatus.textContent = t("arenaChecked").replace("{address}", shortenHex(lookup));
-      connect.hidden = false;
-      connect.textContent = t("connectWallet");
     } else {
-      walletStatus.textContent = t("arenaNeedWallet");
       connect.hidden = false;
       connect.textContent = t("connectWallet");
     }
@@ -5371,12 +5336,8 @@ $("wallet-tx-toggle").addEventListener("click", () => {
   walletTxOpen = !walletTxOpen;
   renderWalletTransactions();
 });
-$("wallet-tx-all").addEventListener("click", () => {
-  walletTxFilter = "all";
-  renderWalletTransactions();
-});
 $("wallet-tx-tagged").addEventListener("click", () => {
-  walletTxFilter = "tagged";
+  walletTxFilter = walletTxFilter === "tagged" ? "all" : "tagged";
   renderWalletTransactions();
 });
 
@@ -5432,7 +5393,8 @@ $("arena-challenge-list").addEventListener("click", (event) => {
 });
 document.querySelectorAll("#arena-track-tabs [data-arena-track]").forEach((button) => {
   button.addEventListener("click", () => {
-    arenaTrackFilter = button.dataset.arenaTrack || "all";
+    const next = button.dataset.arenaTrack || "all";
+    arenaTrackFilter = arenaTrackFilter === next ? "all" : next;
     renderArenaPanel();
   });
 });
