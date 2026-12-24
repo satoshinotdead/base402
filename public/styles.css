@@ -147,16 +147,17 @@ html.splash-lock body {
 }
 
 @keyframes splash-dissolve {
-  0%,
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    visibility: visible;
+    animation-timing-function: linear;
+  }
   85.1% {
     opacity: 1;
     transform: scale(1);
     visibility: visible;
-  }
-  92% {
-    opacity: 0.45;
-    transform: scale(1.035);
-    visibility: visible;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   100% {
     opacity: 0;
@@ -166,10 +167,15 @@ html.splash-lock body {
 }
 
 @keyframes splash-dissolve-reduced {
-  0%,
+  0% {
+    opacity: 1;
+    visibility: visible;
+    animation-timing-function: linear;
+  }
   72% {
     opacity: 1;
     visibility: visible;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   100% {
     opacity: 0;
@@ -2649,7 +2655,7 @@ html[data-theme="light"] .ask-ai-panel {
   }
 
   #splash.splash {
-    animation: splash-dissolve-reduced 0.55s ease forwards;
+    animation: splash-dissolve-reduced 0.55s linear forwards;
   }
 
   .splash-mark,

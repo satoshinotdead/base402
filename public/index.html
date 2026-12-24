@@ -75,10 +75,23 @@
           reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         } catch (e) {}
         var doneMs = reduce ? 550 : 2350;
-        window.setTimeout(function () {
+        var finished = false;
+        function finishSplash() {
+          if (finished) return;
+          finished = true;
           if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
           document.documentElement.classList.remove("splash-lock");
-        }, doneMs);
+        }
+        splash.addEventListener("animationend", function (event) {
+          if (event.target !== splash) return;
+          if (
+            event.animationName === "splash-dissolve" ||
+            event.animationName === "splash-dissolve-reduced"
+          ) {
+            finishSplash();
+          }
+        });
+        window.setTimeout(finishSplash, doneMs + 80);
       })();
     </script>
     <canvas id="fx" aria-hidden="true"></canvas>
