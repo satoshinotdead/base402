@@ -36,6 +36,8 @@ Optional environment variables:
 | `BASESCAN_API_KEY` | unset (wallet scan uses public fallbacks) |
 | `WALLETCONNECT_PROJECT_ID` | unset (WalletConnect stays disabled) |
 | `SEPOLIA_ARENA_ADDRESS` | unset (Arena stays in preview) |
+| `SEPOLIA_ARENA_FEE_ADDRESS` | unset (app keeps using the existing non-payable arena) |
+| `SEPOLIA_ARENA_FEE_ETH` | `0.0001` |
 | `SEPOLIA_CHALLENGE_SECRET` | unset (ephemeral HMAC secret) |
 | `SEPOLIA_VOUCHER_SIGNER_KEY` | unset (boss voucher returns 503 after payment) |
 
@@ -50,6 +52,10 @@ Optional environment variables:
 `GUILD_DEPLOY_FEE_ETH` is the native ETH amount for Guild Roles 1-click contract deploys (Contract Deployed 1 / 5 / 10+). The default is `0.001`.
 
 `DOCS_QUEST_FEE_ETH` is the native ETH amount for each Docs Quest on Base Mainnet. The default is `0.0001`.
+
+`SEPOLIA_ARENA_FEE_ADDRESS` is the optional Base Sepolia address of `Base402SepoliaArenaFee`. Until it is set, Track 1 keeps using `SEPOLIA_ARENA_ADDRESS` exactly as today. After the owner deploys and sets this address, arena actions send the configurable test ETH fee, and selected Track 1 steps also settle test USDC through x402.
+
+`SEPOLIA_ARENA_FEE_ETH` is the native test ETH fee for the fee arena. The default is `0.0001`. It must match the amount baked into the deployed fee contract.
 
 The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbase.com/v2/prices/ETH-USD/spot`), caches it in memory for 5 minutes, and returns `ethUsdPrice` plus formatted USD equivalents next to each fee. If that price fetch fails, the API returns `null` and the UI shows only the ETH amount.
 
@@ -113,6 +119,14 @@ npm run compile:arena
 SEPOLIA_DEPLOYER_KEY=0x… SEPOLIA_VOUCHER_SIGNER=0x… node scripts/deploy-sepolia-arena.mjs
 ```
 
+The existing deployed arena stays non-payable. A separate fee-forwarding contract can be compiled with the same command and deployed only after owner approval:
+
+```bash
+PAY_TO=0xYourReceiveAddress SEPOLIA_ARENA_FEE_ETH=0.0001 SEPOLIA_DEPLOYER_KEY=0x… SEPOLIA_VOUCHER_SIGNER=0x… node scripts/deploy-sepolia-arena-fee.mjs
+```
+
+Do not set `SEPOLIA_ARENA_FEE_ADDRESS` until that deployment is approved and complete.
+
 Never commit deployer keys, voucher signer keys, or a personal address. Use placeholder Builder Codes such as `bc_yourcode` in docs and snippets.
 
 Faucets: [CDP Faucet](https://portal.cdp.coinbase.com/products/faucet) and [Circle Testnet Faucet](https://faucet.circle.com).
@@ -141,6 +155,8 @@ Set environment variables in Vercel under **Project Settings → Environment Var
 - `GUILD_TX_FEE_ETH` — optional Guild Roles transaction fee, default `0.0001`
 - `GUILD_DEPLOY_FEE_ETH` — optional Guild Roles contract deploy fee, default `0.001`
 - `DOCS_QUEST_FEE_ETH` — optional Docs Quests fee, default `0.0001`
+- `SEPOLIA_ARENA_FEE_ADDRESS` — optional fee-forwarding Sepolia arena; leave unset to keep the current arena
+- `SEPOLIA_ARENA_FEE_ETH` — optional Sepolia arena test ETH fee, default `0.0001`
 - `BASESCAN_API_KEY` — optional Etherscan v2 key for 100-tx wallet history
 - `WALLETCONNECT_PROJECT_ID` — optional Reown / WalletConnect project ID for mobile QR connect
 - `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` — optional free-tier keys for Ask AI; the built-in guide works with none of them set

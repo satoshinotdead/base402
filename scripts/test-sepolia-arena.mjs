@@ -10,7 +10,8 @@ import {
   concatHex,
 } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
-import { compileArenaContract } from "../lib/compile-arena.mjs";
+import { compileArenaContract, compileArenaFeeContract } from "../lib/compile-arena.mjs";
+import { parseFeeEth } from "../lib/fees.mjs";
 import {
   batchAuditChallenge,
   issueBossVoucher,
@@ -25,6 +26,14 @@ import {
   isUserRejectedWalletError,
   sequentialBatchCalls,
 } from "../public/arena-batch.js";
+import {
+  paymentSignatureHeaders,
+  stringifyJsonSafe,
+  stringifyTypedData,
+} from "../public/arena-x402.js";
+import { x402Client } from "@x402/core/client";
+import { decodePaymentRequiredHeader, encodePaymentSignatureHeader } from "@x402/core/http";
+import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import solc from "solc";
 
 process.env.PATH = `${process.env.HOME}/.foundry/bin:${process.env.PATH || ""}`;
@@ -98,6 +107,13 @@ assert(compiled.bytecode.startsWith("0x"), "arena bytecode");
 assert(compiled.abi.some((entry) => entry.name === "claimAttributionCheckIn"), "abi quest 1");
 assert(compiled.abi.some((entry) => entry.name === "claimBossBadge"), "abi boss");
 console.log("ok  arena contract compiles");
+
+const compiledFee = compileArenaFeeContract();
+assert(compiledFee.bytecode.startsWith("0x"), "fee arena bytecode");
+assert(compiledFee.abi.some((entry) => entry.name === "claimAttributionCheckIn"), "fee abi quest 1");
+assert(compiledFee.abi.some((entry) => entry.name === "feeWei"), "fee abi feeWei");
+assert(compiledFee.abi.some((entry) => entry.name === "payTo"), "fee abi payTo");
+console.log("ok  fee arena contract compiles");
 
 const helperSource = `
 pragma solidity ^0.8.24;
@@ -390,12 +406,87 @@ try {
   assert(voucherUnavailable, "boss voucher 503 without signer/address env");
   console.log("ok  boss voucher unavailable without env");
 
+  const fee = parseFeeEth("0.0001", "0.0001");
+  assert(fee?.wei === 100000000000000n, "default arena fee wei");
+  const payToAccount = privateKeyToAccount(generatePrivateKey());
+  const feeDeployHash = await deployerWallet.deployContract({
+    abi: compiledFee.abi,
+    bytecode: compiledFee.bytecode,
+    args: [voucher.address, payToAccount.address, fee.wei],
+  });
+  const feeDeployReceipt = await publicClient.waitForTransactionReceipt({ hash: feeDeployHash });
+  const feeArena = feeDeployReceipt.contractAddress;
+  assert(feeArena, "fee arena deployed");
+  console.log("ok  fee arena deploys on local chain 84532");
+
+  async function sendFee(data, value, accountWallet = builderWallet) {
+    const hash = await accountWallet.sendTransaction({ to: feeArena, data, value });
+    return publicClient.waitForTransactionReceipt({ hash });
+  }
+
+  async function expectFeeRevert(data, value, label) {
+    try {
+      const receipt = await sendFee(data, value);
+      assert(receipt.status !== "success", `${label} should revert`);
+    } catch {
+      // wallet/rpc revert is acceptable
+    }
+  }
+
+  const feeBuilder = privateKeyToAccount(generatePrivateKey());
+  await fund(feeBuilder.address);
+  const feeWallet = createWalletClient({ account: feeBuilder, transport: http(RPC) });
+  const payToBefore = await publicClient.getBalance({ address: payToAccount.address });
+
+  await expectFeeRevert(withSuffix(checkIn, [PLACEHOLDER_CODE]), 0n, "fee quest 1 missing value");
+  await expectFeeRevert(withSuffix(checkIn, [PLACEHOLDER_CODE]), fee.wei - 1n, "fee quest 1 wrong value");
+  const feeQuest1 = await sendFee(withSuffix(checkIn, [PLACEHOLDER_CODE]), fee.wei, feeWallet);
+  assert(feeQuest1.status === "success", "fee quest 1 succeeds with exact fee");
+  const feeMask = await publicClient.readContract({
+    address: feeArena,
+    abi: compiledFee.abi,
+    functionName: "completedMask",
+    args: [feeBuilder.address],
+  });
+  assert(Number(feeMask) & 1, "fee quest 1 sets bit 0");
+  const payToAfter = await publicClient.getBalance({ address: payToAccount.address });
+  assert(payToAfter === payToBefore + fee.wei, "fee forwarded to payTo");
+  const held = await publicClient.getBalance({ address: feeArena });
+  assert(held === 0n, "fee arena holds no ETH");
+  console.log("ok  fee arena forwards exact test ETH and holds nothing");
+
+  const feeQuest2 = await sendFee(
+    withSuffix(coBuild, [PLACEHOLDER_CODE, SECOND_CODE]),
+    fee.wei,
+    feeWallet,
+  );
+  assert(feeQuest2.status === "success", "fee quest 2 succeeds");
+  const feeStepA = await sendFee(withSuffix(stepA, [PLACEHOLDER_CODE]), fee.wei, feeWallet);
+  const feeStepB = await sendFee(withSuffix(stepB, [PLACEHOLDER_CODE]), fee.wei, feeWallet);
+  assert(feeStepA.status === "success" && feeStepB.status === "success", "fee sequential batch");
+  const feeMint = await sendFee(withSuffix(mintPass, [PLACEHOLDER_CODE]), fee.wei, feeWallet);
+  assert(feeMint.status === "success", "fee builder pass mints");
+  const feeHeldAfter = await publicClient.getBalance({ address: feeArena });
+  assert(feeHeldAfter === 0n, "fee arena still holds no ETH after mint");
+  console.log("ok  fee arena quests 2, 3 sequential, and builder pass");
+
+  try {
+    const stray = await feeWallet.sendTransaction({ to: feeArena, value: fee.wei });
+    const strayReceipt = await publicClient.waitForTransactionReceipt({ hash: stray });
+    assert(strayReceipt.status !== "success", "plain ETH transfer must revert");
+  } catch {
+    // expected
+  }
+  assert((await publicClient.getBalance({ address: feeArena })) === 0n, "stray ETH not retained");
+  console.log("ok  fee arena rejects stray ETH");
+
   const port = await freePort();
   server = spawn("node", ["server.mjs"], {
     env: {
       ...process.env,
       PORT: String(port),
       SEPOLIA_ARENA_ADDRESS: "",
+      SEPOLIA_ARENA_FEE_ADDRESS: "",
       SEPOLIA_VOUCHER_SIGNER_KEY: "",
     },
     stdio: ["ignore", "pipe", "pipe"],
@@ -430,6 +521,8 @@ try {
   const actions = await fetch(`${base}/api/sepolia/quests/actions?code=bc_base402`).then((res) => res.json());
   assert(actions.ok === true, "arena actions");
   assert(actions.builderCode === "bc_base402", "arena default code");
+  assert(actions.feeArena == null, "legacy actions must not switch to the fee arena");
+  assert(actions.actions?.["attribution-check-in"]?.value == null, "legacy quests stay zero-value");
   assert(typeof actions.actions?.["attribution-check-in"]?.data === "string", "quest 1 action data");
   assert(actions.actions["attribution-check-in"].data.toLowerCase().endsWith("80218021802180218021802180218021"), "quest 1 suffix");
   const batchAction = actions.actions?.["atomic-batch"];
@@ -496,11 +589,21 @@ try {
   await assertUnpaid("/api/sepolia/challenges/boss-voucher");
   console.log("ok  unpaid sepolia challenges return 402");
 
+  const legacyQuestPay = await fetch(`${base}/api/sepolia/quests/attribution-check-in`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: "{}",
+  });
+  assert(legacyQuestPay.status === 404, "legacy arena keeps track 1 quest posts absent");
+  console.log("ok  track 1 stays free while fee arena address is unset");
+
   const page = await fetch(`${base}/`).then((res) => res.text());
   assert(page.includes('id="arena-btn"'), "landing missing Sepolia Arena button");
   assert(page.includes('id="arena-modal"'), "landing missing Sepolia Arena modal");
   assert(page.includes('id="arena-connect-btn"'), "landing missing Arena Connect Wallet");
   assert(!page.includes('id="arena-snippet-ts"'), "landing still shows Arena snippets");
+  assert(!page.includes('id="arena-code-input"'), "landing still shows Arena Builder Code input");
+  assert(!page.includes("Builder Code (optional)"), "landing still shows optional Builder Code label");
   assert(!page.includes("<pre id=\"arena-snippet"), "landing still shows Arena code blocks");
   assert(page.includes("Free Testnet Activity"), "landing missing free testnet badge");
   assert(
@@ -528,6 +631,121 @@ try {
   );
   assert(!isEip5792UnsupportedError({ code: -32000, message: "insufficient funds" }), "no fallback on unrelated errors");
   console.log("ok  EIP-5792 fallback error classification");
+
+  const typed = stringifyTypedData({
+    message: { value: 1000n, validAfter: 0n, validBefore: 99n },
+  });
+  assert(typed.includes('"value":"1000"'), "typed data serializes bigint value");
+  assert(stringifyJsonSafe({ n: 1n }) === '{"n":"1"}', "json safe bigint");
+  const unpaid = await fetch(`${base}/api/sepolia/challenges/verify-calldata`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ calldata: "0x" }),
+  });
+  assert(unpaid.status === 402, "verify-calldata unpaid");
+  const paymentRequired = decodePaymentRequiredHeader(
+    unpaid.headers.get("payment-required") || unpaid.headers.get("PAYMENT-REQUIRED"),
+  );
+  let sawBigInt = false;
+  const client = new x402Client();
+  registerExactEvmScheme(client, {
+    signer: {
+      address: "0x0000000000000000000000000000000000000001",
+      signTypedData: async (typedData) => {
+        const encoded = stringifyTypedData(typedData);
+        sawBigInt = /"value":"1000"/.test(encoded);
+        return `0x${"11".repeat(65)}`;
+      },
+    },
+    networks: ["eip155:84532"],
+  });
+  const payload = await client.createPaymentPayload(paymentRequired);
+  assert(sawBigInt, "x402 signer received serializable typed data");
+  const paymentHeaders = paymentSignatureHeaders(encodePaymentSignatureHeader(payload));
+  assert(typeof paymentHeaders["PAYMENT-SIGNATURE"] === "string", "PAYMENT-SIGNATURE header");
+  const retried = await fetch(`${base}/api/sepolia/challenges/verify-calldata`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...paymentHeaders },
+    body: JSON.stringify({ calldata: "0x" }),
+  });
+  const retriedJson = await retried.json().catch(() => ({}));
+  assert(
+    retried.status !== 402 || String(retriedJson.error || "").includes("invalid_exact_evm_signature"),
+    `payment header was not accepted by the server: ${retried.status} ${JSON.stringify(retriedJson)}`,
+  );
+  assert(
+    String(retriedJson.error || "") !== "Payment required" && retriedJson.error !== undefined
+      ? true
+      : retried.status !== 402,
+    "paid retry was treated as unpaid",
+  );
+  console.log("ok  x402 typed-data bigint serialization and payment header");
+
+  if (server) {
+    server.kill("SIGTERM");
+    server = null;
+  }
+
+  const feePort = await freePort();
+  server = spawn("node", ["server.mjs"], {
+    env: {
+      ...process.env,
+      PORT: String(feePort),
+      SEPOLIA_ARENA_ADDRESS: arena,
+      SEPOLIA_ARENA_FEE_ADDRESS: feeArena,
+      SEPOLIA_ARENA_FEE_ETH: "0.0001",
+      SEPOLIA_VOUCHER_SIGNER_KEY: "",
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const feeBase = `http://127.0.0.1:${feePort}`;
+  for (let i = 0; i < 40; i++) {
+    try {
+      const health = await fetch(`${feeBase}/api/v1/health`);
+      if (health.ok) break;
+    } catch {
+      // retry
+    }
+    await sleep(150);
+    if (i === 39) throw new Error("fee arena test server did not start");
+  }
+
+  const feeMeta = await fetch(`${feeBase}/api/sepolia/arena`).then((res) => res.json());
+  assert(feeMeta.contract?.name === "Base402SepoliaArenaFee", "fee arena metadata name");
+  assert(String(feeMeta.contract?.address).toLowerCase() === String(feeArena).toLowerCase(), "fee arena metadata address");
+  assert(feeMeta.contract?.source === "contracts/Base402SepoliaArenaFee.sol", "fee arena metadata source");
+  const feeActions = await fetch(`${feeBase}/api/sepolia/quests/actions?code=bc_base402`).then((res) => res.json());
+  assert(feeActions.feeArena === true, "fee actions flag");
+  assert(feeActions.to.toLowerCase() === String(feeArena).toLowerCase(), "fee actions target");
+  assert(feeActions.actions["attribution-check-in"].value === "0x5af3107a4000", "fee action value");
+  assert(feeActions.actions["atomic-batch"].calls.every((call) => call.value === "0x5af3107a4000"), "fee batch values");
+  assert(feeActions.usdcPaidQuests.includes("attribution-check-in"), "usdc check-in");
+  assert(feeActions.usdcPaidQuests.includes("atomic-batch"), "usdc batch");
+  assert(!feeActions.usdcPaidQuests.includes("sponsored-call"), "sponsored stays free of usdc");
+  console.log("ok  fee arena env switches contract and action values");
+
+  await assertUnpaidFee("/api/sepolia/quests/attribution-check-in");
+  await assertUnpaidFee("/api/sepolia/quests/co-build");
+  await assertUnpaidFee("/api/sepolia/quests/atomic-batch");
+  await assertUnpaidFee("/api/sepolia/quests/builder-pass");
+  const sponsoredPay = await fetch(`${feeBase}/api/sepolia/quests/sponsored-call`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: "{}",
+  });
+  assert(sponsoredPay.status === 404, "sponsored-call stays free of usdc payment");
+  console.log("ok  fee arena track 1 usdc gates");
+
+  async function assertUnpaidFee(path) {
+    const response = await fetch(`${feeBase}${path}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+    });
+    assert(response.status === 402, `${path} expected 402, got ${response.status}`);
+    const header = response.headers.get("payment-required") || response.headers.get("PAYMENT-REQUIRED");
+    assert(header, `${path} missing PAYMENT-REQUIRED`);
+  }
 } finally {
   if (server) server.kill("SIGTERM");
   anvil.kill("SIGTERM");

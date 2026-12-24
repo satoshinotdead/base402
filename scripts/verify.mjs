@@ -62,6 +62,16 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="arena-connect-btn"'), "landing page missing Sepolia Arena Connect Wallet");
   assert(text.includes('id="arena-check-btn"'), "landing page missing Sepolia Arena Check button");
   assert(text.includes('id="arena-track-tabs"'), "landing page missing Sepolia Arena track tabs");
+  assert(text.includes('data-arena-track="all"'), "landing page missing Sepolia Arena All filter");
+  assert(text.includes('data-arena-track="track1"'), "landing page missing Sepolia Arena Track 1 filter");
+  assert(text.includes('data-arena-track="track2"'), "landing page missing Sepolia Arena Track 2 filter");
+  assert(!text.includes('id="arena-wallet-status"'), "landing page still shows unused Arena Connect Wallet status");
+  assert(!text.includes('id="guild-wallet-status"'), "landing page still shows unused Guild Roles Connect Wallet status");
+  assert(!text.includes('id="docs-quests-wallet-status"'), "landing page still shows unused Base Quest Connect Wallet status");
+  assert(text.includes('id="arena-contract-status"'), "landing page missing Arena contract status");
+  assert(text.includes('id="arena-refresh"'), "landing page missing Arena Refresh button");
+  assert(text.includes('id="guild-connect-btn"'), "landing page missing Guild Roles Connect Wallet button");
+  assert(text.includes('id="docs-quests-connect-btn"'), "landing page missing Base Quest Connect Wallet button");
   assert(!text.includes('id="arena-snippet-ts"'), "landing page still shows Arena code snippets");
   assert(text.includes('id="arena-free-pill"'), "landing page missing free testnet badge");
   assert(text.includes("Free Testnet Activity"), "landing page missing Free Testnet Activity badge");
@@ -100,6 +110,9 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="tab-tagged"'), "landing page missing Tagged Tx tab");
   assert(text.includes('class="info-grid"'), "landing page missing What is this grid");
   assert(text.includes('class="logo-mark"'), "landing page missing hollow logo mark");
+  assert(text.includes('id="splash"'), "landing page missing entry splash");
+  assert(text.includes("Builders don't promise. They ship."), "landing page missing splash quote");
+  assert(text.includes("background: #ffffff"), "landing page missing white splash background");
   assert(text.includes('id="fx"'), "landing page missing liquid canvas");
   const headerHtml = text.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
   assert(headerHtml.includes('id="guild-btn"'), "header missing Guild Roles button");
@@ -125,6 +138,9 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('id="connect-modal"'), "landing page missing Connect Wallet modal");
   assert(text.includes('id="walletconnect-btn"'), "landing page missing WalletConnect option");
   assert(text.includes('id="wallet-tx-toggle"'), "landing page missing wallet transactions toggle");
+  assert(text.includes('id="wallet-tx-all"'), "landing page missing wallet All transaction filter");
+  assert(text.includes('id="wallet-tx-tagged"'), "landing page missing wallet tagged transaction filter");
+  assert(text.includes('data-section="all"'), "landing page missing Base Quest All section filter");
   assert(text.includes('id="lang-switch"'), "landing page missing language switcher");
   assert(text.includes('id="theme-btn"'), "landing page missing theme switcher");
   assert(text.includes('id="ask-ai-btn"'), "landing page missing Ask AI button");
@@ -140,6 +156,9 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes("base402-theme"), "landing page missing theme persistence boot");
   assert(text.includes('data-theme="light"'), "landing page missing default light theme");
   assert(text.includes('var theme = "light"'), "landing page missing light theme first-load default");
+  assert(!text.includes('if (stored === "light" || stored === "dark") theme = stored'), "landing page still restores a stored dark theme");
+  assert(text.includes("AudioContext"), "landing page missing generated splash open sound");
+  assert(text.includes("2850"), "landing page missing lengthened splash timeout");
   assert(text.includes('content="#EEF0F4"'), "landing page missing light theme-color");
   assert(text.includes('id="tagged-consent"'), "landing page missing tagged consent checkbox");
   assert(text.includes('id="tagged-modal"'), "landing page missing tagged transaction modal");
@@ -196,6 +215,34 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes(".ask-ai-btn"), "styles missing Ask AI button");
   assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
   assert(text.includes("background: transparent"), "styles missing hollow logo interior");
+  assert(text.includes("#splash.splash"), "styles missing entry splash");
+  assert(text.includes("background: #ffffff"), "styles missing white splash background");
+  assert(text.includes("color: #111111"), "styles missing readable splash wordmark");
+  assert(text.includes("splash-dissolve 2.85s"), "styles missing lengthened splash duration");
+  assert(text.includes("splash-mark-in"), "styles missing splash logo motion");
+  assert(text.includes("splash-dissolve"), "styles missing splash dissolve");
+  assert(text.includes("prefers-reduced-motion: reduce"), "styles missing reduced-motion handling");
+  assert(text.includes("scroll-behavior: smooth"), "styles missing smooth scrolling");
+  assert(text.includes(".wallet-options") && text.includes("scroll-behavior: smooth"), "styles missing wallet list smooth scrolling");
+  assert(text.includes(".modal-root.is-open"), "styles missing eased modal opening");
+  assert(text.includes("--motion-overlay: 0.4s"), "styles missing calmer overlay motion");
+  assert(text.includes("backdrop-filter var(--motion-overlay)"), "styles missing eased modal backdrop blur");
+  assert(
+    text.includes(".guild-head") && text.includes("justify-content: flex-end"),
+    "styles missing right-aligned Guild Roles, Base Quest, and Arena action buttons",
+  );
+  assert(text.includes("html.theme-switching"), "styles missing readable theme switch");
+});
+
+await check("GET /app.js motion", "/app.js", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(text.includes("setOverlayOpen"), "app.js missing eased overlay helper");
+  assert(text.includes("prefersReducedMotion"), "app.js missing reduced-motion overlay handling");
+  assert(text.includes("theme-switching"), "app.js missing readable theme switch");
+  assert(text.includes("wallet-tx-all"), "app.js missing restored wallet All filter");
+  assert(!text.includes("arena-wallet-status"), "app.js still updates the removed Arena wallet status");
+  assert(!text.includes("guild-wallet-status"), "app.js still updates the removed Guild Roles wallet status");
+  assert(!text.includes("docs-quests-wallet-status"), "app.js still updates the removed Base Quest wallet status");
 });
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {
@@ -287,6 +334,7 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   );
   assert(text.includes("base402-theme"), "app.js missing theme persistence");
   assert(text.includes('return "light"'), "app.js missing light theme fallback");
+  assert(!text.includes('if (stored === "light" || stored === "dark") return stored'), "app.js still restores a stored dark theme");
   assert(text.includes("/api/v1/assistant"), "app.js missing Ask AI endpoint");
   for (const label of ["Ask AI", "Preguntar a la IA", "询问 AI", "AIに質問", "Спросить ИИ"]) {
     assert(text.includes(label), `app.js missing localized Ask AI label: ${label}`);

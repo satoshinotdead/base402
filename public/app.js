@@ -4,9 +4,91 @@ import {
   isUserRejectedWalletError,
   sequentialBatchCalls,
 } from "./arena-batch.js";
+import { paymentSignatureHeaders, stringifyJsonSafe, stringifyTypedData } from "./arena-x402.js";
 
 const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const OVERLAY_MOTION_MS = 420;
+
+function afterOverlayMotion(node, done) {
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    node.removeEventListener("transitionend", onEnd);
+    done();
+  };
+  const onEnd = (event) => {
+    if (event.target !== node) return;
+    if (event.propertyName && event.propertyName !== "opacity") return;
+    finish();
+  };
+  node.addEventListener("transitionend", onEnd);
+  window.setTimeout(finish, OVERLAY_MOTION_MS);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function overlayIsOpen(node) {
+  return Boolean(node && node.dataset.overlayOpen === "true");
+}
+
+function setOverlayOpen(node, open, onSettled) {
+  if (!node) return;
+  const next = Boolean(open);
+  const token = (node._overlayToken = (node._overlayToken || 0) + 1);
+  const reduce = prefersReducedMotion();
+
+  const settleClosed = () => {
+    if (node._overlayToken !== token) return;
+    node.hidden = true;
+    node.classList.remove("is-open", "is-closing");
+    if (typeof onSettled === "function") onSettled();
+  };
+
+  if (next) {
+    node.dataset.overlayOpen = "true";
+    node.hidden = false;
+    node.classList.remove("is-closing");
+    if (reduce) {
+      node.classList.add("is-open");
+      if (typeof onSettled === "function") onSettled();
+      return;
+    }
+    node.classList.remove("is-open");
+    void node.offsetWidth;
+    node.classList.add("is-open");
+    if (typeof onSettled === "function") onSettled();
+    return;
+  }
+
+  node.dataset.overlayOpen = "false";
+  if (node.hidden) {
+    node.classList.remove("is-open", "is-closing");
+    if (typeof onSettled === "function") onSettled();
+    return;
+  }
+  node.classList.add("is-closing");
+  node.classList.remove("is-open");
+  void node.offsetWidth;
+  if (reduce) {
+    settleClosed();
+    return;
+  }
+  afterOverlayMotion(node, () => {
+    if (node._overlayToken !== token) return;
+    settleClosed();
+  });
+}
+
+function revealSurface(node) {
+  if (!node || prefersReducedMotion()) return;
+  node.classList.remove("is-entering");
+  void node.offsetWidth;
+  node.classList.add("is-entering");
+}
 const LANG_KEY = "base402-lang";
 const THEME_KEY = "base402-theme";
 const LANGS = ["en", "es", "zh", "ja", "ru"];
@@ -449,9 +531,6 @@ const STRINGS = {
     arenaRunSponsored: "Run Sponsored Call",
     arenaMintPass: "Mint Pass",
     arenaNeedTwoQuests: "Complete 2 quests first",
-    arenaNeedWallet: "Connect Wallet",
-    arenaConnected: "Connected {address}",
-    arenaChecked: "Checked {address}",
     arenaBatchUnsupported: "This wallet does not support EIP-5792 batching. Use a batch-capable Base wallet.",
     arenaBatchFallbackStep:
       "This wallet does not support EIP-5792 batching. Sequential fallback step {step}/{total}…",
@@ -463,6 +542,9 @@ const STRINGS = {
     arenaTxPending: "Transaction submitted. Waiting for confirmation…",
     arenaTxConfirmed: "Transaction confirmed.",
     arenaRunChallenge: "Run Challenge",
+    arenaRunLite: "Run Lite · $0.001",
+    arenaRunDeep: "Run Deep · $0.003",
+    arenaClaimBossSbt: "Claim Boss SBT",
     arenaPayChallenge: "Pay test USDC and retry",
     arenaPaymentRequired: "402 Payment Required · {price} test USDC on Base Sepolia",
     arenaChallengeOk: "Challenge completed.",
@@ -845,9 +927,6 @@ const STRINGS = {
     arenaRunSponsored: "Ejecutar llamada patrocinada",
     arenaMintPass: "Acuñar pase",
     arenaNeedTwoQuests: "Completa 2 misiones primero",
-    arenaNeedWallet: "Conectar wallet",
-    arenaConnected: "Conectada {address}",
-    arenaChecked: "Revisada {address}",
     arenaBatchUnsupported: "Esta wallet no admite lotes EIP-5792. Usa una wallet Base compatible con lotes.",
     arenaBatchFallbackStep:
       "Esta wallet no admite lotes EIP-5792. Paso de respaldo secuencial {step}/{total}…",
@@ -859,6 +938,9 @@ const STRINGS = {
     arenaTxPending: "Transacción enviada. Esperando confirmación…",
     arenaTxConfirmed: "Transacción confirmada.",
     arenaRunChallenge: "Ejecutar reto",
+    arenaRunLite: "Ejecutar Lite · $0.001",
+    arenaRunDeep: "Ejecutar Deep · $0.003",
+    arenaClaimBossSbt: "Reclamar Boss SBT",
     arenaPayChallenge: "Pagar USDC de prueba y reintentar",
     arenaPaymentRequired: "402 Pago requerido · {price} USDC de prueba en Base Sepolia",
     arenaChallengeOk: "Reto completado.",
@@ -1233,9 +1315,6 @@ const STRINGS = {
     arenaRunSponsored: "执行赞助调用",
     arenaMintPass: "铸造通行证",
     arenaNeedTwoQuests: "请先完成 2 个任务",
-    arenaNeedWallet: "连接钱包",
-    arenaConnected: "已连接 {address}",
-    arenaChecked: "已检查 {address}",
     arenaBatchUnsupported: "此钱包不支持 EIP-5792 批量交易。请使用支持批量的 Base 钱包。",
     arenaBatchFallbackStep: "此钱包不支持 EIP-5792 批量交易。正在按顺序回退执行第 {step}/{total} 步…",
     arenaBatchFallbackPending: "顺序回退第 {step}/{total} 步已提交，正在等待确认…",
@@ -1245,6 +1324,9 @@ const STRINGS = {
     arenaTxPending: "交易已提交，正在等待确认…",
     arenaTxConfirmed: "交易已确认。",
     arenaRunChallenge: "运行挑战",
+    arenaRunLite: "运行 Lite · $0.001",
+    arenaRunDeep: "运行 Deep · $0.003",
+    arenaClaimBossSbt: "领取 Boss SBT",
     arenaPayChallenge: "支付测试 USDC 并重试",
     arenaPaymentRequired: "402 需要付款 · Base Sepolia 上 {price} 测试 USDC",
     arenaChallengeOk: "挑战已完成。",
@@ -1627,9 +1709,6 @@ const STRINGS = {
     arenaRunSponsored: "スポンサー呼び出しを実行",
     arenaMintPass: "パスをミント",
     arenaNeedTwoQuests: "先に 2 つのクエストを完了してください",
-    arenaNeedWallet: "ウォレットを接続",
-    arenaConnected: "接続中 {address}",
-    arenaChecked: "確認済み {address}",
     arenaBatchUnsupported: "このウォレットは EIP-5792 バッチに対応していません。バッチ対応の Base ウォレットを使ってください。",
     arenaBatchFallbackStep:
       "このウォレットは EIP-5792 バッチに対応していません。順次フォールバック {step}/{total}…",
@@ -1640,6 +1719,9 @@ const STRINGS = {
     arenaTxPending: "取引を送信しました。確認を待っています…",
     arenaTxConfirmed: "取引が確認されました。",
     arenaRunChallenge: "チャレンジを実行",
+    arenaRunLite: "Lite 実行 · $0.001",
+    arenaRunDeep: "Deep 実行 · $0.003",
+    arenaClaimBossSbt: "Boss SBT を請求",
     arenaPayChallenge: "テスト USDC を支払って再試行",
     arenaPaymentRequired: "402 支払いが必要 · Base Sepolia のテスト USDC {price}",
     arenaChallengeOk: "チャレンジが完了しました。",
@@ -2022,9 +2104,6 @@ const STRINGS = {
     arenaRunSponsored: "Выполнить спонсируемый вызов",
     arenaMintPass: "Выпустить пропуск",
     arenaNeedTwoQuests: "Сначала выполните 2 квеста",
-    arenaNeedWallet: "Подключить кошелёк",
-    arenaConnected: "Подключён {address}",
-    arenaChecked: "Проверен {address}",
     arenaBatchUnsupported: "Этот кошелёк не поддерживает пакеты EIP-5792. Используйте кошелёк Base с поддержкой пакетов.",
     arenaBatchFallbackStep:
       "Этот кошелёк не поддерживает пакеты EIP-5792. Последовательный запасной шаг {step}/{total}…",
@@ -2035,6 +2114,9 @@ const STRINGS = {
     arenaTxPending: "Транзакция отправлена. Ждём подтверждения…",
     arenaTxConfirmed: "Транзакция подтверждена.",
     arenaRunChallenge: "Запустить испытание",
+    arenaRunLite: "Запустить Lite · $0.001",
+    arenaRunDeep: "Запустить Deep · $0.003",
+    arenaClaimBossSbt: "Забрать Boss SBT",
     arenaPayChallenge: "Оплатить тестовый USDC и повторить",
     arenaPaymentRequired: "402 Требуется оплата · {price} тестового USDC в Base Sepolia",
     arenaChallengeOk: "Испытание выполнено.",
@@ -2070,15 +2152,10 @@ function showError(id, message) {
   }
   node.hidden = false;
   node.textContent = message;
+  revealSurface(node);
 }
 
 function readStoredTheme() {
-  try {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (stored === "light" || stored === "dark") return stored;
-  } catch {
-    /* ignore quota / private mode */
-  }
   return "light";
 }
 
@@ -2094,7 +2171,16 @@ let currentTheme = readStoredTheme();
 
 function applyTheme(theme) {
   currentTheme = theme === "dark" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", currentTheme);
+  const root = document.documentElement;
+  const snapThemeColors = !prefersReducedMotion();
+  if (snapThemeColors) root.classList.add("theme-switching");
+  root.setAttribute("data-theme", currentTheme);
+  if (snapThemeColors) {
+    void root.offsetWidth;
+    requestAnimationFrame(() => {
+      root.classList.remove("theme-switching");
+    });
+  }
   document.documentElement.style.colorScheme = currentTheme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", currentTheme === "light" ? "#EEF0F4" : "#06080E");
@@ -2321,6 +2407,7 @@ function renderVerifyCard() {
   }
   $("card-link").href = lastVerify.basescanUrl || "#";
   card.hidden = false;
+  revealSurface(card);
 }
 
 function shortenHex(value) {
@@ -2357,6 +2444,7 @@ function renderWalletTransactions() {
   $("wallet-tx-all").classList.toggle("is-active", walletTxFilter !== "tagged");
   $("wallet-tx-tagged").classList.toggle("is-active", walletTxFilter === "tagged");
   panel.hidden = !walletTxOpen;
+  if (walletTxOpen) revealSurface(panel);
 
   const visible = walletTxFilter === "tagged" ? txs.filter((tx) => tx.attributed) : txs;
   list.replaceChildren();
@@ -2404,6 +2492,7 @@ function renderWalletCard() {
   }
   $("wallet-link").href = lastWallet.explorerUrl || "#";
   card.hidden = false;
+  revealSurface(card);
   renderWalletTransactions();
 }
 
@@ -2566,7 +2655,7 @@ function setLangMenuOpen(open) {
   const menu = $("lang-menu");
   const trigger = $("lang-trigger");
   const wrap = $("lang-switch");
-  menu.hidden = !open;
+  setOverlayOpen(menu, open);
   wrap.classList.toggle("is-open", open);
   trigger.setAttribute("aria-expanded", String(open));
 }
@@ -2578,7 +2667,7 @@ $("theme-btn")?.addEventListener("click", () => {
 $("lang-trigger").addEventListener("click", (event) => {
   event.stopPropagation();
   setWalletMenuOpen(false);
-  setLangMenuOpen($("lang-menu").hidden);
+  setLangMenuOpen(!overlayIsOpen($("lang-menu")));
 });
 
 document.querySelectorAll(".lang-option").forEach((button) => {
@@ -2598,40 +2687,40 @@ document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   setLangMenuOpen(false);
   setWalletMenuOpen(false);
-  if (!$("connect-modal").hidden) {
+  if (overlayIsOpen($("connect-modal"))) {
     closeConnectModal();
     return;
   }
-  if (!$("tx-modal").hidden) {
+  if (overlayIsOpen($("tx-modal"))) {
     closeTxModal();
     return;
   }
-  if (!$("tagged-modal").hidden) {
+  if (overlayIsOpen($("tagged-modal"))) {
     closeTaggedModal();
     return;
   }
-  if (!$("guild-modal").hidden) {
+  if (overlayIsOpen($("guild-modal"))) {
     closeGuildRolesModal();
     return;
   }
-  if (!$("docs-quests-modal").hidden) {
+  if (overlayIsOpen($("docs-quests-modal"))) {
     closeDocsQuestsModal();
     return;
   }
-  if ($("board-modal") && !$("board-modal").hidden) {
+  if (overlayIsOpen($("board-modal"))) {
     closeBoardModal();
     return;
   }
-  if ($("build-modal") && !$("build-modal").hidden) {
+  if (overlayIsOpen($("build-modal"))) {
     closeBuildModal();
     return;
   }
-  if (!$("arena-modal").hidden) {
+  if (overlayIsOpen($("arena-modal"))) {
     closeArenaModal();
     return;
   }
   if (activeInfoCard) closeInfoDetail();
-  if ($("ask-ai-drawer") && !$("ask-ai-drawer").hidden) setAskAiOpen(false);
+  if (overlayIsOpen($("ask-ai-drawer"))) setAskAiOpen(false);
 });
 
 let askAiBusy = false;
@@ -2697,7 +2786,7 @@ function setAskAiOpen(open) {
   const drawer = $("ask-ai-drawer");
   const button = $("ask-ai-btn");
   if (!drawer || !button) return;
-  drawer.hidden = !open;
+  setOverlayOpen(drawer, open);
   button.setAttribute("aria-expanded", String(open));
   if (open) {
     loadDocsQuests();
@@ -2830,6 +2919,7 @@ function appendAskAiCode(bubble, code) {
     pre.hidden = !open;
     copy.hidden = !open;
     toggle.textContent = open ? t("askAiHideCode") : t("askAiShowCode");
+    if (open) revealSurface(pre);
   });
   copy.addEventListener("click", async () => {
     try {
@@ -2922,7 +3012,7 @@ async function sendAskAi(message) {
   }
 }
 
-$("ask-ai-btn")?.addEventListener("click", () => setAskAiOpen($("ask-ai-drawer").hidden));
+$("ask-ai-btn")?.addEventListener("click", () => setAskAiOpen(!overlayIsOpen($("ask-ai-drawer"))));
 $("ask-ai-close")?.addEventListener("click", () => setAskAiOpen(false));
 $("ask-ai-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -2951,6 +3041,7 @@ function setView(view) {
   if (home) home.hidden = currentView !== "home";
   if (checker) checker.hidden = currentView !== "checker";
   document.querySelector(".shell").dataset.view = currentView;
+  revealSurface(currentView === "checker" ? checker : home);
 }
 
 function setMode(mode) {
@@ -2972,6 +3063,7 @@ function setMode(mode) {
   $("panel-tagged").hidden = !tagged;
   document.querySelector(".tabs").dataset.mode = currentMode;
   document.querySelector(".shell").dataset.mode = currentMode;
+  revealSurface(verify ? $("panel-verify") : wallet ? $("panel-wallet") : $("panel-tagged"));
 }
 
 function maybeSwitchMode(value, fromMode) {
@@ -3400,7 +3492,7 @@ function setInfoCard(cardId) {
       if (!activeInfoCard) panel.hidden = true;
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) hidePanel();
-    else window.setTimeout(hidePanel, 280);
+    else window.setTimeout(hidePanel, 400);
     return;
   }
   renderInfoDetail(activeInfoCard);
@@ -3417,7 +3509,7 @@ function setInfoCard(cardId) {
       if (rect.top < 0 || overflow > 0) {
         window.scrollBy({ top: Math.max(overflow, rect.top < 0 ? rect.top - 12 : 0), behavior: reduceMotion ? "auto" : "smooth" });
       }
-    }, reduceMotion ? 0 : 280);
+    }, reduceMotion ? 0 : 400);
   });
 }
 
@@ -3432,7 +3524,7 @@ function closeInfoDetail() {
 
 function setTaggedModalOpen(open) {
   const modal = $("tagged-modal");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   syncModalOpen();
   if (open) {
     $("tagged-consent").checked = false;
@@ -3443,7 +3535,7 @@ function setTaggedModalOpen(open) {
 }
 
 function closeTaggedModal() {
-  if ($("tagged-modal").hidden) return;
+  if (!overlayIsOpen($("tagged-modal"))) return;
   if (taggedBusy) return;
   setTaggedModalOpen(false);
 }
@@ -3505,23 +3597,15 @@ function roleBadge(state) {
 }
 
 function renderGuildPanel() {
-  const status = $("guild-wallet-status");
   const connect = $("guild-connect-btn");
   const list = $("guild-list");
   const claimWrap = $("guild-claim-wrap");
   const claim = $("guild-claim-link");
-  if (!status || !connect || !list) return;
+  if (!connect || !list) return;
 
-  const lookup = guildLookupAddress();
   if (activeAddress) {
-    status.textContent = t("guildConnected").replace("{address}", shortenHex(activeAddress));
     connect.hidden = true;
-  } else if (lookup) {
-    status.textContent = t("guildChecked").replace("{address}", shortenHex(lookup));
-    connect.hidden = false;
-    connect.textContent = t("connectWallet");
   } else {
-    status.textContent = t("guildNeedWallet");
     connect.hidden = false;
     connect.textContent = t("connectWallet");
   }
@@ -3773,23 +3857,15 @@ function bindDocsQuestsSpy() {
 }
 
 function renderDocsQuestsPanel() {
-  const status = $("docs-quests-wallet-status");
   const connect = $("docs-quests-connect-btn");
   const list = $("docs-quests-list");
   const progress = $("docs-quests-progress");
   const fill = $("docs-quests-bar-fill");
-  if (!status || !connect || !list) return;
+  if (!connect || !list) return;
 
-  const lookup = docsQuestsLookupAddress();
   if (activeAddress) {
-    status.textContent = t("docsQuestsConnected").replace("{address}", shortenHex(activeAddress));
     connect.hidden = true;
-  } else if (lookup) {
-    status.textContent = t("docsQuestsChecked").replace("{address}", shortenHex(lookup));
-    connect.hidden = false;
-    connect.textContent = t("connectWallet");
   } else {
-    status.textContent = t("docsQuestsNeedWallet");
     connect.hidden = false;
     connect.textContent = t("connectWallet");
   }
@@ -4001,9 +4077,7 @@ function arenaLookupAddress() {
 }
 
 function arenaBuilderCode() {
-  const typed = String($("arena-code-input")?.value || "").trim();
-  if (!typed) return DEFAULT_ARENA_CODE;
-  return ARENA_CODE_PATTERN.test(typed) ? typed : "";
+  return DEFAULT_ARENA_CODE;
 }
 
 function arenaQuestDone(quest) {
@@ -4053,19 +4127,11 @@ function renderArenaPanel() {
     address ? t("arenaDeployed").replace("{address}", address) : t("arenaPreview"),
   );
 
-  const walletStatus = $("arena-wallet-status");
   const connect = $("arena-connect-btn");
-  const lookup = arenaLookupAddress();
-  if (walletStatus && connect) {
+  if (connect) {
     if (activeAddress) {
-      walletStatus.textContent = t("arenaConnected").replace("{address}", shortenHex(activeAddress));
       connect.hidden = true;
-    } else if (lookup) {
-      walletStatus.textContent = t("arenaChecked").replace("{address}", shortenHex(lookup));
-      connect.hidden = false;
-      connect.textContent = t("connectWallet");
     } else {
-      walletStatus.textContent = t("arenaNeedWallet");
       connect.hidden = false;
       connect.textContent = t("connectWallet");
     }
@@ -4120,8 +4186,16 @@ function renderArenaPanel() {
     challengeRoot.replaceChildren();
     for (const challenge of arenaConfig.tracks?.track2?.challenges || []) {
       const state = arenaChallengeState[challenge.id] || {};
+      const isBoss = challenge.id === "boss-voucher";
+      const bossClaimed = isBoss && Boolean(arenaStatus?.bossBadge?.owned || state.bossClaimed);
+      const isBatch = Boolean(challenge.deepPath);
+      const cardComplete = isBoss
+        ? bossClaimed
+        : isBatch
+          ? Boolean(state.liteOk && state.deepOk)
+          : Boolean(state.ok);
       const card = document.createElement("article");
-      card.className = `role-card${state.ok ? " is-complete" : ""}`;
+      card.className = `role-card${cardComplete ? " is-complete" : ""}`;
       const head = document.createElement("div");
       head.className = "role-card-head";
       const title = document.createElement("h3");
@@ -4131,19 +4205,45 @@ function renderArenaPanel() {
       desc.textContent = challenge.summary;
       const actions = document.createElement("div");
       actions.className = "role-actions";
-      const button = document.createElement("button");
-      button.className = "role-action";
-      button.type = "button";
-      button.dataset.arenaChallenge = challenge.id;
-      button.textContent = state.ok
-        ? t("arenaDone")
-        : state.needsPayment
-          ? t("arenaPayChallenge")
-          : t("arenaRunChallenge");
-      button.disabled = arenaBusy || Boolean(state.ok);
-      actions.append(button);
+      if (isBatch) {
+        const liteBtn = document.createElement("button");
+        liteBtn.className = "role-action";
+        liteBtn.type = "button";
+        liteBtn.dataset.arenaChallenge = challenge.id;
+        liteBtn.dataset.arenaDepth = "lite";
+        liteBtn.textContent = state.liteOk ? t("arenaDone") : t("arenaRunLite");
+        liteBtn.disabled = arenaBusy || Boolean(state.liteOk);
+        const deepBtn = document.createElement("button");
+        deepBtn.className = "role-action";
+        deepBtn.type = "button";
+        deepBtn.dataset.arenaChallenge = challenge.id;
+        deepBtn.dataset.arenaDepth = "deep";
+        deepBtn.textContent = state.deepOk ? t("arenaDone") : t("arenaRunDeep");
+        deepBtn.disabled = arenaBusy || Boolean(state.deepOk);
+        actions.append(liteBtn, deepBtn);
+      } else if (isBoss && !bossClaimed && state.claimAction?.to) {
+        const claimBtn = document.createElement("button");
+        claimBtn.className = "role-action";
+        claimBtn.type = "button";
+        claimBtn.dataset.arenaBossClaim = "true";
+        claimBtn.textContent = t("arenaClaimBossSbt");
+        claimBtn.disabled = arenaBusy;
+        actions.append(claimBtn);
+      } else {
+        const button = document.createElement("button");
+        button.className = "role-action";
+        button.type = "button";
+        button.dataset.arenaChallenge = challenge.id;
+        button.textContent = cardComplete
+          ? t("arenaDone")
+          : state.needsPayment
+            ? t("arenaPayChallenge")
+            : t("arenaRunChallenge");
+        button.disabled = arenaBusy || cardComplete;
+        actions.append(button);
+      }
       card.append(head, desc, actions);
-      if (state.message) {
+      if (state.message && !cardComplete) {
         const result = document.createElement("p");
         result.className = "arena-card-result";
         result.textContent = state.message;
@@ -4226,7 +4326,7 @@ async function loadArenaStatus() {
 function setArenaModalOpen(open) {
   const modal = $("arena-modal");
   const button = $("arena-btn");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
@@ -4253,8 +4353,8 @@ function setArenaModalOpen(open) {
 }
 
 function closeArenaModal() {
-  if (!$("arena-modal") || $("arena-modal").hidden) return;
-  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  if (!overlayIsOpen($("arena-modal"))) return;
+  if (overlayIsOpen($("tx-modal")) || overlayIsOpen($("connect-modal"))) return;
   setArenaModalOpen(false);
 }
 
@@ -4340,6 +4440,8 @@ async function sendArenaQuest(questId) {
       }
     }
 
+    await payArenaQuestIfNeeded(questId);
+
     let hash = "";
     let sequentialFallback = false;
     if (quest.action === "batch") {
@@ -4352,7 +4454,11 @@ async function sendArenaQuest(questId) {
               from,
               chainId: BASE_SEPOLIA_CHAIN_ID,
               atomicRequired: true,
-              calls: action.calls.map((call) => ({ to: call.to, data: call.data, value: "0x0" })),
+              calls: action.calls.map((call) => ({
+                to: call.to,
+                data: call.data,
+                value: call.value || "0x0",
+              })),
               capabilities: { dataSuffix: { value: action.dataSuffix } },
             },
           ],
@@ -4367,7 +4473,7 @@ async function sendArenaQuest(questId) {
     } else {
       hash = await ethereum.request({
         method: "eth_sendTransaction",
-        params: [{ from, to: action.to, data: action.data, value: "0x0" }],
+        params: [{ from, to: action.to, data: action.data, value: action.value || "0x0" }],
       });
     }
 
@@ -4456,6 +4562,27 @@ async function arenaChallengeBody(challenge) {
   return {};
 }
 
+async function payArenaQuestIfNeeded(questId) {
+  if (!arenaActions?.usdcQuestPayment) return;
+  if (!Array.isArray(arenaActions.usdcPaidQuests) || !arenaActions.usdcPaidQuests.includes(questId)) {
+    return;
+  }
+  const path = `/api/sepolia/quests/${questId}`;
+  const body = { code: arenaBuilderCode() || DEFAULT_ARENA_CODE };
+  let response = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (response.status === 402) {
+    const header = response.headers.get("payment-required") || response.headers.get("PAYMENT-REQUIRED");
+    if (!header) throw new Error("missing-payment");
+    response = await payArenaChallenge(path, body, header);
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || t("errArenaAction"));
+}
+
 async function payArenaChallenge(url, body, paymentRequiredHeader) {
   const connected = await ensureConnectedProvider();
   await ensureBaseSepolia(connected.provider);
@@ -4470,7 +4597,7 @@ async function payArenaChallenge(url, body, paymentRequiredHeader) {
           method: "eth_signTypedData_v4",
           params: [
             connected.from,
-            JSON.stringify({
+            stringifyTypedData({
               domain,
               types: {
                 EIP712Domain: [
@@ -4492,12 +4619,58 @@ async function payArenaChallenge(url, body, paymentRequiredHeader) {
   const payload = await client.createPaymentPayload(paymentRequired);
   const headers = {
     "content-type": "application/json",
-    ...x402.encodePaymentSignatureHeader(payload),
+    ...paymentSignatureHeaders(x402.encodePaymentSignatureHeader(payload)),
   };
   return fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
 }
 
-async function runArenaChallenge(challengeId, pay = false) {
+async function claimArenaBossBadge() {
+  const state = arenaChallengeState["boss-voucher"];
+  const action = state?.claimAction;
+  if (!action?.to || !action?.data) return;
+
+  arenaBusy = true;
+  showError("arena-error", "");
+  renderArenaPanel();
+  try {
+    const connected = await ensureConnectedProvider();
+    await ensureBaseSepolia(connected.provider);
+    const hash = await connected.provider.request({
+      method: "eth_sendTransaction",
+      params: [{ from: connected.from, to: action.to, data: action.data, value: action.value || "0x0" }],
+    });
+    if (TX_HASH_PATTERN.test(String(hash || ""))) {
+      arenaTxStatus = {
+        text: t("arenaTxPending"),
+        href: `https://sepolia.basescan.org/tx/${hash}`,
+      };
+      renderArenaTxStatus();
+      await waitForArenaReceipt(hash);
+      arenaTxStatus = {
+        text: t("arenaTxConfirmed"),
+        href: `https://sepolia.basescan.org/tx/${hash}`,
+      };
+    }
+    arenaChallengeState["boss-voucher"] = {
+      ...state,
+      ok: true,
+      bossClaimed: true,
+      message: "",
+    };
+    await loadArenaStatus();
+  } catch (error) {
+    const rejected = isUserRejectedWalletError(error) || walletErrorCode(error) === 4001;
+    showError(
+      "arena-error",
+      rejected ? t("errRejected") : error?.message === "wrong-network" ? t("arenaWrongNetwork") : t("errArenaAction"),
+    );
+  } finally {
+    arenaBusy = false;
+    renderArenaPanel();
+  }
+}
+
+async function runArenaChallenge(challengeId, pay = false, depth = "lite") {
   const challenge = (arenaConfig.tracks?.track2?.challenges || []).find((entry) => entry.id === challengeId);
   if (!challenge) return;
   if (challenge.id === "boss-voucher" && !ADDRESS_PATTERN.test(arenaLookupAddress() || activeAddress || "")) {
@@ -4505,11 +4678,33 @@ async function runArenaChallenge(challengeId, pay = false) {
     return;
   }
 
+  const prev = arenaChallengeState[challengeId] || {};
+  const isDeep = depth === "deep" && Boolean(challenge.deepPath);
+  const price = isDeep ? challenge.deepPrice || challenge.price : challenge.price;
+  const markSuccess = (payload) => {
+    const next = {
+      ...prev,
+      ok: true,
+      needsPayment: false,
+      message: "",
+      data: payload,
+    };
+    if (challenge.deepPath) {
+      if (isDeep) next.deepOk = true;
+      else next.liteOk = true;
+      next.ok = Boolean(next.liteOk && next.deepOk);
+    }
+    if (challenge.id === "boss-voucher" && payload?.claim?.action?.to) {
+      next.claimAction = payload.claim.action;
+    }
+    arenaChallengeState[challengeId] = next;
+  };
+
   arenaBusy = true;
-  arenaChallengeState[challengeId] = { message: t("checking") };
+  arenaChallengeState[challengeId] = { ...prev, message: t("checking") };
   renderArenaPanel();
   try {
-    const path = challenge.path;
+    const path = isDeep ? challenge.deepPath : challenge.path;
     const body = await arenaChallengeBody(challenge);
     let response;
     if (challenge.id === "hmac-chain") {
@@ -4539,12 +4734,16 @@ async function runArenaChallenge(challengeId, pay = false) {
     if (response.status === 402) {
       const header = response.headers.get("payment-required") || response.headers.get("PAYMENT-REQUIRED");
       arenaChallengeState[challengeId] = {
+        ...prev,
         needsPayment: true,
-        message: t("arenaPaymentRequired").replace("{price}", challenge.price),
+        message: t("arenaPaymentRequired").replace("{price}", price),
         header,
         path: challenge.id === "hmac-chain" ? challenge.path : path,
         body,
       };
+      if (header) {
+        pay = true;
+      }
       if (pay && header) {
         if (challenge.id === "hmac-chain") {
           const paidStart = await payArenaChallenge(challenge.path, {}, header);
@@ -4565,18 +4764,12 @@ async function runArenaChallenge(challengeId, pay = false) {
           }
           const submitJson = await submit.json().catch(() => ({}));
           if (!submit.ok) throw new Error(submitJson.error || t("errArenaAction"));
-          arenaChallengeState[challengeId] = {
-            ok: true,
-            message: `${t("arenaChallengeOk")} ${JSON.stringify(submitJson).slice(0, 280)}`,
-          };
+          markSuccess(submitJson);
         } else {
           const paid = await payArenaChallenge(path, body, header);
           const paidJson = await paid.json().catch(() => ({}));
           if (!paid.ok) throw new Error(paidJson.error || t("errArenaAction"));
-          arenaChallengeState[challengeId] = {
-            ok: true,
-            message: `${t("arenaChallengeOk")} ${JSON.stringify(paidJson).slice(0, 280)}`,
-          };
+          markSuccess(paidJson);
         }
       }
       return;
@@ -4584,12 +4777,10 @@ async function runArenaChallenge(challengeId, pay = false) {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || t("errArenaAction"));
-    arenaChallengeState[challengeId] = {
-      ok: true,
-      message: `${t("arenaChallengeOk")} ${JSON.stringify(data).slice(0, 280)}`,
-    };
+    markSuccess(data);
   } catch (error) {
     arenaChallengeState[challengeId] = {
+      ...prev,
       message: error instanceof Error ? error.message : t("errArenaAction"),
     };
   } finally {
@@ -4601,7 +4792,7 @@ async function runArenaChallenge(challengeId, pay = false) {
 function setDocsQuestsModalOpen(open) {
   const modal = $("docs-quests-modal");
   const button = $("docs-quests-btn");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
@@ -4627,15 +4818,15 @@ function setDocsQuestsModalOpen(open) {
 }
 
 function closeDocsQuestsModal() {
-  if ($("docs-quests-modal").hidden) return;
-  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  if (!overlayIsOpen($("docs-quests-modal"))) return;
+  if (overlayIsOpen($("tx-modal")) || overlayIsOpen($("connect-modal"))) return;
   setDocsQuestsModalOpen(false);
 }
 
 function setGuildRolesModalOpen(open) {
   const modal = $("guild-modal");
   const button = $("guild-btn");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
@@ -4655,14 +4846,14 @@ function setGuildRolesModalOpen(open) {
 }
 
 function closeGuildRolesModal() {
-  if ($("guild-modal").hidden) return;
-  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  if (!overlayIsOpen($("guild-modal"))) return;
+  if (overlayIsOpen($("tx-modal")) || overlayIsOpen($("connect-modal"))) return;
   setGuildRolesModalOpen(false);
 }
 
 function setTxModalOpen(open) {
   const modal = $("tx-modal");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   syncModalOpen();
   if (open) {
     $("tx-consent").checked = false;
@@ -4677,7 +4868,7 @@ function setTxModalOpen(open) {
 }
 
 function closeTxModal() {
-  if ($("tx-modal").hidden) return;
+  if (!overlayIsOpen($("tx-modal"))) return;
   if (guildBusy || questBusy) return;
   setTxModalOpen(false);
   if (guildRolesOpen()) $("guild-close").focus();
@@ -5071,7 +5262,7 @@ function setWalletMenuOpen(open) {
   const wrap = $("wallet-connect");
   const button = $("wallet-connect-btn");
   if (!menu || !wrap || !button) return;
-  menu.hidden = !walletMenuOpen;
+  setOverlayOpen(menu, walletMenuOpen);
   wrap.classList.toggle("is-open", walletMenuOpen);
   button.setAttribute("aria-expanded", String(walletMenuOpen));
 }
@@ -5124,7 +5315,7 @@ function renderConnectModal() {
 
 function setConnectModalOpen(open) {
   const modal = $("connect-modal");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   $("wallet-connect-btn").setAttribute("aria-expanded", String(open && !activeAddress));
   syncModalOpen();
   if (open) {
@@ -5138,7 +5329,7 @@ function setConnectModalOpen(open) {
 }
 
 function closeConnectModal(cancelled = true) {
-  if ($("connect-modal").hidden) return;
+  if (!overlayIsOpen($("connect-modal"))) return;
   setConnectModalOpen(false);
   if (cancelled) rejectConnectWaiters(new Error("connect-cancelled"));
 }
@@ -5193,7 +5384,7 @@ function handleAccountsChanged(accounts) {
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
   refreshArenaIfOpen();
-  if ($("board-modal") && !$("board-modal").hidden) renderBoardPanel();
+  if (overlayIsOpen($("board-modal"))) renderBoardPanel();
   resumeAskAiQuestAfterConnect();
 }
 
@@ -5212,7 +5403,7 @@ function clearActiveWallet() {
   if (guildRolesOpen()) renderGuildPanel();
   if (docsQuestsOpen()) renderDocsQuestsPanel();
   if (arenaModalOpen()) renderArenaPanel();
-  if ($("board-modal") && !$("board-modal").hidden) renderBoardPanel();
+  if (overlayIsOpen($("board-modal"))) renderBoardPanel();
 }
 
 function setActiveWallet(provider, address, kind) {
@@ -5235,7 +5426,7 @@ function setActiveWallet(provider, address, kind) {
   refreshGuildIfOpen();
   refreshDocsQuestsIfOpen();
   refreshArenaIfOpen();
-  if ($("board-modal") && !$("board-modal").hidden) renderBoardPanel();
+  if (overlayIsOpen($("board-modal"))) renderBoardPanel();
   resumeAskAiQuestAfterConnect();
 }
 
@@ -5491,15 +5682,15 @@ $("wallet-tx-tagged").addEventListener("click", () => {
 
 $("guild-btn").addEventListener("click", (event) => {
   event.stopPropagation();
-  setGuildRolesModalOpen($("guild-modal").hidden);
+  setGuildRolesModalOpen(!overlayIsOpen($("guild-modal")));
 });
 $("docs-quests-btn").addEventListener("click", (event) => {
   event.stopPropagation();
-  setDocsQuestsModalOpen($("docs-quests-modal").hidden);
+  setDocsQuestsModalOpen(!overlayIsOpen($("docs-quests-modal")));
 });
 $("arena-btn").addEventListener("click", (event) => {
   event.stopPropagation();
-  setArenaModalOpen($("arena-modal").hidden);
+  setArenaModalOpen(!overlayIsOpen($("arena-modal")));
 });
 $("arena-close").addEventListener("click", closeArenaModal);
 $("arena-backdrop").addEventListener("click", closeArenaModal);
@@ -5522,19 +5713,22 @@ $("arena-refresh").addEventListener("click", () => {
     .then(() => loadArenaActions())
     .then(() => loadArenaStatus());
 });
-$("arena-code-input").addEventListener("change", () => {
-  loadArenaActions();
-});
 $("arena-quest-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-arena-quest]");
   if (!button || button.disabled) return;
   sendArenaQuest(button.dataset.arenaQuest);
 });
 $("arena-challenge-list").addEventListener("click", (event) => {
+  const claimBtn = event.target.closest("[data-arena-boss-claim]");
+  if (claimBtn && !claimBtn.disabled) {
+    claimArenaBossBadge();
+    return;
+  }
   const button = event.target.closest("[data-arena-challenge]");
   if (!button || button.disabled) return;
   const id = button.dataset.arenaChallenge;
-  runArenaChallenge(id, Boolean(arenaChallengeState[id]?.needsPayment));
+  const depth = button.dataset.arenaDepth || "lite";
+  runArenaChallenge(id, true, depth);
 });
 document.querySelectorAll("#arena-track-tabs [data-arena-track]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -5619,7 +5813,7 @@ function utf8ToHex(text) {
 }
 
 function boardModalOpen() {
-  return Boolean($("board-modal") && !$("board-modal").hidden);
+  return overlayIsOpen($("board-modal"));
 }
 
 function renderBoardPanel() {
@@ -5682,7 +5876,7 @@ async function loadLeaderboard() {
 function setBoardModalOpen(open) {
   const modal = $("board-modal");
   if (!modal) return;
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   syncModalOpen();
   if (open) {
     closeInfoDetail();
@@ -5697,14 +5891,14 @@ function setBoardModalOpen(open) {
 
 function closeBoardModal() {
   if (!boardModalOpen()) return;
-  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  if (overlayIsOpen($("tx-modal")) || overlayIsOpen($("connect-modal"))) return;
   setBoardModalOpen(false);
 }
 
 function setBuildModalOpen(open) {
   const modal = $("build-modal");
   if (!modal) return;
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   syncModalOpen();
   if (open) {
     closeInfoDetail();
@@ -5714,7 +5908,7 @@ function setBuildModalOpen(open) {
 }
 
 function closeBuildModal() {
-  if (!$("build-modal") || $("build-modal").hidden) return;
+  if (!overlayIsOpen($("build-modal"))) return;
   setBuildModalOpen(false);
 }
 

@@ -9,6 +9,7 @@
     "build": "node scripts/build-walletconnect.mjs",
     "verify": "node scripts/verify.mjs",
     "compile:arena": "node scripts/compile-arena.mjs",
+    "deploy:arena-fee": "node scripts/deploy-sepolia-arena-fee.mjs",
     "test:arena": "node scripts/test-sepolia-arena.mjs",
     "test": "node scripts/verify.mjs && node scripts/test-sepolia-arena.mjs && node scripts/test-upgrades.mjs"
   },
