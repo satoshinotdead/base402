@@ -221,6 +221,10 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes(".modal-root.is-open"), "styles missing eased modal opening");
   assert(text.includes("--motion-overlay: 0.4s"), "styles missing calmer overlay motion");
   assert(text.includes("backdrop-filter var(--motion-overlay)"), "styles missing eased modal backdrop blur");
+  assert(
+    text.includes(".guild-head") && text.includes("justify-content: flex-end"),
+    "styles missing right-aligned Guild Roles, Base Quest, and Arena action buttons",
+  );
   assert(text.includes("html.theme-switching"), "styles missing readable theme switch");
 });
 

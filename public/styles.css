@@ -1663,6 +1663,7 @@ html[data-theme="light"] .modal-guild .guild-modal-body {
 .guild-head {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
   margin-bottom: 10px;
   min-width: 0;
