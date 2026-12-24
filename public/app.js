@@ -491,7 +491,10 @@ const STRINGS = {
     arenaBatchFallbackPending:
       "Sequential fallback step {step}/{total} submitted. Waiting for confirmation…",
     arenaBatchFallbackSuccess: "Batch quest completed via sequential fallback.",
-    arenaEoaSponsored: "This connected account is an EOA. Quest 4 needs a Smart Account / Paymaster so msg.sender is not tx.origin.",
+    arenaEoaSponsored:
+      "This connected account is a plain EOA. This quest needs a smart account or a temporary EIP-7702 delegation. Run Sponsored Call does not create that delegation, so no transaction was sent.",
+    arenaSponsoredNote:
+      "Needs a smart account or a temporary EIP-7702 delegation. A normal EOA wallet cannot pass this quest. Run Sponsored Call does not set up that delegation; for a plain EOA it shows an error and sends no transaction.",
     arenaPreviewAction: "Quest actions unlock after the Base Sepolia arena contract is configured.",
     arenaTxPending: "Transaction submitted. Waiting for confirmation…",
     arenaTxConfirmed: "Transaction confirmed.",
@@ -841,7 +844,10 @@ const STRINGS = {
     arenaBatchFallbackPending:
       "Paso de respaldo secuencial {step}/{total} enviado. Esperando confirmación…",
     arenaBatchFallbackSuccess: "Misión de lote completada con respaldo secuencial.",
-    arenaEoaSponsored: "Esta cuenta es una EOA. La misión 4 necesita una Smart Account / Paymaster para que msg.sender no sea tx.origin.",
+    arenaEoaSponsored:
+      "Esta cuenta conectada es una EOA simple. Esta misión necesita una smart account o una delegación temporal EIP-7702. Ejecutar llamada patrocinada no crea esa delegación, así que no se envió ninguna transacción.",
+    arenaSponsoredNote:
+      "Necesita una smart account o una delegación temporal EIP-7702. Una wallet EOA normal no puede completar esta misión. Ejecutar llamada patrocinada no configura esa delegación; con una EOA simple muestra un error y no envía ninguna transacción.",
     arenaPreviewAction: "Las acciones se desbloquean cuando el contrato de la Arena en Base Sepolia está configurado.",
     arenaTxPending: "Transacción enviada. Esperando confirmación…",
     arenaTxConfirmed: "Transacción confirmada.",
@@ -1181,7 +1187,10 @@ const STRINGS = {
     arenaBatchFallbackStep: "此钱包不支持 EIP-5792 批量交易。正在按顺序回退执行第 {step}/{total} 步…",
     arenaBatchFallbackPending: "顺序回退第 {step}/{total} 步已提交，正在等待确认…",
     arenaBatchFallbackSuccess: "批量任务已通过顺序回退完成。",
-    arenaEoaSponsored: "当前账户是 EOA。任务 4 需要智能账户 / Paymaster，使 msg.sender 不等于 tx.origin。",
+    arenaEoaSponsored:
+      "当前连接的账户是普通 EOA。此任务需要智能账户或临时的 EIP-7702 委托。「执行赞助调用」不会创建该委托，因此未发送交易。",
+    arenaSponsoredNote:
+      "需要智能账户，或临时的 EIP-7702 委托。普通 EOA 钱包无法通过此任务。「执行赞助调用」不会完成该委托；对普通 EOA 只会显示错误，且不会发送交易。",
     arenaPreviewAction: "配置 Base Sepolia 竞技场合约后即可执行任务。",
     arenaTxPending: "交易已提交，正在等待确认…",
     arenaTxConfirmed: "交易已确认。",
@@ -1530,7 +1539,10 @@ const STRINGS = {
       "このウォレットは EIP-5792 バッチに対応していません。順次フォールバック {step}/{total}…",
     arenaBatchFallbackPending: "順次フォールバック {step}/{total} を送信しました。確認を待っています…",
     arenaBatchFallbackSuccess: "バッチクエストを順次フォールバックで完了しました。",
-    arenaEoaSponsored: "接続中のアカウントは EOA です。クエスト 4 では msg.sender が tx.origin と異なるよう、スマートアカウント / Paymaster が必要です。",
+    arenaEoaSponsored:
+      "接続中のアカウントは通常の EOA です。このクエストにはスマートアカウント、または一時的な EIP-7702 委任が必要です。「スポンサー呼び出しを実行」はその委任を作成しないため、取引は送信されませんでした。",
+    arenaSponsoredNote:
+      "スマートアカウント、または一時的な EIP-7702 委任が必要です。通常の EOA ウォレットではこのクエストを完了できません。「スポンサー呼び出しを実行」はその委任を行いません。通常の EOA ではエラーが表示され、取引は送信されません。",
     arenaPreviewAction: "Base Sepolia のアリーナ契約が設定されるとクエスト操作が使えます。",
     arenaTxPending: "取引を送信しました。確認を待っています…",
     arenaTxConfirmed: "取引が確認されました。",
@@ -1879,7 +1891,10 @@ const STRINGS = {
       "Этот кошелёк не поддерживает пакеты EIP-5792. Последовательный запасной шаг {step}/{total}…",
     arenaBatchFallbackPending: "Последовательный шаг {step}/{total} отправлен. Ждём подтверждения…",
     arenaBatchFallbackSuccess: "Пакетный квест выполнен через последовательный запасной путь.",
-    arenaEoaSponsored: "Подключённый аккаунт — EOA. Для квеста 4 нужен Smart Account / Paymaster, чтобы msg.sender не совпадал с tx.origin.",
+    arenaEoaSponsored:
+      "Подключённый аккаунт — обычный EOA. Для этого квеста нужен смарт-аккаунт или временное делегирование EIP-7702. «Выполнить спонсируемый вызов» это делегирование не создаёт, поэтому транзакция не отправлена.",
+    arenaSponsoredNote:
+      "Нужен смарт-аккаунт или временное делегирование EIP-7702. Обычный кошелёк EOA не может пройти этот квест. «Выполнить спонсируемый вызов» это делегирование не настраивает: для обычного EOA показывается ошибка, и транзакция не отправляется.",
     arenaPreviewAction: "Действия квестов откроются после настройки контракта арены в Base Sepolia.",
     arenaTxPending: "Транзакция отправлена. Ждём подтверждения…",
     arenaTxConfirmed: "Транзакция подтверждена.",
@@ -3867,6 +3882,13 @@ function renderArenaPanel() {
       head.append(title);
       const desc = document.createElement("p");
       desc.textContent = quest.summary;
+      card.append(head, desc);
+      if (quest.action === "sponsored") {
+        const note = document.createElement("p");
+        note.className = "arena-quest-note";
+        note.textContent = t("arenaSponsoredNote");
+        card.append(note);
+      }
       const actions = document.createElement("div");
       actions.className = "role-actions";
       const button = document.createElement("button");
@@ -3881,7 +3903,7 @@ function renderArenaPanel() {
           : arenaQuestActionLabel(quest);
       button.disabled = arenaBusy || done || !deployed || mintLocked;
       actions.append(button);
-      card.append(head, desc, actions);
+      card.append(actions);
       questRoot.append(card);
     }
   }
