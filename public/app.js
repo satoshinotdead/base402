@@ -418,6 +418,9 @@ const STRINGS = {
     arenaTxPending: "Transaction submitted. Waiting for confirmation…",
     arenaTxConfirmed: "Transaction confirmed.",
     arenaRunChallenge: "Run Challenge",
+    arenaRunLite: "Run Lite · $0.001",
+    arenaRunDeep: "Run Deep · $0.003",
+    arenaClaimBossSbt: "Claim Boss SBT",
     arenaPayChallenge: "Pay test USDC and retry",
     arenaPaymentRequired: "402 Payment Required · {price} test USDC on Base Sepolia",
     arenaChallengeOk: "Challenge completed.",
@@ -768,6 +771,9 @@ const STRINGS = {
     arenaTxPending: "Transacción enviada. Esperando confirmación…",
     arenaTxConfirmed: "Transacción confirmada.",
     arenaRunChallenge: "Ejecutar reto",
+    arenaRunLite: "Ejecutar Lite · $0.001",
+    arenaRunDeep: "Ejecutar Deep · $0.003",
+    arenaClaimBossSbt: "Reclamar Boss SBT",
     arenaPayChallenge: "Pagar USDC de prueba y reintentar",
     arenaPaymentRequired: "402 Pago requerido · {price} USDC de prueba en Base Sepolia",
     arenaChallengeOk: "Reto completado.",
@@ -1108,6 +1114,9 @@ const STRINGS = {
     arenaTxPending: "交易已提交，正在等待确认…",
     arenaTxConfirmed: "交易已确认。",
     arenaRunChallenge: "运行挑战",
+    arenaRunLite: "运行 Lite · $0.001",
+    arenaRunDeep: "运行 Deep · $0.003",
+    arenaClaimBossSbt: "领取 Boss SBT",
     arenaPayChallenge: "支付测试 USDC 并重试",
     arenaPaymentRequired: "402 需要付款 · Base Sepolia 上 {price} 测试 USDC",
     arenaChallengeOk: "挑战已完成。",
@@ -1457,6 +1466,9 @@ const STRINGS = {
     arenaTxPending: "取引を送信しました。確認を待っています…",
     arenaTxConfirmed: "取引が確認されました。",
     arenaRunChallenge: "チャレンジを実行",
+    arenaRunLite: "Lite 実行 · $0.001",
+    arenaRunDeep: "Deep 実行 · $0.003",
+    arenaClaimBossSbt: "Boss SBT を請求",
     arenaPayChallenge: "テスト USDC を支払って再試行",
     arenaPaymentRequired: "402 支払いが必要 · Base Sepolia のテスト USDC {price}",
     arenaChallengeOk: "チャレンジが完了しました。",
@@ -1806,6 +1818,9 @@ const STRINGS = {
     arenaTxPending: "Транзакция отправлена. Ждём подтверждения…",
     arenaTxConfirmed: "Транзакция подтверждена.",
     arenaRunChallenge: "Запустить испытание",
+    arenaRunLite: "Запустить Lite · $0.001",
+    arenaRunDeep: "Запустить Deep · $0.003",
+    arenaClaimBossSbt: "Забрать Boss SBT",
     arenaPayChallenge: "Оплатить тестовый USDC и повторить",
     arenaPaymentRequired: "402 Требуется оплата · {price} тестового USDC в Base Sepolia",
     arenaChallengeOk: "Испытание выполнено.",
@@ -3824,8 +3839,16 @@ function renderArenaPanel() {
     challengeRoot.replaceChildren();
     for (const challenge of arenaConfig.tracks?.track2?.challenges || []) {
       const state = arenaChallengeState[challenge.id] || {};
+      const isBoss = challenge.id === "boss-voucher";
+      const bossClaimed = isBoss && Boolean(arenaStatus?.bossBadge?.owned || state.bossClaimed);
+      const isBatch = Boolean(challenge.deepPath);
+      const cardComplete = isBoss
+        ? bossClaimed
+        : isBatch
+          ? Boolean(state.liteOk && state.deepOk)
+          : Boolean(state.ok);
       const card = document.createElement("article");
-      card.className = `role-card${state.ok ? " is-complete" : ""}`;
+      card.className = `role-card${cardComplete ? " is-complete" : ""}`;
       const head = document.createElement("div");
       head.className = "role-card-head";
       const title = document.createElement("h3");
@@ -3835,19 +3858,45 @@ function renderArenaPanel() {
       desc.textContent = challenge.summary;
       const actions = document.createElement("div");
       actions.className = "role-actions";
-      const button = document.createElement("button");
-      button.className = "role-action";
-      button.type = "button";
-      button.dataset.arenaChallenge = challenge.id;
-      button.textContent = state.ok
-        ? t("arenaDone")
-        : state.needsPayment
-          ? t("arenaPayChallenge")
-          : t("arenaRunChallenge");
-      button.disabled = arenaBusy || Boolean(state.ok);
-      actions.append(button);
+      if (isBatch) {
+        const liteBtn = document.createElement("button");
+        liteBtn.className = "role-action";
+        liteBtn.type = "button";
+        liteBtn.dataset.arenaChallenge = challenge.id;
+        liteBtn.dataset.arenaDepth = "lite";
+        liteBtn.textContent = state.liteOk ? t("arenaDone") : t("arenaRunLite");
+        liteBtn.disabled = arenaBusy || Boolean(state.liteOk);
+        const deepBtn = document.createElement("button");
+        deepBtn.className = "role-action";
+        deepBtn.type = "button";
+        deepBtn.dataset.arenaChallenge = challenge.id;
+        deepBtn.dataset.arenaDepth = "deep";
+        deepBtn.textContent = state.deepOk ? t("arenaDone") : t("arenaRunDeep");
+        deepBtn.disabled = arenaBusy || Boolean(state.deepOk);
+        actions.append(liteBtn, deepBtn);
+      } else if (isBoss && !bossClaimed && state.claimAction?.to) {
+        const claimBtn = document.createElement("button");
+        claimBtn.className = "role-action";
+        claimBtn.type = "button";
+        claimBtn.dataset.arenaBossClaim = "true";
+        claimBtn.textContent = t("arenaClaimBossSbt");
+        claimBtn.disabled = arenaBusy;
+        actions.append(claimBtn);
+      } else {
+        const button = document.createElement("button");
+        button.className = "role-action";
+        button.type = "button";
+        button.dataset.arenaChallenge = challenge.id;
+        button.textContent = cardComplete
+          ? t("arenaDone")
+          : state.needsPayment
+            ? t("arenaPayChallenge")
+            : t("arenaRunChallenge");
+        button.disabled = arenaBusy || cardComplete;
+        actions.append(button);
+      }
       card.append(head, desc, actions);
-      if (state.message) {
+      if (state.message && !cardComplete) {
         const result = document.createElement("p");
         result.className = "arena-card-result";
         result.textContent = state.message;
@@ -4228,7 +4277,53 @@ async function payArenaChallenge(url, body, paymentRequiredHeader) {
   return fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
 }
 
-async function runArenaChallenge(challengeId, pay = false) {
+async function claimArenaBossBadge() {
+  const state = arenaChallengeState["boss-voucher"];
+  const action = state?.claimAction;
+  if (!action?.to || !action?.data) return;
+
+  arenaBusy = true;
+  showError("arena-error", "");
+  renderArenaPanel();
+  try {
+    const connected = await ensureConnectedProvider();
+    await ensureBaseSepolia(connected.provider);
+    const hash = await connected.provider.request({
+      method: "eth_sendTransaction",
+      params: [{ from: connected.from, to: action.to, data: action.data, value: action.value || "0x0" }],
+    });
+    if (TX_HASH_PATTERN.test(String(hash || ""))) {
+      arenaTxStatus = {
+        text: t("arenaTxPending"),
+        href: `https://sepolia.basescan.org/tx/${hash}`,
+      };
+      renderArenaTxStatus();
+      await waitForArenaReceipt(hash);
+      arenaTxStatus = {
+        text: t("arenaTxConfirmed"),
+        href: `https://sepolia.basescan.org/tx/${hash}`,
+      };
+    }
+    arenaChallengeState["boss-voucher"] = {
+      ...state,
+      ok: true,
+      bossClaimed: true,
+      message: "",
+    };
+    await loadArenaStatus();
+  } catch (error) {
+    const rejected = isUserRejectedWalletError(error) || walletErrorCode(error) === 4001;
+    showError(
+      "arena-error",
+      rejected ? t("errRejected") : error?.message === "wrong-network" ? t("arenaWrongNetwork") : t("errArenaAction"),
+    );
+  } finally {
+    arenaBusy = false;
+    renderArenaPanel();
+  }
+}
+
+async function runArenaChallenge(challengeId, pay = false, depth = "lite") {
   const challenge = (arenaConfig.tracks?.track2?.challenges || []).find((entry) => entry.id === challengeId);
   if (!challenge) return;
   if (challenge.id === "boss-voucher" && !ADDRESS_PATTERN.test(arenaLookupAddress() || activeAddress || "")) {
@@ -4236,11 +4331,33 @@ async function runArenaChallenge(challengeId, pay = false) {
     return;
   }
 
+  const prev = arenaChallengeState[challengeId] || {};
+  const isDeep = depth === "deep" && Boolean(challenge.deepPath);
+  const price = isDeep ? challenge.deepPrice || challenge.price : challenge.price;
+  const markSuccess = (payload) => {
+    const next = {
+      ...prev,
+      ok: true,
+      needsPayment: false,
+      message: "",
+      data: payload,
+    };
+    if (challenge.deepPath) {
+      if (isDeep) next.deepOk = true;
+      else next.liteOk = true;
+      next.ok = Boolean(next.liteOk && next.deepOk);
+    }
+    if (challenge.id === "boss-voucher" && payload?.claim?.action?.to) {
+      next.claimAction = payload.claim.action;
+    }
+    arenaChallengeState[challengeId] = next;
+  };
+
   arenaBusy = true;
-  arenaChallengeState[challengeId] = { message: t("checking") };
+  arenaChallengeState[challengeId] = { ...prev, message: t("checking") };
   renderArenaPanel();
   try {
-    const path = challenge.path;
+    const path = isDeep ? challenge.deepPath : challenge.path;
     const body = await arenaChallengeBody(challenge);
     let response;
     if (challenge.id === "hmac-chain") {
@@ -4270,8 +4387,9 @@ async function runArenaChallenge(challengeId, pay = false) {
     if (response.status === 402) {
       const header = response.headers.get("payment-required") || response.headers.get("PAYMENT-REQUIRED");
       arenaChallengeState[challengeId] = {
+        ...prev,
         needsPayment: true,
-        message: t("arenaPaymentRequired").replace("{price}", challenge.price),
+        message: t("arenaPaymentRequired").replace("{price}", price),
         header,
         path: challenge.id === "hmac-chain" ? challenge.path : path,
         body,
@@ -4299,18 +4417,12 @@ async function runArenaChallenge(challengeId, pay = false) {
           }
           const submitJson = await submit.json().catch(() => ({}));
           if (!submit.ok) throw new Error(submitJson.error || t("errArenaAction"));
-          arenaChallengeState[challengeId] = {
-            ok: true,
-            message: `${t("arenaChallengeOk")} ${stringifyJsonSafe(submitJson).slice(0, 280)}`,
-          };
+          markSuccess(submitJson);
         } else {
           const paid = await payArenaChallenge(path, body, header);
           const paidJson = await paid.json().catch(() => ({}));
           if (!paid.ok) throw new Error(paidJson.error || t("errArenaAction"));
-          arenaChallengeState[challengeId] = {
-            ok: true,
-            message: `${t("arenaChallengeOk")} ${stringifyJsonSafe(paidJson).slice(0, 280)}`,
-          };
+          markSuccess(paidJson);
         }
       }
       return;
@@ -4318,12 +4430,10 @@ async function runArenaChallenge(challengeId, pay = false) {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || t("errArenaAction"));
-    arenaChallengeState[challengeId] = {
-      ok: true,
-      message: `${t("arenaChallengeOk")} ${stringifyJsonSafe(data).slice(0, 280)}`,
-    };
+    markSuccess(data);
   } catch (error) {
     arenaChallengeState[challengeId] = {
+      ...prev,
       message: error instanceof Error ? error.message : t("errArenaAction"),
     };
   } finally {
@@ -5218,10 +5328,16 @@ $("arena-quest-list").addEventListener("click", (event) => {
   sendArenaQuest(button.dataset.arenaQuest);
 });
 $("arena-challenge-list").addEventListener("click", (event) => {
+  const claimBtn = event.target.closest("[data-arena-boss-claim]");
+  if (claimBtn && !claimBtn.disabled) {
+    claimArenaBossBadge();
+    return;
+  }
   const button = event.target.closest("[data-arena-challenge]");
   if (!button || button.disabled) return;
   const id = button.dataset.arenaChallenge;
-  runArenaChallenge(id, true);
+  const depth = button.dataset.arenaDepth || "lite";
+  runArenaChallenge(id, true, depth);
 });
 document.querySelectorAll("#arena-track-tabs [data-arena-track]").forEach((button) => {
   button.addEventListener("click", () => {
