@@ -207,12 +207,14 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes(".wallet-options") && text.includes("scroll-behavior: smooth"), "styles missing wallet list smooth scrolling");
   assert(text.includes(".modal-root.is-open"), "styles missing eased modal opening");
   assert(text.includes("--motion-overlay: 0.4s"), "styles missing calmer overlay motion");
+  assert(text.includes("html.theme-switching"), "styles missing readable theme switch");
 });
 
 await check("GET /app.js motion", "/app.js", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
   assert(text.includes("setOverlayOpen"), "app.js missing eased overlay helper");
   assert(text.includes("prefersReducedMotion"), "app.js missing reduced-motion overlay handling");
+  assert(text.includes("theme-switching"), "app.js missing readable theme switch");
 });
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {

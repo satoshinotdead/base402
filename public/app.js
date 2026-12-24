@@ -1956,7 +1956,16 @@ let currentTheme = readStoredTheme();
 
 function applyTheme(theme) {
   currentTheme = theme === "dark" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", currentTheme);
+  const root = document.documentElement;
+  const snapThemeColors = !prefersReducedMotion();
+  if (snapThemeColors) root.classList.add("theme-switching");
+  root.setAttribute("data-theme", currentTheme);
+  if (snapThemeColors) {
+    void root.offsetWidth;
+    requestAnimationFrame(() => {
+      root.classList.remove("theme-switching");
+    });
+  }
   document.documentElement.style.colorScheme = currentTheme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", currentTheme === "light" ? "#EEF0F4" : "#06080E");

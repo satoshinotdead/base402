@@ -59,7 +59,14 @@ body {
   font-family: var(--font);
   font-size: 15px;
   line-height: 1.45;
-  transition: color var(--motion-ui) var(--ease-out);
+}
+
+html.theme-switching,
+html.theme-switching body,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-property: transform, opacity !important;
 }
 
 body.modal-open {
