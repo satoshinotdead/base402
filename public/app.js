@@ -8,6 +8,87 @@ import { paymentSignatureHeaders, stringifyJsonSafe, stringifyTypedData } from "
 
 const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const OVERLAY_MOTION_MS = 280;
+
+function afterOverlayMotion(node, done) {
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    node.removeEventListener("transitionend", onEnd);
+    done();
+  };
+  const onEnd = (event) => {
+    if (event.target !== node) return;
+    if (event.propertyName && event.propertyName !== "opacity") return;
+    finish();
+  };
+  node.addEventListener("transitionend", onEnd);
+  window.setTimeout(finish, OVERLAY_MOTION_MS);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function overlayIsOpen(node) {
+  return Boolean(node && node.dataset.overlayOpen === "true");
+}
+
+function setOverlayOpen(node, open, onSettled) {
+  if (!node) return;
+  const next = Boolean(open);
+  const token = (node._overlayToken = (node._overlayToken || 0) + 1);
+  const reduce = prefersReducedMotion();
+
+  const settleClosed = () => {
+    if (node._overlayToken !== token) return;
+    node.hidden = true;
+    node.classList.remove("is-open", "is-closing");
+    if (typeof onSettled === "function") onSettled();
+  };
+
+  if (next) {
+    node.dataset.overlayOpen = "true";
+    node.hidden = false;
+    node.classList.remove("is-closing");
+    if (reduce) {
+      node.classList.add("is-open");
+      if (typeof onSettled === "function") onSettled();
+      return;
+    }
+    node.classList.remove("is-open");
+    void node.offsetWidth;
+    node.classList.add("is-open");
+    if (typeof onSettled === "function") onSettled();
+    return;
+  }
+
+  node.dataset.overlayOpen = "false";
+  if (node.hidden) {
+    node.classList.remove("is-open", "is-closing");
+    if (typeof onSettled === "function") onSettled();
+    return;
+  }
+  node.classList.add("is-closing");
+  node.classList.remove("is-open");
+  void node.offsetWidth;
+  if (reduce) {
+    settleClosed();
+    return;
+  }
+  afterOverlayMotion(node, () => {
+    if (node._overlayToken !== token) return;
+    settleClosed();
+  });
+}
+
+function revealSurface(node) {
+  if (!node || prefersReducedMotion()) return;
+  node.classList.remove("is-entering");
+  void node.offsetWidth;
+  node.classList.add("is-entering");
+}
 const LANG_KEY = "base402-lang";
 const THEME_KEY = "base402-theme";
 const LANGS = ["en", "es", "zh", "ja", "ru"];
@@ -1856,6 +1937,7 @@ function showError(id, message) {
   }
   node.hidden = false;
   node.textContent = message;
+  revealSurface(node);
 }
 
 function readStoredTheme() {
@@ -2102,6 +2184,7 @@ function renderVerifyCard() {
   }
   $("card-link").href = lastVerify.basescanUrl || "#";
   card.hidden = false;
+  revealSurface(card);
 }
 
 function shortenHex(value) {
@@ -2138,6 +2221,7 @@ function renderWalletTransactions() {
   $("wallet-tx-all").classList.toggle("is-active", walletTxFilter !== "tagged");
   $("wallet-tx-tagged").classList.toggle("is-active", walletTxFilter === "tagged");
   panel.hidden = !walletTxOpen;
+  if (walletTxOpen) revealSurface(panel);
 
   const visible = walletTxFilter === "tagged" ? txs.filter((tx) => tx.attributed) : txs;
   list.replaceChildren();
@@ -2185,6 +2269,7 @@ function renderWalletCard() {
   }
   $("wallet-link").href = lastWallet.explorerUrl || "#";
   card.hidden = false;
+  revealSurface(card);
   renderWalletTransactions();
 }
 
@@ -2346,7 +2431,7 @@ function setLangMenuOpen(open) {
   const menu = $("lang-menu");
   const trigger = $("lang-trigger");
   const wrap = $("lang-switch");
-  menu.hidden = !open;
+  setOverlayOpen(menu, open);
   wrap.classList.toggle("is-open", open);
   trigger.setAttribute("aria-expanded", String(open));
 }
@@ -2358,7 +2443,7 @@ $("theme-btn")?.addEventListener("click", () => {
 $("lang-trigger").addEventListener("click", (event) => {
   event.stopPropagation();
   setWalletMenuOpen(false);
-  setLangMenuOpen($("lang-menu").hidden);
+  setLangMenuOpen(!overlayIsOpen($("lang-menu")));
 });
 
 document.querySelectorAll(".lang-option").forEach((button) => {
@@ -2378,32 +2463,32 @@ document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   setLangMenuOpen(false);
   setWalletMenuOpen(false);
-  if (!$("connect-modal").hidden) {
+  if (overlayIsOpen($("connect-modal"))) {
     closeConnectModal();
     return;
   }
-  if (!$("tx-modal").hidden) {
+  if (overlayIsOpen($("tx-modal"))) {
     closeTxModal();
     return;
   }
-  if (!$("tagged-modal").hidden) {
+  if (overlayIsOpen($("tagged-modal"))) {
     closeTaggedModal();
     return;
   }
-  if (!$("guild-modal").hidden) {
+  if (overlayIsOpen($("guild-modal"))) {
     closeGuildRolesModal();
     return;
   }
-  if (!$("docs-quests-modal").hidden) {
+  if (overlayIsOpen($("docs-quests-modal"))) {
     closeDocsQuestsModal();
     return;
   }
-  if (!$("arena-modal").hidden) {
+  if (overlayIsOpen($("arena-modal"))) {
     closeArenaModal();
     return;
   }
   if (activeInfoCard) closeInfoDetail();
-  if ($("ask-ai-drawer") && !$("ask-ai-drawer").hidden) setAskAiOpen(false);
+  if (overlayIsOpen($("ask-ai-drawer"))) setAskAiOpen(false);
 });
 
 let askAiBusy = false;
@@ -2469,7 +2554,7 @@ function setAskAiOpen(open) {
   const drawer = $("ask-ai-drawer");
   const button = $("ask-ai-btn");
   if (!drawer || !button) return;
-  drawer.hidden = !open;
+  setOverlayOpen(drawer, open);
   button.setAttribute("aria-expanded", String(open));
   if (open) {
     loadDocsQuests();
@@ -2694,7 +2779,7 @@ async function sendAskAi(message) {
   }
 }
 
-$("ask-ai-btn")?.addEventListener("click", () => setAskAiOpen($("ask-ai-drawer").hidden));
+$("ask-ai-btn")?.addEventListener("click", () => setAskAiOpen(!overlayIsOpen($("ask-ai-drawer"))));
 $("ask-ai-close")?.addEventListener("click", () => setAskAiOpen(false));
 $("ask-ai-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -2723,6 +2808,7 @@ function setView(view) {
   if (home) home.hidden = currentView !== "home";
   if (checker) checker.hidden = currentView !== "checker";
   document.querySelector(".shell").dataset.view = currentView;
+  revealSurface(currentView === "checker" ? checker : home);
 }
 
 function setMode(mode) {
@@ -2744,6 +2830,7 @@ function setMode(mode) {
   $("panel-tagged").hidden = !tagged;
   document.querySelector(".tabs").dataset.mode = currentMode;
   document.querySelector(".shell").dataset.mode = currentMode;
+  revealSurface(verify ? $("panel-verify") : wallet ? $("panel-wallet") : $("panel-tagged"));
 }
 
 function maybeSwitchMode(value, fromMode) {
@@ -3180,7 +3267,7 @@ function closeInfoDetail() {
 
 function setTaggedModalOpen(open) {
   const modal = $("tagged-modal");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   syncModalOpen();
   if (open) {
     $("tagged-consent").checked = false;
@@ -3191,7 +3278,7 @@ function setTaggedModalOpen(open) {
 }
 
 function closeTaggedModal() {
-  if ($("tagged-modal").hidden) return;
+  if (!overlayIsOpen($("tagged-modal"))) return;
   if (taggedBusy) return;
   setTaggedModalOpen(false);
 }
@@ -3979,7 +4066,7 @@ async function loadArenaStatus() {
 function setArenaModalOpen(open) {
   const modal = $("arena-modal");
   const button = $("arena-btn");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
@@ -4006,8 +4093,8 @@ function setArenaModalOpen(open) {
 }
 
 function closeArenaModal() {
-  if (!$("arena-modal") || $("arena-modal").hidden) return;
-  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  if (!overlayIsOpen($("arena-modal"))) return;
+  if (overlayIsOpen($("tx-modal")) || overlayIsOpen($("connect-modal"))) return;
   setArenaModalOpen(false);
 }
 
@@ -4445,7 +4532,7 @@ async function runArenaChallenge(challengeId, pay = false, depth = "lite") {
 function setDocsQuestsModalOpen(open) {
   const modal = $("docs-quests-modal");
   const button = $("docs-quests-btn");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
@@ -4470,15 +4557,15 @@ function setDocsQuestsModalOpen(open) {
 }
 
 function closeDocsQuestsModal() {
-  if ($("docs-quests-modal").hidden) return;
-  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  if (!overlayIsOpen($("docs-quests-modal"))) return;
+  if (overlayIsOpen($("tx-modal")) || overlayIsOpen($("connect-modal"))) return;
   setDocsQuestsModalOpen(false);
 }
 
 function setGuildRolesModalOpen(open) {
   const modal = $("guild-modal");
   const button = $("guild-btn");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   button.setAttribute("aria-expanded", String(open));
   syncModalOpen();
   if (open) {
@@ -4498,14 +4585,14 @@ function setGuildRolesModalOpen(open) {
 }
 
 function closeGuildRolesModal() {
-  if ($("guild-modal").hidden) return;
-  if (!$("tx-modal").hidden || !$("connect-modal").hidden) return;
+  if (!overlayIsOpen($("guild-modal"))) return;
+  if (overlayIsOpen($("tx-modal")) || overlayIsOpen($("connect-modal"))) return;
   setGuildRolesModalOpen(false);
 }
 
 function setTxModalOpen(open) {
   const modal = $("tx-modal");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   syncModalOpen();
   if (open) {
     $("tx-consent").checked = false;
@@ -4520,7 +4607,7 @@ function setTxModalOpen(open) {
 }
 
 function closeTxModal() {
-  if ($("tx-modal").hidden) return;
+  if (!overlayIsOpen($("tx-modal"))) return;
   if (guildBusy || questBusy) return;
   setTxModalOpen(false);
   if (guildRolesOpen()) $("guild-close").focus();
@@ -4914,7 +5001,7 @@ function setWalletMenuOpen(open) {
   const wrap = $("wallet-connect");
   const button = $("wallet-connect-btn");
   if (!menu || !wrap || !button) return;
-  menu.hidden = !walletMenuOpen;
+  setOverlayOpen(menu, walletMenuOpen);
   wrap.classList.toggle("is-open", walletMenuOpen);
   button.setAttribute("aria-expanded", String(walletMenuOpen));
 }
@@ -4967,7 +5054,7 @@ function renderConnectModal() {
 
 function setConnectModalOpen(open) {
   const modal = $("connect-modal");
-  modal.hidden = !open;
+  setOverlayOpen(modal, open, syncModalOpen);
   $("wallet-connect-btn").setAttribute("aria-expanded", String(open && !activeAddress));
   syncModalOpen();
   if (open) {
@@ -4981,7 +5068,7 @@ function setConnectModalOpen(open) {
 }
 
 function closeConnectModal(cancelled = true) {
-  if ($("connect-modal").hidden) return;
+  if (!overlayIsOpen($("connect-modal"))) return;
   setConnectModalOpen(false);
   if (cancelled) rejectConnectWaiters(new Error("connect-cancelled"));
 }
@@ -5291,15 +5378,15 @@ $("wallet-tx-tagged").addEventListener("click", () => {
 
 $("guild-btn").addEventListener("click", (event) => {
   event.stopPropagation();
-  setGuildRolesModalOpen($("guild-modal").hidden);
+  setGuildRolesModalOpen(!overlayIsOpen($("guild-modal")));
 });
 $("docs-quests-btn").addEventListener("click", (event) => {
   event.stopPropagation();
-  setDocsQuestsModalOpen($("docs-quests-modal").hidden);
+  setDocsQuestsModalOpen(!overlayIsOpen($("docs-quests-modal")));
 });
 $("arena-btn").addEventListener("click", (event) => {
   event.stopPropagation();
-  setArenaModalOpen($("arena-modal").hidden);
+  setArenaModalOpen(!overlayIsOpen($("arena-modal")));
 });
 $("arena-close").addEventListener("click", closeArenaModal);
 $("arena-backdrop").addEventListener("click", closeArenaModal);
