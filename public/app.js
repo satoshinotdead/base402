@@ -8,7 +8,24 @@ import { paymentSignatureHeaders, stringifyJsonSafe, stringifyTypedData } from "
 
 const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const OVERLAY_MOTION_MS = 240;
+const OVERLAY_MOTION_MS = 280;
+
+function afterOverlayMotion(node, done) {
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    node.removeEventListener("transitionend", onEnd);
+    done();
+  };
+  const onEnd = (event) => {
+    if (event.target !== node) return;
+    if (event.propertyName && event.propertyName !== "opacity") return;
+    finish();
+  };
+  node.addEventListener("transitionend", onEnd);
+  window.setTimeout(finish, OVERLAY_MOTION_MS);
+}
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -41,13 +58,9 @@ function setOverlayOpen(node, open, onSettled) {
       return;
     }
     node.classList.remove("is-open");
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (node._overlayToken !== token) return;
-        node.classList.add("is-open");
-        if (typeof onSettled === "function") onSettled();
-      });
-    });
+    void node.offsetWidth;
+    node.classList.add("is-open");
+    if (typeof onSettled === "function") onSettled();
     return;
   }
 
@@ -59,11 +72,15 @@ function setOverlayOpen(node, open, onSettled) {
   }
   node.classList.add("is-closing");
   node.classList.remove("is-open");
+  void node.offsetWidth;
   if (reduce) {
     settleClosed();
     return;
   }
-  window.setTimeout(settleClosed, OVERLAY_MOTION_MS);
+  afterOverlayMotion(node, () => {
+    if (node._overlayToken !== token) return;
+    settleClosed();
+  });
 }
 
 function revealSurface(node) {
