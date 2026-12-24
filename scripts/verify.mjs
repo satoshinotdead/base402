@@ -200,6 +200,14 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("splash-mark-in"), "styles missing splash logo motion");
   assert(text.includes("splash-dissolve"), "styles missing splash dissolve");
   assert(text.includes("prefers-reduced-motion: reduce"), "styles missing reduced-motion handling");
+  assert(text.includes("scroll-behavior: smooth"), "styles missing smooth scrolling");
+  assert(text.includes(".modal-root.is-open"), "styles missing eased modal opening");
+});
+
+await check("GET /app.js motion", "/app.js", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(text.includes("setOverlayOpen"), "app.js missing eased overlay helper");
+  assert(text.includes("prefersReducedMotion"), "app.js missing reduced-motion overlay handling");
 });
 
 await check("GET /app.js", "/app.js", async ({ response, text }) => {

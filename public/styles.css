@@ -37,6 +37,10 @@
   display: none !important;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
@@ -460,7 +464,7 @@ html.splash-lock body {
   box-shadow: var(--glass-rim);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.18s ease;
 }
 
 .theme-btn {
@@ -741,6 +745,7 @@ input {
   box-shadow: var(--glass-rim);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 input::placeholder {
@@ -1295,6 +1300,7 @@ input:focus {
   max-height: 220px;
   overflow-y: auto;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 .tx-row {
@@ -1571,6 +1577,7 @@ input:focus {
   overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
 }
 
 .guild-modal-body {
@@ -1860,6 +1867,7 @@ html[data-theme="light"] .arena-faucets a {
   height: 100%;
   width: 0;
   background: linear-gradient(90deg, var(--blue), var(--blue-3));
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #tagged-modal {
@@ -2456,6 +2464,7 @@ html[data-theme="light"] .btn-ghost {
   display: grid;
   align-content: start;
   gap: 10px;
+  scroll-behavior: smooth;
 }
 
 .ask-ai-msg {
@@ -2630,7 +2639,134 @@ html[data-theme="light"] .ask-ai-panel {
   }
 }
 
+.modal-root,
+.ask-ai-drawer,
+.lang-menu,
+.wallet-menu {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-root {
+  transition: opacity 0.22s ease;
+}
+
+.modal-root .modal-backdrop {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.modal-root .modal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.975);
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-root.is-open,
+.ask-ai-drawer.is-open,
+.lang-menu.is-open,
+.wallet-menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-root.is-open .modal-backdrop,
+.modal-root.is-open .modal {
+  opacity: 1;
+  transform: none;
+}
+
+.ask-ai-drawer {
+  transition: opacity 0.22s ease;
+}
+
+.ask-ai-panel {
+  transform: translate3d(18px, 0, 0);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ask-ai-drawer.is-open .ask-ai-panel {
+  transform: none;
+}
+
+.lang-menu,
+.wallet-menu {
+  transform: translate3d(0, -6px, 0) scale(0.98);
+  transform-origin: top right;
+  transition:
+    opacity 0.18s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lang-menu.is-open,
+.wallet-menu.is-open {
+  transform: none;
+}
+
+.is-entering {
+  animation: surface-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes surface-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+button,
+.btn,
+.pill-btn,
+.wallet-btn,
+.lang-trigger,
+.theme-btn,
+.docs-quests-btn,
+.guild-btn,
+.arena-btn,
+.ask-ai-btn,
+.modal-close,
+.lang-option,
+.wallet-menu-item,
+.info-card,
+.tab,
+.tx-filter,
+.guild-connect,
+.ask-ai-chip {
+  transition-property: transform, box-shadow, background, border-color, filter, color, opacity;
+  transition-duration: 0.18s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:active:not(:disabled),
+.btn:active:not(:disabled),
+.pill-btn:active,
+.wallet-btn:active,
+.lang-trigger:active,
+.theme-btn:active,
+.docs-quests-btn:active,
+.guild-btn:active,
+.arena-btn:active,
+.ask-ai-btn:active,
+.info-card:active,
+.tab:active {
+  transform: scale(0.975);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html,
+  .guild-modal-body,
+  .about-body,
+  .tx-list,
+  .ask-ai-log {
+    scroll-behavior: auto;
+  }
+
   .liquid-orb,
   .docs-quests-btn,
   .guild-btn,
@@ -2643,9 +2779,26 @@ html[data-theme="light"] .ask-ai-panel {
   .info-detail,
   .theme-btn,
   .tagged-cta,
-  .tagged-cta::after {
+  .tagged-cta::after,
+  .modal-root,
+  .modal-root .modal,
+  .modal-root .modal-backdrop,
+  .ask-ai-drawer,
+  .ask-ai-panel,
+  .lang-menu,
+  .wallet-menu,
+  .is-entering,
+  button,
+  .docs-quests-bar-fill {
     animation: none !important;
     transition: none !important;
+  }
+
+  button:active:not(:disabled),
+  .btn:active:not(:disabled),
+  .pill-btn:active,
+  .info-card:active {
+    transform: none;
   }
 
   .liquid-orb-a,
