@@ -495,6 +495,14 @@ const STRINGS = {
       "This connected account is a plain EOA. This quest needs a smart account or a temporary EIP-7702 delegation. Run Sponsored Call does not create that delegation, so no transaction was sent.",
     arenaSponsoredNote:
       "Needs a smart account or a temporary EIP-7702 delegation. A normal EOA wallet cannot pass this quest. Run Sponsored Call does not set up that delegation; for a plain EOA it shows an error and sends no transaction.",
+    arenaSponsoredHelp: "How to complete this quest",
+    arenaSponsoredStepsTitle: "Do this before you click Run Sponsored Call:",
+    arenaSponsoredStep1:
+      "Connect a smart account, or set a temporary EIP-7702 delegation on this wallet. Base402 does not perform that delegation.",
+    arenaSponsoredStep2: "Confirm the connected account is that smart account or delegated account.",
+    arenaSponsoredStep3: "Then click Run Sponsored Call.",
+    arenaSponsoredEoaWarn:
+      "Without that earlier step, a normal EOA wallet gets an error and no transaction is sent.",
     arenaPreviewAction: "Quest actions unlock after the Base Sepolia arena contract is configured.",
     arenaTxPending: "Transaction submitted. Waiting for confirmation…",
     arenaTxConfirmed: "Transaction confirmed.",
@@ -848,6 +856,14 @@ const STRINGS = {
       "Esta cuenta conectada es una EOA simple. Esta misión necesita una smart account o una delegación temporal EIP-7702. Ejecutar llamada patrocinada no crea esa delegación, así que no se envió ninguna transacción.",
     arenaSponsoredNote:
       "Necesita una smart account o una delegación temporal EIP-7702. Una wallet EOA normal no puede completar esta misión. Ejecutar llamada patrocinada no configura esa delegación; con una EOA simple muestra un error y no envía ninguna transacción.",
+    arenaSponsoredHelp: "Cómo completar esta misión",
+    arenaSponsoredStepsTitle: "Haz esto antes de pulsar Ejecutar llamada patrocinada:",
+    arenaSponsoredStep1:
+      "Conecta una smart account o configura una delegación temporal EIP-7702 en esta wallet. Base402 no realiza esa delegación.",
+    arenaSponsoredStep2: "Confirma que la cuenta conectada es esa smart account o la cuenta delegada.",
+    arenaSponsoredStep3: "Después pulsa Ejecutar llamada patrocinada.",
+    arenaSponsoredEoaWarn:
+      "Sin ese paso previo, una wallet EOA normal recibe un error y no se envía ninguna transacción.",
     arenaPreviewAction: "Las acciones se desbloquean cuando el contrato de la Arena en Base Sepolia está configurado.",
     arenaTxPending: "Transacción enviada. Esperando confirmación…",
     arenaTxConfirmed: "Transacción confirmada.",
@@ -1191,6 +1207,12 @@ const STRINGS = {
       "当前连接的账户是普通 EOA。此任务需要智能账户或临时的 EIP-7702 委托。「执行赞助调用」不会创建该委托，因此未发送交易。",
     arenaSponsoredNote:
       "需要智能账户，或临时的 EIP-7702 委托。普通 EOA 钱包无法通过此任务。「执行赞助调用」不会完成该委托；对普通 EOA 只会显示错误，且不会发送交易。",
+    arenaSponsoredHelp: "如何完成此任务",
+    arenaSponsoredStepsTitle: "点击「执行赞助调用」之前请先完成：",
+    arenaSponsoredStep1: "连接智能账户，或为此钱包设置临时的 EIP-7702 委托。Base402 不会执行该委托。",
+    arenaSponsoredStep2: "确认当前连接的是该智能账户或已委托账户。",
+    arenaSponsoredStep3: "然后再点击「执行赞助调用」。",
+    arenaSponsoredEoaWarn: "如果没有先完成这一步，普通 EOA 钱包会看到错误，并且不会发送交易。",
     arenaPreviewAction: "配置 Base Sepolia 竞技场合约后即可执行任务。",
     arenaTxPending: "交易已提交，正在等待确认…",
     arenaTxConfirmed: "交易已确认。",
@@ -1543,6 +1565,14 @@ const STRINGS = {
       "接続中のアカウントは通常の EOA です。このクエストにはスマートアカウント、または一時的な EIP-7702 委任が必要です。「スポンサー呼び出しを実行」はその委任を作成しないため、取引は送信されませんでした。",
     arenaSponsoredNote:
       "スマートアカウント、または一時的な EIP-7702 委任が必要です。通常の EOA ウォレットではこのクエストを完了できません。「スポンサー呼び出しを実行」はその委任を行いません。通常の EOA ではエラーが表示され、取引は送信されません。",
+    arenaSponsoredHelp: "このクエストの完了方法",
+    arenaSponsoredStepsTitle: "「スポンサー呼び出しを実行」を押す前に行うこと:",
+    arenaSponsoredStep1:
+      "スマートアカウントを接続するか、このウォレットに一時的な EIP-7702 委任を設定してください。Base402 はその委任を行いません。",
+    arenaSponsoredStep2: "接続中のアカウントが、そのスマートアカウントまたは委任済みアカウントであることを確認してください。",
+    arenaSponsoredStep3: "そのあとで「スポンサー呼び出しを実行」を押してください。",
+    arenaSponsoredEoaWarn:
+      "この事前手順がない場合、通常の EOA ウォレットではエラーになり、取引は送信されません。",
     arenaPreviewAction: "Base Sepolia のアリーナ契約が設定されるとクエスト操作が使えます。",
     arenaTxPending: "取引を送信しました。確認を待っています…",
     arenaTxConfirmed: "取引が確認されました。",
@@ -1895,6 +1925,14 @@ const STRINGS = {
       "Подключённый аккаунт — обычный EOA. Для этого квеста нужен смарт-аккаунт или временное делегирование EIP-7702. «Выполнить спонсируемый вызов» это делегирование не создаёт, поэтому транзакция не отправлена.",
     arenaSponsoredNote:
       "Нужен смарт-аккаунт или временное делегирование EIP-7702. Обычный кошелёк EOA не может пройти этот квест. «Выполнить спонсируемый вызов» это делегирование не настраивает: для обычного EOA показывается ошибка, и транзакция не отправляется.",
+    arenaSponsoredHelp: "Как выполнить этот квест",
+    arenaSponsoredStepsTitle: "Сделайте это до нажатия «Выполнить спонсируемый вызов»:",
+    arenaSponsoredStep1:
+      "Подключите смарт-аккаунт или задайте временное делегирование EIP-7702 для этого кошелька. Base402 это делегирование не выполняет.",
+    arenaSponsoredStep2: "Убедитесь, что подключён именно этот смарт-аккаунт или делегированный аккаунт.",
+    arenaSponsoredStep3: "Затем нажмите «Выполнить спонсируемый вызов».",
+    arenaSponsoredEoaWarn:
+      "Без этого предварительного шага обычный кошелёк EOA получит ошибку, и транзакция не будет отправлена.",
     arenaPreviewAction: "Действия квестов откроются после настройки контракта арены в Base Sepolia.",
     arenaTxPending: "Транзакция отправлена. Ждём подтверждения…",
     arenaTxConfirmed: "Транзакция подтверждена.",
@@ -2022,6 +2060,7 @@ let arenaConfig = { contract: { status: "not_deployed" }, tracks: { track1: { qu
 let arenaStatus = null;
 let arenaActions = null;
 let arenaBusy = false;
+let arenaSponsoredHelpOpen = false;
 let arenaTxStatus = null;
 let arenaTrackFilter = "all";
 const arenaChallengeState = {};
@@ -3838,6 +3877,38 @@ function renderArenaTxStatus() {
   }
 }
 
+function renderArenaSponsoredHelp() {
+  const help = document.createElement("details");
+  help.className = "arena-quest-help";
+  help.open = arenaSponsoredHelpOpen;
+  help.addEventListener("toggle", () => {
+    arenaSponsoredHelpOpen = help.open;
+  });
+  const summary = document.createElement("summary");
+  summary.textContent = t("arenaSponsoredHelp");
+  const body = document.createElement("div");
+  body.className = "arena-quest-help-body";
+  const note = document.createElement("p");
+  note.className = "arena-quest-note";
+  note.textContent = t("arenaSponsoredNote");
+  const stepsTitle = document.createElement("p");
+  stepsTitle.className = "arena-quest-steps-title";
+  stepsTitle.textContent = t("arenaSponsoredStepsTitle");
+  const steps = document.createElement("ol");
+  steps.className = "arena-quest-steps";
+  for (const key of ["arenaSponsoredStep1", "arenaSponsoredStep2", "arenaSponsoredStep3"]) {
+    const item = document.createElement("li");
+    item.textContent = t(key);
+    steps.append(item);
+  }
+  const warn = document.createElement("p");
+  warn.className = "arena-quest-note";
+  warn.textContent = t("arenaSponsoredEoaWarn");
+  body.append(note, stepsTitle, steps, warn);
+  help.append(summary, body);
+  return help;
+}
+
 function renderArenaPanel() {
   if (!$("arena-modal")) return;
   const contract = arenaConfig.contract || {};
@@ -3883,12 +3954,6 @@ function renderArenaPanel() {
       const desc = document.createElement("p");
       desc.textContent = quest.summary;
       card.append(head, desc);
-      if (quest.action === "sponsored") {
-        const note = document.createElement("p");
-        note.className = "arena-quest-note";
-        note.textContent = t("arenaSponsoredNote");
-        card.append(note);
-      }
       const actions = document.createElement("div");
       actions.className = "role-actions";
       const button = document.createElement("button");
@@ -3904,6 +3969,9 @@ function renderArenaPanel() {
       button.disabled = arenaBusy || done || !deployed || mintLocked;
       actions.append(button);
       card.append(actions);
+      if (quest.action === "sponsored") {
+        card.append(renderArenaSponsoredHelp());
+      }
       questRoot.append(card);
     }
   }
