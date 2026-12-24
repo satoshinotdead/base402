@@ -1469,9 +1469,9 @@ input:focus {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(6, 8, 14, 0.48);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  background: rgba(6, 8, 14, 0);
+  backdrop-filter: blur(0px) saturate(100%);
+  -webkit-backdrop-filter: blur(0px) saturate(100%);
 }
 
 .modal {
@@ -2288,6 +2288,10 @@ html[data-theme="light"] .tagged-status a:hover {
 }
 
 html[data-theme="light"] .modal-backdrop {
+  background: rgba(238, 240, 244, 0);
+}
+
+html[data-theme="light"] .modal-root.is-open .modal-backdrop {
   background: rgba(238, 240, 244, 0.52);
 }
 
@@ -2462,9 +2466,9 @@ html[data-theme="light"] .btn-ghost {
   z-index: 28;
   display: flex;
   justify-content: flex-end;
-  background: rgba(6, 8, 14, 0.28);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(6, 8, 14, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
 }
 
 .ask-ai-panel {
@@ -2673,6 +2677,10 @@ html[data-theme="light"] .ask-ai-code pre {
 }
 
 html[data-theme="light"] .ask-ai-drawer {
+  background: rgba(238, 240, 244, 0);
+}
+
+html[data-theme="light"] .ask-ai-drawer.is-open {
   background: rgba(238, 240, 244, 0.46);
 }
 
@@ -2713,13 +2721,20 @@ html[data-theme="light"] .ask-ai-panel {
   pointer-events: none;
 }
 
-.modal-root {
-  transition: opacity 0.34s var(--ease-soft);
+.modal-root,
+.ask-ai-drawer {
+  opacity: 1;
 }
 
 .modal-root .modal-backdrop {
-  opacity: 0;
-  transition: opacity 0.34s var(--ease-soft);
+  opacity: 1;
+  background: rgba(6, 8, 14, 0);
+  backdrop-filter: blur(0px) saturate(100%);
+  -webkit-backdrop-filter: blur(0px) saturate(100%);
+  transition:
+    background var(--motion-overlay) var(--ease-soft),
+    backdrop-filter var(--motion-overlay) var(--ease-soft),
+    -webkit-backdrop-filter var(--motion-overlay) var(--ease-soft);
 }
 
 .modal-root .modal {
@@ -2742,18 +2757,36 @@ html[data-theme="light"] .ask-ai-panel {
 .ask-ai-drawer.is-closing,
 .lang-menu.is-closing,
 .wallet-menu.is-closing {
-  opacity: 0;
   pointer-events: none;
 }
 
-.modal-root.is-open .modal-backdrop,
+.lang-menu.is-closing,
+.wallet-menu.is-closing {
+  opacity: 0;
+}
+
+.modal-root.is-open .modal-backdrop {
+  background: rgba(6, 8, 14, 0.48);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
 .modal-root.is-open .modal {
   opacity: 1;
   transform: none;
 }
 
 .ask-ai-drawer {
-  transition: opacity 0.34s var(--ease-soft);
+  transition:
+    background var(--motion-overlay) var(--ease-soft),
+    backdrop-filter var(--motion-overlay) var(--ease-soft),
+    -webkit-backdrop-filter var(--motion-overlay) var(--ease-soft);
+}
+
+.ask-ai-drawer.is-open {
+  background: rgba(6, 8, 14, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .ask-ai-panel {
