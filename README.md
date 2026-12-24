@@ -1,6 +1,6 @@
 # Base402 — Base tag check & x402 v2 Agent API
 
-Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The UI ships in English, Spanish, Chinese, Japanese, and Russian. The home page verifier accepts a Base wallet or tx hash, with **Check Wallet** and **Send Tagged Tx** shortcuts plus a **What is this?** explainer. The checker uses **Verify Tx**, **Check Wallet**, and **Tagged Tx** tabs. The header **Base Quest** button opens a standalone modal for 12 onchain quests across docs.base.org. The header **Guild Roles** button opens a dedicated modal for Base Mainnet Guild checks and 1-click role actions.
+Ultra-minimal app for Base: verify whether a transaction or wallet counts for Base Build Season, and call a **testnet-only x402 v2** pay-per-request agent API. The UI ships in English, Spanish, Chinese, Japanese, and Russian. The home page verifier accepts a Base wallet or tx hash, with **Check Wallet** and **Send Tagged Tx** shortcuts plus a **What is this?** explainer. The checker uses **Verify Tx**, **Check Wallet**, and **Tagged Tx** tabs. The header **Base Quest** button opens a standalone modal for 16 onchain quests across docs.base.org, including an Onchain Equities & x402 track. The header **Guild Roles** button opens a dedicated modal for Base Mainnet Guild checks and 1-click role actions. Leaderboard, MCP, and the builder quickstart stay behind Arena / How to use links so the homepage stays minimal.
 
 Built by [`satoshinotdead`](https://github.com/satoshinotdead)
 
@@ -76,6 +76,11 @@ The server fetches a live ETH/USD spot price from Coinbase (`https://api.coinbas
 | `GET` | `/api/public/tagged-tx` | Tagged Transaction config. Returns `{ enabled: false }` unless `PAY_TO` and `BUILDER_CODE` are safely configured. Includes live `ethUsdPrice` and `feeUsd` when available |
 | `GET` | `/api/public/guild-roles` | Guild Roles config and optional Base Mainnet wallet status via `?address=0x…`. Transaction and deploy actions stay disabled unless `PAY_TO` and `BUILDER_CODE` are safely configured |
 | `GET` | `/api/public/docs-quests` | Docs Quests catalog and optional Base Mainnet progress via `?address=0x…`. Quest actions stay disabled unless `PAY_TO` and `BUILDER_CODE` are safely configured |
+| `GET` | `/api/public/leaderboard` | Cached public Arena / Quest leaderboard from real on-chain activity. Empty when nobody has completed a quest |
+| `GET` | `/api/public/equities` | Cached summary of the public Base tokenized stocks catalog |
+| `GET` | `/api/og/progress?address=0x…` | Shareable SVG progress card for Arena and Quest completions |
+| `GET` `POST` | `/api/mcp` | Non-custodial MCP JSON-RPC endpoint for read-only tools and unsigned transaction preparation |
+| `GET` | `/skills/quickstart.md` | Five-minute x402 builder quickstart |
 | `GET` | `/api/public/wallet-config` | Public wallet UI config. Returns `{ walletConnectProjectId: string \| null }` |
 | `GET` | `/api/public/pulse` | Latest block and gas for Base Sepolia and Base Mainnet |
 | `GET` | `/api/sepolia/arena` | Sepolia Arena metadata for Track 1 quests, Track 2 challenges, faucets, and optional contract address |

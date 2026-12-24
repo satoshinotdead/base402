@@ -123,6 +123,12 @@ await check("GET /", "/", async ({ response, text }) => {
     "Docs Quests button should sit before Guild Roles",
   );
   assert(!headerHtml.includes('id="about-btn"'), "About button is still in the header");
+  assert(!headerHtml.includes('id="board-btn"'), "Leaderboard must stay off the homepage header");
+  assert(text.includes('id="arena-board-btn"'), "landing page missing Arena leaderboard link");
+  assert(text.includes('id="board-modal"'), "landing page missing leaderboard modal");
+  assert(text.includes('id="build-modal"'), "landing page missing Build on Base402 modal");
+  assert(text.includes('id="base-account-btn"'), "landing page missing Base Account passkey option");
+  assert(text.includes('data-section="equities-x402"'), "landing page missing equities quest filter");
   assert(text.includes('id="tagged-btn"'), "landing page missing Tagged Transaction button");
   assert(!text.includes('id="about-modal"'), "landing page still shows the all-sections About modal");
   assert(text.includes('id="info-detail-close"'), "landing page missing info detail close button");
@@ -278,6 +284,28 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   assert(text.includes("closeTxModal"), "app.js missing tx-modal close handler");
   assert(text.includes("docs-quests-modal"), "app.js missing Docs Quests modal handler");
   assert(text.includes("sendArenaQuest"), "app.js missing Sepolia Arena 1-click quest handler");
+  assert(text.includes("connectBaseAccount"), "app.js missing Base Account connect");
+  assert(text.includes("setBoardModalOpen"), "app.js missing leaderboard modal handler");
+  assert(text.includes("setBuildModalOpen"), "app.js missing Build on Base402 modal handler");
+  for (const label of ["Leaderboard", "Clasificación", "排行榜", "リーダーボード", "Таблица лидеров"]) {
+    assert(text.includes(label), `app.js missing localized Leaderboard label: ${label}`);
+  }
+  for (const label of [
+    "Base Account (Passkey)",
+    "Base Account（通行密钥）",
+    "Base Account（パスキー）",
+  ]) {
+    assert(text.includes(label), `app.js missing localized Base Account label: ${label}`);
+  }
+  for (const label of [
+    "Build on Base402",
+    "Construir en Base402",
+    "在 Base402 上构建",
+    "Base402 でビルド",
+    "Собрать на Base402",
+  ]) {
+    assert(text.includes(label), `app.js missing localized Build on Base402 label: ${label}`);
+  }
   assert(text.includes("wallet_sendCalls"), "app.js missing native EIP-5792 wallet_sendCalls path");
   assert(text.includes("sendArenaSequentialBatch"), "app.js missing sequential EIP-5792 fallback");
   assert(text.includes("isEip5792UnsupportedError"), "app.js missing EIP-5792 unsupported detection");
@@ -627,6 +655,12 @@ await check("GET /api/public/wallet-config", "/api/public/wallet-config", async 
   assertNoOwnerSecrets("wallet-config", text);
 });
 
+await check("GET /vendor/base-account.js", "/vendor/base-account.js", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(text.includes("createBaseAccountSDK"), "base-account bundle missing createBaseAccountSDK");
+  assert(!/from\s*["']@base-org\//.test(text), "base-account bundle still has bare imports");
+});
+
 await check("GET /vendor/walletconnect.js", "/vendor/walletconnect.js", async ({ response, text }) => {
   assert(response.ok, `expected 200, got ${response.status}`);
   assert(text.includes("EthereumProvider"), "walletconnect bundle missing EthereumProvider");
@@ -756,9 +790,9 @@ await check("GET /api/public/docs-quests", "/api/public/docs-quests", async ({ r
     assert(json.feeEth === "0.0001", "docs-quests default feeEth");
   }
   assert(json.feeUsd === null || typeof json.feeUsd === "string", "docs-quests.feeUsd");
-  assert(json.total === 12, "docs-quests.total");
-  assert(Array.isArray(json.quests) && json.quests.length === 12, "docs-quests.quests");
-  assert(Array.isArray(json.sections) && json.sections.length === 6, "docs-quests.sections");
+  assert(json.total === 16, "docs-quests.total");
+  assert(Array.isArray(json.quests) && json.quests.length === 16, "docs-quests.quests");
+  assert(Array.isArray(json.sections) && json.sections.length === 7, "docs-quests.sections");
   const ids = json.quests.map((quest) => quest.id);
   for (const id of [
     "get-started-tx",
@@ -773,9 +807,17 @@ await check("GET /api/public/docs-quests", "/api/public/docs-quests", async ({ r
     "spec-erc8021",
     "spec-b20",
     "upgrade-denim",
+    "equities-catalog",
+    "equities-balance",
+    "equities-agent",
+    "equities-nav",
   ]) {
     assert(ids.includes(id), `docs-quests missing ${id}`);
   }
+  assert(
+    json.sections.some((section) => section.id === "equities-x402"),
+    "docs-quests missing equities-x402 section",
+  );
   const payTo = String(process.env.PAY_TO || "").trim().toLowerCase();
   const builder = String(process.env.BUILDER_CODE || "").trim();
   const placeholder =
@@ -827,7 +869,7 @@ await check(
   async ({ response, json, text }) => {
     assert(response.ok, `expected 200, got ${response.status}`);
     assert(json.address === "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001", "docs-quests.address");
-    assert(Array.isArray(json.quests) && json.quests.length === 12, "docs-quests wallet quests");
+    assert(Array.isArray(json.quests) && json.quests.length === 16, "docs-quests wallet quests");
     assert(typeof json.completedCount === "number", "docs-quests.completedCount");
     for (const quest of json.quests) {
       assert(typeof quest.completed === "boolean", `${quest.id} completed`);
@@ -960,8 +1002,8 @@ await assertUnpaid("/api/v1/erc8021/audit?network=sepolia");
   const suffix = "0x62635f74657374313233340b0080218021802180218021802180218021";
   const fee = parseDocsQuestFeeEth("0.0001");
   assert(fee?.feeEth === "0.0001", "docs quest default fee parse");
-  assert(DOCS_QUESTS.length === 12, "docs quest catalog size");
-  assert(new Set(DOCS_QUESTS.map((quest) => quest.section)).size === 6, "docs quests must cover 6 sections");
+  assert(DOCS_QUESTS.length === 16, "docs quest catalog size");
+  assert(new Set(DOCS_QUESTS.map((quest) => quest.section)).size === 7, "docs quests must cover 7 sections");
 
   const built = buildAllQuestActions({
     payTo: TEST_PAY_TO,
@@ -969,7 +1011,7 @@ await assertUnpaid("/api/v1/erc8021/audit?network=sepolia");
     fee,
     blockNumber: 12345678,
   });
-  assert(built.length === 12, "built quest count");
+  assert(built.length === 16, "built quest count");
 
   const initCode = buildPayableForwardInitCode(TEST_PAY_TO);
   for (const quest of built) {
@@ -1052,5 +1094,120 @@ await assertUnpaid("/api/v1/erc8021/audit?network=sepolia");
   assert(!matches.has("upgrade-denim"), "unrelated quests stay incomplete");
   console.log("ok  docs quest payloads and progress matching");
 }
+
+await check("GET /skills/quickstart.md", "/skills/quickstart.md", async ({ response, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(text.includes("5-minute x402 builder quickstart"), "quickstart title missing");
+  assert(text.includes("/api/mcp"), "quickstart missing MCP endpoint");
+  assert(text.includes("bc_yourcode"), "quickstart missing placeholder Builder Code");
+  assert(!/"builderCode"\s*:/.test(text), "quickstart exposed builderCode");
+  assertNoOwnerSecrets("quickstart", text);
+});
+
+await check("GET /api/public/leaderboard", "/api/public/leaderboard", async ({ response, json, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(json.ok === true, "leaderboard.ok");
+  assert(typeof json.cached === "boolean", "leaderboard.cached");
+  assert(typeof json.total === "number", "leaderboard.total");
+  assert(Array.isArray(json.rows), "leaderboard.rows");
+  assert(json.rows.length === json.total || json.rows.length <= 25, "leaderboard row cap");
+  if (json.total === 0) {
+    assert(json.rows.length === 0, "empty leaderboard must not fabricate rows");
+  }
+  for (const row of json.rows) {
+    assert(typeof row.display === "string" && row.display.length > 0, "leaderboard.display");
+    assert(typeof row.score === "number", "leaderboard.score");
+  }
+  const cached = await fetch(`${BASE}/api/public/leaderboard`).then((res) => res.json());
+  assert(cached.cached === true, "leaderboard second read should be cached");
+  assertNoOwnerSecrets("leaderboard", text);
+});
+
+await check("GET /api/mcp", "/api/mcp", async ({ response, json, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(json.ok === true, "mcp discovery ok");
+  assert(json.custodial === false, "mcp must be non-custodial");
+  for (const tool of [
+    "get_quests",
+    "get_guild_roles",
+    "get_arena_status",
+    "get_leaderboard",
+    "prepare_quest_tx",
+    "prepare_arena_step",
+  ]) {
+    assert(json.tools.includes(tool), `mcp missing ${tool}`);
+  }
+  assertNoOwnerSecrets("mcp discovery", text);
+});
+
+{
+  const listed = await fetch(`${BASE}/api/mcp`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+  });
+  const listedJson = await listed.json();
+  assert(listed.ok, "mcp tools/list failed");
+  assert(Array.isArray(listedJson.result?.tools) && listedJson.result.tools.length === 6, "mcp tools/list size");
+
+  const quests = await fetch(`${BASE}/api/mcp`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/call",
+      params: { name: "get_quests", arguments: {} },
+    }),
+  });
+  const questsText = await quests.text();
+  const questsJson = JSON.parse(questsText);
+  assert(quests.ok, "mcp get_quests failed");
+  assert(questsJson.result?.structuredContent?.total === 16, "mcp get_quests total");
+  assertNoOwnerSecrets("mcp get_quests", questsText);
+
+  const prepared = await fetch(`${BASE}/api/mcp`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 3,
+      method: "tools/call",
+      params: { name: "prepare_quest_tx", arguments: { questId: "equities-catalog" } },
+    }),
+  });
+  const preparedText = await prepared.text();
+  const preparedJson = JSON.parse(preparedText);
+  assert(prepared.ok, "mcp prepare_quest_tx failed");
+  assert(preparedJson.result?.structuredContent?.custodial === false || preparedJson.result?.structuredContent?.transaction?.custodial === false, "mcp prepare must stay non-custodial");
+  assertNoOwnerSecrets("mcp prepare_quest_tx", preparedText);
+  console.log("ok  POST /api/mcp tools");
+}
+
+await check(
+  "GET /api/og/progress",
+  "/api/og/progress?address=0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+  async ({ response, text }) => {
+    assert(response.ok, `expected 200, got ${response.status}`);
+    assert(String(response.headers.get("content-type") || "").includes("image/svg+xml"), "og content type");
+    assert(text.includes("<svg"), "og svg missing");
+    assert(text.includes("Base402"), "og missing brand");
+    assert(!text.includes("0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001"), "og must not dump the raw address");
+    assertNoOwnerSecrets("og progress", text);
+  },
+);
+
+await check("GET /api/og/progress missing address", "/api/og/progress", async ({ response, json }) => {
+  assert(response.status === 400, `expected 400, got ${response.status}`);
+  assert(json.ok === false, "og validation should fail");
+});
+
+await check("GET /api/public/equities", "/api/public/equities", async ({ response, json, text }) => {
+  assert(response.ok, `expected 200, got ${response.status}`);
+  assert(json.ok === true, "equities.ok");
+  assert(typeof json.count === "number", "equities.count");
+  assert(Array.isArray(json.tickers), "equities.tickers");
+  assertNoOwnerSecrets("equities", text);
+});
 
 console.log("all checks passed");

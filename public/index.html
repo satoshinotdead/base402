@@ -8,6 +8,10 @@
       name="description"
       content="Paste a Base wallet address or transaction hash to check Base Build Season attribution."
     />
+    <meta property="og:title" content="Base402 — Base Builder attribution" />
+    <meta property="og:description" content="Verify Base attribution, complete quests, and share Arena progress." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#EEF0F4" />
     <script>
       (function () {
@@ -179,7 +183,7 @@
               </svg>
             </span>
             <span class="docs-quests-label" data-i18n="docsQuestsBtn">Base Quest</span>
-            <span class="nav-badge" aria-hidden="true">12</span>
+            <span class="nav-badge" aria-hidden="true">16</span>
           </button>
           <button
             class="guild-btn"
@@ -795,12 +799,12 @@
             <p class="modal-kicker" data-i18n="docsQuestsKicker">Base Docs</p>
             <h2 id="docs-quests-title" data-i18n="docsQuestsTitle">Base Quest</h2>
             <p class="guild-sub" data-i18n="docsQuestsSubtitle">
-              Complete 12 onchain quests across docs.base.org.
+              Complete 16 onchain quests across docs.base.org.
             </p>
           </div>
           <div class="guild-modal-pin">
             <div class="docs-quests-progress-wrap">
-              <p class="docs-quests-progress" id="docs-quests-progress">0 / 12 completed</p>
+              <p class="docs-quests-progress" id="docs-quests-progress">0 / 16 completed</p>
               <div class="docs-quests-bar" aria-hidden="true">
                 <span class="docs-quests-bar-fill" id="docs-quests-bar-fill"></span>
               </div>
@@ -835,7 +839,9 @@
               <button class="tx-filter" type="button" data-section="base-chain" data-i18n="docsQuestsFilterChain">Base Chain</button>
               <button class="tx-filter" type="button" data-section="specifications" data-i18n="docsQuestsFilterSpecs">Specifications</button>
               <button class="tx-filter" type="button" data-section="upgrades" data-i18n="docsQuestsFilterUpgrades">Upgrades</button>
+              <button class="tx-filter" type="button" data-section="equities-x402" data-i18n="docsQuestsFilterEquities">Equities &amp; x402</button>
             </div>
+            <p class="equities-live" id="equities-live" hidden></p>
             <p class="error" id="docs-quests-error" hidden></p>
           </div>
         </div>
@@ -905,6 +911,7 @@
               <button class="tx-filter" type="button" data-arena-track="track1" data-i18n="arenaFilterTrack1">Track 1</button>
               <button class="tx-filter" type="button" data-arena-track="track2" data-i18n="arenaFilterTrack2">Track 2</button>
             </div>
+            <button class="arena-board-link" type="button" id="arena-board-btn" data-i18n="boardOpen">Leaderboard</button>
             <p class="error" id="arena-error" hidden></p>
           </div>
         </div>
@@ -922,6 +929,119 @@
             <h3 class="arena-section" data-i18n="arenaTrack2">Track 2 — x402 v2 challenges</h3>
             <div class="guild-list" id="arena-challenge-list"></div>
           </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="board-modal" hidden>
+      <div class="modal-backdrop" id="board-backdrop"></div>
+      <div
+        class="modal modal-guild modal-board"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="board-title"
+        id="board-dialog"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          id="board-close"
+          data-i18n-aria="boardClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <div class="guild-modal-chrome">
+          <div class="guild-modal-head">
+            <p class="modal-kicker" data-i18n="boardKicker">Public progress</p>
+            <h2 id="board-title" data-i18n="boardTitle">Leaderboard</h2>
+            <p class="guild-sub" data-i18n="boardSubtitle">
+              Live Arena and Quest completions. Empty boards stay empty.
+            </p>
+          </div>
+          <div class="guild-modal-pin">
+            <div class="guild-head">
+              <p class="guild-wallet" id="board-wallet-status">Connect Wallet</p>
+              <button class="guild-connect" type="button" id="board-connect-btn" data-i18n="connectWallet">
+                Connect Wallet
+              </button>
+              <button class="guild-connect" type="button" id="board-refresh" data-i18n="boardRefresh">
+                Refresh
+              </button>
+            </div>
+            <form id="board-handle-form" class="guild-address-form">
+              <label class="sr-only" for="board-handle-input" data-i18n="boardHandleLabel">X handle</label>
+              <input
+                id="board-handle-input"
+                type="text"
+                inputmode="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                maxlength="16"
+                data-i18n-placeholder="boardHandlePlaceholder"
+                placeholder="@handle (optional)"
+              />
+              <button class="btn" type="submit" id="board-link-btn" data-i18n="boardLink">Link</button>
+            </form>
+            <div class="board-share-row">
+              <button class="guild-connect" type="button" id="board-share-btn" data-i18n="boardShare">Share progress</button>
+            </div>
+            <p class="error" id="board-error" hidden></p>
+          </div>
+        </div>
+        <div class="guild-modal-body">
+          <div class="board-list" id="board-list"></div>
+          <div class="board-empty" id="board-empty" hidden>
+            <p data-i18n="boardEmpty">No completions yet.</p>
+            <button class="btn tagged-cta" type="button" id="board-first-btn" data-i18n="boardFirst">
+              Be the first on the board
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="build-modal" hidden>
+      <div class="modal-backdrop" id="build-backdrop"></div>
+      <div
+        class="modal modal-guild modal-build"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="build-title"
+        id="build-dialog"
+      >
+        <button
+          class="modal-close"
+          type="button"
+          id="build-close"
+          data-i18n-aria="buildClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <div class="guild-modal-chrome">
+          <div class="guild-modal-head">
+            <p class="modal-kicker" data-i18n="buildKicker">Developers</p>
+            <h2 id="build-title" data-i18n="buildTitle">Build on Base402</h2>
+            <p class="guild-sub" data-i18n="buildSubtitle">
+              Connect an x402 endpoint or AI agent in five minutes.
+            </p>
+          </div>
+        </div>
+        <div class="guild-modal-body">
+          <ol class="build-steps">
+            <li data-i18n="buildStep1">Point your agent at this app’s free MCP endpoint.</li>
+            <li data-i18n="buildStep2">Read quests, Guild Roles, Arena status, and the leaderboard.</li>
+            <li data-i18n="buildStep3">Prepare unsigned transactions and sign them in the user’s wallet.</li>
+          </ol>
+          <p class="build-endpoint"><span data-i18n="buildMcpLabel">MCP</span> <code>/api/mcp</code></p>
+          <p class="build-note" data-i18n="buildNote">
+            Non-custodial only. Base402 never holds keys or signs user funds.
+          </p>
+          <a class="role-link" id="build-quickstart-link" href="/skills/quickstart.md" target="_blank" rel="noreferrer" data-i18n="buildQuickstart">
+            Open the 5-minute quickstart ↗
+          </a>
         </div>
       </div>
     </div>
@@ -1007,6 +1127,16 @@
         </button>
         <p class="modal-kicker" data-i18n="connectKicker">Wallets</p>
         <h2 id="connect-title" data-i18n="connectTitle">Connect Wallet</h2>
+        <p class="connect-section" data-i18n="baseAccountSection">Base Account</p>
+        <button class="wallet-option" type="button" id="base-account-btn">
+          <span class="wallet-option-icon wallet-option-passkey" aria-hidden="true">◉</span>
+          <span class="wallet-option-copy">
+            <span class="wallet-option-name" data-i18n="baseAccount">Base Account (Passkey)</span>
+            <span class="wallet-option-hint" data-i18n="baseAccountHint">
+              Sign in with a browser passkey. No extension required.
+            </span>
+          </span>
+        </button>
         <p class="connect-section" data-i18n="browserWallets">Browser wallets</p>
         <div class="wallet-options" id="browser-wallet-list"></div>
         <p class="connect-note" id="browser-wallet-empty" hidden data-i18n="noBrowserWallets">
