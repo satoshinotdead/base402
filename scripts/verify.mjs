@@ -293,6 +293,27 @@ await check("GET /app.js", "/app.js", async ({ response, text }) => {
   ]) {
     assert(text.includes(label), `app.js missing localized sequential fallback step: ${label}`);
   }
+  assert(text.includes("arenaSponsoredNote"), "app.js missing sponsored quest EOA note");
+  assert(text.includes("arena-quest-help"), "app.js missing sponsored quest accordion");
+  for (const label of [
+    "A normal EOA wallet cannot pass this quest",
+    "Una wallet EOA normal no puede completar esta misión",
+    "普通 EOA 钱包无法通过此任务",
+    "通常の EOA ウォレットではこのクエストを完了できません",
+    "Обычный кошелёк EOA не может пройти этот квест",
+    "How to complete this quest",
+    "Cómo completar esta misión",
+    "如何完成此任务",
+    "このクエストの完了方法",
+    "Как выполнить этот квест",
+    "Base402 does not perform that delegation.",
+    "Base402 no realiza esa delegación.",
+    "Base402 不会执行该委托。",
+    "Base402 はその委任を行いません。",
+    "Base402 это делегирование не выполняет.",
+  ]) {
+    assert(text.includes(label), `app.js missing localized sponsored quest note: ${label}`);
+  }
   assert(text.includes("runArenaChallenge"), "app.js missing Sepolia Arena 1-click challenge handler");
   assert(text.includes("arenaNeedAddress"), "app.js missing empty Arena address validation");
   assert(!text.includes("arena-snippet-ts"), "app.js still wires Arena snippet copy buttons");

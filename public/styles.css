@@ -1907,6 +1907,80 @@ html[data-theme="light"] .arena-faucets a {
   overflow-wrap: anywhere;
 }
 
+.arena-quest-help {
+  margin: 10px 0 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html[data-theme="light"] .arena-quest-help {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.arena-quest-help summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  cursor: pointer;
+  list-style: none;
+}
+
+.arena-quest-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.arena-quest-help summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+.arena-quest-help[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.arena-quest-help summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.arena-quest-help-body {
+  padding: 0 10px 10px;
+}
+
+.arena-quest-note,
+.arena-quest-steps-title {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.arena-quest-steps {
+  margin: 6px 0 0;
+  padding: 0 0 0 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.arena-quest-steps li + li {
+  margin-top: 4px;
+}
+
 .arena-track[hidden] {
   display: none;
 }
