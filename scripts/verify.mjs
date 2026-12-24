@@ -102,7 +102,7 @@ await check("GET /", "/", async ({ response, text }) => {
   assert(text.includes('class="logo-mark"'), "landing page missing hollow logo mark");
   assert(text.includes('id="splash"'), "landing page missing entry splash");
   assert(text.includes("Builders don't promise. They ship."), "landing page missing splash quote");
-  assert(text.includes("radial-gradient"), "landing page missing splash glow");
+  assert(text.includes("background: #ffffff"), "landing page missing white splash background");
   assert(text.includes('id="fx"'), "landing page missing liquid canvas");
   const headerHtml = text.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
   assert(headerHtml.includes('id="guild-btn"'), "header missing Guild Roles button");
@@ -194,7 +194,9 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes(".logo-mark"), "styles missing hollow logo mark");
   assert(text.includes("background: transparent"), "styles missing hollow logo interior");
   assert(text.includes("#splash.splash"), "styles missing entry splash");
-  assert(text.includes("radial-gradient"), "styles missing splash glow");
+  assert(text.includes("background: #ffffff"), "styles missing white splash background");
+  assert(text.includes("color: #111111"), "styles missing readable splash wordmark");
+  assert(text.includes("splash-dissolve 2.35s"), "styles missing halved splash duration");
   assert(text.includes("splash-mark-in"), "styles missing splash logo motion");
   assert(text.includes("splash-dissolve"), "styles missing splash dissolve");
   assert(text.includes("prefers-reduced-motion: reduce"), "styles missing reduced-motion handling");
