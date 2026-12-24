@@ -8,7 +8,7 @@ import { paymentSignatureHeaders, stringifyJsonSafe, stringifyTypedData } from "
 
 const $ = (id) => document.getElementById(id);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const OVERLAY_MOTION_MS = 280;
+const OVERLAY_MOTION_MS = 420;
 
 function afterOverlayMotion(node, done) {
   let finished = false;
@@ -2681,6 +2681,7 @@ function appendAskAiCode(bubble, code) {
     pre.hidden = !open;
     copy.hidden = !open;
     toggle.textContent = open ? t("askAiHideCode") : t("askAiShowCode");
+    if (open) revealSurface(pre);
   });
   copy.addEventListener("click", async () => {
     try {
@@ -3229,7 +3230,7 @@ function setInfoCard(cardId) {
       if (!activeInfoCard) panel.hidden = true;
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) hidePanel();
-    else window.setTimeout(hidePanel, 280);
+    else window.setTimeout(hidePanel, 400);
     return;
   }
   renderInfoDetail(activeInfoCard);
@@ -3246,7 +3247,7 @@ function setInfoCard(cardId) {
       if (rect.top < 0 || overflow > 0) {
         window.scrollBy({ top: Math.max(overflow, rect.top < 0 ? rect.top - 12 : 0), behavior: reduceMotion ? "auto" : "smooth" });
       }
-    }, reduceMotion ? 0 : 280);
+    }, reduceMotion ? 0 : 400);
   });
 }
 

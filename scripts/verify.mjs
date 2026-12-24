@@ -204,7 +204,9 @@ await check("GET /styles.css", "/styles.css", async ({ response, text }) => {
   assert(text.includes("splash-dissolve"), "styles missing splash dissolve");
   assert(text.includes("prefers-reduced-motion: reduce"), "styles missing reduced-motion handling");
   assert(text.includes("scroll-behavior: smooth"), "styles missing smooth scrolling");
+  assert(text.includes(".wallet-options") && text.includes("scroll-behavior: smooth"), "styles missing wallet list smooth scrolling");
   assert(text.includes(".modal-root.is-open"), "styles missing eased modal opening");
+  assert(text.includes("--motion-overlay: 0.4s"), "styles missing calmer overlay motion");
 });
 
 await check("GET /app.js motion", "/app.js", async ({ response, text }) => {
