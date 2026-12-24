@@ -315,6 +315,7 @@ const STRINGS = {
     errConnect: "Could not connect that wallet.",
     txShow: "Transactions ({n})",
     txHide: "Hide transactions",
+    txAll: "All ({n})",
     txTaggedFilter: "Tagged ({k})",
     txUntagged: "Untagged",
     aboutBtn: "About",
@@ -463,6 +464,7 @@ const STRINGS = {
     arenaCheck: "Check",
     arenaTrack1: "Track 1 — On-chain ERC-8021 quests",
     arenaTrack2: "Track 2 — x402 v2 challenges",
+    arenaFilterAll: "All",
     arenaFilterTrack1: "Track 1",
     arenaFilterTrack2: "Track 2",
     arenaRefresh: "Refresh",
@@ -663,6 +665,7 @@ const STRINGS = {
     errConnect: "No se pudo conectar esa wallet.",
     txShow: "Transacciones ({n})",
     txHide: "Ocultar transacciones",
+    txAll: "Todas ({n})",
     txTaggedFilter: "Etiquetadas ({k})",
     txUntagged: "Sin etiqueta",
     aboutBtn: "Qué es",
@@ -811,6 +814,7 @@ const STRINGS = {
     arenaCheck: "Revisar",
     arenaTrack1: "Pista 1 — Misiones ERC-8021 on-chain",
     arenaTrack2: "Pista 2 — Retos x402 v2",
+    arenaFilterAll: "Todas",
     arenaFilterTrack1: "Pista 1",
     arenaFilterTrack2: "Pista 2",
     arenaRefresh: "Actualizar",
@@ -1007,6 +1011,7 @@ const STRINGS = {
     errConnect: "无法连接该钱包。",
     txShow: "交易 ({n})",
     txHide: "隐藏交易",
+    txAll: "全部 ({n})",
     txTaggedFilter: "已标记 ({k})",
     txUntagged: "未标记",
     aboutBtn: "简介",
@@ -1151,6 +1156,7 @@ const STRINGS = {
     arenaCheck: "检查",
     arenaTrack1: "赛道 1 — 链上 ERC-8021 任务",
     arenaTrack2: "赛道 2 — x402 v2 挑战",
+    arenaFilterAll: "全部",
     arenaFilterTrack1: "赛道 1",
     arenaFilterTrack2: "赛道 2",
     arenaRefresh: "刷新",
@@ -1349,6 +1355,7 @@ const STRINGS = {
     errConnect: "そのウォレットに接続できませんでした。",
     txShow: "取引 ({n})",
     txHide: "取引を隠す",
+    txAll: "すべて ({n})",
     txTaggedFilter: "タグあり ({k})",
     txUntagged: "タグなし",
     aboutBtn: "概要",
@@ -1497,6 +1504,7 @@ const STRINGS = {
     arenaCheck: "確認",
     arenaTrack1: "トラック 1 — オンチェーン ERC-8021 クエスト",
     arenaTrack2: "トラック 2 — x402 v2 チャレンジ",
+    arenaFilterAll: "すべて",
     arenaFilterTrack1: "トラック 1",
     arenaFilterTrack2: "トラック 2",
     arenaRefresh: "更新",
@@ -1696,6 +1704,7 @@ const STRINGS = {
     errConnect: "Не удалось подключить этот кошелёк.",
     txShow: "Транзакции ({n})",
     txHide: "Скрыть транзакции",
+    txAll: "Все ({n})",
     txTaggedFilter: "С тегом ({k})",
     txUntagged: "Без тега",
     aboutBtn: "Что это?",
@@ -1844,6 +1853,7 @@ const STRINGS = {
     arenaCheck: "Проверить",
     arenaTrack1: "Трек 1 — ончейн-квесты ERC-8021",
     arenaTrack2: "Трек 2 — испытания x402 v2",
+    arenaFilterAll: "Все",
     arenaFilterTrack1: "Трек 1",
     arenaFilterTrack2: "Трек 2",
     arenaRefresh: "Обновить",
@@ -2194,7 +2204,9 @@ function renderWalletTransactions() {
   toggle.hidden = false;
   toggle.classList.toggle("is-open", walletTxOpen);
   toggle.textContent = walletTxOpen ? t("txHide") : t("txShow").replace("{n}", String(txs.length));
+  $("wallet-tx-all").textContent = t("txAll").replace("{n}", String(txs.length));
   $("wallet-tx-tagged").textContent = t("txTaggedFilter").replace("{k}", String(taggedCount));
+  $("wallet-tx-all").classList.toggle("is-active", walletTxFilter !== "tagged");
   $("wallet-tx-tagged").classList.toggle("is-active", walletTxFilter === "tagged");
   panel.hidden = !walletTxOpen;
   if (walletTxOpen) revealSurface(panel);
@@ -3317,23 +3329,15 @@ function roleBadge(state) {
 }
 
 function renderGuildPanel() {
-  const status = $("guild-wallet-status");
   const connect = $("guild-connect-btn");
   const list = $("guild-list");
   const claimWrap = $("guild-claim-wrap");
   const claim = $("guild-claim-link");
-  if (!status || !connect || !list) return;
+  if (!connect || !list) return;
 
-  const lookup = guildLookupAddress();
   if (activeAddress) {
-    status.textContent = t("guildConnected").replace("{address}", shortenHex(activeAddress));
     connect.hidden = true;
-  } else if (lookup) {
-    status.textContent = t("guildChecked").replace("{address}", shortenHex(lookup));
-    connect.hidden = false;
-    connect.textContent = t("connectWallet");
   } else {
-    status.textContent = t("guildNeedWallet");
     connect.hidden = false;
     connect.textContent = t("connectWallet");
   }
@@ -3581,23 +3585,15 @@ function bindDocsQuestsSpy() {
 }
 
 function renderDocsQuestsPanel() {
-  const status = $("docs-quests-wallet-status");
   const connect = $("docs-quests-connect-btn");
   const list = $("docs-quests-list");
   const progress = $("docs-quests-progress");
   const fill = $("docs-quests-bar-fill");
-  if (!status || !connect || !list) return;
+  if (!connect || !list) return;
 
-  const lookup = docsQuestsLookupAddress();
   if (activeAddress) {
-    status.textContent = t("docsQuestsConnected").replace("{address}", shortenHex(activeAddress));
     connect.hidden = true;
-  } else if (lookup) {
-    status.textContent = t("docsQuestsChecked").replace("{address}", shortenHex(lookup));
-    connect.hidden = false;
-    connect.textContent = t("connectWallet");
   } else {
-    status.textContent = t("docsQuestsNeedWallet");
     connect.hidden = false;
     connect.textContent = t("connectWallet");
   }
@@ -5336,8 +5332,12 @@ $("wallet-tx-toggle").addEventListener("click", () => {
   walletTxOpen = !walletTxOpen;
   renderWalletTransactions();
 });
+$("wallet-tx-all").addEventListener("click", () => {
+  walletTxFilter = "all";
+  renderWalletTransactions();
+});
 $("wallet-tx-tagged").addEventListener("click", () => {
-  walletTxFilter = walletTxFilter === "tagged" ? "all" : "tagged";
+  walletTxFilter = "tagged";
   renderWalletTransactions();
 });
 
@@ -5393,8 +5393,7 @@ $("arena-challenge-list").addEventListener("click", (event) => {
 });
 document.querySelectorAll("#arena-track-tabs [data-arena-track]").forEach((button) => {
   button.addEventListener("click", () => {
-    const next = button.dataset.arenaTrack || "all";
-    arenaTrackFilter = arenaTrackFilter === next ? "all" : next;
+    arenaTrackFilter = button.dataset.arenaTrack || "all";
     renderArenaPanel();
   });
 });
